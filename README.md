@@ -17,24 +17,6 @@
   - **Sổ tay câu sai** tự động gom câu làm sai để ôn dứt điểm.
   - **Đồng hồ Pomodoro**, chuỗi ngày học, giao diện Sáng / Tối, xuất/nhập file `.json` để chia sẻ cho bạn cùng lớp.
 
-## Cách đưa lên GitHub Pages (miễn phí trong 2 phút)
-
-Dự án đã cấu hình sẵn `base: './'` trong `vite.config.ts` và workflow tự động tại `.github/workflows/deploy.yml`.
-
-1. Tạo một repository mới trên GitHub (ví dụ `on-de-cuong`).
-2. Chạy các lệnh sau trong thư mục dự án:
-
-```bash
-git init
-git add .
-git commit -m "Khoi tao ung dung On De Cuong"
-git branch -M main
-git remote add origin https://github.com/<TEN_TAI_KHOAN>/<TEN_REPO>.git
-git push -u origin main
-```
-
-3. Trên GitHub, vào **Settings > Pages > Build and deployment**, chọn **Source: GitHub Actions**.
-4. Chờ khoảng 1 phút để Action build xong, trang web sẽ hoạt động tại `https://<TEN_TAI_KHOAN>.github.io/<TEN_REPO>/`.
 
 ## Chạy thử trên máy tính
 
