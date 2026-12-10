@@ -62,9 +62,14 @@ function chunkArray<T>(arr: T[], size: number): T[][] {
   return out;
 }
 
+function pause(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 /**
  * Automatically solves and fills in all missing answers (MCQ, True/False, Short Answer, Essay)
  * using Gemini API in safe batches, keeping existing answers intact.
+ * Includes gentle pacing between batches and partial-progress preservation on transient failures.
  */
 export async function autoFillMissingAnswersWithGemini(
   deck: StudyDeck,
@@ -72,7 +77,7 @@ export async function autoFillMissingAnswersWithGemini(
   model: string,
   onProgress?: (message: string) => void,
   solveAll = false
-): Promise<{ deck: StudyDeck; solvedCount: number }> {
+): Promise<{ deck: StudyDeck; solvedCount: number; partialError?: string }> {
   const missing = solveAll
     ? {
         mcqMissing: deck.mcq,
@@ -92,15 +97,18 @@ export async function autoFillMissingAnswersWithGemini(
   }
 
   let solvedCount = 0;
+  let partialError: string | undefined;
   const mcqMap = new Map(deck.mcq.map((q) => [q.id, { ...q }]));
   const tfMap = new Map(deck.trueFalse.map((q) => [q.id, { ...q, statements: q.statements.map((s) => ({ ...s })) }]));
   const saMap = new Map(deck.shortAnswer.map((q) => [q.id, { ...q }]));
   const essayMap = new Map(deck.essay.map((q) => [q.id, { ...q }]));
 
-  // 1. Solve missing MCQ in batches of 12
+  try {
+  // 1. Solve missing MCQ in batches of 18 (fewer calls -> fewer 503 spikes)
   if (missing.mcqMissing.length > 0) {
-    const batches = chunkArray(missing.mcqMissing, 12);
+    const batches = chunkArray(missing.mcqMissing, 18);
     for (let i = 0; i < batches.length; i++) {
+      if (i > 0) await pause(600);
       onProgress?.(
         `Đang tự động tìm đáp án Trắc nghiệm (nhóm ${i + 1}/${batches.length})...`
       );
@@ -126,7 +134,7 @@ Trả về CHỈ 1 JSON array hợp lệ theo định dạng:
 
       const answers = await callGeminiJson<
         Array<{ id: string; correctKey: string; explanation?: string }>
-      >(apiKey, model, prompt);
+      >(apiKey, model, prompt, 0.15, onProgress);
 
       if (Array.isArray(answers)) {
         for (const ans of answers) {
@@ -143,10 +151,11 @@ Trả về CHỈ 1 JSON array hợp lệ theo định dạng:
     }
   }
 
-  // 2. Solve missing True / False in batches of 3
+  // 2. Solve missing True / False in batches of 4
   if (missing.tfMissing.length > 0) {
-    const batches = chunkArray(missing.tfMissing, 3);
+    const batches = chunkArray(missing.tfMissing, 4);
     for (let i = 0; i < batches.length; i++) {
+      if (solvedCount > 0 || i > 0) await pause(600);
       onProgress?.(
         `Đang tự động tìm đáp án Đúng / Sai (nhóm ${i + 1}/${batches.length})...`
       );
@@ -182,7 +191,7 @@ Trả về CHỈ 1 JSON array hợp lệ:
           id: string;
           statements: Array<{ key: StatementKey; isTrue: boolean; explanation?: string }>;
         }>
-      >(apiKey, model, prompt);
+      >(apiKey, model, prompt, 0.15, onProgress);
 
       if (Array.isArray(answers)) {
         for (const ans of answers) {
@@ -206,10 +215,11 @@ Trả về CHỈ 1 JSON array hợp lệ:
     }
   }
 
-  // 3. Solve missing Short Answer in batches of 10
+  // 3. Solve missing Short Answer in batches of 12
   if (missing.saMissing.length > 0) {
-    const batches = chunkArray(missing.saMissing, 10);
+    const batches = chunkArray(missing.saMissing, 12);
     for (let i = 0; i < batches.length; i++) {
+      if (solvedCount > 0 || i > 0) await pause(600);
       onProgress?.(
         `Đang tự động tìm đáp án Trả lời ngắn (nhóm ${i + 1}/${batches.length})...`
       );
@@ -241,7 +251,7 @@ Trả về CHỈ 1 JSON array hợp lệ:
           hint?: string;
           explanation?: string;
         }>
-      >(apiKey, model, prompt);
+      >(apiKey, model, prompt, 0.15, onProgress);
 
       if (Array.isArray(answers)) {
         for (const ans of answers) {
@@ -262,6 +272,7 @@ Trả về CHỈ 1 JSON array hợp lệ:
   if (missing.essayMissing.length > 0) {
     const batches = chunkArray(missing.essayMissing, 2);
     for (let i = 0; i < batches.length; i++) {
+      if (solvedCount > 0 || i > 0) await pause(600);
       onProgress?.(
         `Đang tự động biên soạn đáp án & ý chính Tự luận (nhóm ${i + 1}/${batches.length})...`
       );
@@ -298,7 +309,7 @@ Trả về CHỈ 1 JSON array hợp lệ:
           modelAnswer: string;
           ideaPoints: Array<Partial<EssayIdeaPoint>>;
         }>
-      >(apiKey, model, prompt);
+      >(apiKey, model, prompt, 0.2, onProgress);
 
       if (Array.isArray(answers)) {
         for (const ans of answers) {
@@ -324,6 +335,10 @@ Trả về CHỈ 1 JSON array hợp lệ:
       }
     }
   }
+  } catch (err) {
+    if (solvedCount === 0) throw err;
+    partialError = err instanceof Error ? err.message : 'Quá trình giải bị gián đoạn giữa chừng.';
+  }
 
   const nextMcq = deck.mcq.map((q) => mcqMap.get(q.id) || q);
   const nextTf = deck.trueFalse.map((q) => tfMap.get(q.id) || q);
@@ -344,5 +359,5 @@ Trả về CHỈ 1 JSON array hợp lệ:
     updatedAt: new Date().toISOString(),
   };
 
-  return { deck: updatedDeck, solvedCount };
+  return { deck: updatedDeck, solvedCount, partialError };
 }

@@ -151,7 +151,14 @@ export function UploadManageView({
           false
         );
         finalDeck = solved.deck;
-        autoSolvedNote = ` Đã tự động giải và điền đáp án cho ${solved.solvedCount} câu thiếu đáp án.`;
+        if (solved.solvedCount > 0) {
+          autoSolvedNote = ` Đã tự động giải và điền đáp án cho ${solved.solvedCount} câu thiếu đáp án.`;
+        }
+        if (solved.partialError) {
+          parseWarnings.push(
+            `Một phần câu còn lại chưa giải kịp do máy chủ AI bận: ${solved.partialError}`
+          );
+        }
       } catch (aiErr) {
         parseWarnings.push(
           `Chưa tự động giải được bằng AI: ${
@@ -269,7 +276,7 @@ export function UploadManageView({
     setStatusMsg(null);
     setProgressNote('Đang khởi động trình tự động tìm và điền đáp án bằng Gemini AI...');
     try {
-      const { deck: updated, solvedCount } = await autoFillMissingAnswersWithGemini(
+      const { deck: updated, solvedCount, partialError } = await autoFillMissingAnswersWithGemini(
         activeDeck,
         settings.geminiApiKey,
         settings.geminiModel,
@@ -286,6 +293,11 @@ export function UploadManageView({
             isCloudMode ? ' và đồng bộ lên Database chung.' : '.'
           }`
         );
+        if (partialError) {
+          setErrorMsg(
+            `Đã lưu ${solvedCount} câu giải được trước khi bị gián đoạn. Chi tiết: ${partialError}`
+          );
+        }
       }
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Lỗi khi tự động giải đáp án bằng AI.');

@@ -15,10 +15,10 @@ interface SettingsModalProps {
 }
 
 const DEFAULT_MODEL_OPTIONS: GeminiModelInfo[] = [
-  { id: 'auto', displayName: 'Tự động chọn model mới nhất khả dụng (Khuyến nghị)' },
+  { id: 'auto', displayName: 'Tự động chọn model & tự chuyển dự phòng khi quá tải (Khuyến nghị)' },
+  { id: 'gemini-2.5-flash', displayName: 'gemini-2.5-flash (Ổn định, nhanh)' },
+  { id: 'gemini-2.5-flash-lite', displayName: 'gemini-2.5-flash-lite (Ít quá tải nhất)' },
   { id: 'gemini-3.8-flash', displayName: 'gemini-3.8-flash' },
-  { id: 'gemini-3.0-flash', displayName: 'gemini-3.0-flash' },
-  { id: 'gemini-2.5-flash', displayName: 'gemini-2.5-flash' },
 ];
 
 export function SettingsModal({
