@@ -20,12 +20,13 @@ import type { AppSettings, OptionKey, StudyDeck } from '../types';
 import {
   autoFillMissingAnswersWithGemini,
   detectMissingAnswers,
+  reformatTextForFilterWithGemini,
 } from '../utils/autoSolver';
 import { extractAutoKeywords } from '../utils/essayGrader';
 import {
+  extractAnnotatedTextFromFile,
   generateDeckWithGemini,
   parseRawTextToDeck,
-  parseUploadedFile,
 } from '../utils/fileParser';
 
 interface UploadManageViewProps {
@@ -71,6 +72,7 @@ export function UploadManageView({
   const [warnings, setWarnings] = useState<string[]>([]);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [autoSolveOnUpload, setAutoSolveOnUpload] = useState(true);
+  const [aiReformatOnUpload, setAiReformatOnUpload] = useState(true);
 
   const [pasteTitle, setPasteTitle] = useState('');
   const [pasteText, setPasteText] = useState('');
@@ -189,9 +191,44 @@ export function UploadManageView({
     setErrorMsg(null);
     setStatusMsg(null);
     setWarnings([]);
-    setProgressNote('Đang đọc và phân tích cấu trúc file...');
+    setProgressNote('Đang đọc nội dung file...');
     try {
-      const parsed = await parseUploadedFile(file);
+      const extracted = await extractAnnotatedTextFromFile(file);
+      if (extracted.kind === 'json') {
+        await finalizeAndPublish(extracted.deck, []);
+        return;
+      }
+
+      let textToParse = extracted.annotatedText;
+      let reformattedByAi = false;
+
+      if (aiReformatOnUpload && settings.geminiApiKey) {
+        setProgressNote(
+          'AI đang chuẩn hóa lại toàn bộ định dạng câu hỏi & đánh dấu đáp án cho bộ lọc đọc...'
+        );
+        try {
+          textToParse = await reformatTextForFilterWithGemini(
+            extracted.annotatedText,
+            settings.geminiApiKey,
+            settings.geminiModel,
+            (msg) => setProgressNote(msg)
+          );
+          reformattedByAi = true;
+        } catch (aiErr) {
+          setWarnings((prev) => [
+            ...prev,
+            `AI chưa chuẩn hóa được form (${
+              aiErr instanceof Error ? aiErr.message : 'Lỗi kết nối'
+            }), hệ thống đã chuyển sang bộ lọc đọc trực tiếp.`,
+          ]);
+        }
+      }
+
+      const parsed = parseRawTextToDeck(textToParse, file.name);
+      // Preserve original raw text in summaryNotes so Admin can re-run AI reformat anytime
+      if (!reformattedByAi) {
+        parsed.deck.summaryNotes = extracted.annotatedText;
+      }
       await finalizeAndPublish(parsed.deck, [...parsed.warnings]);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Không thể đọc hoặc lưu file này.');
@@ -222,12 +259,72 @@ export function UploadManageView({
     setWarnings([]);
     setProgressNote('Đang phân tích nội dung văn bản...');
     try {
-      const parsed = parseRawTextToDeck(pasteText, pasteTitle.trim() || 'Đề cương dán tay');
+      let textToParse = pasteText;
+      if (aiReformatOnUpload && settings.geminiApiKey) {
+        setProgressNote('AI đang chuẩn hóa lại định dạng & đánh dấu đáp án...');
+        textToParse = await reformatTextForFilterWithGemini(
+          pasteText,
+          settings.geminiApiKey,
+          settings.geminiModel,
+          (msg) => setProgressNote(msg)
+        );
+      }
+      const parsed = parseRawTextToDeck(textToParse, pasteTitle.trim() || 'Đề cương dán tay');
       await finalizeAndPublish(parsed.deck, [...parsed.warnings]);
       setPasteText('');
       setPasteTitle('');
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Không thể phân tích hoặc lưu đề.');
+    } finally {
+      setBusy(false);
+      setProgressNote(null);
+    }
+  }
+
+  async function handleReformatActiveDeck() {
+    if (!settings.geminiApiKey) {
+      onOpenSettings();
+      return;
+    }
+    const sourceRaw = activeDeck.summaryNotes?.trim();
+    if (!sourceRaw) {
+      setErrorMsg(
+        'Bộ đề này chưa có văn bản gốc lưu kèm. Hãy tải lại file đề cương ở tab "Tải file lên" với tùy chọn AI chuẩn hóa đang bật.'
+      );
+      return;
+    }
+    setBusy(true);
+    setErrorMsg(null);
+    setStatusMsg(null);
+    setWarnings([]);
+    setProgressNote('AI đang chuẩn hóa lại form toàn bộ bộ đề và đánh lại đáp án...');
+    try {
+      const reformatted = await reformatTextForFilterWithGemini(
+        sourceRaw,
+        settings.geminiApiKey,
+        settings.geminiModel,
+        (msg) => setProgressNote(msg)
+      );
+      const parsed = parseRawTextToDeck(reformatted, activeDeck.title);
+      const updated: StudyDeck = {
+        ...activeDeck,
+        mcq: parsed.deck.mcq,
+        trueFalse: parsed.deck.trueFalse,
+        shortAnswer: parsed.deck.shortAnswer,
+        essay: parsed.deck.essay,
+        flashcards: parsed.deck.flashcards,
+        summaryNotes: reformatted,
+        updatedAt: new Date().toISOString(),
+      };
+      setProgressNote(
+        isCloudMode ? 'Đang cập nhật bộ đề đã chuẩn hóa lên Firebase Database...' : 'Đang lưu...'
+      );
+      await onSaveDeckChanges(updated);
+      setStatusMsg(
+        `Đã chuẩn hóa xong "${updated.title}": ${updated.mcq.length} TN, ${updated.trueFalse.length} Đ-S, ${updated.shortAnswer.length} TLN, ${updated.essay.length} Tự luận.`
+      );
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Lỗi khi AI chuẩn hóa lại bộ đề.');
     } finally {
       setBusy(false);
       setProgressNote(null);
@@ -593,16 +690,28 @@ export function UploadManageView({
       {subTab === 'upload' && (
         <div className="space-y-6">
           <div className="surface-card flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center">
-            <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium">
-              <input
-                type="checkbox"
-                checked={autoSolveOnUpload}
-                onChange={(e) => setAutoSolveOnUpload(e.target.checked)}
-              />
-              <span>
-                Tự động dùng Gemini AI tìm và điền đáp án ngay khi phát hiện đề thiếu đáp án
-              </span>
-            </label>
+            <div className="space-y-2">
+              <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium">
+                <input
+                  type="checkbox"
+                  checked={aiReformatOnUpload}
+                  onChange={(e) => setAiReformatOnUpload(e.target.checked)}
+                />
+                <span>
+                  Dùng AI chuẩn hóa lại định dạng đề (tách dòng A/B/C/D, giữ nguyên văn 100%) & tự đánh đáp án cho bộ lọc đọc
+                </span>
+              </label>
+              <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium">
+                <input
+                  type="checkbox"
+                  checked={autoSolveOnUpload}
+                  onChange={(e) => setAutoSolveOnUpload(e.target.checked)}
+                />
+                <span>
+                  Tự động dùng AI tìm & điền đáp án bổ sung nếu còn câu bị thiếu
+                </span>
+              </label>
+            </div>
             {!settings.geminiApiKey && (
               <button
                 type="button"
@@ -818,9 +927,18 @@ export function UploadManageView({
             <div className="flex shrink-0 flex-wrap gap-2">
               <button
                 type="button"
+                disabled={busy}
+                onClick={handleReformatActiveDeck}
+                className="btn-primary flex items-center gap-1.5 px-4 py-2 text-sm"
+              >
+                <Sparkles className="h-4 w-4" />
+                AI chuẩn hóa lại form & đáp án
+              </button>
+              <button
+                type="button"
                 disabled={busy || missingInfo.totalMissing === 0}
                 onClick={() => handleAutoSolveActiveDeck(false)}
-                className="btn-primary flex items-center gap-1.5 px-4 py-2 text-sm"
+                className="btn-secondary flex items-center gap-1.5 px-3.5 py-2 text-sm"
               >
                 <Wand2 className="h-4 w-4" />
                 Điền {missingInfo.totalMissing} câu thiếu
@@ -831,8 +949,7 @@ export function UploadManageView({
                 onClick={() => handleAutoSolveActiveDeck(true)}
                 className="btn-secondary flex items-center gap-1.5 px-3.5 py-2 text-sm"
               >
-                <Sparkles className="h-4 w-4" style={{ color: 'var(--accent)' }} />
-                Giải lại toàn bộ đề
+                Giải lại toàn bộ đáp án
               </button>
             </div>
           </section>

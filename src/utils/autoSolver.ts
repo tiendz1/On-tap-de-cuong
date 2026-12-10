@@ -9,8 +9,11 @@ import type {
   TrueFalseQuestion,
 } from '../types';
 import { extractAutoKeywords } from './essayGrader';
-import { generateFlashcardsFromDeck } from './fileParser';
-import { callGeminiJson } from './geminiClient';
+import {
+  boldMarkersToMarkdown,
+  generateFlashcardsFromDeck,
+} from './fileParser';
+import { callGeminiJson, callGeminiText } from './geminiClient';
 
 export interface MissingAnswersSummary {
   mcqMissing: McqQuestion[];
@@ -64,6 +67,105 @@ function chunkArray<T>(arr: T[], size: number): T[][] {
 
 function pause(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function splitDocumentIntoSafeChunks(text: string, maxChars = 7500): string[] {
+  const lines = text.split(/\r?\n/);
+  const chunks: string[] = [];
+  let buf: string[] = [];
+  let bufLen = 0;
+
+  for (const line of lines) {
+    const clean = line.replace(/\*\*/g, '').trim();
+    const isBoundary =
+      /^(?:phần|phan)\s*[ivx\d]+/i.test(clean) ||
+      /^(?:câu|cau)\s*\d+\b/i.test(clean);
+
+    if (bufLen > 1200 && bufLen + line.length > maxChars && isBoundary) {
+      chunks.push(buf.join('\n'));
+      buf = [line];
+      bufLen = line.length;
+    } else {
+      buf.push(line);
+      bufLen += line.length + 1;
+    }
+  }
+  if (buf.length > 0) chunks.push(buf.join('\n'));
+  return chunks;
+}
+
+/**
+ * Uses Gemini AI to cleanly reformat messy PDF/DOCX/text exam files into the exact canonical
+ * structure our parser reads with 100% accuracy — while keeping all original wording 100% verbatim,
+ * preserving bolded answer keys, and solving any missing answers.
+ */
+export async function reformatTextForFilterWithGemini(
+  annotatedRawText: string,
+  apiKey: string,
+  model: string,
+  onProgress?: (message: string) => void
+): Promise<string> {
+  const mdText = boldMarkersToMarkdown(annotatedRawText);
+  const chunks = splitDocumentIntoSafeChunks(mdText, 7500);
+  const outputs: string[] = [];
+
+  for (let i = 0; i < chunks.length; i++) {
+    if (i > 0) await pause(600);
+    onProgress?.(
+      `AI đang chuẩn hóa định dạng & đánh đáp án (phần ${i + 1}/${chunks.length})...`
+    );
+
+    const prompt = `Bạn là trợ lí chuẩn hóa định dạng đề cương ôn tập THPT tại Việt Nam để phần mềm lọc câu hỏi đọc chính xác 100%.
+
+QUY TẮC TUYỆT ĐỐI (BẮT BUỘC TUÂN THỦ):
+1. GIỮ NGUYÊN 100% NGUYÊN VĂN mọi câu hỏi, phương án A/B/C/D, đoạn tư liệu, nguồn trích dẫn, mệnh đề a/b/c/d và các ý gợi ý tự luận có trong tài liệu gốc. KHÔNG sửa ý, KHÔNG viết lại câu, KHÔNG tự ý thêm bớt câu hỏi hay ý mới.
+2. KHÔNG bịa thêm phần nào không có trong văn bản gốc (nếu đoạn văn không có Trả lời ngắn thì không tạo mục Trả lời ngắn).
+3. Xuất ra CHỈ văn bản thuần đã chuẩn hóa (KHÔNG bọc trong \`\`\`markdown, KHÔNG thêm lời mở đầu hay kết thúc) theo ĐÚNG FORM SAU:
+
+- Nếu có tiêu đề đề cương / môn học / phạm vi ở đầu, giữ nguyên vài dòng đầu.
+- Phần trắc nghiệm nhiều lựa chọn mở bằng dòng:
+PHẦN I. TRẮC NGHIỆM
+Câu 1. <nguyên văn câu hỏi trên 1 dòng>
+*A. <nguyên văn phương án đúng gắn dấu * phía trước>
+B. <nguyên văn phương án B trên dòng riêng>
+C. <nguyên văn phương án C trên dòng riêng>
+D. <nguyên văn phương án D trên dòng riêng>
+Giải thích: <1 câu ngắn giải thích vì sao chọn đáp án đó>
+(Lưu ý: Mỗi phương án A, B, C, D BẮT BUỘC nằm trên 1 dòng riêng, tách triệt để các dòng bị dính 2 phương án như "A. ... B. ...". Nếu bản gốc có đánh dấu in đậm **A.** / **B.** / **C.** / **D.** thì tôn trọng đáp án in đậm đó; nếu câu nào không in đậm đáp án thì tự giải chính xác rồi gắn dấu * trước đáp án đúng.)
+
+- Phần Đúng / Sai mở bằng dòng:
+PHẦN II. ĐÚNG SAI
+Câu 1. Đọc đoạn tư liệu sau đây:
+"<nguyên văn đoạn tư liệu>"
+(<nguyên văn nguồn trích dẫn nếu có>)
+a) <nguyên văn ý a> (Đ)
+b) <nguyên văn ý b> (S)
+c) <nguyên văn ý c> (Đ)
+d) <nguyên văn ý d> (S)
+(Lưu ý: Gắn (Đ) hoặc (S) ở cuối mỗi ý a, b, c, d. Nếu bản gốc có in đậm **a)** / **b)** / **c)** / **d)** thì các ý in đậm là (Đ), không in đậm là (S); nếu cả 4 ý đều không in đậm thì tự giải chính xác theo đoạn tư liệu và kiến thức lịch sử/môn học.)
+
+- Phần Trả lời ngắn (chỉ ghi nếu bản gốc có) mở bằng dòng:
+PHẦN III. TRẢ LỜI NGẮN
+Câu 1. <nguyên văn câu hỏi>
+Đáp án: <đáp án chuẩn; biến thể nếu có>
+
+- Phần Tự luận mở bằng dòng:
+PHẦN IV. TỰ LUẬN
+Câu 1. <nguyên văn đề tự luận kèm thang điểm nếu có>
+a) <nguyên văn tiêu đề ý a nếu có>
+- <nguyên văn gạch đầu dòng ý 1>
+- <nguyên văn gạch đầu dòng ý 2>
+(Lưu ý: Nếu bản gốc đã có gợi ý trả lời thì giữ nguyên 100% các ý đó; CHỈ bổ sung gạch đầu dòng ý chính nếu câu tự luận hoàn toàn chưa có đáp án.)
+
+VĂN BẢN GỐC CẦN CHUẨN HÓA (chú ý dấu **...** là chữ in đậm trong file gốc):
+${chunks[i]}`;
+
+    const reformatted = await callGeminiText(apiKey, model, prompt, 0.1, onProgress);
+    const cleaned = reformatted.replace(/^```[a-z]*\s*/i, '').replace(/\s*```$/i, '').trim();
+    outputs.push(cleaned);
+  }
+
+  return outputs.join('\n\n');
 }
 
 /**

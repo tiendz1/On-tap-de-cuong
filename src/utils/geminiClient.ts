@@ -86,52 +86,56 @@ export async function listAvailableGeminiModels(
   return candidates;
 }
 
-async function rawGenerateJson(
+async function rawGenerate(
   apiKey: string,
   modelId: string,
   prompt: string,
-  temperature: number
+  temperature: number,
+  expectJson: boolean
 ): Promise<Response> {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
     normalizeModelId(modelId)
   )}:generateContent?key=${encodeURIComponent(apiKey.trim())}`;
+
+  const generationConfig: Record<string, unknown> = { temperature };
+  if (expectJson) {
+    generationConfig.responseMimeType = 'application/json';
+  }
 
   return fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        temperature,
-        responseMimeType: 'application/json',
-      },
+      generationConfig,
     }),
   });
 }
 
-function parseJsonFromGeminiResponse(data: unknown): unknown {
-  const raw =
+function extractTextFromGeminiResponse(data: unknown): string {
+  return (
     (
       data as {
         candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
       }
-    )?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    )?.candidates?.[0]?.content?.parts?.[0]?.text || ''
+  );
+}
+
+function parseJsonFromGeminiResponse(data: unknown): unknown {
+  const raw = extractTextFromGeminiResponse(data);
   const cleaned = raw.replace(/```json|```/gi, '').trim();
   return JSON.parse(cleaned);
 }
 
-/**
- * Calls Gemini generateContent with JSON output, automatic retry with exponential backoff
- * on 503/429/5xx spikes, AND automatic cross-model failover (e.g. flash -> flash-lite -> other flash)
- * when a specific model is deprecated (404) or overloaded (503/429).
- */
-export async function callGeminiJson<T>(
+async function executeWithFailover(
   apiKey: string,
   preferredModel: string,
   prompt: string,
-  temperature = 0.2,
+  temperature: number,
+  expectJson: boolean,
   onStatus?: (msg: string) => void
-): Promise<T> {
+): Promise<unknown> {
   const cleanKey = apiKey.trim();
   const keyPrefix = cleanKey.slice(0, 12);
   if (keyPrefix !== cachedKeyPrefix) {
@@ -142,7 +146,6 @@ export async function callGeminiJson<T>(
 
   const normalizedPref = normalizeModelId(preferredModel || 'auto');
 
-  // Build ordered pool of candidate models to try
   const pool: string[] = [];
   const pushUnique = (id: string) => {
     const norm = normalizeModelId(id);
@@ -158,7 +161,6 @@ export async function callGeminiJson<T>(
     pushUnique(cachedResolvedModel);
   }
 
-  // Discover live models available for this key so we can failover cleanly on 404 or 503
   try {
     const liveModels = await listAvailableGeminiModels(cleanKey);
     for (const m of liveModels) {
@@ -178,7 +180,6 @@ export async function callGeminiJson<T>(
   let lastErrorText = '';
   const triedModels = new Set<string>();
 
-  // Try up to 5 distinct models; for transient 503/429, retry once briefly then failover to next less-busy model
   for (let idx = 0; idx < pool.length && triedModels.size < 5; idx++) {
     const modelId = pool[idx];
     if (triedModels.has(modelId)) continue;
@@ -187,31 +188,27 @@ export async function callGeminiJson<T>(
     const maxAttemptsForThisModel = 2;
     for (let attempt = 1; attempt <= maxAttemptsForThisModel; attempt++) {
       try {
-        const res = await rawGenerateJson(cleanKey, modelId, prompt, temperature);
+        const res = await rawGenerate(cleanKey, modelId, prompt, temperature, expectJson);
         if (res.ok) {
           cachedResolvedModel = modelId;
-          const data = await res.json();
-          return parseJsonFromGeminiResponse(data) as T;
+          return await res.json();
         }
 
         lastStatus = res.status;
         lastErrorText = await res.text();
 
-        // Auth / permission errors should fail immediately (retrying won't help)
         if (res.status === 401 || res.status === 403) {
           throw new Error(
             `API Key không hợp lệ hoặc không có quyền truy cập (${res.status}). Hãy kiểm tra lại Gemini API Key.`
           );
         }
 
-        // Model deprecated / not found -> extract any suggested model and switch immediately
         if (res.status === 404 || res.status === 400) {
           const suggested = lastErrorText.match(/models\/(gemini-[a-z0-9.\-]+)/i);
           if (suggested) pushUnique(suggested[1]);
           break;
         }
 
-        // High demand / Rate limit / Server hiccup -> wait briefly, retry once, then failover to another model
         if (isTransientStatus(res.status)) {
           if (attempt < maxAttemptsForThisModel) {
             const delayMs = 1500 * attempt + Math.floor(Math.random() * 600);
@@ -236,7 +233,6 @@ export async function callGeminiJson<T>(
 
         throw new Error(`Gemini API lỗi (${res.status}): ${lastErrorText.slice(0, 220)}`);
       } catch (err) {
-        // Network error (e.g. offline/DNS hiccup)
         if (err instanceof TypeError && attempt < maxAttemptsForThisModel) {
           await sleep(1500);
           continue;
@@ -248,7 +244,7 @@ export async function callGeminiJson<T>(
 
   if (lastStatus === 503 || lastStatus === 429) {
     throw new Error(
-      `Các model Gemini hiện đều đang quá tải tạm thời (${lastStatus}). Hệ thống đã tự thử lại và chuyển model dự phòng nhưng máy chủ Google vẫn bận — bạn hãy đợi khoảng 15-30 giây rồi bấm thử lại (các câu đã giải ở lượt trước sẽ được giữ nguyên).`
+      `Các model Gemini hiện đều đang quá tải tạm thời (${lastStatus}). Hệ thống đã tự thử lại và chuyển model dự phòng nhưng máy chủ Google vẫn bận — bạn hãy đợi khoảng 15-30 giây rồi bấm thử lại.`
     );
   }
 
@@ -257,4 +253,26 @@ export async function callGeminiJson<T>(
       lastErrorText.slice(0, 220) || 'Không tìm thấy model khả dụng cho API Key này.'
     }`
   );
+}
+
+export async function callGeminiJson<T>(
+  apiKey: string,
+  preferredModel: string,
+  prompt: string,
+  temperature = 0.2,
+  onStatus?: (msg: string) => void
+): Promise<T> {
+  const data = await executeWithFailover(apiKey, preferredModel, prompt, temperature, true, onStatus);
+  return parseJsonFromGeminiResponse(data) as T;
+}
+
+export async function callGeminiText(
+  apiKey: string,
+  preferredModel: string,
+  prompt: string,
+  temperature = 0.1,
+  onStatus?: (msg: string) => void
+): Promise<string> {
+  const data = await executeWithFailover(apiKey, preferredModel, prompt, temperature, false, onStatus);
+  return extractTextFromGeminiResponse(data).trim();
 }

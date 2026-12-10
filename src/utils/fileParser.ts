@@ -234,8 +234,11 @@ function splitInlineOptions(line: string): string[] {
   // Only split when a line begins with an option A-D and contains another inline option B/C/D
   if (!/^\*?\s*[A-D]\s*[.)]\s*/.test(clean)) return [line];
   // Split on either 2+ spaces OR sentence-ending punctuation + space before a bold/plain B./C./D. option
+  // Handles bold closing tags appearing before OR after the period/space (e.g. «B»B.«/B» or «B»B. «/B»)
   const parts = line
-    .split(/(?:\s{2,}|(?<=[.?!])\s+)(?=\*?\s*(?:«B»)?\s*[B-D](?:«\/B»)?\s*[.)]\s)/g)
+    .split(
+      /(?:\s{2,}|(?<=[.?!])(?:«\/B»)?\s+)(?=\*?\s*(?:«B»)?\s*[B-D](?:«\/B»)?\s*[.)](?:«\/B»)?\s*)/g
+    )
     .map((s) => s.trim())
     .filter(Boolean);
   return parts.length > 1 ? parts : [line];
@@ -829,7 +832,16 @@ export function parseRawTextToDeck(
   };
 }
 
-export async function parseUploadedFile(file: File): Promise<ParsedFileSummary> {
+export function boldMarkersToMarkdown(annotated: string): string {
+  return (annotated || '')
+    .replace(/«B»/g, '**')
+    .replace(/«\/B»/g, '**')
+    .replace(/\*\*\s*\*\*/g, ' ');
+}
+
+export async function extractAnnotatedTextFromFile(
+  file: File
+): Promise<{ kind: 'json'; deck: StudyDeck; rawText: string } | { kind: 'text'; annotatedText: string }> {
   const ext = file.name.split('.').pop()?.toLowerCase() || '';
 
   if (ext === 'json') {
@@ -848,33 +860,38 @@ export async function parseUploadedFile(file: File): Promise<ParsedFileSummary> 
       flashcards: Array.isArray(parsed.flashcards) ? parsed.flashcards : [],
       updatedAt: new Date().toISOString(),
     };
-    return {
-      deck: normalizedDeck,
-      warnings: [],
-      rawText: text,
-    };
+    return { kind: 'json', deck: normalizedDeck, rawText: text };
   }
 
   if (ext === 'docx') {
-    const annotated = await extractDocxWithBold(file);
-    return parseRawTextToDeck(annotated, file.name);
+    return { kind: 'text', annotatedText: await extractDocxWithBold(file) };
   }
 
   if (ext === 'pdf') {
-    const annotated = await extractPdfWithBold(file);
-    return parseRawTextToDeck(annotated, file.name);
+    return { kind: 'text', annotatedText: await extractPdfWithBold(file) };
   }
 
   if (ext === 'txt' || ext === 'md' || ext === 'markdown') {
     const text = await file.text();
-    // Convert markdown **bold** into internal «B»...«/B» markers
     const annotated = text.replace(/\*\*(.+?)\*\*/g, `${BOLD_OPEN}$1${BOLD_CLOSE}`);
-    return parseRawTextToDeck(annotated, file.name);
+    return { kind: 'text', annotatedText: annotated };
   }
 
   throw new Error(
     `Định dạng ".${ext}" chưa được hỗ trợ. Vui lòng tải file .pdf, .docx, .txt, .md hoặc .json.`
   );
+}
+
+export async function parseUploadedFile(file: File): Promise<ParsedFileSummary> {
+  const extracted = await extractAnnotatedTextFromFile(file);
+  if (extracted.kind === 'json') {
+    return {
+      deck: extracted.deck,
+      warnings: [],
+      rawText: extracted.rawText,
+    };
+  }
+  return parseRawTextToDeck(extracted.annotatedText, file.name);
 }
 
 /**
