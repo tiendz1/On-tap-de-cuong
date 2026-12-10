@@ -15,6 +15,7 @@
 4. Vào **Build > Authentication > Get started** > bật **Google** và/hoặc **Email/Password**.
    - Vào tab **Settings > Authorized domains** > thêm tên miền GitHub Pages của bạn (ví dụ `<ten-tai-khoan>.github.io`, không ghi `https://`).
 
+<<<<<<< HEAD
 ### Bước 2: Cấp quyền Admin cho tài khoản của bạn
 1. Vào **Firestore Database > Data > Start collection** đặt tên là `admins`.
 2. Thêm 1 Document với **Document ID** là:
@@ -37,3 +38,12 @@
 1. Mở trang web đã deploy, bấm **Đăng nhập Admin** ở góc trên phải.
 2. Vào mục **Cài đặt (icon bánh răng)** để nhập **Gemini API Key** (lấy miễn phí tại Google AI Studio; key chỉ lưu trên trình duyệt của Admin).
 3. Vào **Quản trị đề (Admin)** > kéo thả file `.pdf`, `.docx`, `.txt`, `.md` > hệ thống sẽ tự nhận diện đáp án in đậm, tự động tìm & điền đáp án cho các câu còn thiếu, rồi xuất bản lên Database chung để mọi người cùng học ngay!
+=======
+
+## Chạy thử trên máy tính
+
+```bash
+npm install
+npm run dev
+```
+>>>>>>> 895d390e092f066e877a2ff2b6e8786a2cde87eb
