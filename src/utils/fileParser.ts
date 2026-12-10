@@ -27,16 +27,36 @@ export interface ParsedFileSummary {
 const BOLD_OPEN = '«B»';
 const BOLD_CLOSE = '«/B»';
 
-function stripBoldMarkers(str: string): string {
-  return str.replace(/«\/?B»/g, '').trim();
+function stripBoldMarkers(str: string | undefined): string {
+  return (str || '').replace(/«\/?B»/g, '').trim();
 }
 
-function hasBoldMarker(str: string): boolean {
-  return str.includes(BOLD_OPEN);
+function cleanSpaces(str: string | undefined): string {
+  return (str || '').replace(/\s+/g, ' ').trim();
 }
 
-function cleanSpaces(str: string): string {
-  return str.replace(/\s+/g, ' ').trim();
+/**
+ * Checks whether the leading option/statement letter (A-D or a-d) sits inside a «B»...«/B» bold span.
+ */
+function isLeadLetterBold(rawLine: string): boolean {
+  let inBold = false;
+  for (let i = 0; i < rawLine.length; i++) {
+    if (rawLine.startsWith(BOLD_OPEN, i)) {
+      inBold = true;
+      i += BOLD_OPEN.length - 1;
+      continue;
+    }
+    if (rawLine.startsWith(BOLD_CLOSE, i)) {
+      inBold = false;
+      i += BOLD_CLOSE.length - 1;
+      continue;
+    }
+    const ch = rawLine[i];
+    if (/[A-Da-d]/.test(ch)) {
+      return inBold;
+    }
+  }
+  return false;
 }
 
 function makeId(prefix: string, idx: number): string {
@@ -110,6 +130,13 @@ async function extractPdfWithBold(file: File): Promise<string> {
 
   for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
     const page = await pdf.getPage(pageNum);
+    // Load font metadata into commonObjs so embedded subset font names (e.g. TimesNewRomanPS-BoldMT) are readable
+    try {
+      await page.getOperatorList();
+    } catch {
+      // Fallback to textContent styles if operatorList fails
+    }
+
     const content = await page.getTextContent();
     const styles = (content.styles || {}) as Record<string, { fontFamily?: string }>;
 
@@ -117,8 +144,33 @@ async function extractPdfWithBold(file: File): Promise<string> {
       str: string;
       x: number;
       y: number;
+      width: number;
       isBold: boolean;
     }
+
+    const boldFontCache = new Map<string, boolean>();
+    const isFontBold = (fontKey: string): boolean => {
+      if (!fontKey) return false;
+      const cached = boldFontCache.get(fontKey);
+      if (cached !== undefined) return cached;
+
+      let realName = '';
+      try {
+        const fontObj = page.commonObjs.get(fontKey) as { name?: string } | undefined;
+        if (fontObj && typeof fontObj.name === 'string') {
+          realName = fontObj.name.toLowerCase();
+        }
+      } catch {
+        // Font not present in commonObjs
+      }
+
+      const keyLower = fontKey.toLowerCase();
+      const familyLower = (styles[fontKey]?.fontFamily || '').toLowerCase();
+      const combined = `${realName} ${keyLower} ${familyLower}`;
+      const bold = /bold|black|heavy|demi|semibold|extrabold|medi|-b\b|bd\b|700|800|900/.test(combined);
+      boldFontCache.set(fontKey, bold);
+      return bold;
+    };
 
     const items: PositionedItem[] = [];
     for (const rawItem of content.items) {
@@ -128,12 +180,8 @@ async function extractPdfWithBold(file: File): Promise<string> {
       const transform = rawItem.transform as number[];
       const x = transform[4];
       const y = transform[5];
-      const fontName = (rawItem.fontName || '').toLowerCase();
-      const family = (styles[rawItem.fontName]?.fontFamily || '').toLowerCase();
-      const isBold =
-        /bold|black|heavy|demi|semi|medi|-b\b|bd\b/.test(fontName) ||
-        /bold|black|heavy|demi/.test(family);
-      items.push({ str, x, y, isBold });
+      const width = typeof rawItem.width === 'number' ? rawItem.width : 0;
+      items.push({ str, x, y, width, isBold: isFontBold(rawItem.fontName || '') });
     }
 
     // Group items by similar Y coordinate (tolerance 3.5px)
@@ -158,9 +206,14 @@ async function extractPdfWithBold(file: File): Promise<string> {
       for (let i = 0; i < row.length; i++) {
         const it = row[i];
         const prev = row[i - 1];
-        if (prev && it.x - prev.x > 12 && !line.endsWith(' ') && !it.str.startsWith(' ')) {
-          // Preserve horizontal separation between columns (like A. ...   B. ...)
-          line += it.x - prev.x > 65 ? '   ' : ' ';
+        if (prev) {
+          const gap = it.x - (prev.x + prev.width);
+          if (gap > 18) {
+            // Column gap (e.g. A. ...     B. ...)
+            line += '   ';
+          } else if (gap > 2.2 && !line.endsWith(' ') && !it.str.startsWith(' ')) {
+            line += ' ';
+          }
         }
         const segment = it.isBold && it.str.trim() ? `${BOLD_OPEN}${it.str}${BOLD_CLOSE}` : it.str;
         line += segment;
@@ -174,8 +227,15 @@ async function extractPdfWithBold(file: File): Promise<string> {
 }
 
 function splitInlineOptions(line: string): string[] {
-  // Split lines that have two options side-by-side like "A. foo   B. bar" or "C. baz   D. qux"
-  const parts = line.split(/(?=(?:«B»)?\b[A-D]\s*\.\s*)/g).map((s) => s.trim()).filter(Boolean);
+  const clean = stripBoldMarkers(line);
+  // Do not split question prompt lines (e.g. "Câu 16. ... C. Mác ...")
+  if (/^(?:câu|cau)\s*\d+/i.test(clean)) return [line];
+  // Only split when a line begins with an option A-D and contains another column-separated option
+  if (!/^\*?\s*[A-D]\s*[.)]\s*/.test(clean)) return [line];
+  const parts = line
+    .split(/\s{2,}(?=\*?\s*(?:«B»)?\s*[A-D](?:«\/B»)?\s*[.)])/g)
+    .map((s) => s.trim())
+    .filter(Boolean);
   return parts.length > 1 ? parts : [line];
 }
 
@@ -198,6 +258,7 @@ function parseMcqSection(lines: string[], warnings: string[]): McqQuestion[] {
     if (!current) return;
     if (current.options.length >= 2) {
       let correctKey: OptionKey = current.explicitAnswer || 'A';
+      let needsAnswer = false;
       if (!current.explicitAnswer) {
         const starred = current.options.find((o) => o.hasStar);
         const bolded = current.options.filter((o) => o.isBoldLead);
@@ -210,8 +271,9 @@ function parseMcqSection(lines: string[], warnings: string[]): McqQuestion[] {
           const best = [...bolded].sort((a, b) => b.raw.length - a.raw.length)[0];
           correctKey = best.key;
         } else {
+          needsAnswer = true;
           warnings.push(
-            `Trắc nghiệm Câu ${current.number}: chưa tự nhận diện được đáp án đúng, tạm đặt là A (bạn có thể chỉnh lại).`
+            `Trắc nghiệm Câu ${current.number}: chưa có đáp án (có thể dùng AI tự động tìm và điền đáp án).`
           );
         }
       }
@@ -228,6 +290,7 @@ function parseMcqSection(lines: string[], warnings: string[]): McqQuestion[] {
         options: opts,
         correctKey,
         explanation: current.explanation,
+        needsAnswer,
       });
     }
     current = null;
@@ -263,14 +326,13 @@ function parseMcqSection(lines: string[], warnings: string[]): McqQuestion[] {
       continue;
     }
 
-    // Detect option A. B. C. D. (possibly preceded by * or «B»)
-    const optMatch = rawLine.match(/^\s*(\*)?\s*(«B»)?\s*([A-D])\s*([.)])\s*(«\/B»)?\s*(.+)$/);
+    // Detect option A. B. C. D. cleanly on marker-stripped text, then inspect bold lead on rawLine
+    const optMatch = cleanLine.match(/^(\*)?\s*([A-D])\s*[.)]\s*(.+)$/);
     if (optMatch && current) {
       const hasStar = Boolean(optMatch[1]);
-      const key = optMatch[3] as OptionKey;
-      const bodyRaw = optMatch[5];
-      const isBoldLead = Boolean(optMatch[2]) || hasBoldMarker(rawLine.slice(0, 12));
-      const cleanText = stripBoldMarkers(bodyRaw).replace(/^\*\s*/, '');
+      const key = optMatch[2] as OptionKey;
+      const cleanText = optMatch[3].replace(/^\*\s*/, '').trim();
+      const isBoldLead = isLeadLetterBold(rawLine);
       current.options.push({
         key,
         raw: rawLine,
@@ -304,13 +366,16 @@ function parseTrueFalseSection(lines: string[]): TrueFalseQuestion[] {
     prompt: string;
     passageLines: string[];
     source?: string;
-    statements: Array<{ key: StatementKey; text: string; isTrue: boolean }>;
+    statements: Array<{ key: StatementKey; text: string; isTrue: boolean; hasExplicitTag: boolean }>;
     explicitMap?: Record<string, boolean>;
   } | null = null;
 
   function flush() {
     if (!current) return;
     if (current.statements.length > 0) {
+      const hasAnySignal =
+        Boolean(current.explicitMap) ||
+        current.statements.some((s) => s.isTrue || s.hasExplicitTag);
       const stmts: TrueFalseStatement[] = current.statements.map((s) => ({
         key: s.key,
         text: cleanSpaces(s.text),
@@ -326,6 +391,7 @@ function parseTrueFalseSection(lines: string[]): TrueFalseQuestion[] {
         passage: cleanSpaces(current.passageLines.join(' ')).replace(/^[“"]|[”"]$/g, ''),
         source: current.source,
         statements: stmts,
+        needsAnswer: !hasAnySignal,
       });
     }
     current = null;
@@ -366,22 +432,24 @@ function parseTrueFalseSection(lines: string[]): TrueFalseQuestion[] {
     }
 
     // Statement line: a) ... b) ... c) ... d) ...
-    const stmtMatch = rawLine.match(/^\s*(«B»)?\s*([a-d])\s*\)\s*(«\/B»)?\s*(.+)$/);
+    const stmtMatch = cleanLine.match(/^([a-d])\s*\)\s*(.+)$/);
     if (stmtMatch && current) {
-      const key = stmtMatch[2].toLowerCase() as StatementKey;
-      const isBoldLead = Boolean(stmtMatch[1]) || hasBoldMarker(rawLine.slice(0, 10));
-      let text = stripBoldMarkers(stmtMatch[4]);
+      const key = stmtMatch[1].toLowerCase() as StatementKey;
+      const isBoldLead = isLeadLetterBold(rawLine);
+      let text = stmtMatch[2].trim();
       let isTrue = isBoldLead;
 
       // Check inline tags like (Đ), [Đúng], (S), [Sai]
+      let hasExplicitTag = false;
       const inlineTag = text.match(/\s*[\[(]\s*(đúng|sai|đ|s|true|false)\s*[\])]\s*$/i);
       if (inlineTag) {
+        hasExplicitTag = true;
         const v = inlineTag[1].toLowerCase();
         isTrue = v === 'đúng' || v === 'đ' || v === 'true';
         text = text.replace(inlineTag[0], '').trim();
       }
 
-      current.statements.push({ key, text, isTrue });
+      current.statements.push({ key, text, isTrue, hasExplicitTag });
       continue;
     }
 
@@ -421,6 +489,7 @@ function parseShortAnswerSection(lines: string[]): ShortAnswerQuestion[] {
         acceptedAnswers: current.answers.length > 0 ? current.answers : ['(Chưa có đáp án)'],
         hint: current.hint,
         explanation: current.explanation,
+        needsAnswer: current.answers.length === 0,
       });
     }
     current = null;
@@ -541,8 +610,9 @@ function parseEssaySection(lines: string[]): EssayQuestion[] {
       number: current.number,
       prompt,
       maxPoints: current.maxPoints,
-      modelAnswer: modelAnswer || '(Chưa có đáp án gợi ý - bạn có thể thêm ở mục Chỉnh sửa)',
+      modelAnswer: modelAnswer || '(Chưa có đáp án gợi ý - bạn có thể dùng AI tự động biên soạn)',
       ideaPoints,
+      needsAnswer: !modelAnswer || ideaPoints.length === 0,
     });
 
     current = null;
@@ -574,7 +644,7 @@ function parseEssaySection(lines: string[]): EssayQuestion[] {
     if (
       !current.inAnswer &&
       (/^[a-z]\)\s+/i.test(cleanLine) ||
-        /^[-•+*]\s+/.test(cleanLine) ||
+        /^[-•+*]\s*\S/.test(cleanLine) ||
         /^(?:gợi ý|hướng dẫn|trả lời|đáp án)/i.test(cleanLine))
     ) {
       current.inAnswer = true;
@@ -666,8 +736,12 @@ export function parseRawTextToDeck(
     const clean = stripBoldMarkers(line);
     if (!clean) continue;
 
-    // Detect section headings
-    if (/^(?:phần|phan)\s*[ivx\d]+/i.test(clean) || /^#{1,3}\s+/.test(clean)) {
+    // Detect section headings (e.g. "PHẦN I...", "I. TRẮC NGHIỆM", "## Tự luận")
+    if (
+      /^(?:phần|phan)\s*[ivx\d]+/i.test(clean) ||
+      /^[ivx]+\.\s*(?:câu\s*)?(?:trắc nghiệm|đúng|trả lời ngắn|tự luận)/i.test(clean) ||
+      /^#{1,3}\s+/.test(clean)
+    ) {
       const lower = clean.toLowerCase();
       if (/đúng\s*[-/]?\s*sai|dung\s*[-/]?\s*sai|true\s*\/?\s*false/.test(lower)) {
         bucket = 'tf';

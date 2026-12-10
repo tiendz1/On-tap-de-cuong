@@ -1,20 +1,26 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
+  Cloud,
+  CloudUpload,
   Download,
   FileText,
   FileUp,
   Loader2,
+  Lock,
   Plus,
+  ShieldCheck,
   Sparkles,
   Trash2,
+  Wand2,
 } from 'lucide-react';
-import type {
-  AppSettings,
-  OptionKey,
-  StudyDeck,
-} from '../types';
+import type { User } from 'firebase/auth';
+import type { AppSettings, OptionKey, StudyDeck } from '../types';
+import {
+  autoFillMissingAnswersWithGemini,
+  detectMissingAnswers,
+} from '../utils/autoSolver';
 import { extractAutoKeywords } from '../utils/essayGrader';
 import {
   generateDeckWithGemini,
@@ -26,29 +32,45 @@ interface UploadManageViewProps {
   decks: StudyDeck[];
   activeDeck: StudyDeck;
   settings: AppSettings;
+  isCloudMode: boolean;
+  currentUser: User | null;
+  isAdmin: boolean;
+  checkingAdmin: boolean;
   onSelectDeck: (id: string) => void;
-  onAddDeck: (deck: StudyDeck) => void;
-  onUpdateActiveDeck: (deck: StudyDeck) => void;
-  onDeleteDeck: (id: string) => void;
+  onPublishNewDeck: (deck: StudyDeck) => Promise<void>;
+  onSaveDeckChanges: (deck: StudyDeck) => Promise<void>;
+  onDeleteDeck: (id: string) => Promise<void>;
+  onSeedSampleDeck: () => Promise<void>;
   onOpenSettings: () => void;
+  onOpenAdminLogin: () => void;
+  onGoToLibrary: () => void;
 }
 
 export function UploadManageView({
   decks,
   activeDeck,
   settings,
+  isCloudMode,
+  currentUser,
+  isAdmin,
+  checkingAdmin,
   onSelectDeck,
-  onAddDeck,
-  onUpdateActiveDeck,
+  onPublishNewDeck,
+  onSaveDeckChanges,
   onDeleteDeck,
+  onSeedSampleDeck,
   onOpenSettings,
+  onOpenAdminLogin,
+  onGoToLibrary,
 }: UploadManageViewProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [progressNote, setProgressNote] = useState<string | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [warnings, setWarnings] = useState<string[]>([]);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [autoSolveOnUpload, setAutoSolveOnUpload] = useState(true);
 
   const [pasteTitle, setPasteTitle] = useState('');
   const [pasteText, setPasteText] = useState('');
@@ -66,22 +88,109 @@ export function UploadManageView({
   const [essayModel, setEssayModel] = useState('');
   const [essayPts, setEssayPts] = useState(2);
 
+  const missingInfo = useMemo(() => detectMissingAnswers(activeDeck), [activeDeck]);
+  const canManage = !isCloudMode || isAdmin;
+
+  // Strict Admin Gate when connected to Firebase Cloud
+  if (isCloudMode && !isAdmin) {
+    return (
+      <div className="mx-auto max-w-xl py-8">
+        <div className="surface-card p-6 text-center sm:p-8">
+          <div
+            className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl"
+            style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+          >
+            <Lock className="h-6 w-6" />
+          </div>
+          <h1 className="text-2xl font-bold">Khu vực dành riêng cho Quản trị viên</h1>
+          <p className="mt-2 text-base" style={{ color: 'var(--text-secondary)' }}>
+            {checkingAdmin
+              ? 'Đang xác thực quyền Admin...'
+              : currentUser
+              ? `Tài khoản ${currentUser.email || currentUser.uid} chưa được cấp quyền Admin trong Firestore (admins). Chỉ Admin mới được phép tải đề mới, sửa hoặc xóa đề trên Database chung.`
+              : 'Chỉ Admin mới được phép tải đề cương lên thư viện chung. Học sinh có thể vào thẳng Thư viện đề để chọn môn và ôn tập ngay không cần đăng nhập.'}
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={onOpenAdminLogin}
+              className="btn-primary flex items-center gap-2 px-5 py-2.5 text-sm"
+            >
+              <ShieldCheck className="h-4 w-4" />
+              {currentUser ? 'Kiểm tra / Đổi tài khoản Admin' : 'Đăng nhập Admin'}
+            </button>
+            <button
+              type="button"
+              onClick={onGoToLibrary}
+              className="btn-secondary px-4 py-2.5 text-sm"
+            >
+              Xem Thư viện đề chung
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  async function finalizeAndPublish(parsedDeck: StudyDeck, parseWarnings: string[]) {
+    let finalDeck = parsedDeck;
+    const missing = detectMissingAnswers(parsedDeck);
+    let autoSolvedNote = '';
+
+    if (missing.totalMissing > 0 && autoSolveOnUpload && settings.geminiApiKey) {
+      setProgressNote(
+        `Phát hiện ${missing.totalMissing} câu thiếu đáp án. Đang tự động tìm và điền đáp án bằng Gemini AI...`
+      );
+      try {
+        const solved = await autoFillMissingAnswersWithGemini(
+          parsedDeck,
+          settings.geminiApiKey,
+          settings.geminiModel,
+          (msg) => setProgressNote(msg),
+          false
+        );
+        finalDeck = solved.deck;
+        autoSolvedNote = ` Đã tự động giải và điền đáp án cho ${solved.solvedCount} câu thiếu đáp án.`;
+      } catch (aiErr) {
+        parseWarnings.push(
+          `Chưa tự động giải được bằng AI: ${
+            aiErr instanceof Error ? aiErr.message : 'Lỗi kết nối Gemini.'
+          }`
+        );
+      }
+    } else if (missing.totalMissing > 0 && !settings.geminiApiKey) {
+      parseWarnings.unshift(
+        `Phát hiện ${missing.totalMissing} câu chưa có đáp án. Hãy nhập Gemini API Key ở mục Cài đặt rồi bấm nút "Tự động tìm & điền đáp án" bên dưới.`
+      );
+    }
+
+    setProgressNote(isCloudMode ? 'Đang lưu bộ đề lên Firebase Database...' : 'Đang lưu bộ đề...');
+    await onPublishNewDeck(finalDeck);
+    setWarnings(parseWarnings);
+    setStatusMsg(
+      `Đã nạp${isCloudMode ? ' và đăng lên thư viện chung' : ''} "${finalDeck.title}": ${
+        finalDeck.mcq.length
+      } TN, ${finalDeck.trueFalse.length} Đ-S, ${finalDeck.shortAnswer.length} TLN, ${
+        finalDeck.essay.length
+      } Tự luận.${autoSolvedNote}`
+    );
+  }
+
   async function processFile(file: File) {
     setBusy(true);
     setErrorMsg(null);
     setStatusMsg(null);
     setWarnings([]);
+    setProgressNote('Đang đọc và phân tích cấu trúc file...');
     try {
       const parsed = await parseUploadedFile(file);
-      onAddDeck(parsed.deck);
-      setWarnings(parsed.warnings);
-      setStatusMsg(
-        `Đã nạp thành công "${parsed.deck.title}": ${parsed.deck.mcq.length} câu Trắc nghiệm, ${parsed.deck.trueFalse.length} câu Đúng/Sai, ${parsed.deck.shortAnswer.length} câu Trả lời ngắn, ${parsed.deck.essay.length} câu Tự luận.`
-      );
+      await finalizeAndPublish(parsed.deck, [...parsed.warnings]);
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Không thể đọc file này.');
+      setErrorMsg(err instanceof Error ? err.message : 'Không thể đọc hoặc lưu file này.');
     } finally {
       setBusy(false);
+      setProgressNote(null);
     }
   }
 
@@ -98,18 +207,24 @@ export function UploadManageView({
     if (file) processFile(file);
   }
 
-  function handleParsePastedLocal() {
+  async function handleParsePastedLocal() {
     if (!pasteText.trim()) return;
+    setBusy(true);
     setErrorMsg(null);
+    setStatusMsg(null);
     setWarnings([]);
-    const parsed = parseRawTextToDeck(pasteText, pasteTitle.trim() || 'Đề cương dán tay');
-    onAddDeck(parsed.deck);
-    setWarnings(parsed.warnings);
-    setStatusMsg(
-      `Đã phân tích "${parsed.deck.title}": ${parsed.deck.mcq.length} TN, ${parsed.deck.trueFalse.length} Đ-S, ${parsed.deck.shortAnswer.length} TLN, ${parsed.deck.essay.length} Tự luận.`
-    );
-    setPasteText('');
-    setPasteTitle('');
+    setProgressNote('Đang phân tích nội dung văn bản...');
+    try {
+      const parsed = parseRawTextToDeck(pasteText, pasteTitle.trim() || 'Đề cương dán tay');
+      await finalizeAndPublish(parsed.deck, [...parsed.warnings]);
+      setPasteText('');
+      setPasteTitle('');
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Không thể phân tích hoặc lưu đề.');
+    } finally {
+      setBusy(false);
+      setProgressNote(null);
+    }
   }
 
   async function handleParsePastedAi() {
@@ -122,6 +237,7 @@ export function UploadManageView({
     setErrorMsg(null);
     setStatusMsg(null);
     setWarnings([]);
+    setProgressNote('Gemini AI đang biên soạn bộ đề 4 dạng kèm đáp án đầy đủ...');
     try {
       const deck = await generateDeckWithGemini(
         settings.geminiApiKey,
@@ -129,9 +245,9 @@ export function UploadManageView({
         pasteText,
         pasteTitle.trim() || 'Đề cương tạo bởi AI'
       );
-      onAddDeck(deck);
+      await onPublishNewDeck(deck);
       setStatusMsg(
-        `Gemini AI đã biên soạn xong "${deck.title}": ${deck.mcq.length} TN, ${deck.trueFalse.length} Đ-S, ${deck.shortAnswer.length} TLN, ${deck.essay.length} Tự luận.`
+        `Gemini AI đã biên soạn và lưu "${deck.title}": ${deck.mcq.length} TN, ${deck.trueFalse.length} Đ-S, ${deck.shortAnswer.length} TLN, ${deck.essay.length} Tự luận.`
       );
       setPasteText('');
       setPasteTitle('');
@@ -139,6 +255,43 @@ export function UploadManageView({
       setErrorMsg(err instanceof Error ? err.message : 'Lỗi khi gọi Gemini AI.');
     } finally {
       setBusy(false);
+      setProgressNote(null);
+    }
+  }
+
+  async function handleAutoSolveActiveDeck(solveAll: boolean) {
+    if (!settings.geminiApiKey) {
+      onOpenSettings();
+      return;
+    }
+    setBusy(true);
+    setErrorMsg(null);
+    setStatusMsg(null);
+    setProgressNote('Đang khởi động trình tự động tìm và điền đáp án bằng Gemini AI...');
+    try {
+      const { deck: updated, solvedCount } = await autoFillMissingAnswersWithGemini(
+        activeDeck,
+        settings.geminiApiKey,
+        settings.geminiModel,
+        (msg) => setProgressNote(msg),
+        solveAll
+      );
+      if (solvedCount === 0) {
+        setStatusMsg('Bộ đề hiện tại đã có đầy đủ đáp án cho tất cả câu hỏi.');
+      } else {
+        setProgressNote(isCloudMode ? 'Đang cập nhật đáp án mới lên Firebase Database...' : 'Đang lưu đáp án mới...');
+        await onSaveDeckChanges(updated);
+        setStatusMsg(
+          `Đã tự động giải và điền đáp án + giải thích cho ${solvedCount} câu trong "${updated.title}"${
+            isCloudMode ? ' và đồng bộ lên Database chung.' : '.'
+          }`
+        );
+      }
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Lỗi khi tự động giải đáp án bằng AI.');
+    } finally {
+      setBusy(false);
+      setProgressNote(null);
     }
   }
 
@@ -149,125 +302,172 @@ export function UploadManageView({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${deck.title.replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-') || 'de-cuong'}.json`;
+    a.download = `${
+      deck.title.replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-') || 'de-cuong'
+    }.json`;
     a.click();
     URL.revokeObjectURL(url);
   }
 
-  function handleAddQuestion(e: React.FormEvent) {
+  async function handleAddQuestion(e: React.FormEvent) {
     e.preventDefault();
     if (!qPrompt.trim()) return;
+    setBusy(true);
+    setErrorMsg(null);
+    try {
+      let nextDeck: StudyDeck = activeDeck;
+      if (addKind === 'mcq') {
+        const newMcq = {
+          id: `custom-mcq-${Date.now()}`,
+          number: activeDeck.mcq.length + 1,
+          prompt: qPrompt.trim(),
+          options: [
+            { key: 'A' as OptionKey, text: optA.trim() || 'Phương án A' },
+            { key: 'B' as OptionKey, text: optB.trim() || 'Phương án B' },
+            { key: 'C' as OptionKey, text: optC.trim() || 'Phương án C' },
+            { key: 'D' as OptionKey, text: optD.trim() || 'Phương án D' },
+          ],
+          correctKey,
+          needsAnswer: false,
+        };
+        nextDeck = {
+          ...activeDeck,
+          mcq: [...activeDeck.mcq, newMcq],
+          updatedAt: new Date().toISOString(),
+        };
+        setOptA('');
+        setOptB('');
+        setOptC('');
+        setOptD('');
+      } else if (addKind === 'short_answer') {
+        const answers = saAnswers
+          .split(/[;|]/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const newSa = {
+          id: `custom-sa-${Date.now()}`,
+          number: activeDeck.shortAnswer.length + 1,
+          prompt: qPrompt.trim(),
+          acceptedAnswers: answers.length > 0 ? answers : ['(Chưa có đáp án)'],
+          needsAnswer: answers.length === 0,
+        };
+        nextDeck = {
+          ...activeDeck,
+          shortAnswer: [...activeDeck.shortAnswer, newSa],
+          updatedAt: new Date().toISOString(),
+        };
+        setSaAnswers('');
+      } else {
+        const lines = essayModel
+          .split(/\r?\n/)
+          .map((l) => l.replace(/^[-•+*]\s*/, '').trim())
+          .filter((l) => l.length >= 6);
+        const ideaPoints = lines.map((line, i) => ({
+          id: `custom-idea-${Date.now()}-${i}`,
+          text: line,
+          keywords: extractAutoKeywords(line),
+          weight: 1,
+        }));
+        const newEssay = {
+          id: `custom-es-${Date.now()}`,
+          number: activeDeck.essay.length + 1,
+          prompt: qPrompt.trim(),
+          maxPoints: essayPts,
+          modelAnswer: essayModel.trim(),
+          ideaPoints,
+          needsAnswer: !essayModel.trim() || ideaPoints.length === 0,
+        };
+        nextDeck = {
+          ...activeDeck,
+          essay: [...activeDeck.essay, newEssay],
+          updatedAt: new Date().toISOString(),
+        };
+        setEssayModel('');
+      }
 
-    if (addKind === 'mcq') {
-      const newMcq = {
-        id: `custom-mcq-${Date.now()}`,
-        number: activeDeck.mcq.length + 1,
-        prompt: qPrompt.trim(),
-        options: [
-          { key: 'A' as OptionKey, text: optA.trim() || 'Phương án A' },
-          { key: 'B' as OptionKey, text: optB.trim() || 'Phương án B' },
-          { key: 'C' as OptionKey, text: optC.trim() || 'Phương án C' },
-          { key: 'D' as OptionKey, text: optD.trim() || 'Phương án D' },
-        ],
-        correctKey,
-      };
-      onUpdateActiveDeck({
-        ...activeDeck,
-        mcq: [...activeDeck.mcq, newMcq],
-        updatedAt: new Date().toISOString(),
-      });
-      setOptA('');
-      setOptB('');
-      setOptC('');
-      setOptD('');
-    } else if (addKind === 'short_answer') {
-      const answers = saAnswers
-        .split(/[;|]/)
-        .map((s) => s.trim())
-        .filter(Boolean);
-      const newSa = {
-        id: `custom-sa-${Date.now()}`,
-        number: activeDeck.shortAnswer.length + 1,
-        prompt: qPrompt.trim(),
-        acceptedAnswers: answers.length > 0 ? answers : ['Đáp án'],
-      };
-      onUpdateActiveDeck({
-        ...activeDeck,
-        shortAnswer: [...activeDeck.shortAnswer, newSa],
-        updatedAt: new Date().toISOString(),
-      });
-      setSaAnswers('');
-    } else {
-      const lines = essayModel
-        .split(/\r?\n/)
-        .map((l) => l.replace(/^[-•+*]\s*/, '').trim())
-        .filter((l) => l.length >= 6);
-      const ideaPoints = lines.map((line, i) => ({
-        id: `custom-idea-${Date.now()}-${i}`,
-        text: line,
-        keywords: extractAutoKeywords(line),
-        weight: 1,
-      }));
-      const newEssay = {
-        id: `custom-es-${Date.now()}`,
-        number: activeDeck.essay.length + 1,
-        prompt: qPrompt.trim(),
-        maxPoints: essayPts,
-        modelAnswer: essayModel.trim(),
-        ideaPoints,
-      };
-      onUpdateActiveDeck({
-        ...activeDeck,
-        essay: [...activeDeck.essay, newEssay],
-        updatedAt: new Date().toISOString(),
-      });
-      setEssayModel('');
+      await onSaveDeckChanges(nextDeck);
+      setQPrompt('');
+      setStatusMsg('Đã thêm câu hỏi mới và lưu cập nhật.');
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Không thể lưu câu hỏi mới.');
+    } finally {
+      setBusy(false);
     }
-
-    setQPrompt('');
-    setStatusMsg('Đã thêm câu hỏi mới vào bộ đề hiện tại.');
   }
 
-  function handleChangeMcqKey(qId: string, nextKey: OptionKey) {
-    onUpdateActiveDeck({
-      ...activeDeck,
-      mcq: activeDeck.mcq.map((q) => (q.id === qId ? { ...q, correctKey: nextKey } : q)),
-      updatedAt: new Date().toISOString(),
-    });
+  async function handleChangeMcqKey(qId: string, nextKey: OptionKey) {
+    try {
+      await onSaveDeckChanges({
+        ...activeDeck,
+        mcq: activeDeck.mcq.map((q) =>
+          q.id === qId ? { ...q, correctKey: nextKey, needsAnswer: false } : q
+        ),
+        updatedAt: new Date().toISOString(),
+      });
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Không thể cập nhật đáp án.');
+    }
   }
 
-  function handleToggleTfStatement(qId: string, stmtKey: string) {
-    onUpdateActiveDeck({
-      ...activeDeck,
-      trueFalse: activeDeck.trueFalse.map((q) =>
-        q.id === qId
-          ? {
-              ...q,
-              statements: q.statements.map((s) =>
-                s.key === stmtKey ? { ...s, isTrue: !s.isTrue } : s
-              ),
-            }
-          : q
-      ),
-      updatedAt: new Date().toISOString(),
-    });
+  async function handleToggleTfStatement(qId: string, stmtKey: string) {
+    try {
+      await onSaveDeckChanges({
+        ...activeDeck,
+        trueFalse: activeDeck.trueFalse.map((q) =>
+          q.id === qId
+            ? {
+                ...q,
+                needsAnswer: false,
+                statements: q.statements.map((s) =>
+                  s.key === stmtKey ? { ...s, isTrue: !s.isTrue } : s
+                ),
+              }
+            : q
+        ),
+        updatedAt: new Date().toISOString(),
+      });
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Không thể cập nhật đáp án.');
+    }
+  }
+
+  async function handleDelete(deckId: string, title: string) {
+    if (!window.confirm(`Xác nhận xóa bộ đề "${title}" khỏi thư viện?`)) return;
+    setBusy(true);
+    setErrorMsg(null);
+    try {
+      await onDeleteDeck(deckId);
+      setStatusMsg(`Đã xóa bộ đề "${title}".`);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Không thể xóa bộ đề.');
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-3 border-b pb-4 sm:flex-row sm:items-center" style={{ borderColor: 'var(--border)' }}>
+      <div
+        className="flex flex-col justify-between gap-3 border-b pb-4 sm:flex-row sm:items-center"
+        style={{ borderColor: 'var(--border)' }}
+      >
         <div>
-          <h1 className="text-2xl font-bold">Tải file đề cương & Quản lý bộ đề</h1>
+          <h1 className="text-2xl font-bold">Quản trị đề cương (Admin)</h1>
           <p className="mt-0.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-            Xử lý trực tiếp trên trình duyệt (không cần server): hỗ trợ .pdf, .docx, .txt, .md, .json và tự nhận diện đáp án in đậm.
+            {isCloudMode
+              ? 'Đang kết nối Firebase Database: mọi đề tải lên hoặc chỉnh sửa sẽ đồng bộ ngay tới tất cả người dùng.'
+              : 'Chế độ cục bộ (chưa gắn Firebase). Gắn cấu hình VITE_FIREBASE_* để xuất bản lên Database chung.'}
           </p>
         </div>
 
-        <div className="flex rounded-lg border p-0.5 text-sm" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-surface)' }}>
+        <div
+          className="flex max-w-full shrink-0 overflow-x-auto rounded-lg border p-0.5 text-sm"
+          style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-surface)' }}
+        >
           <button
             type="button"
             onClick={() => setSubTab('upload')}
-            className="rounded-md px-3 py-1.5 font-medium"
+            className="whitespace-nowrap rounded-md px-3 py-1.5 font-medium"
             style={{
               backgroundColor: subTab === 'upload' ? 'var(--accent-soft)' : 'transparent',
               color: subTab === 'upload' ? 'var(--accent)' : 'var(--text-secondary)',
@@ -278,7 +478,7 @@ export function UploadManageView({
           <button
             type="button"
             onClick={() => setSubTab('paste')}
-            className="rounded-md px-3 py-1.5 font-medium"
+            className="whitespace-nowrap rounded-md px-3 py-1.5 font-medium"
             style={{
               backgroundColor: subTab === 'paste' ? 'var(--accent-soft)' : 'transparent',
               color: subTab === 'paste' ? 'var(--accent)' : 'var(--text-secondary)',
@@ -289,16 +489,58 @@ export function UploadManageView({
           <button
             type="button"
             onClick={() => setSubTab('edit')}
-            className="rounded-md px-3 py-1.5 font-medium"
+            className="whitespace-nowrap rounded-md px-3 py-1.5 font-medium"
             style={{
               backgroundColor: subTab === 'edit' ? 'var(--accent-soft)' : 'transparent',
               color: subTab === 'edit' ? 'var(--accent)' : 'var(--text-secondary)',
             }}
           >
-            Chỉnh sửa đề hiện tại
+            Chỉnh sửa & Giải tự động
           </button>
         </div>
       </div>
+
+      {/* Auto-solve banner whenever active deck has missing answers */}
+      {canManage && missingInfo.totalMissing > 0 && (
+        <div
+          className="flex flex-col items-start justify-between gap-3 rounded-xl border p-4 sm:flex-row sm:items-center"
+          style={{ borderColor: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }}
+        >
+          <div className="flex items-start gap-2.5 text-sm">
+            <Wand2 className="mt-0.5 h-5 w-5 shrink-0" style={{ color: 'var(--warn)' }} />
+            <div>
+              <div className="font-semibold" style={{ color: 'var(--warn)' }}>
+                Bộ đề "{activeDeck.title}" có {missingInfo.totalMissing} câu chưa có đáp án
+              </div>
+              <div className="mt-0.5" style={{ color: 'var(--text-secondary)' }}>
+                Thiếu: {missingInfo.mcqMissing.length} Trắc nghiệm · {missingInfo.tfMissing.length} Đúng/Sai ·{' '}
+                {missingInfo.saMissing.length} Trả lời ngắn · {missingInfo.essayMissing.length} Tự luận.
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => handleAutoSolveActiveDeck(false)}
+            className="btn-primary flex shrink-0 items-center gap-1.5 px-4 py-2 text-sm"
+          >
+            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+            {settings.geminiApiKey
+              ? `Tự động tìm & điền ${missingInfo.totalMissing} đáp án`
+              : 'Nhập Gemini Key để tự điền đáp án'}
+          </button>
+        </div>
+      )}
+
+      {progressNote && (
+        <div
+          className="flex items-center gap-2.5 rounded-xl border p-4 text-sm font-medium"
+          style={{ borderColor: 'var(--accent)', backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+        >
+          <Loader2 className="h-4 w-4 animate-spin shrink-0" />
+          <span>{progressNote}</span>
+        </div>
+      )}
 
       {statusMsg && (
         <div
@@ -338,6 +580,28 @@ export function UploadManageView({
 
       {subTab === 'upload' && (
         <div className="space-y-6">
+          <div className="surface-card flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center">
+            <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium">
+              <input
+                type="checkbox"
+                checked={autoSolveOnUpload}
+                onChange={(e) => setAutoSolveOnUpload(e.target.checked)}
+              />
+              <span>
+                Tự động dùng Gemini AI tìm và điền đáp án ngay khi phát hiện đề thiếu đáp án
+              </span>
+            </label>
+            {!settings.geminiApiKey && (
+              <button
+                type="button"
+                onClick={onOpenSettings}
+                className="btn-secondary shrink-0 px-3 py-1.5 text-sm"
+              >
+                Nhập Gemini API Key
+              </button>
+            )}
+          </div>
+
           <div
             onDragOver={(e) => {
               e.preventDefault();
@@ -345,7 +609,7 @@ export function UploadManageView({
             }}
             onDragLeave={() => setDragging(false)}
             onDrop={handleDrop}
-            onClick={() => fileInputRef.current?.click()}
+            onClick={() => !busy && fileInputRef.current?.click()}
             className="surface-card flex cursor-pointer flex-col items-center justify-center border-2 border-dashed px-6 py-12 text-center"
             style={{
               borderColor: dragging ? 'var(--accent)' : 'var(--border-strong)',
@@ -365,20 +629,50 @@ export function UploadManageView({
               <FileUp className="mb-3 h-10 w-10" style={{ color: 'var(--accent)' }} />
             )}
             <div className="text-lg font-bold">
-              {busy ? 'Đang phân tích cấu trúc đề cương...' : 'Kéo thả file đề cương vào đây hoặc bấm để chọn file'}
+              {busy
+                ? 'Đang xử lý file đề cương...'
+                : 'Kéo thả file đề cương vào đây hoặc bấm để chọn file'}
             </div>
             <p className="mt-1.5 max-w-xl text-sm" style={{ color: 'var(--text-secondary)' }}>
-              Hỗ trợ PDF, Word (.docx), Text (.txt), Markdown (.md) và file sao lưu (.json). Các đáp án được in đậm trong file Word/PDF (như <strong>A.</strong> hoặc <strong>a)</strong>) sẽ được tự động nhận diện.
+              Hỗ trợ PDF, Word (.docx), Text (.txt), Markdown (.md) và JSON. Đáp án in đậm sẽ được đọc tự động; câu nào chưa có đáp án sẽ được AI tự tìm và điền vào trước khi lưu lên Database.
             </p>
           </div>
 
           <section className="surface-card overflow-hidden">
-            <div className="border-b px-5 py-4" style={{ borderColor: 'var(--border)' }}>
-              <h2 className="text-xl font-bold">Thư viện bộ đề đã lưu ({decks.length})</h2>
+            <div
+              className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-4"
+              style={{ borderColor: 'var(--border)' }}
+            >
+              <h2 className="text-xl font-bold">
+                {isCloudMode ? `Kho đề trên Database (${decks.length})` : `Thư viện bộ đề (${decks.length})`}
+              </h2>
+              {isCloudMode && (
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={async () => {
+                    setBusy(true);
+                    setErrorMsg(null);
+                    try {
+                      await onSeedSampleDeck();
+                      setStatusMsg('Đã đẩy bộ đề mẫu Lịch sử 11 lên Firestore Database.');
+                    } catch (err) {
+                      setErrorMsg(err instanceof Error ? err.message : 'Không thể đẩy đề mẫu.');
+                    } finally {
+                      setBusy(false);
+                    }
+                  }}
+                  className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
+                >
+                  <CloudUpload className="h-4 w-4" />
+                  Đẩy đề mẫu lên Database
+                </button>
+              )}
             </div>
             <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
               {decks.map((d) => {
                 const isActive = d.id === activeDeck.id;
+                const dMissing = detectMissingAnswers(d).totalMissing;
                 return (
                   <div
                     key={d.id}
@@ -390,12 +684,21 @@ export function UploadManageView({
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 text-base font-semibold">
-                        <FileText className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
+                        {isCloudMode ? (
+                          <Cloud className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
+                        ) : (
+                          <FileText className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
+                        )}
                         <span className="truncate">{d.title}</span>
                       </div>
                       <div className="mt-1 text-sm tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-                        {d.mcq.length} Trắc nghiệm · {d.trueFalse.length} Đúng/Sai · {d.shortAnswer.length} Trả lời ngắn ·{' '}
+                        {d.mcq.length} TN · {d.trueFalse.length} Đ-S · {d.shortAnswer.length} TLN ·{' '}
                         {d.essay.length} Tự luận · {d.flashcards.length} Flashcards
+                        {dMissing > 0 && (
+                          <span className="ml-2 font-semibold" style={{ color: 'var(--warn)' }}>
+                            (Thiếu {dMissing} đáp án)
+                          </span>
+                        )}
                       </div>
                     </div>
 
@@ -406,22 +709,23 @@ export function UploadManageView({
                           onClick={() => onSelectDeck(d.id)}
                           className="btn-primary px-3 py-1.5 text-sm"
                         >
-                          Học bộ này
+                          Chọn học
                         </button>
                       )}
                       <button
                         type="button"
                         onClick={() => handleExportDeck(d)}
                         className="btn-secondary flex items-center gap-1 px-3 py-1.5 text-sm"
-                        title="Tải file JSON để chia sẻ với bạn bè hoặc lưu lên GitHub"
+                        title="Tải file JSON sao lưu"
                       >
                         <Download className="h-4 w-4" />
                         JSON
                       </button>
-                      {decks.length > 1 && (
+                      {(isCloudMode || decks.length > 1) && (
                         <button
                           type="button"
-                          onClick={() => onDeleteDeck(d.id)}
+                          disabled={busy}
+                          onClick={() => handleDelete(d.id, d.title)}
                           className="btn-secondary p-1.5"
                           title="Xóa bộ đề này"
                         >
@@ -456,7 +760,7 @@ export function UploadManageView({
               rows={11}
               value={pasteText}
               onChange={(e) => setPasteText(e.target.value)}
-              placeholder={`Dán nội dung đề cương vào đây. Mẹo định dạng nhanh khi phân tích ngoại tuyến:\nPHẦN I. TRẮC NGHIỆM\nCâu 1. Nội dung câu hỏi...\n*A. Đáp án đúng đánh dấu sao hoặc **in đậm**\nB. Phương án nhiễu...\n\nPHẦN II. ĐÚNG SAI\nCâu 1. Đọc đoạn tư liệu...\na) Nhận định đúng (Đ)\nb) Nhận định sai (S)\n\nPHẦN III. TRẢ LỜI NGẮN\nCâu 1. Năm diễn ra sự kiện X?\nĐáp án: 1945\n\nPHẦN IV. TỰ LUẬN\nCâu 1. Phân tích ý nghĩa... (2 điểm)\n- Ý chính 1...\n- Ý chính 2...`}
+              placeholder={`Dán nội dung đề cương vào đây (có thể dán đề trắng không có đáp án, AI sẽ tự giải nếu bật tùy chọn tự giải):\nPHẦN I. TRẮC NGHIỆM\nCâu 1. Nội dung câu hỏi...\nA. Phương án A\nB. Phương án B\nC. Phương án C\nD. Phương án D`}
               className="input-field w-full p-4 text-sm leading-relaxed"
             />
           </div>
@@ -468,7 +772,7 @@ export function UploadManageView({
               onClick={handleParsePastedLocal}
               className="btn-primary px-5 py-2.5 text-sm"
             >
-              Phân tích tự động (Ngoại tuyến)
+              Phân tích & Đăng đề {autoSolveOnUpload && settings.geminiApiKey ? '(tự điền đáp án thiếu)' : ''}
             </button>
             <button
               type="button"
@@ -491,6 +795,36 @@ export function UploadManageView({
 
       {subTab === 'edit' && (
         <div className="space-y-6">
+          {/* AI auto-solve action bar */}
+          <section className="surface-card flex flex-col justify-between gap-3 p-5 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="text-lg font-bold">Tự động giải & bổ sung đáp án bằng Gemini AI</h2>
+              <p className="mt-0.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                Tự động điền đáp án đúng, giải thích chi tiết và tách ý chính tự luận cho các câu còn thiếu (hoặc toàn bộ bộ đề).
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={busy || missingInfo.totalMissing === 0}
+                onClick={() => handleAutoSolveActiveDeck(false)}
+                className="btn-primary flex items-center gap-1.5 px-4 py-2 text-sm"
+              >
+                <Wand2 className="h-4 w-4" />
+                Điền {missingInfo.totalMissing} câu thiếu
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => handleAutoSolveActiveDeck(true)}
+                className="btn-secondary flex items-center gap-1.5 px-3.5 py-2 text-sm"
+              >
+                <Sparkles className="h-4 w-4" style={{ color: 'var(--accent)' }} />
+                Giải lại toàn bộ đề
+              </button>
+            </div>
+          </section>
+
           {/* Quick add question */}
           <form onSubmit={handleAddQuestion} className="surface-card space-y-4 p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -571,7 +905,7 @@ export function UploadManageView({
             {addKind === 'short_answer' && (
               <div>
                 <label className="mb-1 block text-sm font-medium">
-                  Đáp án chấp nhận (ngăn cách nhiều biến thể bằng dấu chấm phẩy ;)
+                  Đáp án chấp nhận (để trống nếu muốn AI tự giải sau; nhiều biến thể cách nhau bằng ;)
                 </label>
                 <input
                   value={saAnswers}
@@ -598,7 +932,7 @@ export function UploadManageView({
                 </div>
                 <div>
                   <label className="mb-1 block text-sm font-medium">
-                    Đáp án chuẩn (mỗi gạch đầu dòng sẽ tự động tách thành 1 ý chính để chấm)
+                    Đáp án chuẩn (để trống nếu muốn AI tự biên soạn; mỗi gạch đầu dòng là 1 ý chính)
                   </label>
                   <textarea
                     rows={5}
@@ -611,21 +945,34 @@ export function UploadManageView({
               </div>
             )}
 
-            <button type="submit" disabled={!qPrompt.trim()} className="btn-primary flex items-center gap-1.5 px-4 py-2 text-sm">
+            <button
+              type="submit"
+              disabled={!qPrompt.trim() || busy}
+              className="btn-primary flex items-center gap-1.5 px-4 py-2 text-sm"
+            >
               <Plus className="h-4 w-4" />
               Lưu câu hỏi vào đề
             </button>
           </form>
 
-          {/* Fast answer key reviewer for uploaded files */}
+          {/* Fast answer key reviewer */}
           {activeDeck.mcq.length > 0 && (
             <section className="surface-card p-5">
               <h2 className="mb-3 text-xl font-bold">Rà soát nhanh đáp án Trắc nghiệm</h2>
               <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
                 {activeDeck.mcq.map((q) => (
-                  <div key={q.id} className="flex flex-col justify-between gap-2 py-2.5 sm:flex-row sm:items-center" style={{ borderColor: 'var(--border)' }}>
+                  <div
+                    key={q.id}
+                    className="flex flex-col justify-between gap-2 py-2.5 sm:flex-row sm:items-center"
+                    style={{ borderColor: 'var(--border)' }}
+                  >
                     <div className="truncate text-sm">
                       <span className="font-bold">Câu {q.number}.</span> {q.prompt}
+                      {q.needsAnswer && (
+                        <span className="ml-2 font-semibold" style={{ color: 'var(--warn)' }}>
+                          [Thiếu đáp án]
+                        </span>
+                      )}
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
                       {(['A', 'B', 'C', 'D'] as OptionKey[]).map((k) => (
@@ -655,8 +1002,19 @@ export function UploadManageView({
               <h2 className="mb-3 text-xl font-bold">Rà soát nhanh đáp án Đúng / Sai</h2>
               <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
                 {activeDeck.trueFalse.map((q) => (
-                  <div key={q.id} className="flex flex-col justify-between gap-2 py-3 sm:flex-row sm:items-center" style={{ borderColor: 'var(--border)' }}>
-                    <div className="text-sm font-semibold">Câu {q.number}</div>
+                  <div
+                    key={q.id}
+                    className="flex flex-col justify-between gap-2 py-3 sm:flex-row sm:items-center"
+                    style={{ borderColor: 'var(--border)' }}
+                  >
+                    <div className="text-sm font-semibold">
+                      Câu {q.number}
+                      {q.needsAnswer && (
+                        <span className="ml-2" style={{ color: 'var(--warn)' }}>
+                          [Thiếu đáp án]
+                        </span>
+                      )}
+                    </div>
                     <div className="flex flex-wrap gap-2">
                       {q.statements.map((s) => (
                         <button

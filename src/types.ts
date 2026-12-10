@@ -16,6 +16,7 @@ export interface McqQuestion {
   options: McqOption[];
   correctKey: OptionKey;
   explanation?: string;
+  needsAnswer?: boolean;
 }
 
 export interface TrueFalseStatement {
@@ -33,6 +34,7 @@ export interface TrueFalseQuestion {
   passage: string;
   source?: string;
   statements: TrueFalseStatement[];
+  needsAnswer?: boolean;
 }
 
 export interface ShortAnswerQuestion {
@@ -43,6 +45,7 @@ export interface ShortAnswerQuestion {
   acceptedAnswers: string[];
   hint?: string;
   explanation?: string;
+  needsAnswer?: boolean;
 }
 
 export interface EssayIdeaPoint {
@@ -61,6 +64,7 @@ export interface EssayQuestion {
   maxPoints: number;
   modelAnswer: string;
   ideaPoints: EssayIdeaPoint[];
+  needsAnswer?: boolean;
 }
 
 export interface FlashcardItem {
@@ -78,6 +82,8 @@ export interface StudyDeck {
   scope?: string;
   createdAt: string;
   updatedAt: string;
+  createdByUid?: string;
+  createdByEmail?: string;
   mcq: McqQuestion[];
   trueFalse: TrueFalseQuestion[];
   shortAnswer: ShortAnswerQuestion[];
@@ -137,6 +143,7 @@ export interface AppSettings {
 
 export type StudyTab =
   | 'dashboard'
+  | 'library'
   | 'outline'
   | 'mcq'
   | 'true_false'

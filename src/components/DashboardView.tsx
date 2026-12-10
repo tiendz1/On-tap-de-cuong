@@ -6,6 +6,7 @@ import {
   FileUp,
   Flame,
   Layers,
+  Library,
   PenLine,
   Target,
   Type,
@@ -17,6 +18,7 @@ interface DashboardViewProps {
   deck: StudyDeck;
   progress: DeckProgress;
   settings: AppSettings;
+  canUpload: boolean;
   onNavigate: (tab: StudyTab) => void;
 }
 
@@ -24,6 +26,7 @@ export function DashboardView({
   deck,
   progress,
   settings,
+  canUpload,
   onNavigate,
 }: DashboardViewProps) {
   const totalQuestions =
@@ -101,14 +104,25 @@ export function DashboardView({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('upload')}
-          className="btn-primary flex shrink-0 items-center justify-center gap-2 px-4 py-2.5 text-sm"
-        >
-          <FileUp className="h-4 w-4" />
-          Tải file đề cương mới
-        </button>
+        {canUpload ? (
+          <button
+            type="button"
+            onClick={() => onNavigate('upload')}
+            className="btn-primary flex shrink-0 items-center justify-center gap-2 px-4 py-2.5 text-sm"
+          >
+            <FileUp className="h-4 w-4" />
+            Quản trị & Tải đề mới
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => onNavigate('library')}
+            className="btn-primary flex shrink-0 items-center justify-center gap-2 px-4 py-2.5 text-sm"
+          >
+            <Library className="h-4 w-4" />
+            Chọn đề từ Thư viện
+          </button>
+        )}
       </div>
 
       {/* Compact single-row workspace metrics without decorative badges */}

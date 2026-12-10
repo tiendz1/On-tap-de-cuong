@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "firebase": "^11.6.1",
     "lucide-react": "^0.511.0",
     "mammoth": "^1.9.1",
     "pdfjs-dist": "^5.2.133",

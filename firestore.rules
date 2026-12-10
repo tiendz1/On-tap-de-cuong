@@ -1,0 +1,259 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following Cloud Firestore
+// (Standard Edition) data structures for "Ôn Đề Cương":
+//
+// 1. Collection: decks
+//    Document ID: {deckId} (string)
+//    Access: Public read (unauthenticated & authenticated students);
+//            create, update, delete restricted to server-provisioned Admins only.
+//    Fields:
+//      - title: string (required, 1..200 chars, non-blank) - Deck display title
+//      - subject: string (required, 1..100 chars, non-blank) - Subject name
+//      - createdAt: string (required, ISO 8601, 1..64 chars, IMMUTABLE) - Creation timestamp
+//      - updatedAt: string (required, ISO 8601, 1..64 chars) - Last update timestamp
+//      - mcq: list of maps (required, size <= 300) - Multiple choice questions
+//      - trueFalse: list of maps (required, size <= 100) - True/False questions
+//      - shortAnswer: list of maps (required, size <= 200) - Short answer questions
+//      - essay: list of maps (required, size <= 50) - Essay questions
+//      - flashcards: list of maps (required, size <= 400) - SRS flashcards
+//      - id: string (optional, 0..128 chars) - Client deck identifier
+//      - institution: string (optional, 0..200 chars) - School / source label
+//      - scope: string (optional, 0..500 chars) - Curriculum scope
+//      - summaryNotes: string (optional, 0..100000 chars) - Markdown outline summary
+//      - createdByUid: string (optional, 1..128 chars, IMMUTABLE; must equal auth.uid on create)
+//      - createdByEmail: string (optional, 0..254 chars, empty or valid email matching auth.token.email on create)
+//
+// 2. Collection: admins
+//    Document ID: {adminId} (either Firebase Auth UID or lowercase verified email)
+//    Access: Authenticated users may `get` ONLY their own admin document
+//            (matching request.auth.uid or verified request.auth.token.email).
+//            `list`, `create`, `update`, `delete` are strictly DENIED from clients.
+//            Provisioned exclusively via Firebase Console or Admin SDK.
+//    Fields: Any metadata (e.g. role: "admin", addedAt); existence of the document grants admin status.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request is from an authenticated Firebase Auth user
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns a resource keyed by userId
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if the authenticated user has a verified, non-empty email claim
+    // (Prevents unverified-email accounts from spoofing an admin email doc)
+    function hasVerifiedEmail() {
+      return isAuthenticated() &&
+        'email' in request.auth.token &&
+        request.auth.token.email is string &&
+        request.auth.token.email.size() > 0 &&
+        request.auth.token.email.size() <= 254 &&
+        request.auth.token.email.matches('^[^/]+@[^/]+$') &&
+        'email_verified' in request.auth.token &&
+        request.auth.token.email_verified == true;
+    }
+
+    // Check if adminId corresponds to the signed-in user's own UID or verified email
+    function isOwnAdminDoc(adminId) {
+      return isAuthenticated() && (
+        adminId == request.auth.uid ||
+        (hasVerifiedEmail() && adminId == request.auth.token.email)
+      );
+    }
+
+    // Check if the signed-in user is a server-provisioned Admin
+    // Lookup supports admins/{uid} OR admins/{verified_email}
+    function isAdmin() {
+      return isAuthenticated() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (hasVerifiedEmail() &&
+         exists(/databases/$(database)/documents/admins/$(request.auth.token.email)))
+      );
+    }
+
+    // Validate required fields exist on the incoming document
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate the incoming document contains ONLY allowed fields (prevents schema pollution)
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate required string field type and length bounds
+    function validStringLength(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+        request.resource.data[field].size() >= minLen &&
+        request.resource.data[field].size() <= maxLen;
+    }
+
+    // Validate optional string field (if present, must be string within length bounds)
+    function isValidOptionalString(field, minLen, maxLen) {
+      return !(field in request.resource.data) ||
+        (request.resource.data[field] is string &&
+         request.resource.data[field].size() >= minLen &&
+         request.resource.data[field].size() <= maxLen);
+    }
+
+    // Validate email format
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() <= 254 &&
+        email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
+    }
+
+    // Validate ISO 8601 date-time string format (YYYY-MM-DDTHH:MM:SS[.fff][Z|+HH:MM])
+    function isValidDateString(dateStr) {
+      return dateStr is string &&
+        dateStr.size() <= 64 &&
+        dateStr.matches('^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?(Z|[+-]\\d{2}:\\d{2})?$');
+    }
+
+    // Validate that a field is a list within maxSize and (if non-empty) starts with a map element
+    function isValidObjectList(listVal, maxSize) {
+      return listVal is list &&
+        listVal.size() <= maxSize &&
+        (listVal.size() == 0 || listVal[0] is map);
+    }
+
+    // Ensure specified immutable fields are neither added, removed, nor modified on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Ensure createdByUid (if supplied on create) matches the authenticated caller's UID
+    function uidUnchanged() {
+      return !('createdByUid' in request.resource.data) ||
+        request.resource.data.createdByUid == request.auth.uid;
+    }
+
+    // Ensure createdByUid is not modified on update
+    function uidNotModified() {
+      return areImmutableFieldsUnchanged(['createdByUid']);
+    }
+
+    // Ensure createdByEmail (if supplied and non-empty on create) matches caller's auth token email
+    function createdByEmailMatchesAuth() {
+      return !('createdByEmail' in request.resource.data) ||
+        request.resource.data.createdByEmail == '' ||
+        ('email' in request.auth.token &&
+         request.auth.token.email is string &&
+         request.resource.data.createdByEmail == request.auth.token.email);
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidDeck(data) {
+      return hasOnlyAllowedFields([
+               'id',
+               'title',
+               'subject',
+               'institution',
+               'scope',
+               'createdAt',
+               'updatedAt',
+               'mcq',
+               'trueFalse',
+               'shortAnswer',
+               'essay',
+               'flashcards',
+               'summaryNotes',
+               'createdByUid',
+               'createdByEmail'
+             ]) &&
+             hasRequiredFields([
+               'title',
+               'subject',
+               'createdAt',
+               'updatedAt',
+               'mcq',
+               'trueFalse',
+               'shortAnswer',
+               'essay',
+               'flashcards'
+             ]) &&
+             // Required string fields with non-blank and DoS length bounds
+             validStringLength('title', 1, 200) &&
+             data.title.trim().size() >= 1 &&
+             validStringLength('subject', 1, 100) &&
+             data.subject.trim().size() >= 1 &&
+             isValidDateString(data.createdAt) &&
+             isValidDateString(data.updatedAt) &&
+             // Optional string fields with strict DoS length bounds
+             isValidOptionalString('id', 0, 128) &&
+             isValidOptionalString('institution', 0, 200) &&
+             isValidOptionalString('scope', 0, 500) &&
+             isValidOptionalString('summaryNotes', 0, 100000) &&
+             isValidOptionalString('createdByUid', 1, 128) &&
+             (!('createdByEmail' in data) ||
+              (data.createdByEmail is string &&
+               (data.createdByEmail == '' || isValidEmail(data.createdByEmail)))) &&
+             // Required question/flashcard arrays with strict size bounds
+             isValidObjectList(data.mcq, 300) &&
+             isValidObjectList(data.trueFalse, 100) &&
+             isValidObjectList(data.shortAnswer, 200) &&
+             isValidObjectList(data.essay, 50) &&
+             isValidObjectList(data.flashcards, 400);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Public shared study decks library
+    match /decks/{deckId} {
+      // Explicit public read (get + list) so students can study without signing in
+      allow read: if true;
+
+      // Only server-provisioned Admins may create valid decks
+      allow create: if isAdmin() &&
+        isValidDeck(request.resource.data) &&
+        uidUnchanged() &&
+        createdByEmailMatchesAuth();
+
+      // Only server-provisioned Admins may update valid decks while preserving immutable fields
+      allow update: if isAdmin() &&
+        isValidDeck(request.resource.data) &&
+        areImmutableFieldsUnchanged(['createdAt']) &&
+        uidNotModified();
+
+      // Only server-provisioned Admins may delete decks
+      allow delete: if isAdmin();
+    }
+
+    // Server-provisioned Admin allowlist
+    match /admins/{adminId} {
+      // Allow a signed-in user to check ONLY their own admin status (by UID or verified email)
+      allow get: if isOwnAdminDoc(adminId);
+
+      // Disallow listing/querying admins to prevent admin account enumeration
+      allow list: if false;
+
+      // Never writable from any client; manage exclusively via Firebase Console / Admin SDK
+      allow create, update, delete: if false;
+    }
+
+    // Default deny for all other collections and nested subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

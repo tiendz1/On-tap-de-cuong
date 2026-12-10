@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { User } from 'firebase/auth';
 import {
   AlertCircle,
   BookOpen,
@@ -7,20 +8,24 @@ import {
   FileUp,
   LayoutDashboard,
   Layers,
+  Library,
   Menu,
   Moon,
   PenLine,
   Settings,
+  ShieldCheck,
   Sun,
   Target,
   Type,
   X,
 } from 'lucide-react';
 import { SAMPLE_DECK_ID, SAMPLE_STUDY_DECK } from './data/sampleDeck';
+import { AdminAuthModal } from './components/AdminAuthModal';
 import { DashboardView } from './components/DashboardView';
 import { EssayPracticeView } from './components/EssayPracticeView';
 import { ExamSimulatorView } from './components/ExamSimulatorView';
 import { FlashcardsView } from './components/FlashcardsView';
+import { LibraryView } from './components/LibraryView';
 import { McqPracticeView } from './components/McqPracticeView';
 import { MistakeBankView } from './components/MistakeBankView';
 import { OutlineView } from './components/OutlineView';
@@ -29,6 +34,16 @@ import { SettingsModal } from './components/SettingsModal';
 import { ShortAnswerView } from './components/ShortAnswerView';
 import { TrueFalsePracticeView } from './components/TrueFalsePracticeView';
 import { UploadManageView } from './components/UploadManageView';
+import {
+  deleteDeckFromCloud,
+  saveDeckToCloud,
+  subscribeCloudDecks,
+} from './services/deckRepository';
+import {
+  checkUserIsAdmin,
+  isFirebaseConfigured,
+  subscribeAuthState,
+} from './services/firebase';
 import type {
   AppSettings,
   DeckProgress,
@@ -50,23 +65,95 @@ import {
   saveSettings,
 } from './utils/storage';
 
+const USER_NOTES_KEY = 'on_de_cuong_user_notes_v1';
+
+function loadUserNotesMap(): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(USER_NOTES_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, string>) : {};
+  } catch {
+    return {};
+  }
+}
+
 export default function App() {
-  const [decks, setDecks] = useState<StudyDeck[]>(() => loadDecks(SAMPLE_STUDY_DECK));
+  const [localDecks, setLocalDecks] = useState<StudyDeck[]>(() =>
+    loadDecks(SAMPLE_STUDY_DECK)
+  );
+  const [cloudDecks, setCloudDecks] = useState<StudyDeck[]>([]);
+  const [cloudLoading, setCloudLoading] = useState<boolean>(isFirebaseConfigured);
+  const [cloudError, setCloudError] = useState<string | null>(null);
+
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [isAdmin, setIsAdmin] = useState<boolean>(false);
+  const [checkingAdmin, setCheckingAdmin] = useState<boolean>(false);
+
   const [activeDeckId, setActiveDeckId] = useState<string>(() =>
     loadActiveDeckId(SAMPLE_DECK_ID)
   );
   const [allProgress, setAllProgress] = useState<Record<string, DeckProgress>>(() =>
     loadAllProgress()
   );
+  const [userNotesMap, setUserNotesMap] = useState<Record<string, string>>(() =>
+    loadUserNotesMap()
+  );
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
   const [activeTab, setActiveTab] = useState<StudyTab>('dashboard');
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [adminModalOpen, setAdminModalOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
-  const activeDeck = useMemo(
-    () => decks.find((d) => d.id === activeDeckId) || decks[0],
-    [decks, activeDeckId]
-  );
+  // Subscribe to Firebase Auth & verify Admin status against Firestore `admins`
+  useEffect(() => {
+    if (!isFirebaseConfigured) return;
+    const unsub = subscribeAuthState((user) => {
+      setCurrentUser(user);
+      if (!user) {
+        setIsAdmin(false);
+        setCheckingAdmin(false);
+        return;
+      }
+      setCheckingAdmin(true);
+      checkUserIsAdmin(user)
+        .then((ok) => setIsAdmin(ok))
+        .catch(() => setIsAdmin(false))
+        .finally(() => setCheckingAdmin(false));
+    });
+    return unsub;
+  }, []);
+
+  // Subscribe in realtime to Firestore shared `decks` collection
+  useEffect(() => {
+    if (!isFirebaseConfigured) return;
+    setCloudLoading(true);
+    const unsub = subscribeCloudDecks(
+      (list) => {
+        setCloudDecks(list);
+        setCloudError(null);
+        setCloudLoading(false);
+      },
+      (err) => {
+        setCloudError(err.message);
+        setCloudLoading(false);
+      }
+    );
+    return unsub;
+  }, []);
+
+  const decks = useMemo(() => {
+    if (isFirebaseConfigured) {
+      return cloudDecks.length > 0 ? cloudDecks : [SAMPLE_STUDY_DECK];
+    }
+    return localDecks;
+  }, [cloudDecks, localDecks]);
+
+  const activeDeck = useMemo(() => {
+    const base = decks.find((d) => d.id === activeDeckId) || decks[0];
+    return {
+      ...base,
+      userNotes: userNotesMap[base.id] ?? base.userNotes ?? '',
+    };
+  }, [decks, activeDeckId, userNotesMap]);
 
   const activeProgress = useMemo(
     () => allProgress[activeDeck.id] || createEmptyProgress(),
@@ -79,8 +166,10 @@ export default function App() {
   }, [settings]);
 
   useEffect(() => {
-    saveDecks(decks);
-  }, [decks]);
+    if (!isFirebaseConfigured) {
+      saveDecks(localDecks);
+    }
+  }, [localDecks]);
 
   useEffect(() => {
     saveActiveDeckId(activeDeck.id);
@@ -89,6 +178,14 @@ export default function App() {
   useEffect(() => {
     saveAllProgress(allProgress);
   }, [allProgress]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(USER_NOTES_KEY, JSON.stringify(userNotesMap));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [userNotesMap]);
 
   const updateDeckProgress = useCallback(
     (updater: (prev: DeckProgress) => DeckProgress) => {
@@ -186,45 +283,87 @@ export default function App() {
     setSettings((s) => ({ ...s, totalStudyMinutes: s.totalStudyMinutes + 1 }));
   }, []);
 
-  function handleAddDeck(deck: StudyDeck) {
-    setDecks((prev) => [deck, ...prev]);
-    setActiveDeckId(deck.id);
-  }
-
-  function handleUpdateActiveDeck(updated: StudyDeck) {
-    setDecks((prev) => prev.map((d) => (d.id === updated.id ? updated : d)));
-  }
-
-  function handleDeleteDeck(id: string) {
-    setDecks((prev) => {
-      const next = prev.filter((d) => d.id !== id);
-      if (next.length === 0) return [SAMPLE_STUDY_DECK];
-      if (activeDeckId === id) setActiveDeckId(next[0].id);
-      return next;
-    });
-  }
-
-  function handleResetSampleDeck() {
-    setDecks((prev) => {
-      const exists = prev.some((d) => d.id === SAMPLE_DECK_ID);
-      if (exists) {
-        return prev.map((d) => (d.id === SAMPLE_DECK_ID ? SAMPLE_STUDY_DECK : d));
+  async function handlePublishNewDeck(deck: StudyDeck) {
+    if (isFirebaseConfigured) {
+      if (!currentUser || !isAdmin) {
+        throw new Error('Chỉ Admin mới có quyền đăng đề mới lên Database.');
       }
-      return [SAMPLE_STUDY_DECK, ...prev];
-    });
+      await saveDeckToCloud(deck, currentUser, false);
+      setActiveDeckId(deck.id);
+    } else {
+      setLocalDecks((prev) => [deck, ...prev]);
+      setActiveDeckId(deck.id);
+    }
+  }
+
+  async function handleSaveDeckChanges(updated: StudyDeck) {
+    if (isFirebaseConfigured) {
+      if (!currentUser || !isAdmin) {
+        throw new Error('Chỉ Admin mới có quyền chỉnh sửa đề trên Database.');
+      }
+      const existsInCloud = cloudDecks.some((d) => d.id === updated.id);
+      await saveDeckToCloud(updated, currentUser, existsInCloud);
+    } else {
+      setLocalDecks((prev) => prev.map((d) => (d.id === updated.id ? updated : d)));
+    }
+  }
+
+  async function handleDeleteDeck(id: string) {
+    if (isFirebaseConfigured) {
+      if (!currentUser || !isAdmin) {
+        throw new Error('Chỉ Admin mới có quyền xóa đề khỏi Database.');
+      }
+      await deleteDeckFromCloud(id);
+      if (activeDeckId === id) {
+        const remaining = cloudDecks.filter((d) => d.id !== id);
+        setActiveDeckId(remaining[0]?.id || SAMPLE_DECK_ID);
+      }
+    } else {
+      setLocalDecks((prev) => {
+        const next = prev.filter((d) => d.id !== id);
+        if (next.length === 0) return [SAMPLE_STUDY_DECK];
+        if (activeDeckId === id) setActiveDeckId(next[0].id);
+        return next;
+      });
+    }
+  }
+
+  async function handleSeedSampleDeck() {
+    if (!currentUser || !isAdmin) {
+      throw new Error('Chỉ Admin mới có quyền đẩy đề mẫu lên Database.');
+    }
+    await saveDeckToCloud(SAMPLE_STUDY_DECK, currentUser, false);
     setActiveDeckId(SAMPLE_DECK_ID);
   }
 
-  function handleAddFlashcard(front: string, back: string, tag?: string) {
-    handleUpdateActiveDeck({
+  function handleResetSampleDeck() {
+    if (!isFirebaseConfigured) {
+      setLocalDecks((prev) => {
+        const exists = prev.some((d) => d.id === SAMPLE_DECK_ID);
+        if (exists) {
+          return prev.map((d) => (d.id === SAMPLE_DECK_ID ? SAMPLE_STUDY_DECK : d));
+        }
+        return [SAMPLE_STUDY_DECK, ...prev];
+      });
+      setActiveDeckId(SAMPLE_DECK_ID);
+    }
+  }
+
+  async function handleAddFlashcard(front: string, back: string, tag?: string) {
+    const updated: StudyDeck = {
       ...activeDeck,
       flashcards: [
         ...activeDeck.flashcards,
         { id: `fc-${Date.now()}`, front, back, tag },
       ],
       updatedAt: new Date().toISOString(),
-    });
+    };
+    if (!isFirebaseConfigured || (currentUser && isAdmin)) {
+      await handleSaveDeckChanges(updated);
+    }
   }
+
+  const canUpload = !isFirebaseConfigured || isAdmin;
 
   const navItems: Array<{
     id: StudyTab;
@@ -233,7 +372,7 @@ export default function App() {
     icon: typeof LayoutDashboard;
   }> = [
     { id: 'dashboard', label: 'Tổng quan', icon: LayoutDashboard },
-    { id: 'upload', label: 'Tải file & Quản lý đề', icon: FileUp },
+    { id: 'library', label: 'Thư viện đề chung', count: decks.length, icon: Library },
     { id: 'outline', label: 'Đề cương & Ghi chú', icon: BookOpen },
     { id: 'mcq', label: 'Trắc nghiệm', count: activeDeck.mcq.length, icon: CheckCircle2 },
     { id: 'true_false', label: 'Đúng / Sai', count: activeDeck.trueFalse.length, icon: Target },
@@ -247,6 +386,11 @@ export default function App() {
       count: activeProgress.mistakeIds.length,
       icon: AlertCircle,
     },
+    {
+      id: 'upload',
+      label: isFirebaseConfigured ? 'Quản trị đề (Admin)' : 'Tải file & Quản lý đề',
+      icon: FileUp,
+    },
   ];
 
   function selectTab(tab: StudyTab) {
@@ -256,7 +400,10 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: 'var(--bg-page)', color: 'var(--text-primary)' }}>
+    <div
+      className="min-h-screen"
+      style={{ backgroundColor: 'var(--bg-page)', color: 'var(--text-primary)' }}
+    >
       {/* Single-line sticky top header */}
       <header
         className="sticky top-0 z-30 border-b"
@@ -300,6 +447,25 @@ export default function App() {
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setAdminModalOpen(true)}
+              className="btn-secondary flex h-9 items-center gap-1.5 px-2.5 text-sm sm:px-3"
+              style={
+                isAdmin
+                  ? {
+                      borderColor: 'var(--accent)',
+                      backgroundColor: 'var(--accent-soft)',
+                      color: 'var(--accent)',
+                    }
+                  : undefined
+              }
+              title="Cổng đăng nhập Quản trị viên (Admin)"
+            >
+              <ShieldCheck className="h-4 w-4 shrink-0" />
+              <span className="hidden sm:inline">{isAdmin ? 'Admin' : 'Đăng nhập Admin'}</span>
+            </button>
+
             <PomodoroControl
               focusMinutes={settings.pomodoroFocusMin}
               breakMinutes={settings.pomodoroBreakMin}
@@ -313,7 +479,11 @@ export default function App() {
               }
               className="btn-secondary p-2"
               aria-label="Chuyển giao diện sáng tối"
-              title={settings.theme === 'light' ? 'Chuyển sang giao diện tối' : 'Chuyển sang giao diện sáng'}
+              title={
+                settings.theme === 'light'
+                  ? 'Chuyển sang giao diện tối'
+                  : 'Chuyển sang giao diện sáng'
+              }
             >
               {settings.theme === 'light' ? (
                 <Moon className="h-4 w-4" />
@@ -342,7 +512,10 @@ export default function App() {
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border)' }}
         >
           <div className="mb-3">
-            <label className="mb-1 block text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
+            <label
+              className="mb-1 block text-sm font-medium"
+              style={{ color: 'var(--text-secondary)' }}
+            >
               Bộ đề đang học
             </label>
             <select
@@ -438,7 +611,22 @@ export default function App() {
               deck={activeDeck}
               progress={activeProgress}
               settings={settings}
+              canUpload={canUpload}
               onNavigate={selectTab}
+            />
+          )}
+
+          {activeTab === 'library' && (
+            <LibraryView
+              decks={decks}
+              activeDeckId={activeDeck.id}
+              isCloudMode={isFirebaseConfigured}
+              cloudLoading={cloudLoading}
+              cloudError={cloudError}
+              onSelectDeck={(id) => {
+                setActiveDeckId(id);
+                setActiveTab('dashboard');
+              }}
             />
           )}
 
@@ -447,14 +635,21 @@ export default function App() {
               decks={decks}
               activeDeck={activeDeck}
               settings={settings}
+              isCloudMode={isFirebaseConfigured}
+              currentUser={currentUser}
+              isAdmin={isAdmin}
+              checkingAdmin={checkingAdmin}
               onSelectDeck={(id) => {
                 setActiveDeckId(id);
                 setActiveTab('dashboard');
               }}
-              onAddDeck={handleAddDeck}
-              onUpdateActiveDeck={handleUpdateActiveDeck}
+              onPublishNewDeck={handlePublishNewDeck}
+              onSaveDeckChanges={handleSaveDeckChanges}
               onDeleteDeck={handleDeleteDeck}
+              onSeedSampleDeck={handleSeedSampleDeck}
               onOpenSettings={() => setSettingsOpen(true)}
+              onOpenAdminLogin={() => setAdminModalOpen(true)}
+              onGoToLibrary={() => selectTab('library')}
             />
           )}
 
@@ -462,11 +657,10 @@ export default function App() {
             <OutlineView
               deck={activeDeck}
               onUpdateUserNotes={(notes) =>
-                handleUpdateActiveDeck({
-                  ...activeDeck,
-                  userNotes: notes,
-                  updatedAt: new Date().toISOString(),
-                })
+                setUserNotesMap((prev) => ({
+                  ...prev,
+                  [activeDeck.id]: notes,
+                }))
               }
             />
           )}
@@ -548,6 +742,15 @@ export default function App() {
           onUpdateSettings={setSettings}
           onResetSampleDeck={handleResetSampleDeck}
           onClose={() => setSettingsOpen(false)}
+        />
+      )}
+
+      {adminModalOpen && (
+        <AdminAuthModal
+          currentUser={currentUser}
+          isAdmin={isAdmin}
+          checkingAdmin={checkingAdmin}
+          onClose={() => setAdminModalOpen(false)}
         />
       )}
     </div>
