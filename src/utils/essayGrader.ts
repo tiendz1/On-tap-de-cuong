@@ -1,4 +1,5 @@
 import type { EssayIdeaPoint, EssayQuestion } from '../types';
+import { callGeminiJson } from './geminiClient';
 
 export interface IdeaPointEvaluation {
   point: EssayIdeaPoint;
@@ -412,32 +413,16 @@ Hãy trả về CHỈ một đối tượng JSON hợp lệ (không thêm markdo
   "suggestion": "<gợi ý cách sửa hoặc bổ sung để đạt điểm tối đa>"
 }`;
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-    model || 'gemini-2.5-flash'
-  )}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const parsed = await callGeminiJson<{
+    completenessPct?: number;
+    accuracyPct?: number;
+    estimatedPoints?: number;
+    feedback?: string;
+    strengths?: string[];
+    missingIdeas?: string[];
+    suggestion?: string;
+  }>(apiKey, model, prompt, 0.2);
 
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        temperature: 0.2,
-        responseMimeType: 'application/json',
-      },
-    }),
-  });
-
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Gemini API lỗi (${res.status}): ${errText.slice(0, 180)}`);
-  }
-
-  const data = await res.json();
-  const rawText: string =
-    data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-  const cleaned = rawText.replace(/```json|```/g, '').trim();
-  const parsed = JSON.parse(cleaned);
   return {
     completenessPct: Math.min(100, Math.max(0, Number(parsed.completenessPct) || 0)),
     accuracyPct: Math.min(100, Math.max(0, Number(parsed.accuracyPct) || 0)),

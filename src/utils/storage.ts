@@ -8,7 +8,7 @@ const ACTIVE_DECK_KEY = 'on_de_cuong_active_deck_v1';
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'light',
   geminiApiKey: '',
-  geminiModel: 'gemini-2.5-flash',
+  geminiModel: 'auto',
   pomodoroFocusMin: 25,
   pomodoroBreakMin: 5,
   streakDays: 1,
@@ -68,6 +68,10 @@ export function loadSettings(): AppSettings {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) return DEFAULT_SETTINGS;
     const merged = { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<AppSettings>) };
+    // Auto-migrate deprecated Gemini model IDs to 'auto'
+    if (merged.geminiModel === 'gemini-2.5-pro' || merged.geminiModel === 'gemini-2.0-flash') {
+      merged.geminiModel = 'auto';
+    }
 
     // Update streak automatically when opening on a new day
     const today = new Date().toISOString().slice(0, 10);

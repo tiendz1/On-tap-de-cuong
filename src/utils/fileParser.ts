@@ -15,6 +15,7 @@ import type {
   TrueFalseStatement,
 } from '../types';
 import { extractAutoKeywords } from './essayGrader';
+import { callGeminiJson } from './geminiClient';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
@@ -945,32 +946,15 @@ Hãy trả về CHỈ 1 đối tượng JSON hợp lệ theo cấu trúc:
   ]
 }`;
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-    model || 'gemini-2.5-flash'
-  )}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        temperature: 0.25,
-        responseMimeType: 'application/json',
-      },
-    }),
-  });
-
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Gemini API lỗi (${res.status}): ${errText.slice(0, 180)}`);
-  }
-
-  const data = await res.json();
-  const rawJson = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '')
-    .replace(/```json|```/g, '')
-    .trim();
-  const parsed = JSON.parse(rawJson);
+  const parsed = await callGeminiJson<{
+    title?: string;
+    subject?: string;
+    scope?: string;
+    mcq?: Array<Partial<McqQuestion>>;
+    trueFalse?: Array<Partial<TrueFalseQuestion>>;
+    shortAnswer?: Array<Partial<ShortAnswerQuestion>>;
+    essay?: Array<Partial<EssayQuestion>>;
+  }>(apiKey, model, prompt, 0.2);
 
   const now = new Date().toISOString();
   const mcq: McqQuestion[] = (parsed.mcq || []).map((q: Partial<McqQuestion>, i: number) => ({

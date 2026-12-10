@@ -10,6 +10,7 @@ import type {
 } from '../types';
 import { extractAutoKeywords } from './essayGrader';
 import { generateFlashcardsFromDeck } from './fileParser';
+import { callGeminiJson } from './geminiClient';
 
 export interface MissingAnswersSummary {
   mcqMissing: McqQuestion[];
@@ -51,38 +52,6 @@ export function detectMissingAnswers(deck: StudyDeck): MissingAnswersSummary {
     totalMissing:
       mcqMissing.length + tfMissing.length + saMissing.length + essayMissing.length,
   };
-}
-
-async function callGeminiJson<T>(
-  apiKey: string,
-  model: string,
-  prompt: string
-): Promise<T> {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-    model || 'gemini-2.5-flash'
-  )}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        temperature: 0.15,
-        responseMimeType: 'application/json',
-      },
-    }),
-  });
-
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Gemini API lỗi (${res.status}): ${errText.slice(0, 180)}`);
-  }
-
-  const data = await res.json();
-  const raw: string = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-  const cleaned = raw.replace(/```json|```/g, '').trim();
-  return JSON.parse(cleaned) as T;
 }
 
 function chunkArray<T>(arr: T[], size: number): T[][] {

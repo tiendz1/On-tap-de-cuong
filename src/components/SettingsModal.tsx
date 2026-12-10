@@ -1,6 +1,10 @@
 import { useState } from 'react';
-import { Download, KeyRound, RotateCcw, X } from 'lucide-react';
+import { Download, KeyRound, Loader2, RefreshCw, RotateCcw, X } from 'lucide-react';
 import type { AppSettings, StudyDeck } from '../types';
+import {
+  listAvailableGeminiModels,
+  type GeminiModelInfo,
+} from '../utils/geminiClient';
 
 interface SettingsModalProps {
   settings: AppSettings;
@@ -10,6 +14,13 @@ interface SettingsModalProps {
   onClose: () => void;
 }
 
+const DEFAULT_MODEL_OPTIONS: GeminiModelInfo[] = [
+  { id: 'auto', displayName: 'Tự động chọn model mới nhất khả dụng (Khuyến nghị)' },
+  { id: 'gemini-3.8-flash', displayName: 'gemini-3.8-flash' },
+  { id: 'gemini-3.0-flash', displayName: 'gemini-3.0-flash' },
+  { id: 'gemini-2.5-flash', displayName: 'gemini-2.5-flash' },
+];
+
 export function SettingsModal({
   settings,
   activeDeck,
@@ -18,15 +29,56 @@ export function SettingsModal({
   onClose,
 }: SettingsModalProps) {
   const [apiKey, setApiKey] = useState(settings.geminiApiKey);
-  const [model, setModel] = useState(settings.geminiModel);
+  const [model, setModel] = useState(settings.geminiModel || 'auto');
   const [focusMin, setFocusMin] = useState(settings.pomodoroFocusMin);
   const [breakMin, setBreakMin] = useState(settings.pomodoroBreakMin);
+
+  const [modelOptions, setModelOptions] = useState<GeminiModelInfo[]>(() => {
+    const hasCurrent = DEFAULT_MODEL_OPTIONS.some((m) => m.id === (settings.geminiModel || 'auto'));
+    if (hasCurrent) return DEFAULT_MODEL_OPTIONS;
+    return [
+      DEFAULT_MODEL_OPTIONS[0],
+      { id: settings.geminiModel, displayName: settings.geminiModel },
+      ...DEFAULT_MODEL_OPTIONS.slice(1),
+    ];
+  });
+  const [loadingModels, setLoadingModels] = useState(false);
+  const [modelHint, setModelHint] = useState<string | null>(null);
+
+  async function handleFetchModels() {
+    if (!apiKey.trim()) {
+      setModelHint('Vui lòng nhập Gemini API Key trước khi tải danh sách model.');
+      return;
+    }
+    setLoadingModels(true);
+    setModelHint(null);
+    try {
+      const live = await listAvailableGeminiModels(apiKey);
+      if (live.length === 0) {
+        setModelHint('Không tìm thấy model phù hợp cho API Key này.');
+      } else {
+        setModelOptions([
+          DEFAULT_MODEL_OPTIONS[0],
+          ...live.map((m) => ({
+            id: m.id,
+            displayName: m.id === m.displayName ? m.id : `${m.id} (${m.displayName})`,
+          })),
+        ]);
+        setModel(live[0].id);
+        setModelHint(`Đã tìm thấy ${live.length} model khả dụng. Đã chọn sẵn "${live[0].id}".`);
+      }
+    } catch (err) {
+      setModelHint(err instanceof Error ? err.message : 'Không thể kiểm tra danh sách model.');
+    } finally {
+      setLoadingModels(false);
+    }
+  }
 
   function handleSave() {
     onUpdateSettings({
       ...settings,
       geminiApiKey: apiKey.trim(),
-      geminiModel: model.trim() || 'gemini-2.5-flash',
+      geminiModel: model.trim() || 'auto',
       pomodoroFocusMin: Math.max(5, Math.min(90, Number(focusMin) || 25)),
       pomodoroBreakMin: Math.max(1, Math.min(30, Number(breakMin) || 5)),
     });
@@ -40,7 +92,9 @@ export function SettingsModal({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${activeDeck.title.replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-') || 'de-cuong'}.json`;
+    a.download = `${
+      activeDeck.title.replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-') || 'de-cuong'
+    }.json`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -53,7 +107,10 @@ export function SettingsModal({
       aria-label="Cài đặt hệ thống"
     >
       <div className="surface-card w-full max-w-lg p-6 shadow-xl">
-        <div className="mb-5 flex items-center justify-between border-b pb-3" style={{ borderColor: 'var(--border)' }}>
+        <div
+          className="mb-5 flex items-center justify-between border-b pb-3"
+          style={{ borderColor: 'var(--border)' }}
+        >
           <h2 className="text-xl font-bold">Cài đặt học tập & AI</h2>
           <button
             type="button"
@@ -79,21 +136,48 @@ export function SettingsModal({
               className="input-field w-full px-3 py-2 text-sm"
             />
             <p className="mt-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-              Không bắt buộc: hệ thống đã có sẵn bộ đọc file PDF/DOCX và chấm tự luận ngoại tuyến. Nhập API Key nếu muốn dùng thêm tính năng AI chấm tự luận chuyên sâu hoặc sinh câu hỏi từ ghi chú tự do.
+              Dùng để tự động giải đáp án cho các câu bị thiếu khi Admin tải đề và chấm tự luận chuyên sâu bằng AI.
             </p>
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-semibold">Mô hình Gemini</label>
+            <div className="mb-1.5 flex items-center justify-between gap-2">
+              <label className="text-sm font-semibold">Mô hình Gemini</label>
+              <button
+                type="button"
+                disabled={loadingModels}
+                onClick={handleFetchModels}
+                className="flex items-center gap-1 text-xs font-semibold hover:underline"
+                style={{ color: 'var(--accent)' }}
+              >
+                {loadingModels ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <RefreshCw className="h-3.5 w-3.5" />
+                )}
+                Kiểm tra model khả dụng
+              </button>
+            </div>
             <select
               value={model}
               onChange={(e) => setModel(e.target.value)}
               className="input-field w-full px-3 py-2 text-sm"
             >
-              <option value="gemini-2.5-flash">gemini-2.5-flash (Nhanh, khuyến nghị)</option>
-              <option value="gemini-2.5-pro">gemini-2.5-pro (Phân tích sâu)</option>
-              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+              {modelOptions.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  {opt.displayName}
+                </option>
+              ))}
             </select>
+            {modelHint ? (
+              <p className="mt-1.5 text-xs" style={{ color: 'var(--accent)' }}>
+                {modelHint}
+              </p>
+            ) : (
+              <p className="mt-1.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                Chế độ "Tự động" sẽ tự dò model mới nhất (như gemini-3.8-flash) mà API Key của bạn hỗ trợ nếu model cũ ngừng phục vụ.
+              </p>
+            )}
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -121,7 +205,10 @@ export function SettingsModal({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-4" style={{ borderColor: 'var(--border)' }}>
+          <div
+            className="flex flex-wrap items-center justify-between gap-2 border-t pt-4"
+            style={{ borderColor: 'var(--border)' }}
+          >
             <div className="flex items-center gap-2">
               <button
                 type="button"
