@@ -230,10 +230,11 @@ function splitInlineOptions(line: string): string[] {
   const clean = stripBoldMarkers(line);
   // Do not split question prompt lines (e.g. "Câu 16. ... C. Mác ...")
   if (/^(?:câu|cau)\s*\d+/i.test(clean)) return [line];
-  // Only split when a line begins with an option A-D and contains another column-separated option
+  // Only split when a line begins with an option A-D and contains another inline option B/C/D
   if (!/^\*?\s*[A-D]\s*[.)]\s*/.test(clean)) return [line];
+  // Split on either 2+ spaces OR sentence-ending punctuation + space before a bold/plain B./C./D. option
   const parts = line
-    .split(/\s{2,}(?=\*?\s*(?:«B»)?\s*[A-D](?:«\/B»)?\s*[.)])/g)
+    .split(/(?:\s{2,}|(?<=[.?!])\s+)(?=\*?\s*(?:«B»)?\s*[B-D](?:«\/B»)?\s*[.)]\s)/g)
     .map((s) => s.trim())
     .filter(Boolean);
   return parts.length > 1 ? parts : [line];
@@ -366,6 +367,7 @@ function parseTrueFalseSection(lines: string[]): TrueFalseQuestion[] {
     prompt: string;
     passageLines: string[];
     source?: string;
+    sourceClosed?: boolean;
     statements: Array<{ key: StatementKey; text: string; isTrue: boolean; hasExplicitTag: boolean }>;
     explicitMap?: Record<string, boolean>;
   } | null = null;
@@ -456,7 +458,16 @@ function parseTrueFalseSection(lines: string[]): TrueFalseQuestion[] {
     if (current) {
       if (current.statements.length > 0) {
         current.statements[current.statements.length - 1].text += ' ' + cleanLine;
-      } else if (/^\(.*\)$/.test(cleanLine) && current.passageLines.length > 0) {
+      } else if (current.source && !current.sourceClosed) {
+        // Multi-line source citation continuation
+        current.sourceClosed = cleanLine.endsWith(')');
+        current.source = `${current.source} ${cleanLine.replace(/\)$/, '')}`.trim();
+      } else if (
+        cleanLine.startsWith('(') &&
+        current.passageLines.length > 0 &&
+        /[”".]$/.test(current.passageLines[current.passageLines.length - 1])
+      ) {
+        current.sourceClosed = cleanLine.endsWith(')');
         current.source = cleanLine.replace(/^\(|\)$/g, '').trim();
       } else {
         current.passageLines.push(cleanLine);
@@ -875,9 +886,11 @@ export async function generateDeckWithGemini(
   titleHint: string
 ): Promise<StudyDeck> {
   const truncated = rawText.slice(0, 26000);
-  const prompt = `Bạn là chuyên gia biên soạn đề cương ôn tập THPT tại Việt Nam.
-Từ nội dung tài liệu sau đây, hãy chuyển hóa thành một bộ câu hỏi ôn tập toàn diện gồm đủ 4 dạng: Trắc nghiệm (mcq), Đúng/Sai theo đoạn tư liệu (trueFalse), Trả lời ngắn (shortAnswer) và Tự luận kèm các ý chính (essay).
-Nếu tài liệu đã có sẵn câu hỏi và đáp án, hãy giữ nguyên toàn bộ nội dung gốc và bổ sung thêm câu hỏi trả lời ngắn nếu còn thiếu.
+  const prompt = `Bạn là trợ lí số hóa đề cương THPT tại Việt Nam.
+QUY TẮC BẮT BUỘC:
+- GIỮ NGUYÊN 100% NGUYÊN VĂN mọi câu hỏi, phương án A/B/C/D, đoạn tư liệu, mệnh đề a/b/c/d và các ý gợi ý tự luận có trong tài liệu gốc.
+- KHÔNG sửa ý, KHÔNG viết lại câu, KHÔNG tự ý thêm bớt câu hỏi hay ý mới không có trong tài liệu.
+- CHỈ bổ sung đáp án (correctKey / isTrue / acceptedAnswers / modelAnswer) cho những câu trong tài liệu bị thiếu đáp án. Nếu phần nào không có trong tài liệu (ví dụ không có Trả lời ngắn), hãy để mảng rỗng [].
 
 NỘI DUNG TÀI LIỆU:
 ${truncated}

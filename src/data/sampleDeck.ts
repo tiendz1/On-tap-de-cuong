@@ -4,9 +4,9 @@ export const SAMPLE_DECK_ID = 'deck-sample-lich-su-11';
 
 export const SAMPLE_STUDY_DECK: StudyDeck = {
   id: SAMPLE_DECK_ID,
-  title: 'Đề cương mẫu: Lịch sử 11 Học kì I (Bài 1 - Bài 4)',
+  title: 'Bộ đề minh họa giao diện (Lịch sử 11)',
   subject: 'Lịch sử 11',
-  institution: 'Bộ dữ liệu mẫu tích hợp sẵn (Bạn có thể tải file PDF/DOCX của mình lên ngay)',
+  institution: 'Dữ liệu minh họa tạm thời — Admin hãy đăng nhập và tải file đề cương PDF/DOCX gốc lên để lưu nguyên văn vào Database',
   scope: 'Bài 1: Cách mạng tư sản | Bài 2: Sự phát triển của CNTB | Bài 3: Liên bang Xô viết | Bài 4: Sự phát triển của CNXH',
   createdAt: '2026-12-10T00:00:00.000Z',
   updatedAt: '2026-12-10T00:00:00.000Z',

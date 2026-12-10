@@ -137,7 +137,7 @@ export async function autoFillMissingAnswersWithGemini(
       );
       const batch = batches[i];
       const prompt = `Bạn là giáo viên THPT giàu kinh nghiệm tại Việt Nam (môn: ${deck.subject || 'Tổng hợp'}).
-Hãy giải chính xác các câu trắc nghiệm sau và viết giải thích ngắn gọn 1 câu cho mỗi câu.
+CHỈ chọn đáp án đúng (A/B/C/D) và giải thích ngắn gọn 1 câu cho mỗi câu hỏi dưới đây. KHÔNG sửa nội dung câu hỏi hay phương án.
 
 DANH SÁCH CÂU HỎI:
 ${JSON.stringify(
@@ -183,7 +183,7 @@ Trả về CHỈ 1 JSON array hợp lệ theo định dạng:
       );
       const batch = batches[i];
       const prompt = `Bạn là giáo viên THPT tại Việt Nam (môn: ${deck.subject || 'Tổng hợp'}).
-Hãy đọc kỹ đoạn tư liệu và xác định chính xác mỗi ý a, b, c, d là Đúng (true) hay Sai (false), kèm giải thích ngắn gọn.
+CHỈ đọc kỹ đoạn tư liệu gốc và xác định chính xác mỗi ý a, b, c, d là Đúng (true) hay Sai (false), kèm giải thích ngắn gọn. KHÔNG thay đổi nội dung câu hay đoạn tư liệu.
 
 DANH SÁCH CÂU ĐÚNG / SAI:
 ${JSON.stringify(

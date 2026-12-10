@@ -15,6 +15,30 @@ interface AdminAuthModalProps {
   onClose: () => void;
 }
 
+function formatAuthError(err: unknown): string {
+  const msg = err instanceof Error ? err.message : String(err || '');
+  if (msg.includes('auth/operation-not-allowed')) {
+    return 'Phương thức đăng nhập này chưa được bật trên Firebase Console. Hãy vào Firebase Console > Authentication > Sign-in method > bật Google (và/hoặc Email/Password) rồi bấm Save.';
+  }
+  if (msg.includes('auth/unauthorized-domain')) {
+    return `Tên miền "${window.location.hostname}" chưa được cấp phép đăng nhập. Vào Firebase Console > Authentication > Settings > Authorized domains > bấm Add domain và thêm "${window.location.hostname}".`;
+  }
+  if (msg.includes('auth/popup-blocked')) {
+    return 'Trình duyệt đang chặn cửa sổ bật lên (popup) của Google. Hãy cho phép popup cho trang web này hoặc đăng nhập bằng Email & Mật khẩu.';
+  }
+  if (msg.includes('auth/popup-closed-by-user')) {
+    return 'Bạn đã đóng cửa sổ đăng nhập Google trước khi hoàn tất.';
+  }
+  if (
+    msg.includes('auth/invalid-credential') ||
+    msg.includes('auth/wrong-password') ||
+    msg.includes('auth/user-not-found')
+  ) {
+    return 'Sai email hoặc mật khẩu (hoặc bạn chưa tạo tài khoản này trong Firebase Console > Authentication > Users > Add user).';
+  }
+  return msg || 'Đăng nhập thất bại. Vui lòng kiểm tra cấu hình Firebase Authentication.';
+}
+
 export function AdminAuthModal({
   currentUser,
   isAdmin,
@@ -32,11 +56,7 @@ export function AdminAuthModal({
     try {
       await signInAdminWithGoogle();
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : 'Không thể đăng nhập bằng Google. Kiểm tra lại Authorized Domains trên Firebase Console.'
-      );
+      setError(formatAuthError(err));
     } finally {
       setLoading(false);
     }
@@ -51,11 +71,7 @@ export function AdminAuthModal({
       await signInAdminWithEmail(email, password);
       setPassword('');
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? `Đăng nhập thất bại: ${err.message}`
-          : 'Sai email hoặc mật khẩu.'
-      );
+      setError(formatAuthError(err));
     } finally {
       setLoading(false);
     }
@@ -170,7 +186,7 @@ export function AdminAuthModal({
 
             {error && (
               <div
-                className="rounded-lg border p-3 text-sm"
+                className="rounded-lg border p-3 text-sm leading-relaxed"
                 style={{ borderColor: 'var(--err)', backgroundColor: 'var(--err-soft)', color: 'var(--err)' }}
               >
                 {error}
@@ -189,7 +205,7 @@ export function AdminAuthModal({
 
             <div className="flex items-center gap-3 text-xs" style={{ color: 'var(--text-secondary)' }}>
               <div className="h-px flex-1" style={{ backgroundColor: 'var(--border)' }} />
-              <span>hoặc Email & Mật khẩu</span>
+              <span>hoặc Email & Mật khẩu (tự tạo trên Firebase)</span>
               <div className="h-px flex-1" style={{ backgroundColor: 'var(--border)' }} />
             </div>
 
@@ -201,7 +217,7 @@ export function AdminAuthModal({
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@example.com"
+                  placeholder="Email bạn tạo trong Firebase Authentication"
                   className="input-field w-full px-3 py-2 text-sm"
                 />
               </div>
@@ -212,7 +228,7 @@ export function AdminAuthModal({
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
+                  placeholder="Mật khẩu bạn đặt trong Firebase Users"
                   className="input-field w-full px-3 py-2 text-sm"
                 />
               </div>
