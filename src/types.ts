@@ -1,0 +1,148 @@
+export type QuestionKind = 'mcq' | 'true_false' | 'short_answer' | 'essay';
+
+export type OptionKey = 'A' | 'B' | 'C' | 'D';
+export type StatementKey = 'a' | 'b' | 'c' | 'd';
+
+export interface McqOption {
+  key: OptionKey;
+  text: string;
+}
+
+export interface McqQuestion {
+  id: string;
+  number: number;
+  topic?: string;
+  prompt: string;
+  options: McqOption[];
+  correctKey: OptionKey;
+  explanation?: string;
+}
+
+export interface TrueFalseStatement {
+  key: StatementKey;
+  text: string;
+  isTrue: boolean;
+  explanation?: string;
+}
+
+export interface TrueFalseQuestion {
+  id: string;
+  number: number;
+  topic?: string;
+  prompt: string;
+  passage: string;
+  source?: string;
+  statements: TrueFalseStatement[];
+}
+
+export interface ShortAnswerQuestion {
+  id: string;
+  number: number;
+  topic?: string;
+  prompt: string;
+  acceptedAnswers: string[];
+  hint?: string;
+  explanation?: string;
+}
+
+export interface EssayIdeaPoint {
+  id: string;
+  section?: string;
+  text: string;
+  keywords: string[];
+  weight: number;
+}
+
+export interface EssayQuestion {
+  id: string;
+  number: number;
+  topic?: string;
+  prompt: string;
+  maxPoints: number;
+  modelAnswer: string;
+  ideaPoints: EssayIdeaPoint[];
+}
+
+export interface FlashcardItem {
+  id: string;
+  front: string;
+  back: string;
+  tag?: string;
+}
+
+export interface StudyDeck {
+  id: string;
+  title: string;
+  subject: string;
+  institution?: string;
+  scope?: string;
+  createdAt: string;
+  updatedAt: string;
+  mcq: McqQuestion[];
+  trueFalse: TrueFalseQuestion[];
+  shortAnswer: ShortAnswerQuestion[];
+  essay: EssayQuestion[];
+  flashcards: FlashcardItem[];
+  summaryNotes?: string;
+  userNotes?: string;
+}
+
+export interface QuestionAttempt {
+  questionId: string;
+  kind: QuestionKind;
+  attempts: number;
+  correctCount: number;
+  lastScore: number; // 0 to 1
+  lastAttemptAt: string;
+  flagged: boolean;
+}
+
+export interface SrsState {
+  cardId: string;
+  interval: number; // days
+  easeFactor: number;
+  repetitions: number;
+  nextReviewAt: string;
+}
+
+export interface ExamRecord {
+  id: string;
+  date: string;
+  durationSec: number;
+  score: number;
+  maxScore: number;
+  mcqScore: number;
+  tfScore: number;
+  saScore: number;
+  essayScore: number;
+}
+
+export interface DeckProgress {
+  attempts: Record<string, QuestionAttempt>;
+  mistakeIds: string[];
+  srs: Record<string, SrsState>;
+  examHistory: ExamRecord[];
+}
+
+export interface AppSettings {
+  theme: 'light' | 'dark';
+  geminiApiKey: string;
+  geminiModel: string;
+  pomodoroFocusMin: number;
+  pomodoroBreakMin: number;
+  streakDays: number;
+  lastStudyDate: string;
+  totalStudyMinutes: number;
+}
+
+export type StudyTab =
+  | 'dashboard'
+  | 'outline'
+  | 'mcq'
+  | 'true_false'
+  | 'short_answer'
+  | 'essay'
+  | 'flashcards'
+  | 'exam'
+  | 'mistakes'
+  | 'upload';

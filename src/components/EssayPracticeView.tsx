@@ -1,0 +1,491 @@
+import { useEffect, useState } from 'react';
+import {
+  AlertTriangle,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  EyeOff,
+  Flag,
+  Lightbulb,
+  Loader2,
+  Sparkles,
+  XCircle,
+} from 'lucide-react';
+import type { AppSettings, DeckProgress, EssayQuestion } from '../types';
+import {
+  evaluateEssayAnswer,
+  gradeEssayWithGemini,
+  type EssayEvaluationResult,
+} from '../utils/essayGrader';
+
+interface EssayPracticeViewProps {
+  questions: EssayQuestion[];
+  progress: DeckProgress;
+  settings: AppSettings;
+  onRecordAttempt: (questionId: string, isCorrect: boolean, score: number) => void;
+  onToggleFlag: (questionId: string) => void;
+  onOpenSettings: () => void;
+}
+
+interface AiGradingState {
+  loading: boolean;
+  error?: string;
+  data?: {
+    completenessPct: number;
+    accuracyPct: number;
+    estimatedPoints: number;
+    feedback: string;
+    strengths: string[];
+    missingIdeas: string[];
+    suggestion: string;
+  };
+}
+
+export function EssayPracticeView({
+  questions,
+  progress,
+  settings,
+  onRecordAttempt,
+  onToggleFlag,
+  onOpenSettings,
+}: EssayPracticeViewProps) {
+  const [index, setIndex] = useState(0);
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [evaluations, setEvaluations] = useState<Record<string, EssayEvaluationResult>>({});
+  const [showOutlineHints, setShowOutlineHints] = useState(false);
+  const [showModelAnswer, setShowModelAnswer] = useState(false);
+  const [aiState, setAiState] = useState<Record<string, AiGradingState>>({});
+
+  useEffect(() => {
+    setIndex(0);
+    setShowOutlineHints(false);
+    setShowModelAnswer(false);
+  }, [questions]);
+
+  if (questions.length === 0) {
+    return (
+      <div className="surface-card p-8 text-center">
+        <h2 className="text-xl font-bold">Chưa có câu hỏi Tự luận</h2>
+        <p className="mt-2 text-base" style={{ color: 'var(--text-secondary)' }}>
+          Tải file đề cương có phần Tự luận hoặc thêm đề tự luận kèm hướng dẫn chấm ở mục Tải file & Quản lý đề.
+        </p>
+      </div>
+    );
+  }
+
+  const safeIndex = Math.min(index, questions.length - 1);
+  const currentQ = questions[safeIndex];
+  const draft = drafts[currentQ.id] || '';
+  const evalResult = evaluations[currentQ.id];
+  const currentAi = aiState[currentQ.id];
+  const isFlagged = Boolean(progress.attempts[currentQ.id]?.flagged);
+  const wordCount = draft.trim() ? draft.trim().split(/\s+/).length : 0;
+
+  function handleCheckLocal() {
+    const res = evaluateEssayAnswer(currentQ, draft);
+    setEvaluations((prev) => ({ ...prev, [currentQ.id]: res }));
+    const ratio = res.overallScorePct / 100;
+    onRecordAttempt(currentQ.id, ratio >= 0.7, ratio);
+  }
+
+  async function handleCheckAi() {
+    if (!settings.geminiApiKey) {
+      onOpenSettings();
+      return;
+    }
+    if (!draft.trim()) return;
+    setAiState((prev) => ({ ...prev, [currentQ.id]: { loading: true } }));
+    try {
+      const data = await gradeEssayWithGemini(
+        settings.geminiApiKey,
+        settings.geminiModel,
+        currentQ,
+        draft
+      );
+      setAiState((prev) => ({ ...prev, [currentQ.id]: { loading: false, data } }));
+      const ratio = (data.completenessPct * 0.65 + data.accuracyPct * 0.35) / 100;
+      onRecordAttempt(currentQ.id, ratio >= 0.7, ratio);
+    } catch (err) {
+      setAiState((prev) => ({
+        ...prev,
+        [currentQ.id]: {
+          loading: false,
+          error: err instanceof Error ? err.message : 'Không thể gọi Gemini API.',
+        },
+      }));
+    }
+  }
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-col justify-between gap-3 border-b pb-4 sm:flex-row sm:items-center" style={{ borderColor: 'var(--border)' }}>
+        <div>
+          <h1 className="text-2xl font-bold">Luyện Tự luận (Chấm độ chính xác & đủ ý)</h1>
+          <p className="mt-0.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
+            Phân tích bài viết theo từng ý chính trong biểu điểm: chỉ rõ ý đạt, ý thiếu chi tiết và cảnh báo mốc năm sai.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onToggleFlag(currentQ.id)}
+            className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
+            style={
+              isFlagged
+                ? { borderColor: 'var(--warn)', color: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }
+                : undefined
+            }
+          >
+            <Flag className="h-4 w-4" />
+            {isFlagged ? 'Đã đánh dấu' : 'Đánh dấu'}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowOutlineHints((v) => !v)}
+            className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
+          >
+            <Lightbulb className="h-4 w-4" />
+            {showOutlineHints ? 'Ẩn gợi ý từ khóa' : 'Gợi ý dàn ý'}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowModelAnswer((v) => !v)}
+            className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
+          >
+            {showModelAnswer ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            {showModelAnswer ? 'Ẩn đáp án mẫu' : 'Xem đáp án mẫu'}
+          </button>
+        </div>
+      </div>
+
+      {/* Question selector tabs */}
+      {questions.length > 1 && (
+        <div className="flex flex-wrap gap-2">
+          {questions.map((q, idx) => (
+            <button
+              key={q.id}
+              type="button"
+              onClick={() => {
+                setIndex(idx);
+                setShowModelAnswer(false);
+              }}
+              className="rounded-lg border px-3.5 py-1.5 text-sm font-semibold tabular-nums"
+              style={{
+                borderColor: idx === safeIndex ? 'var(--accent)' : 'var(--border)',
+                backgroundColor: idx === safeIndex ? 'var(--accent-soft)' : 'var(--bg-surface)',
+                color: idx === safeIndex ? 'var(--accent)' : 'var(--text-primary)',
+              }}
+            >
+              Câu tự luận {q.number || idx + 1} ({q.maxPoints}đ)
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Prompt & Writing studio */}
+      <div className="surface-card p-5 sm:p-6">
+        <div className="mb-2 flex items-center justify-between text-sm font-semibold">
+          <span style={{ color: 'var(--accent)' }}>
+            Câu {currentQ.number || safeIndex + 1} · Thang điểm {currentQ.maxPoints} điểm ·{' '}
+            {currentQ.ideaPoints.length} ý trọng tâm
+          </span>
+          <span className="tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+            {wordCount} từ
+          </span>
+        </div>
+
+        <p className="mb-4 text-base font-semibold leading-relaxed">{currentQ.prompt}</p>
+
+        {showOutlineHints && (
+          <div className="surface-subtle mb-4 p-4">
+            <div className="mb-2 text-sm font-semibold" style={{ color: 'var(--accent)' }}>
+              Gợi ý các từ khóa cần có (tập triển khai thành câu hoàn chỉnh):
+            </div>
+            <ul className="m-0 list-disc space-y-1.5 pl-5 text-sm" style={{ color: 'var(--text-secondary)' }}>
+              {currentQ.ideaPoints.map((pt, idx) => (
+                <li key={pt.id}>
+                  <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
+                    Ý {idx + 1}
+                    {pt.section ? ` (${pt.section})` : ''}:
+                  </span>{' '}
+                  {pt.keywords.map((k) => k.split('|')[0]).join(' · ')}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <textarea
+          rows={9}
+          value={draft}
+          onChange={(e) =>
+            setDrafts((prev) => ({
+              ...prev,
+              [currentQ.id]: e.target.value,
+            }))
+          }
+          placeholder="Trình bày câu trả lời của bạn tại đây (có thể gạch đầu dòng theo từng phần a, b...)..."
+          className="input-field w-full resize-y p-4 text-base leading-relaxed"
+        />
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCheckLocal}
+              disabled={wordCount < 2}
+              className="btn-primary px-5 py-2.5 text-sm"
+            >
+              Chấm độ chính xác & đầy đủ ý
+            </button>
+
+            <button
+              type="button"
+              onClick={handleCheckAi}
+              disabled={wordCount < 2 || currentAi?.loading}
+              className="btn-secondary flex items-center gap-1.5 px-4 py-2.5 text-sm"
+            >
+              {currentAi?.loading ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Sparkles className="h-4 w-4" style={{ color: 'var(--accent)' }} />
+              )}
+              {settings.geminiApiKey ? 'Chấm sâu bằng Gemini AI' : 'Gắn Gemini AI để chấm sâu'}
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={safeIndex === 0}
+              onClick={() => setIndex((i) => Math.max(0, i - 1))}
+              className="btn-secondary flex items-center gap-1 px-3 py-2 text-sm"
+            >
+              <ChevronLeft className="h-4 w-4" />
+              Trước
+            </button>
+            <button
+              type="button"
+              disabled={safeIndex >= questions.length - 1}
+              onClick={() => setIndex((i) => Math.min(questions.length - 1, i + 1))}
+              className="btn-secondary flex items-center gap-1 px-3 py-2 text-sm"
+            >
+              Tiếp
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Local Semantic Evaluation Result */}
+      {evalResult && (
+        <section className="surface-card overflow-hidden">
+          <div className="border-b p-5" style={{ borderColor: 'var(--border)' }}>
+            <h2 className="text-xl font-bold">Kết quả phân tích bài làm</h2>
+            <p className="mt-1 text-base" style={{ color: 'var(--text-secondary)' }}>
+              {evalResult.summaryFeedback}
+            </p>
+
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="surface-subtle p-4">
+                <div className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  Độ đầy đủ về ý
+                </div>
+                <div className="mt-1 text-2xl font-bold tabular-nums" style={{ color: 'var(--accent)' }}>
+                  {evalResult.completenessPct}%
+                </div>
+                <div className="mt-1 text-sm tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+                  Đủ: {evalResult.coveredCount} · Một phần: {evalResult.partialCount} · Thiếu:{' '}
+                  {evalResult.missingCount}
+                </div>
+              </div>
+
+              <div className="surface-subtle p-4">
+                <div className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  Độ chính xác nội dung
+                </div>
+                <div className="mt-1 text-2xl font-bold tabular-nums" style={{ color: 'var(--accent)' }}>
+                  {evalResult.accuracyPct}%
+                </div>
+                <div className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  Đối chiếu thuật ngữ & mốc thời gian
+                </div>
+              </div>
+
+              <div className="surface-subtle p-4">
+                <div className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  Điểm ước tính
+                </div>
+                <div className="mt-1 text-2xl font-bold tabular-nums">
+                  {evalResult.estimatedPoints.toFixed(2)} / {evalResult.maxPoints.toFixed(2)}đ
+                </div>
+                <div className="mt-1 text-sm tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+                  Tổng hợp: {evalResult.overallScorePct}/100
+                </div>
+              </div>
+            </div>
+
+            {evalResult.dateWarnings.length > 0 && (
+              <div
+                className="mt-4 rounded-lg border p-3.5 text-sm"
+                style={{ borderColor: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }}
+              >
+                <div className="flex items-center gap-2 font-semibold" style={{ color: 'var(--warn)' }}>
+                  <AlertTriangle className="h-4 w-4" />
+                  Cảnh báo mốc thời gian / số liệu
+                </div>
+                <ul className="mt-1 list-disc pl-5">
+                  {evalResult.dateWarnings.map((w, i) => (
+                    <li key={i}>{w}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+
+          <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
+            {evalResult.pointResults.map((pr, idx) => {
+              const statusColor =
+                pr.status === 'covered'
+                  ? 'var(--ok)'
+                  : pr.status === 'partial'
+                  ? 'var(--warn)'
+                  : 'var(--err)';
+              const statusBg =
+                pr.status === 'covered'
+                  ? 'var(--ok-soft)'
+                  : pr.status === 'partial'
+                  ? 'var(--warn-soft)'
+                  : 'var(--err-soft)';
+              const statusLabel =
+                pr.status === 'covered'
+                  ? 'Đạt ý'
+                  : pr.status === 'partial'
+                  ? 'Thiếu chi tiết'
+                  : 'Chưa có ý này';
+
+              return (
+                <div key={pr.point.id} className="p-4 sm:px-5" style={{ borderColor: 'var(--border)' }}>
+                  <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+                    <div className="flex items-start gap-2.5">
+                      {pr.status === 'covered' ? (
+                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" style={{ color: statusColor }} />
+                      ) : pr.status === 'partial' ? (
+                        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" style={{ color: statusColor }} />
+                      ) : (
+                        <XCircle className="mt-0.5 h-5 w-5 shrink-0" style={{ color: statusColor }} />
+                      )}
+                      <div>
+                        {pr.point.section && (
+                          <div className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
+                            {pr.point.section}
+                          </div>
+                        )}
+                        <p className="m-0 text-base leading-relaxed">
+                          <span className="font-semibold">Ý {idx + 1}:</span> {pr.point.text}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span
+                      className="shrink-0 self-start rounded-md px-2.5 py-1 text-sm font-semibold tabular-nums"
+                      style={{ backgroundColor: statusBg, color: statusColor }}
+                    >
+                      {statusLabel} ({Math.round(pr.score * 100)}%)
+                    </span>
+                  </div>
+
+                  <div className="mt-2.5 flex flex-wrap gap-x-6 gap-y-1 pl-7 text-sm">
+                    {pr.matchedKeywords.length > 0 && (
+                      <div style={{ color: 'var(--ok)' }}>
+                        Đã nêu: {pr.matchedKeywords.join(', ')}
+                      </div>
+                    )}
+                    {pr.missingKeywords.length > 0 && (
+                      <div style={{ color: 'var(--err)' }}>
+                        Cần bổ sung: {pr.missingKeywords.join(', ')}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Optional Gemini AI Deep Feedback */}
+      {currentAi?.error && (
+        <div
+          className="rounded-xl border p-4 text-sm"
+          style={{ borderColor: 'var(--err)', backgroundColor: 'var(--err-soft)', color: 'var(--err)' }}
+        >
+          {currentAi.error}
+        </div>
+      )}
+
+      {currentAi?.data && (
+        <section className="surface-card p-5">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="flex items-center gap-2 text-xl font-bold">
+              <Sparkles className="h-5 w-5" style={{ color: 'var(--accent)' }} />
+              Đánh giá chuyên sâu từ Gemini AI
+            </h2>
+            <span className="text-base font-bold tabular-nums" style={{ color: 'var(--accent)' }}>
+              {currentAi.data.estimatedPoints.toFixed(2)} / {currentQ.maxPoints.toFixed(2)}đ
+            </span>
+          </div>
+
+          <p className="text-base">{currentAi.data.feedback}</p>
+
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div className="surface-subtle p-4">
+              <div className="mb-1.5 text-sm font-semibold" style={{ color: 'var(--ok)' }}>
+                Điểm làm tốt (Đầy đủ: {currentAi.data.completenessPct}%)
+              </div>
+              <ul className="m-0 list-disc space-y-1 pl-5 text-sm">
+                {currentAi.data.strengths.map((s, i) => (
+                  <li key={i}>{s}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="surface-subtle p-4">
+              <div className="mb-1.5 text-sm font-semibold" style={{ color: 'var(--err)' }}>
+                Điểm còn thiếu / cần chỉnh (Chính xác: {currentAi.data.accuracyPct}%)
+              </div>
+              <ul className="m-0 list-disc space-y-1 pl-5 text-sm">
+                {currentAi.data.missingIdeas.map((s, i) => (
+                  <li key={i}>{s}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {currentAi.data.suggestion && (
+            <div className="mt-3 text-sm" style={{ color: 'var(--text-secondary)' }}>
+              <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                Gợi ý nâng điểm:
+              </span>{' '}
+              {currentAi.data.suggestion}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Model answer panel */}
+      {showModelAnswer && (
+        <section className="surface-card p-5">
+          <h2 className="mb-3 text-xl font-bold">Hướng dẫn trả lời đầy đủ</h2>
+          <div className="whitespace-pre-line text-base leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+            {currentQ.modelAnswer}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
