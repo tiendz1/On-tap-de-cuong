@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460" width="420" height="460">
+  <rect width="420" height="460" fill="#ffffff"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Subtle head/neck silhouette -->
+    <path d="M165,18 C195,12 238,24 242,58 C245,82 236,108 232,126 L232,148 C258,156 286,166 296,192 L296,435 L118,435 L118,192 C128,166 154,156 176,148 L176,120 C168,116 156,110 154,96 C144,92 142,82 148,74 C144,64 148,54 156,48 C154,32 158,22 165,18 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+
+    <!-- Oral cavity [M] -->
+    <path d="M150,78 C166,76 186,78 198,86 C204,92 204,104 202,118 L194,118 C195,102 192,94 182,92 C170,90 158,92 150,90 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.3"/>
+
+    <!-- Salivary glands -->
+    <ellipse cx="212" cy="84" rx="10" ry="7" fill="#fde047" stroke="#ca8a04" stroke-width="1.2"/>
+    <ellipse cx="184" cy="104" rx="8" ry="4" fill="#fde047" stroke="#ca8a04" stroke-width="1.1"/>
+
+    <!-- Esophagus -->
+    <path d="M196,116 L204,116 L206,204 L196,204 Z" fill="#f87171" stroke="#b91c1c" stroke-width="1.3"/>
+
+    <!-- Liver (right side of body = left side of diagram) -->
+    <path d="M134,204 C138,184 168,176 204,184 C208,196 196,214 176,226 C158,236 138,238 134,224 Z" fill="#7f1d1d" stroke="#450a0a" stroke-width="1.4"/>
+
+    <!-- Gallbladder -->
+    <ellipse cx="166" cy="232" rx="10" ry="6" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/>
+
+    <!-- Stomach [N] -->
+    <path d="M200,198 C216,192 252,196 264,218 C272,238 258,266 232,272 C206,276 192,262 196,244 C198,232 206,224 200,210 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.6"/>
+
+    <!-- Pancreas (behind lower stomach) -->
+    <path d="M184,268 C206,262 240,264 256,274 C254,284 228,286 198,282 C186,280 180,274 184,268 Z" fill="#facc15" stroke="#a16207" stroke-width="1.2"/>
+
+    <!-- Large intestine [Q] (green frame surrounding small intestine) -->
+    <path d="M150,378 C142,364 140,312 146,284 C150,270 166,268 184,274 C204,280 236,278 258,274 C272,272 280,282 280,298 C280,326 280,364 270,382 C262,394 238,396 220,396 L216,422 L202,422 L202,386 C202,374 218,372 246,372 C256,372 258,360 258,342 C258,318 258,298 250,296 C230,298 198,300 176,296 C166,294 164,306 164,332 C164,356 166,372 162,382 Z" fill="#15803d" stroke="#14532d" stroke-width="1.6"/>
+
+    <!-- Small intestine [P] (coiled red tubes inside) -->
+    <path d="M174,308 C184,300 202,302 214,310 C226,302 244,304 248,318 C252,332 238,340 226,336 C214,344 196,342 184,336 C174,342 172,356 184,364 C198,370 218,366 232,360 C244,364 250,352 244,344 C236,338 220,348 206,352 C192,356 180,348 182,334 C184,322 204,318 222,324 C236,328 242,318 232,312 C216,306 192,316 178,322 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+  </g>
+
+  <!-- Callout lines and labels matching exam Page 4 -->
+  <g font-family="Arial, sans-serif" font-size="13">
+    <!-- [M] -->
+    <line x1="118" y1="84" x2="156" y2="84" stroke="#334155" stroke-width="1.2"/>
+    <text x="86" y="89" fill="#dc2626" font-weight="bold" font-size="16">[M]</text>
+
+    <!-- Tuyến nước bọt -->
+    <line x1="222" y1="84" x2="294" y2="84" stroke="#334155" stroke-width="1.1"/>
+    <text x="298" y="88" fill="#0f172a">Tuyến nước bọt</text>
+
+    <!-- Thực quản -->
+    <line x1="206" y1="142" x2="294" y2="142" stroke="#334155" stroke-width="1.1"/>
+    <text x="298" y="146" fill="#0f172a">Thực quản</text>
+
+    <!-- Gan -->
+    <line x1="88" y1="198" x2="146" y2="198" stroke="#334155" stroke-width="1.1"/>
+    <text x="56" y="202" fill="#0f172a">Gan</text>
+
+    <!-- [N] -->
+    <line x1="262" y1="216" x2="318" y2="216" stroke="#334155" stroke-width="1.2"/>
+    <text x="324" y="222" fill="#dc2626" font-weight="bold" font-size="16">[N]</text>
+
+    <!-- Túi mật -->
+    <line x1="88" y1="242" x2="158" y2="234" stroke="#334155" stroke-width="1.1"/>
+    <text x="36" y="246" fill="#0f172a">Túi mật</text>
+
+    <!-- Tuyến tụy -->
+    <line x1="254" y1="274" x2="318" y2="274" stroke="#334155" stroke-width="1.1"/>
+    <text x="322" y="278" fill="#0f172a">Tuyến tụy</text>
+
+    <!-- [P] pointing to small intestine -->
+    <line x1="86" y1="338" x2="188" y2="338" stroke="#334155" stroke-width="1.2"/>
+    <text x="54" y="344" fill="#dc2626" font-weight="bold" font-size="16">[P]</text>
+
+    <!-- [Q] pointing to large intestine -->
+    <line x1="276" y1="336" x2="332" y2="336" stroke="#334155" stroke-width="1.2"/>
+    <text x="338" y="342" fill="#dc2626" font-weight="bold" font-size="16">[Q]</text>
+
+    <!-- Trực tràng -->
+    <line x1="120" y1="414" x2="202" y2="404" stroke="#334155" stroke-width="1.1"/>
+    <text x="50" y="418" fill="#0f172a">Trực tràng</text>
+
+    <!-- Hậu môn -->
+    <line x1="214" y1="422" x2="274" y2="422" stroke="#334155" stroke-width="1.1"/>
+    <text x="278" y="426" fill="#0f172a">Hậu môn</text>
+  </g>
+</svg>

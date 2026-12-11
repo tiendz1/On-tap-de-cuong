@@ -244,6 +244,26 @@ function splitInlineOptions(line: string): string[] {
   return parts.length > 1 ? parts : [line];
 }
 
+function extractImageDirective(cleanLine: string): { url: string; caption?: string } | null {
+  // Markdown image: ![caption](url-or-data-uri)
+  const mdMatch = cleanLine.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+  if (mdMatch) {
+    return {
+      caption: mdMatch[1].trim() || undefined,
+      url: mdMatch[2].trim(),
+    };
+  }
+  // Custom directive: [IMG: url] or [ẢNH: url | caption]
+  const tagMatch = cleanLine.match(/^\[(?:img|image|ảnh|anh)\s*:\s*([^|\]]+?)(?:\s*\|\s*([^\]]+))?\]$/i);
+  if (tagMatch) {
+    return {
+      url: tagMatch[1].trim(),
+      caption: tagMatch[2]?.trim() || undefined,
+    };
+  }
+  return null;
+}
+
 function parseMcqSection(lines: string[], warnings: string[]): McqQuestion[] {
   const expanded: string[] = [];
   for (const line of lines) {
@@ -257,6 +277,8 @@ function parseMcqSection(lines: string[], warnings: string[]): McqQuestion[] {
     options: Array<{ key: OptionKey; raw: string; text: string; isBoldLead: boolean; hasStar: boolean }>;
     explicitAnswer?: OptionKey;
     explanation?: string;
+    imageUrl?: string;
+    imageCaption?: string;
   } | null = null;
 
   function flush() {
@@ -295,6 +317,8 @@ function parseMcqSection(lines: string[], warnings: string[]): McqQuestion[] {
         options: opts,
         correctKey,
         explanation: current.explanation,
+        imageUrl: current.imageUrl,
+        imageCaption: current.imageCaption,
         needsAnswer,
       });
     }
@@ -304,6 +328,14 @@ function parseMcqSection(lines: string[], warnings: string[]): McqQuestion[] {
   for (const rawLine of expanded) {
     const cleanLine = stripBoldMarkers(rawLine);
     if (!cleanLine) continue;
+
+    // Detect image directive inside question
+    const imgDir = extractImageDirective(cleanLine);
+    if (imgDir && current) {
+      current.imageUrl = imgDir.url;
+      if (imgDir.caption) current.imageCaption = imgDir.caption;
+      continue;
+    }
 
     // Detect explicit answer line: "Đáp án: B" or "Chọn C"
     const ansMatch = cleanLine.match(/^(?:đáp án|dap an|chọn|chon|key)\s*[:.-]?\s*([A-D])\b/i);
@@ -372,6 +404,8 @@ function parseTrueFalseSection(lines: string[]): TrueFalseQuestion[] {
     passageLines: string[];
     source?: string;
     sourceClosed?: boolean;
+    imageUrl?: string;
+    imageCaption?: string;
     statements: Array<{ key: StatementKey; text: string; isTrue: boolean; hasExplicitTag: boolean }>;
     explicitMap?: Record<string, boolean>;
   } | null = null;
@@ -396,6 +430,8 @@ function parseTrueFalseSection(lines: string[]): TrueFalseQuestion[] {
         prompt: current.prompt || 'Đọc đoạn tư liệu sau đây:',
         passage: cleanSpaces(current.passageLines.join(' ')).replace(/^[“"]|[”"]$/g, ''),
         source: current.source,
+        imageUrl: current.imageUrl,
+        imageCaption: current.imageCaption,
         statements: stmts,
         needsAnswer: !hasAnySignal,
       });
@@ -406,6 +442,13 @@ function parseTrueFalseSection(lines: string[]): TrueFalseQuestion[] {
   for (const rawLine of lines) {
     const cleanLine = stripBoldMarkers(rawLine);
     if (!cleanLine) continue;
+
+    const imgDir = extractImageDirective(cleanLine);
+    if (imgDir && current) {
+      current.imageUrl = imgDir.url;
+      if (imgDir.caption) current.imageCaption = imgDir.caption;
+      continue;
+    }
 
     // Ignore instruction lines
     if (/^thí sinh trả lời/i.test(cleanLine)) continue;
@@ -491,6 +534,8 @@ function parseShortAnswerSection(lines: string[]): ShortAnswerQuestion[] {
     answers: string[];
     hint?: string;
     explanation?: string;
+    imageUrl?: string;
+    imageCaption?: string;
   } | null = null;
 
   function flush() {
@@ -504,6 +549,8 @@ function parseShortAnswerSection(lines: string[]): ShortAnswerQuestion[] {
         acceptedAnswers: current.answers.length > 0 ? current.answers : ['(Chưa có đáp án)'],
         hint: current.hint,
         explanation: current.explanation,
+        imageUrl: current.imageUrl,
+        imageCaption: current.imageCaption,
         needsAnswer: current.answers.length === 0,
       });
     }
@@ -513,6 +560,13 @@ function parseShortAnswerSection(lines: string[]): ShortAnswerQuestion[] {
   for (const rawLine of lines) {
     const cleanLine = stripBoldMarkers(rawLine);
     if (!cleanLine) continue;
+
+    const imgDir = extractImageDirective(cleanLine);
+    if (imgDir && current) {
+      current.imageUrl = imgDir.url;
+      if (imgDir.caption) current.imageCaption = imgDir.caption;
+      continue;
+    }
 
     const qMatch = cleanLine.match(/^(?:câu|cau)\s*(\d+)\s*[:.)\-]?\s*(.*)$/i);
     if (qMatch) {
@@ -558,6 +612,8 @@ function parseEssaySection(lines: string[]): EssayQuestion[] {
     maxPoints: number;
     answerLines: string[];
     inAnswer: boolean;
+    imageUrl?: string;
+    imageCaption?: string;
   } | null = null;
 
   function flush() {
@@ -627,6 +683,8 @@ function parseEssaySection(lines: string[]): EssayQuestion[] {
       maxPoints: current.maxPoints,
       modelAnswer: modelAnswer || '(Chưa có đáp án gợi ý - bạn có thể dùng AI tự động biên soạn)',
       ideaPoints,
+      imageUrl: current.imageUrl,
+      imageCaption: current.imageCaption,
       needsAnswer: !modelAnswer || ideaPoints.length === 0,
     });
 
@@ -636,6 +694,13 @@ function parseEssaySection(lines: string[]): EssayQuestion[] {
   for (const rawLine of lines) {
     const cleanLine = stripBoldMarkers(rawLine);
     if (!cleanLine || /^[-—–\s]*HẾT[-—–\s]*$/i.test(cleanLine)) continue;
+
+    const imgDir = extractImageDirective(cleanLine);
+    if (imgDir && current) {
+      current.imageUrl = imgDir.url;
+      if (imgDir.caption) current.imageCaption = imgDir.caption;
+      continue;
+    }
 
     const qMatch = cleanLine.match(/^(?:câu|cau)\s*(\d+)\s*[:.)\-]?\s*(.*)$/i);
     if (qMatch) {
