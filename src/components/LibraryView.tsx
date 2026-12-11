@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, Cloud, Database, Search } from 'lucide-react';
+import { ArrowRight, BookOpen, Cloud, Database, Search } from 'lucide-react';
 import type { StudyDeck } from '../types';
 
 interface LibraryViewProps {
@@ -50,15 +50,20 @@ export function LibraryView({
         style={{ borderColor: 'var(--border)' }}
       >
         <div>
-          <h1 className="text-2xl font-bold">Thư viện đề cương chung</h1>
-          <p className="mt-0.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
+          <h1 className="text-2xl font-extrabold tracking-tight sm:text-[28px]">
+            Thư viện đề cương chung
+          </h1>
+          <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
             {isCloudMode
-              ? 'Tự động đồng bộ trực tuyến từ Firebase Database. Ai truy cập cũng có thể chọn đề và luyện tập ngay.'
-              : 'Đang hiển thị kho đề mẫu tích hợp sẵn (chưa kết nối Firebase Cloud).'}
+              ? 'Đồng bộ trực tuyến từ Firebase Database. Chọn bất kì bộ đề nào để bắt đầu ôn tập ngay.'
+              : 'Đang hiển thị kho đề lưu cục bộ trên trình duyệt.'}
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-sm font-medium" style={{ color: 'var(--accent)' }}>
+        <div
+          className="flex items-center gap-2 self-start rounded-full px-3.5 py-1.5 text-sm font-semibold sm:self-auto"
+          style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+        >
           {isCloudMode ? <Cloud className="h-4 w-4" /> : <Database className="h-4 w-4" />}
           <span>{isCloudMode ? 'Trực tuyến (Firestore)' : 'Chế độ ngoại tuyến'}</span>
         </div>
@@ -76,7 +81,7 @@ export function LibraryView({
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2"
             style={{ color: 'var(--text-secondary)' }}
           />
           <input
@@ -84,7 +89,7 @@ export function LibraryView({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Tìm theo tên đề, môn học, phạm vi bài..."
-            className="input-field w-full py-2 pl-9 pr-3 text-sm"
+            className="input-field w-full py-2.5 pl-10 pr-3 text-sm"
           />
         </div>
 
@@ -92,7 +97,7 @@ export function LibraryView({
           value={subjectFilter}
           onChange={(e) => setSubjectFilter(e.target.value)}
           aria-label="Lọc theo môn học"
-          className="input-field h-10 px-3 text-sm sm:w-52"
+          className="input-field h-10.5 px-3 text-sm font-medium sm:w-56"
         >
           <option value="ALL">Tất cả môn học ({decks.length})</option>
           {subjects.map((sub) => (
@@ -104,11 +109,17 @@ export function LibraryView({
       </div>
 
       {cloudLoading ? (
-        <div className="surface-card p-8 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
-          Đang tải danh sách đề cương từ cơ sở dữ liệu...
+        <div className="grid gap-4 md:grid-cols-2">
+          {[1, 2, 3, 4].map((k) => (
+            <div key={k} className="surface-card h-44 animate-pulse p-5">
+              <div className="h-5 w-2/3 rounded-md" style={{ backgroundColor: 'var(--bg-subtle)' }} />
+              <div className="mt-3 h-4 w-full rounded-md" style={{ backgroundColor: 'var(--bg-subtle)' }} />
+              <div className="mt-8 h-9 w-28 rounded-lg" style={{ backgroundColor: 'var(--bg-subtle)' }} />
+            </div>
+          ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="surface-card p-8 text-center">
+        <div className="surface-card p-10 text-center">
           <h2 className="text-lg font-bold">Không tìm thấy đề cương phù hợp</h2>
           <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
             Thử đổi từ khóa tìm kiếm hoặc chọn lại "Tất cả môn học".
@@ -116,18 +127,29 @@ export function LibraryView({
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
-          {filtered.map((d) => {
+          {filtered.map((d, idx) => {
             const isActive = d.id === activeDeckId;
             return (
               <div
                 key={d.id}
-                className="surface-card flex flex-col justify-between p-5"
+                className="surface-card-interactive animate-stagger relative flex flex-col justify-between overflow-hidden p-5"
                 style={{
+                  animationDelay: `${idx * 50}ms`,
                   borderColor: isActive ? 'var(--accent)' : 'var(--border)',
                   backgroundColor: isActive ? 'var(--accent-soft)' : 'var(--bg-surface)',
                 }}
               >
-                <div>
+                <div
+                  className="absolute inset-x-0 top-0 h-1"
+                  style={{
+                    background: isActive
+                      ? 'linear-gradient(90deg, var(--accent), var(--warm))'
+                      : 'var(--border)',
+                  }}
+                  aria-hidden="true"
+                />
+
+                <div className="pt-1">
                   <div className="flex items-start justify-between gap-2">
                     <h2 className="text-lg font-bold leading-snug">{d.title}</h2>
                     <span className="shrink-0 text-sm font-semibold" style={{ color: 'var(--accent)' }}>
@@ -141,7 +163,10 @@ export function LibraryView({
                   )}
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-3.5" style={{ borderColor: 'var(--border)' }}>
+                <div
+                  className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-3.5"
+                  style={{ borderColor: 'var(--border)' }}
+                >
                   <div className="text-sm tabular-nums" style={{ color: 'var(--text-secondary)' }}>
                     {d.mcq.length} TN · {d.trueFalse.length} Đ-S · {d.shortAnswer.length} TLN ·{' '}
                     {d.essay.length} Tự luận
@@ -150,10 +175,15 @@ export function LibraryView({
                   <button
                     type="button"
                     onClick={() => onSelectDeck(d.id)}
-                    className={isActive ? 'btn-secondary flex items-center gap-1.5 px-3.5 py-1.5 text-sm' : 'btn-primary flex items-center gap-1.5 px-3.5 py-1.5 text-sm'}
+                    className={
+                      isActive
+                        ? 'btn-secondary flex items-center gap-1.5 px-3.5 py-2 text-sm'
+                        : 'btn-primary flex items-center gap-1.5 px-4 py-2 text-sm'
+                    }
                   >
                     <BookOpen className="h-4 w-4" />
                     {isActive ? 'Đang học bộ này' : 'Vào ôn tập'}
+                    {!isActive && <ArrowRight className="h-3.5 w-3.5" />}
                   </button>
                 </div>
               </div>

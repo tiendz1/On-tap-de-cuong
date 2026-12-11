@@ -106,7 +106,7 @@ export function SettingsModal({
       aria-modal="true"
       aria-label="Cài đặt hệ thống"
     >
-      <div className="surface-card w-full max-w-lg p-6 shadow-xl">
+      <div className="surface-card animate-modal-in w-full max-w-lg p-6 shadow-xl">
         <div
           className="mb-5 flex items-center justify-between border-b pb-3"
           style={{ borderColor: 'var(--border)' }}

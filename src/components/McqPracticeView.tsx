@@ -9,6 +9,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { DeckProgress, McqQuestion, OptionKey } from '../types';
+import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
 
 interface McqPracticeViewProps {
@@ -29,6 +30,7 @@ export function McqPracticeView({
   const [index, setIndex] = useState(0);
   const [selectedMap, setSelectedMap] = useState<Record<string, OptionKey>>({});
   const [filterFlagged, setFilterFlagged] = useState(false);
+  const [burstKey, setBurstKey] = useState(0);
 
   useEffect(() => {
     setOrder(questions.map((q) => q.id));
@@ -52,6 +54,7 @@ export function McqPracticeView({
     if (selectedMap[q.id]) return;
     setSelectedMap((prev) => ({ ...prev, [q.id]: key }));
     const ok = key === q.correctKey;
+    if (ok) setBurstKey((k) => k + 1);
     onRecordAttempt(q.id, ok, ok ? 1 : 0);
   }
 
@@ -178,13 +181,18 @@ export function McqPracticeView({
                 type="button"
                 disabled={Boolean(chosen)}
                 onClick={() => handleSelect(q, opt.key)}
-                className="flex w-full items-start gap-3 rounded-lg border px-4 py-3 text-left text-base"
+                className={`option-btn flex w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-left text-base ${
+                  chosen && isChosen && isAnswer
+                    ? 'animate-answer-pop'
+                    : chosen && isChosen && !isAnswer
+                    ? 'animate-gentle-shake'
+                    : ''
+                }`}
                 style={{
                   borderColor,
                   backgroundColor: bgColor,
                   color: textColor,
                   cursor: chosen ? 'default' : 'pointer',
-                  transition: 'border-color 160ms ease-out, background-color 160ms ease-out',
                 }}
               >
                 <span className="mt-0.5 font-bold">{opt.key}.</span>
@@ -212,6 +220,7 @@ export function McqPracticeView({
               {chosen === q.correctKey
                 ? `Chính xác! Đáp án đúng là ${q.correctKey}.`
                 : `Chưa chính xác. Đáp án đúng là ${q.correctKey}.`}
+              {chosen === q.correctKey && <CelebrationBurst triggerKey={burstKey} />}
             </div>
             {q.explanation && (
               <p className="mt-1 text-base" style={{ color: 'var(--text-secondary)' }}>

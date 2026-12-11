@@ -4,12 +4,13 @@ import {
   AlertCircle,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
   ClipboardCheck,
   FileUp,
+  Grid2x2,
   LayoutDashboard,
   Layers,
   Library,
-  Menu,
   Moon,
   PenLine,
   Settings,
@@ -21,11 +22,13 @@ import {
 } from 'lucide-react';
 import { SAMPLE_DECK_ID, SAMPLE_STUDY_DECK } from './data/sampleDeck';
 import { AdminAuthModal } from './components/AdminAuthModal';
+import { BrandMark } from './components/BrandMark';
 import { DashboardView } from './components/DashboardView';
 import { EssayPracticeView } from './components/EssayPracticeView';
 import { ExamSimulatorView } from './components/ExamSimulatorView';
 import { FlashcardsView } from './components/FlashcardsView';
 import { LibraryView } from './components/LibraryView';
+import { LoadScreen } from './components/LoadScreen';
 import { McqPracticeView } from './components/McqPracticeView';
 import { MistakeBankView } from './components/MistakeBankView';
 import { OutlineView } from './components/OutlineView';
@@ -101,7 +104,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<StudyTab>('dashboard');
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [adminModalOpen, setAdminModalOpen] = useState(false);
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
 
   // Subscribe to Firebase Auth & verify Admin status against Firestore `admins`
   useEffect(() => {
@@ -365,6 +368,19 @@ export default function App() {
 
   const canUpload = !isFirebaseConfigured || isAdmin;
 
+  const totalDeckQuestions =
+    activeDeck.mcq.length +
+    activeDeck.trueFalse.length +
+    activeDeck.shortAnswer.length +
+    activeDeck.essay.length;
+  const masteredDeckCount = Object.values(activeProgress.attempts).filter(
+    (a) => a.lastScore >= 0.75
+  ).length;
+  const deckMasteryPct =
+    totalDeckQuestions > 0
+      ? Math.round((masteredDeckCount / totalDeckQuestions) * 100)
+      : 0;
+
   const navItems: Array<{
     id: StudyTab;
     label: string;
@@ -393,57 +409,69 @@ export default function App() {
     },
   ];
 
+  const practiceTabIds: StudyTab[] = [
+    'mcq',
+    'true_false',
+    'short_answer',
+    'essay',
+    'flashcards',
+    'outline',
+    'upload',
+  ];
+  const isPracticeTabActive = practiceTabIds.includes(activeTab);
+
   function selectTab(tab: StudyTab) {
     setActiveTab(tab);
-    setMobileNavOpen(false);
+    setMobileSheetOpen(false);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }
 
   return (
-    <div
-      className="min-h-screen"
-      style={{ backgroundColor: 'var(--bg-page)', color: 'var(--text-primary)' }}
-    >
-      {/* Single-line sticky top header */}
-      <header
-        className="sticky top-0 z-30 border-b"
-        style={{
-          backgroundColor: 'var(--bg-surface)',
-          borderColor: 'var(--border)',
-        }}
-      >
-        <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4">
-          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <button
-              type="button"
-              onClick={() => setMobileNavOpen((o) => !o)}
-              className="btn-secondary shrink-0 p-1.5 lg:hidden"
-              aria-label="Mở trình đơn"
-            >
-              {mobileNavOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
+    <div className="min-h-screen" style={{ color: 'var(--text-primary)' }}>
+      {/* Animated Brand Loadscreen */}
+      <LoadScreen ready={!cloudLoading} />
 
+      {/* Glassmorphic Single-Line Top Header */}
+      <header
+        className="glass-bar sticky top-0 z-30 border-b"
+        style={{ borderColor: 'var(--border)' }}
+      >
+        <div className="mx-auto flex h-15 max-w-[1380px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-5">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3.5">
             <button
               type="button"
               onClick={() => selectTab('dashboard')}
-              className="shrink-0 cursor-pointer whitespace-nowrap border-0 bg-transparent p-0 text-left text-lg font-bold tracking-tight sm:text-xl"
-              style={{ color: 'var(--accent)' }}
+              className="flex shrink-0 cursor-pointer items-center gap-2.5 whitespace-nowrap border-0 bg-transparent p-0 text-left"
             >
-              Ôn Đề Cương
+              <BrandMark size={30} />
+              <span
+                className="text-lg font-extrabold tracking-tight sm:text-xl"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                Ôn Đề Cương
+              </span>
             </button>
 
-            <select
-              value={activeDeck.id}
-              onChange={(e) => setActiveDeckId(e.target.value)}
-              aria-label="Chọn bộ đề cương"
-              className="input-field hidden h-9 max-w-[260px] truncate px-2.5 text-sm md:block"
-            >
-              {decks.map((d) => (
-                <option key={d.id} value={d.id}>
-                  {d.title}
-                </option>
-              ))}
-            </select>
+            <div className="hidden h-5 w-px md:block" style={{ backgroundColor: 'var(--border)' }} />
+
+            <div className="relative hidden md:block">
+              <select
+                value={activeDeck.id}
+                onChange={(e) => setActiveDeckId(e.target.value)}
+                aria-label="Chọn bộ đề cương"
+                className="input-field h-9 w-[260px] appearance-none pl-3 pr-8 text-sm font-medium"
+              >
+                {decks.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.title}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2"
+                style={{ color: 'var(--text-secondary)' }}
+              />
+            </div>
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -477,7 +505,7 @@ export default function App() {
               onClick={() =>
                 setSettings((s) => ({ ...s, theme: s.theme === 'light' ? 'dark' : 'light' }))
               }
-              className="btn-secondary p-2"
+              className="btn-secondary flex h-9 w-9 items-center justify-center p-0"
               aria-label="Chuyển giao diện sáng tối"
               title={
                 settings.theme === 'light'
@@ -495,7 +523,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setSettingsOpen(true)}
-              className="btn-secondary p-2"
+              className="btn-secondary flex h-9 w-9 items-center justify-center p-0"
               aria-label="Cài đặt AI và sao lưu"
               title="Cài đặt AI, Pomodoro & Xuất file"
             >
@@ -505,235 +533,364 @@ export default function App() {
         </div>
       </header>
 
-      {/* Mobile Drawer Nav */}
-      {mobileNavOpen && (
-        <div
-          className="fixed inset-x-0 bottom-0 top-14 z-30 overflow-y-auto border-t p-4 lg:hidden"
-          style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border)' }}
-        >
-          <div className="mb-3">
-            <label
-              className="mb-1 block text-sm font-medium"
-              style={{ color: 'var(--text-secondary)' }}
+      {/* Main 2-column Desktop Workspace */}
+      <div className="mx-auto flex max-w-[1380px] gap-6 px-3.5 py-5 sm:px-5 sm:py-6">
+        <aside className="hidden w-64 shrink-0 lg:block">
+          <div className="sticky top-20 space-y-4">
+            <nav
+              className="surface-card space-y-0.5 p-2.5"
+              aria-label="Điều hướng chế độ học"
             >
-              Bộ đề đang học
-            </label>
-            <select
-              value={activeDeck.id}
-              onChange={(e) => setActiveDeckId(e.target.value)}
-              className="input-field w-full px-3 py-2 text-sm"
-            >
-              {decks.map((d) => (
-                <option key={d.id} value={d.id}>
-                  {d.title}
-                </option>
-              ))}
-            </select>
-          </div>
-          <nav className="space-y-1">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => selectTab(item.id)}
-                  className="nav-item flex w-full items-center justify-between rounded-lg px-3.5 py-2.5 text-left text-base font-medium"
-                  style={{
-                    backgroundColor: isActive ? 'var(--accent-soft)' : 'transparent',
-                    color: isActive ? 'var(--accent)' : 'var(--text-primary)',
-                  }}
-                >
-                  <span className="flex items-center gap-3">
-                    <Icon className="h-4 w-4" />
-                    {item.label}
-                  </span>
-                  {typeof item.count === 'number' && (
-                    <span className="text-sm tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-                      {item.count}
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => selectTab(item.id)}
+                    className="nav-item flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-medium"
+                    style={{
+                      backgroundColor: isActive ? 'var(--accent-soft)' : 'transparent',
+                      color: isActive ? 'var(--accent)' : 'var(--text-primary)',
+                      fontWeight: isActive ? 600 : 500,
+                    }}
+                  >
+                    {isActive && (
+                      <span
+                        className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full"
+                        style={{ backgroundColor: 'var(--accent)' }}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="flex items-center gap-2.5">
+                      <Icon className="h-4 w-4 shrink-0" />
+                      <span>{item.label}</span>
                     </span>
-                  )}
-                </button>
-              );
-            })}
-          </nav>
+                    {typeof item.count === 'number' && (
+                      <span
+                        className="text-sm tabular-nums"
+                        style={{
+                          color:
+                            item.id === 'mistakes' && item.count > 0
+                              ? 'var(--err)'
+                              : isActive
+                              ? 'var(--accent)'
+                              : 'var(--text-secondary)',
+                          fontWeight: item.id === 'mistakes' && item.count > 0 ? 700 : 500,
+                        }}
+                      >
+                        {item.count}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
+
+            {/* Compact Sidebar Study Progress Card */}
+            <div className="surface-card p-4">
+              <div className="flex items-center justify-between text-sm">
+                <span className="font-medium" style={{ color: 'var(--text-secondary)' }}>
+                  Tiến độ bộ hiện tại
+                </span>
+                <span className="font-bold tabular-nums" style={{ color: 'var(--accent)' }}>
+                  {deckMasteryPct}%
+                </span>
+              </div>
+              <div
+                className="mt-2 h-2 w-full overflow-hidden rounded-full"
+                style={{ backgroundColor: 'var(--bg-subtle)' }}
+              >
+                <div
+                  className="progress-fill h-full rounded-full"
+                  style={{
+                    width: `${deckMasteryPct}%`,
+                    background: 'linear-gradient(90deg, var(--accent), var(--warm))',
+                  }}
+                />
+              </div>
+              <div className="mt-2 text-xs tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+                Đã đạt chuẩn {masteredDeckCount} / {totalDeckQuestions} câu hỏi
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <main className="mobile-main-pad min-w-0 flex-1 lg:pb-12">
+          <div key={`${activeDeck.id}-${activeTab}`} className="animate-view-enter">
+            {activeTab === 'dashboard' && (
+              <DashboardView
+                deck={activeDeck}
+                progress={activeProgress}
+                settings={settings}
+                canUpload={canUpload}
+                onNavigate={selectTab}
+              />
+            )}
+
+            {activeTab === 'library' && (
+              <LibraryView
+                decks={decks}
+                activeDeckId={activeDeck.id}
+                isCloudMode={isFirebaseConfigured}
+                cloudLoading={cloudLoading}
+                cloudError={cloudError}
+                onSelectDeck={(id) => {
+                  setActiveDeckId(id);
+                  setActiveTab('dashboard');
+                }}
+              />
+            )}
+
+            {activeTab === 'upload' && (
+              <UploadManageView
+                decks={decks}
+                activeDeck={activeDeck}
+                settings={settings}
+                isCloudMode={isFirebaseConfigured}
+                currentUser={currentUser}
+                isAdmin={isAdmin}
+                checkingAdmin={checkingAdmin}
+                onSelectDeck={(id) => {
+                  setActiveDeckId(id);
+                  setActiveTab('dashboard');
+                }}
+                onPublishNewDeck={handlePublishNewDeck}
+                onSaveDeckChanges={handleSaveDeckChanges}
+                onDeleteDeck={handleDeleteDeck}
+                onSeedSampleDeck={handleSeedSampleDeck}
+                onOpenSettings={() => setSettingsOpen(true)}
+                onOpenAdminLogin={() => setAdminModalOpen(true)}
+                onGoToLibrary={() => selectTab('library')}
+              />
+            )}
+
+            {activeTab === 'outline' && (
+              <OutlineView
+                deck={activeDeck}
+                onUpdateUserNotes={(notes) =>
+                  setUserNotesMap((prev) => ({
+                    ...prev,
+                    [activeDeck.id]: notes,
+                  }))
+                }
+              />
+            )}
+
+            {activeTab === 'mcq' && (
+              <McqPracticeView
+                questions={activeDeck.mcq}
+                progress={activeProgress}
+                onRecordAttempt={(id, ok, sc) => recordAttempt('mcq', id, ok, sc)}
+                onToggleFlag={(id) => toggleFlag('mcq', id)}
+              />
+            )}
+
+            {activeTab === 'true_false' && (
+              <TrueFalsePracticeView
+                questions={activeDeck.trueFalse}
+                progress={activeProgress}
+                onRecordAttempt={(id, ok, sc) => recordAttempt('true_false', id, ok, sc)}
+                onToggleFlag={(id) => toggleFlag('true_false', id)}
+              />
+            )}
+
+            {activeTab === 'short_answer' && (
+              <ShortAnswerView
+                questions={activeDeck.shortAnswer}
+                progress={activeProgress}
+                onRecordAttempt={(id, ok, sc) => recordAttempt('short_answer', id, ok, sc)}
+                onToggleFlag={(id) => toggleFlag('short_answer', id)}
+              />
+            )}
+
+            {activeTab === 'essay' && (
+              <EssayPracticeView
+                questions={activeDeck.essay}
+                progress={activeProgress}
+                settings={settings}
+                onRecordAttempt={(id, ok, sc) => recordAttempt('essay', id, ok, sc)}
+                onToggleFlag={(id) => toggleFlag('essay', id)}
+                onOpenSettings={() => setSettingsOpen(true)}
+              />
+            )}
+
+            {activeTab === 'flashcards' && (
+              <FlashcardsView
+                cards={activeDeck.flashcards}
+                progress={activeProgress}
+                onRateCard={handleRateFlashcard}
+                onAddCard={handleAddFlashcard}
+              />
+            )}
+
+            {activeTab === 'exam' && (
+              <ExamSimulatorView deck={activeDeck} onSaveExamRecord={handleSaveExam} />
+            )}
+
+            {activeTab === 'mistakes' && (
+              <MistakeBankView
+                deck={activeDeck}
+                progress={activeProgress}
+                onRemoveMistake={(id) =>
+                  updateDeckProgress((prev) => ({
+                    ...prev,
+                    mistakeIds: prev.mistakeIds.filter((m) => m !== id),
+                  }))
+                }
+                onClearAll={() =>
+                  updateDeckProgress((prev) => ({ ...prev, mistakeIds: [] }))
+                }
+                onNavigate={selectTab}
+              />
+            )}
+          </div>
+        </main>
+      </div>
+
+      {/* Mobile Bottom Sheet for Practice Modes & Deck Switcher */}
+      {mobileSheetOpen && (
+        <div
+          className="fixed inset-0 z-40 flex items-end bg-black/45 lg:hidden"
+          onClick={() => setMobileSheetOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Chọn chế độ luyện tập"
+        >
+          <div
+            className="animate-sheet-up surface-card w-full rounded-b-none rounded-t-2xl p-4 pb-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-3 flex items-center justify-between">
+              <span className="text-base font-bold">Chế độ học & Quản trị</span>
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen(false)}
+                className="btn-secondary p-1.5"
+                aria-label="Đóng"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="mb-3">
+              <label
+                className="mb-1 block text-xs font-medium"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                Bộ đề đang chọn
+              </label>
+              <select
+                value={activeDeck.id}
+                onChange={(e) => setActiveDeckId(e.target.value)}
+                className="input-field w-full px-3 py-2 text-sm"
+              >
+                {decks.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              {navItems
+                .filter((i) => !['dashboard', 'library', 'exam', 'mistakes'].includes(i.id))
+                .map((item) => {
+                  const Icon = item.icon;
+                  const isActive = activeTab === item.id;
+                  const shortLabels: Partial<Record<StudyTab, string>> = {
+                    outline: 'Đề cương',
+                    essay: 'Tự luận',
+                    flashcards: 'Flashcards',
+                    upload: isFirebaseConfigured ? 'Quản trị đề' : 'Tải & Sửa đề',
+                  };
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => selectTab(item.id)}
+                      className="flex items-center justify-between rounded-xl border px-3 py-3 text-left text-sm font-medium"
+                      style={{
+                        borderColor: isActive ? 'var(--accent)' : 'var(--border)',
+                        backgroundColor: isActive ? 'var(--accent-soft)' : 'var(--bg-surface)',
+                        color: isActive ? 'var(--accent)' : 'var(--text-primary)',
+                      }}
+                    >
+                      <span className="flex min-w-0 items-center gap-2">
+                        <Icon className="h-4 w-4 shrink-0" />
+                        <span className="truncate">{shortLabels[item.id] || item.label}</span>
+                      </span>
+                      {typeof item.count === 'number' && (
+                        <span className="ml-1 shrink-0 text-xs font-semibold tabular-nums">
+                          {item.count}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+            </div>
+          </div>
         </div>
       )}
 
-      {/* Main 2-column Desktop Workspace */}
-      <div className="mx-auto flex max-w-[1380px] gap-6 px-4 py-6">
-        <aside className="hidden w-60 shrink-0 lg:block">
-          <nav className="sticky top-20 space-y-1">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => selectTab(item.id)}
-                  className="nav-item flex w-full items-center justify-between rounded-lg px-3.5 py-2.5 text-left text-sm font-medium"
+      {/* Native-feeling Mobile Bottom Navigation Dock */}
+      <nav
+        className="glass-bar mobile-dock fixed inset-x-0 bottom-0 z-30 border-t lg:hidden"
+        style={{ borderColor: 'var(--border)' }}
+        aria-label="Thanh điều hướng di động"
+      >
+        <div className="mx-auto grid max-w-lg grid-cols-5 px-1 pt-1.5">
+          {[
+            { id: 'dashboard' as StudyTab, label: 'Tổng quan', icon: LayoutDashboard },
+            { id: 'library' as StudyTab, label: 'Thư viện', icon: Library },
+            { id: 'practice_sheet' as const, label: 'Luyện bài', icon: Grid2x2 },
+            { id: 'exam' as StudyTab, label: 'Thi thử', icon: ClipboardCheck },
+            { id: 'mistakes' as StudyTab, label: 'Câu sai', icon: AlertCircle },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            const isSheet = tab.id === 'practice_sheet';
+            const isActive = isSheet
+              ? mobileSheetOpen || isPracticeTabActive
+              : activeTab === tab.id;
+            const mistakeCount =
+              tab.id === 'mistakes' ? activeProgress.mistakeIds.length : 0;
+
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() =>
+                  isSheet ? setMobileSheetOpen((o) => !o) : selectTab(tab.id)
+                }
+                className="relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-xs font-medium"
+                style={{
+                  color: isActive ? 'var(--accent)' : 'var(--text-secondary)',
+                }}
+              >
+                <span
+                  className="relative flex h-7 w-11 items-center justify-center rounded-full"
                   style={{
                     backgroundColor: isActive ? 'var(--accent-soft)' : 'transparent',
-                    color: isActive ? 'var(--accent)' : 'var(--text-primary)',
                   }}
                 >
-                  <span className="flex items-center gap-2.5">
-                    <Icon className="h-4 w-4 shrink-0" />
-                    <span>{item.label}</span>
-                  </span>
-                  {typeof item.count === 'number' && (
+                  <Icon className="h-4.5 w-4.5" />
+                  {mistakeCount > 0 && (
                     <span
-                      className="text-sm tabular-nums"
-                      style={{
-                        color:
-                          item.id === 'mistakes' && item.count > 0
-                            ? 'var(--err)'
-                            : isActive
-                            ? 'var(--accent)'
-                            : 'var(--text-secondary)',
-                        fontWeight: item.id === 'mistakes' && item.count > 0 ? 700 : 500,
-                      }}
+                      className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold text-white tabular-nums"
+                      style={{ backgroundColor: 'var(--err)' }}
                     >
-                      {item.count}
+                      {mistakeCount}
                     </span>
                   )}
-                </button>
-              );
-            })}
-          </nav>
-        </aside>
-
-        <main className="min-w-0 flex-1 pb-12">
-          {activeTab === 'dashboard' && (
-            <DashboardView
-              deck={activeDeck}
-              progress={activeProgress}
-              settings={settings}
-              canUpload={canUpload}
-              onNavigate={selectTab}
-            />
-          )}
-
-          {activeTab === 'library' && (
-            <LibraryView
-              decks={decks}
-              activeDeckId={activeDeck.id}
-              isCloudMode={isFirebaseConfigured}
-              cloudLoading={cloudLoading}
-              cloudError={cloudError}
-              onSelectDeck={(id) => {
-                setActiveDeckId(id);
-                setActiveTab('dashboard');
-              }}
-            />
-          )}
-
-          {activeTab === 'upload' && (
-            <UploadManageView
-              decks={decks}
-              activeDeck={activeDeck}
-              settings={settings}
-              isCloudMode={isFirebaseConfigured}
-              currentUser={currentUser}
-              isAdmin={isAdmin}
-              checkingAdmin={checkingAdmin}
-              onSelectDeck={(id) => {
-                setActiveDeckId(id);
-                setActiveTab('dashboard');
-              }}
-              onPublishNewDeck={handlePublishNewDeck}
-              onSaveDeckChanges={handleSaveDeckChanges}
-              onDeleteDeck={handleDeleteDeck}
-              onSeedSampleDeck={handleSeedSampleDeck}
-              onOpenSettings={() => setSettingsOpen(true)}
-              onOpenAdminLogin={() => setAdminModalOpen(true)}
-              onGoToLibrary={() => selectTab('library')}
-            />
-          )}
-
-          {activeTab === 'outline' && (
-            <OutlineView
-              deck={activeDeck}
-              onUpdateUserNotes={(notes) =>
-                setUserNotesMap((prev) => ({
-                  ...prev,
-                  [activeDeck.id]: notes,
-                }))
-              }
-            />
-          )}
-
-          {activeTab === 'mcq' && (
-            <McqPracticeView
-              questions={activeDeck.mcq}
-              progress={activeProgress}
-              onRecordAttempt={(id, ok, sc) => recordAttempt('mcq', id, ok, sc)}
-              onToggleFlag={(id) => toggleFlag('mcq', id)}
-            />
-          )}
-
-          {activeTab === 'true_false' && (
-            <TrueFalsePracticeView
-              questions={activeDeck.trueFalse}
-              progress={activeProgress}
-              onRecordAttempt={(id, ok, sc) => recordAttempt('true_false', id, ok, sc)}
-              onToggleFlag={(id) => toggleFlag('true_false', id)}
-            />
-          )}
-
-          {activeTab === 'short_answer' && (
-            <ShortAnswerView
-              questions={activeDeck.shortAnswer}
-              progress={activeProgress}
-              onRecordAttempt={(id, ok, sc) => recordAttempt('short_answer', id, ok, sc)}
-              onToggleFlag={(id) => toggleFlag('short_answer', id)}
-            />
-          )}
-
-          {activeTab === 'essay' && (
-            <EssayPracticeView
-              questions={activeDeck.essay}
-              progress={activeProgress}
-              settings={settings}
-              onRecordAttempt={(id, ok, sc) => recordAttempt('essay', id, ok, sc)}
-              onToggleFlag={(id) => toggleFlag('essay', id)}
-              onOpenSettings={() => setSettingsOpen(true)}
-            />
-          )}
-
-          {activeTab === 'flashcards' && (
-            <FlashcardsView
-              cards={activeDeck.flashcards}
-              progress={activeProgress}
-              onRateCard={handleRateFlashcard}
-              onAddCard={handleAddFlashcard}
-            />
-          )}
-
-          {activeTab === 'exam' && (
-            <ExamSimulatorView deck={activeDeck} onSaveExamRecord={handleSaveExam} />
-          )}
-
-          {activeTab === 'mistakes' && (
-            <MistakeBankView
-              deck={activeDeck}
-              progress={activeProgress}
-              onRemoveMistake={(id) =>
-                updateDeckProgress((prev) => ({
-                  ...prev,
-                  mistakeIds: prev.mistakeIds.filter((m) => m !== id),
-                }))
-              }
-              onClearAll={() =>
-                updateDeckProgress((prev) => ({ ...prev, mistakeIds: [] }))
-              }
-              onNavigate={selectTab}
-            />
-          )}
-        </main>
-      </div>
+                </span>
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
 
       {settingsOpen && (
         <SettingsModal

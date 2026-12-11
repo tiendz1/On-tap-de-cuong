@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import type { DeckProgress, ShortAnswerQuestion } from '../types';
 import { evaluateShortAnswer } from '../utils/essayGrader';
+import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
 
 interface ShortAnswerViewProps {
@@ -29,6 +30,7 @@ export function ShortAnswerView({
   const [inputVal, setInputVal] = useState('');
   const [showHint, setShowHint] = useState(false);
   const [result, setResult] = useState<{ checked: boolean; isCorrect: boolean } | null>(null);
+  const [burstKey, setBurstKey] = useState(0);
 
   useEffect(() => {
     setIndex(0);
@@ -64,6 +66,7 @@ export function ShortAnswerView({
     if (!inputVal.trim()) return;
     const evalRes = evaluateShortAnswer(currentQ.acceptedAnswers, inputVal);
     setResult({ checked: true, isCorrect: evalRes.isCorrect });
+    if (evalRes.isCorrect) setBurstKey((k) => k + 1);
     onRecordAttempt(currentQ.id, evalRes.isCorrect, evalRes.isCorrect ? 1 : 0);
   }
 
@@ -161,7 +164,9 @@ export function ShortAnswerView({
 
         {result?.checked && (
           <div
-            className="mt-5 rounded-lg border p-4"
+            className={`mt-5 rounded-xl border p-4 ${
+              result.isCorrect ? 'animate-answer-pop' : 'animate-gentle-shake'
+            }`}
             style={{
               borderColor: result.isCorrect ? 'var(--ok)' : 'var(--err)',
               backgroundColor: result.isCorrect ? 'var(--ok-soft)' : 'var(--err-soft)',
@@ -172,6 +177,7 @@ export function ShortAnswerView({
                 <>
                   <CheckCircle2 className="h-5 w-5" style={{ color: 'var(--ok)' }} />
                   Chính xác!
+                  <CelebrationBurst triggerKey={burstKey} />
                 </>
               ) : (
                 <>

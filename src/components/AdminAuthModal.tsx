@@ -93,7 +93,7 @@ export function AdminAuthModal({
       aria-modal="true"
       aria-label="Đăng nhập quản trị viên"
     >
-      <div className="surface-card w-full max-w-md p-6 shadow-xl">
+      <div className="surface-card animate-modal-in w-full max-w-md p-6 shadow-xl">
         <div
           className="mb-4 flex items-center justify-between border-b pb-3"
           style={{ borderColor: 'var(--border)' }}

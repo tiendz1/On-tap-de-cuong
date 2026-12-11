@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { CheckCircle2, ChevronLeft, ChevronRight, Flag, RotateCcw, XCircle } from 'lucide-react';
 import type { DeckProgress, StatementKey, TrueFalseQuestion } from '../types';
 import { calculateThptTrueFalseScore } from '../utils/srs';
+import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
 
 interface TrueFalsePracticeViewProps {
@@ -22,6 +23,7 @@ export function TrueFalsePracticeView({
     Record<string, Partial<Record<StatementKey, boolean>>>
   >({});
   const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>({});
+  const [burstKey, setBurstKey] = useState(0);
 
   useEffect(() => {
     setIndex(0);
@@ -65,6 +67,9 @@ export function TrueFalsePracticeView({
     ).length;
     const thptScore = calculateThptTrueFalseScore(correctCount);
     setCheckedMap((prev) => ({ ...prev, [currentQ.id]: true }));
+    if (correctCount === currentQ.statements.length) {
+      setBurstKey((k) => k + 1);
+    }
     onRecordAttempt(currentQ.id, correctCount === currentQ.statements.length, thptScore);
   }
 
@@ -240,6 +245,7 @@ export function TrueFalsePracticeView({
             <div className="text-base font-semibold tabular-nums">
               Kết quả: đúng {correctCount}/{currentQ.statements.length} ý · Điểm chuẩn:{' '}
               <span style={{ color: 'var(--accent)' }}>{thptScore.toFixed(2)} / 1.00</span>
+              {correctCount === currentQ.statements.length && <CelebrationBurst triggerKey={burstKey} />}
             </div>
           )}
 

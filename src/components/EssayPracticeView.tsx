@@ -18,6 +18,7 @@ import {
   gradeEssayWithGemini,
   type EssayEvaluationResult,
 } from '../utils/essayGrader';
+import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
 
 interface EssayPracticeViewProps {
@@ -57,6 +58,7 @@ export function EssayPracticeView({
   const [showOutlineHints, setShowOutlineHints] = useState(false);
   const [showModelAnswer, setShowModelAnswer] = useState(false);
   const [aiState, setAiState] = useState<Record<string, AiGradingState>>({});
+  const [burstKey, setBurstKey] = useState(0);
 
   useEffect(() => {
     setIndex(0);
@@ -86,6 +88,7 @@ export function EssayPracticeView({
   function handleCheckLocal() {
     const res = evaluateEssayAnswer(currentQ, draft);
     setEvaluations((prev) => ({ ...prev, [currentQ.id]: res }));
+    if (res.completenessPct >= 80) setBurstKey((k) => k + 1);
     const ratio = res.overallScorePct / 100;
     onRecordAttempt(currentQ.id, ratio >= 0.7, ratio);
   }
@@ -285,9 +288,12 @@ export function EssayPracticeView({
 
       {/* Local Semantic Evaluation Result */}
       {evalResult && (
-        <section className="surface-card overflow-hidden">
+        <section className="surface-card animate-stagger overflow-hidden">
           <div className="border-b p-5" style={{ borderColor: 'var(--border)' }}>
-            <h2 className="text-xl font-bold">Kết quả phân tích bài làm</h2>
+            <h2 className="text-xl font-bold">
+              Kết quả phân tích bài làm
+              {evalResult.completenessPct >= 80 && <CelebrationBurst triggerKey={burstKey} />}
+            </h2>
             <p className="mt-1 text-base" style={{ color: 'var(--text-secondary)' }}>
               {evalResult.summaryFeedback}
             </p>
@@ -300,7 +306,13 @@ export function EssayPracticeView({
                 <div className="mt-1 text-2xl font-bold tabular-nums" style={{ color: 'var(--accent)' }}>
                   {evalResult.completenessPct}%
                 </div>
-                <div className="mt-1 text-sm tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--border)' }}>
+                  <div
+                    className="progress-fill h-full rounded-full"
+                    style={{ width: `${evalResult.completenessPct}%`, backgroundColor: 'var(--accent)' }}
+                  />
+                </div>
+                <div className="mt-1.5 text-sm tabular-nums" style={{ color: 'var(--text-secondary)' }}>
                   Đủ: {evalResult.coveredCount} · Một phần: {evalResult.partialCount} · Thiếu:{' '}
                   {evalResult.missingCount}
                 </div>
@@ -313,7 +325,13 @@ export function EssayPracticeView({
                 <div className="mt-1 text-2xl font-bold tabular-nums" style={{ color: 'var(--accent)' }}>
                   {evalResult.accuracyPct}%
                 </div>
-                <div className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--border)' }}>
+                  <div
+                    className="progress-fill h-full rounded-full"
+                    style={{ width: `${evalResult.accuracyPct}%`, backgroundColor: 'var(--ok)' }}
+                  />
+                </div>
+                <div className="mt-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
                   Đối chiếu thuật ngữ & mốc thời gian
                 </div>
               </div>
@@ -325,7 +343,13 @@ export function EssayPracticeView({
                 <div className="mt-1 text-2xl font-bold tabular-nums">
                   {evalResult.estimatedPoints.toFixed(2)} / {evalResult.maxPoints.toFixed(2)}đ
                 </div>
-                <div className="mt-1 text-sm tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--border)' }}>
+                  <div
+                    className="progress-fill h-full rounded-full"
+                    style={{ width: `${evalResult.overallScorePct}%`, backgroundColor: 'var(--warm)' }}
+                  />
+                </div>
+                <div className="mt-1.5 text-sm tabular-nums" style={{ color: 'var(--text-secondary)' }}>
                   Tổng hợp: {evalResult.overallScorePct}/100
                 </div>
               </div>
