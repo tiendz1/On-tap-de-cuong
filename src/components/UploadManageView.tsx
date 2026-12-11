@@ -7,6 +7,7 @@ import {
   Download,
   FileText,
   FileUp,
+  ImagePlus,
   Loader2,
   Lock,
   Plus,
@@ -16,7 +17,8 @@ import {
   Wand2,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
-import type { AppSettings, OptionKey, StudyDeck } from '../types';
+import type { AppSettings, OptionKey, QuestionKind, StudyDeck } from '../types';
+import { PdfImageCropper } from './PdfImageCropper';
 import {
   autoFillMissingAnswersWithGemini,
   detectMissingAnswers,
@@ -89,6 +91,14 @@ export function UploadManageView({
   const [saAnswers, setSaAnswers] = useState('');
   const [essayModel, setEssayModel] = useState('');
   const [essayPts, setEssayPts] = useState(2);
+
+  // Image cropper modal target
+  const [imageTarget, setImageTarget] = useState<{
+    kind: QuestionKind;
+    id: string;
+    label: string;
+    currentUrl?: string;
+  } | null>(null);
 
   const missingInfo = useMemo(() => detectMissingAnswers(activeDeck), [activeDeck]);
   const canManage = !isCloudMode || isAdmin;
@@ -538,6 +548,36 @@ export function UploadManageView({
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Không thể cập nhật đáp án.');
     }
+  }
+
+  async function handleSaveQuestionImage(
+    kind: QuestionKind,
+    qId: string,
+    imageUrl: string | undefined,
+    imageCaption?: string
+  ) {
+    const patch = <T extends { id: string; imageUrl?: string; imageCaption?: string }>(list: T[]) =>
+      list.map((item) =>
+        item.id === qId
+          ? {
+              ...item,
+              imageUrl: imageUrl || undefined,
+              imageCaption: imageUrl ? imageCaption : undefined,
+            }
+          : item
+      );
+
+    const updated: StudyDeck = {
+      ...activeDeck,
+      mcq: kind === 'mcq' ? patch(activeDeck.mcq) : activeDeck.mcq,
+      trueFalse: kind === 'true_false' ? patch(activeDeck.trueFalse) : activeDeck.trueFalse,
+      shortAnswer: kind === 'short_answer' ? patch(activeDeck.shortAnswer) : activeDeck.shortAnswer,
+      essay: kind === 'essay' ? patch(activeDeck.essay) : activeDeck.essay,
+      updatedAt: new Date().toISOString(),
+    };
+
+    await onSaveDeckChanges(updated);
+    setStatusMsg(imageUrl ? 'Đã gắn ảnh minh họa vào câu hỏi và lưu cập nhật.' : 'Đã gỡ ảnh khỏi câu hỏi.');
   }
 
   async function handleDelete(deckId: string, title: string) {
@@ -1084,10 +1124,10 @@ export function UploadManageView({
             </button>
           </form>
 
-          {/* Fast answer key reviewer */}
+          {/* Fast answer key & image manager */}
           {activeDeck.mcq.length > 0 && (
             <section className="surface-card p-5">
-              <h2 className="mb-3 text-xl font-bold">Rà soát nhanh đáp án Trắc nghiệm</h2>
+              <h2 className="mb-3 text-xl font-bold">Rà soát đáp án & ảnh — Trắc nghiệm</h2>
               <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
                 {activeDeck.mcq.map((q) => (
                   <div
@@ -1095,7 +1135,7 @@ export function UploadManageView({
                     className="flex flex-col justify-between gap-2 py-2.5 sm:flex-row sm:items-center"
                     style={{ borderColor: 'var(--border)' }}
                   >
-                    <div className="truncate text-sm">
+                    <div className="min-w-0 flex-1 truncate text-sm">
                       <span className="font-bold">Câu {q.number}.</span> {q.prompt}
                       {q.needsAnswer && (
                         <span className="ml-2 font-semibold" style={{ color: 'var(--warn)' }}>
@@ -1103,7 +1143,37 @@ export function UploadManageView({
                         </span>
                       )}
                     </div>
-                    <div className="flex shrink-0 items-center gap-1">
+                    <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setImageTarget({
+                            kind: 'mcq',
+                            id: q.id,
+                            label: `Trắc nghiệm Câu ${q.number}`,
+                            currentUrl: q.imageUrl,
+                          })
+                        }
+                        className="btn-secondary flex items-center gap-1 px-2 py-1 text-xs"
+                        style={
+                          q.imageUrl
+                            ? { borderColor: 'var(--accent)', color: 'var(--accent)' }
+                            : undefined
+                        }
+                      >
+                        <ImagePlus className="h-3.5 w-3.5" />
+                        {q.imageUrl ? 'Đổi ảnh' : 'Thêm ảnh'}
+                      </button>
+                      {q.imageUrl && (
+                        <button
+                          type="button"
+                          onClick={() => handleSaveQuestionImage('mcq', q.id, undefined)}
+                          className="btn-secondary px-2 py-1 text-xs"
+                          style={{ color: 'var(--err)' }}
+                        >
+                          Xóa ảnh
+                        </button>
+                      )}
                       {(['A', 'B', 'C', 'D'] as OptionKey[]).map((k) => (
                         <button
                           key={k}
@@ -1128,7 +1198,7 @@ export function UploadManageView({
 
           {activeDeck.trueFalse.length > 0 && (
             <section className="surface-card p-5">
-              <h2 className="mb-3 text-xl font-bold">Rà soát nhanh đáp án Đúng / Sai</h2>
+              <h2 className="mb-3 text-xl font-bold">Rà soát đáp án & ảnh — Đúng / Sai</h2>
               <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
                 {activeDeck.trueFalse.map((q) => (
                   <div
@@ -1136,7 +1206,7 @@ export function UploadManageView({
                     className="flex flex-col justify-between gap-2 py-3 sm:flex-row sm:items-center"
                     style={{ borderColor: 'var(--border)' }}
                   >
-                    <div className="text-sm font-semibold">
+                    <div className="min-w-0 flex-1 text-sm font-semibold">
                       Câu {q.number}
                       {q.needsAnswer && (
                         <span className="ml-2" style={{ color: 'var(--warn)' }}>
@@ -1144,7 +1214,37 @@ export function UploadManageView({
                         </span>
                       )}
                     </div>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setImageTarget({
+                            kind: 'true_false',
+                            id: q.id,
+                            label: `Đúng/Sai Câu ${q.number}`,
+                            currentUrl: q.imageUrl,
+                          })
+                        }
+                        className="btn-secondary flex items-center gap-1 px-2.5 py-1 text-xs"
+                        style={
+                          q.imageUrl
+                            ? { borderColor: 'var(--accent)', color: 'var(--accent)' }
+                            : undefined
+                        }
+                      >
+                        <ImagePlus className="h-3.5 w-3.5" />
+                        {q.imageUrl ? 'Đổi ảnh' : 'Cắt/Thêm ảnh'}
+                      </button>
+                      {q.imageUrl && (
+                        <button
+                          type="button"
+                          onClick={() => handleSaveQuestionImage('true_false', q.id, undefined)}
+                          className="btn-secondary px-2 py-1 text-xs"
+                          style={{ color: 'var(--err)' }}
+                        >
+                          Xóa ảnh
+                        </button>
+                      )}
                       {q.statements.map((s) => (
                         <button
                           key={s.key}
@@ -1166,7 +1266,120 @@ export function UploadManageView({
               </div>
             </section>
           )}
+
+          {activeDeck.shortAnswer.length > 0 && (
+            <section className="surface-card p-5">
+              <h2 className="mb-3 text-xl font-bold">Quản lý ảnh — Trả lời ngắn</h2>
+              <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
+                {activeDeck.shortAnswer.map((q) => (
+                  <div
+                    key={q.id}
+                    className="flex flex-col justify-between gap-2 py-2.5 sm:flex-row sm:items-center"
+                    style={{ borderColor: 'var(--border)' }}
+                  >
+                    <div className="min-w-0 flex-1 truncate text-sm">
+                      <span className="font-bold">Câu {q.number}.</span> {q.prompt}
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setImageTarget({
+                            kind: 'short_answer',
+                            id: q.id,
+                            label: `Trả lời ngắn Câu ${q.number}`,
+                            currentUrl: q.imageUrl,
+                          })
+                        }
+                        className="btn-secondary flex items-center gap-1 px-2.5 py-1 text-xs"
+                        style={
+                          q.imageUrl
+                            ? { borderColor: 'var(--accent)', color: 'var(--accent)' }
+                            : undefined
+                        }
+                      >
+                        <ImagePlus className="h-3.5 w-3.5" />
+                        {q.imageUrl ? 'Đổi ảnh' : 'Cắt/Thêm ảnh'}
+                      </button>
+                      {q.imageUrl && (
+                        <button
+                          type="button"
+                          onClick={() => handleSaveQuestionImage('short_answer', q.id, undefined)}
+                          className="btn-secondary px-2 py-1 text-xs"
+                          style={{ color: 'var(--err)' }}
+                        >
+                          Xóa ảnh
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {activeDeck.essay.length > 0 && (
+            <section className="surface-card p-5">
+              <h2 className="mb-3 text-xl font-bold">Quản lý ảnh — Tự luận</h2>
+              <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
+                {activeDeck.essay.map((q) => (
+                  <div
+                    key={q.id}
+                    className="flex flex-col justify-between gap-2 py-2.5 sm:flex-row sm:items-center"
+                    style={{ borderColor: 'var(--border)' }}
+                  >
+                    <div className="min-w-0 flex-1 truncate text-sm">
+                      <span className="font-bold">Câu {q.number}.</span> {q.prompt}
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setImageTarget({
+                            kind: 'essay',
+                            id: q.id,
+                            label: `Tự luận Câu ${q.number}`,
+                            currentUrl: q.imageUrl,
+                          })
+                        }
+                        className="btn-secondary flex items-center gap-1 px-2.5 py-1 text-xs"
+                        style={
+                          q.imageUrl
+                            ? { borderColor: 'var(--accent)', color: 'var(--accent)' }
+                            : undefined
+                        }
+                      >
+                        <ImagePlus className="h-3.5 w-3.5" />
+                        {q.imageUrl ? 'Đổi ảnh' : 'Cắt/Thêm ảnh'}
+                      </button>
+                      {q.imageUrl && (
+                        <button
+                          type="button"
+                          onClick={() => handleSaveQuestionImage('essay', q.id, undefined)}
+                          className="btn-secondary px-2 py-1 text-xs"
+                          style={{ color: 'var(--err)' }}
+                        >
+                          Xóa ảnh
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
+      )}
+
+      {imageTarget && (
+        <PdfImageCropper
+          questionLabel={imageTarget.label}
+          initialImageUrl={imageTarget.currentUrl}
+          onSaveImage={(url, cap) =>
+            handleSaveQuestionImage(imageTarget.kind, imageTarget.id, url, cap)
+          }
+          onClose={() => setImageTarget(null)}
+        />
       )}
     </div>
   );

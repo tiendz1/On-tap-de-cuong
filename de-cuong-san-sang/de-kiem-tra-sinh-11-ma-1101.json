@@ -1,0 +1,461 @@
+{
+  "id": "sinh-11-hk1-ma-1101",
+  "title": "Đề kiểm tra cuối HK I - Sinh học 11 (Mã đề 1101)",
+  "subject": "Sinh học 11",
+  "institution": "Trường THPT Chuyên Lê Quý Đôn - Năm học 2026 - 2027",
+  "scope": "Cuối học kì I - Đề chính thức (18 TN, 4 Đúng/Sai, 6 Trả lời ngắn)",
+  "createdAt": "2026-12-11T10:05:00.000Z",
+  "updatedAt": "2026-12-11T10:05:00.000Z",
+  "mcq": [
+    {
+      "id": "s1101-mcq-1",
+      "number": 1,
+      "prompt": "Nguyên tố dinh dưỡng khoáng thiết yếu trong cây là nguyên tố",
+      "options": [
+        { "key": "A", "text": "tham gia gián tiếp vào quá trình chuyển hóa vật chất của tế bào." },
+        { "key": "B", "text": "nếu thiếu nó thì cây không hoàn thành được chu trình sống." },
+        { "key": "C", "text": "luôn chiếm hàm lượng rất lớn trong cơ thể thực vật." },
+        { "key": "D", "text": "có thể thay thế hoàn toàn bởi một nguyên tố hóa học khác." }
+      ],
+      "correctKey": "B",
+      "explanation": "Nguyên tố khoáng thiết yếu là nguyên tố nếu thiếu thì cây không hoàn thành được chu trình sống, không thể thay thế và trực tiếp tham gia chuyển hóa vật chất."
+    },
+    {
+      "id": "s1101-mcq-2",
+      "number": 2,
+      "prompt": "Ở rễ cây trên cạn, nước và các ion khoáng được hấp thụ từ đất vào mạch gỗ của rễ theo hai con đường là",
+      "options": [
+        { "key": "A", "text": "con đường gian bào và con đường tế bào chất." },
+        { "key": "B", "text": "con đường thẩm thấu và con đường khuếch tán." },
+        { "key": "C", "text": "con đường mạch gỗ và con đường mạch rây." },
+        { "key": "D", "text": "con đường thụ động và con đường chủ động." }
+      ],
+      "correctKey": "A",
+      "explanation": "Nước và ion khoáng đi từ lông hút vào mạch gỗ của rễ theo 2 con đường: gian bào (thành tế bào - khoảng gian bào) và tế bào chất."
+    },
+    {
+      "id": "s1101-mcq-3",
+      "number": 3,
+      "prompt": "Vào mùa lạnh, người nông dân thường dùng rơm rạ hoặc màng phủ nông nghiệp để ủ ấm gốc cây. Biện pháp kĩ thuật này chủ yếu nhằm mục đích",
+      "options": [
+        { "key": "A", "text": "hạn chế tác động của nhiệt độ thấp làm giảm khả năng hút nước và khoáng của hệ rễ." },
+        { "key": "B", "text": "ngăn chặn sự thoát hơi nước qua bề mặt lá khi độ ẩm không khí tăng cao." },
+        { "key": "C", "text": "tăng cường quá trình quang hợp của lá khi cường độ ánh sáng yếu." },
+        { "key": "D", "text": "hạn chế sự bốc hơi của phân đạm khỏi bề mặt đất trồng." }
+      ],
+      "correctKey": "A",
+      "explanation": "Nhiệt độ đất quá thấp làm giảm độ nhớt màng tế bào và giảm hô hấp rễ, khiến rễ hút nước và khoáng kém đi; ủ ấm giúp duy trì hoạt động của hệ rễ."
+    },
+    {
+      "id": "s1101-mcq-4",
+      "number": 4,
+      "prompt": "Bào quan thực hiện chức năng quang hợp ở thực vật là",
+      "options": [
+        { "key": "A", "text": "ti thể." },
+        { "key": "B", "text": "lục lạp." },
+        { "key": "C", "text": "ribosome." },
+        { "key": "D", "text": "không bào." }
+      ],
+      "correctKey": "B",
+      "explanation": "Lục lạp chứa hệ sắc tố quang hợp và các enzyme thực hiện pha sáng (màng thylakoid) và pha tối (chất nền stroma)."
+    },
+    {
+      "id": "s1101-mcq-5",
+      "number": 5,
+      "prompt": "Ở thực vật, quá trình hô hấp hiếu khí diễn ra theo trình tự các giai đoạn nào sau đây?",
+      "options": [
+        { "key": "A", "text": "Đường phân → Chu trình Krebs → Chuỗi truyền electron hô hấp." },
+        { "key": "B", "text": "Chu trình Krebs → Đường phân → Chuỗi truyền electron hô hấp." },
+        { "key": "C", "text": "Đường phân → Chuỗi truyền electron hô hấp → Chu trình Krebs." },
+        { "key": "D", "text": "Chuỗi truyền electron hô hấp → Đường phân → Chu trình Krebs." }
+      ],
+      "correctKey": "A",
+      "explanation": "Hô hấp hiếu khí trải qua 3 giai đoạn nối tiếp: Đường phân (tế bào chất) → Chu trình Krebs (chất nền ti thể) → Chuỗi truyền electron (màng trong ti thể)."
+    },
+    {
+      "id": "s1101-mcq-6",
+      "number": 6,
+      "prompt": "Quá trình quang hợp ở thực vật gồm hai pha là:",
+      "options": [
+        { "key": "A", "text": "pha sáng và pha tối." },
+        { "key": "B", "text": "pha đường phân và pha lên men." },
+        { "key": "C", "text": "pha hấp thụ và pha vận chuyển." },
+        { "key": "D", "text": "pha khử và pha tái tạo chất nhận." }
+      ],
+      "correctKey": "A",
+      "explanation": "Quang hợp gồm 2 pha: pha sáng (chuyển hóa quang năng thành hóa năng ATP, NADPH) và pha tối (cố định CO2 tổng hợp chất hữu cơ)."
+    },
+    {
+      "id": "s1101-mcq-7",
+      "number": 7,
+      "prompt": "Khi nói về mối quan hệ giữa pha sáng và pha tối trong quang hợp ở thực vật, phát biểu nào sau đây đúng?",
+      "options": [
+        { "key": "A", "text": "Pha sáng cung cấp ATP và NADPH cho pha tối đồng hóa CO2 thành chất hữu cơ." },
+        { "key": "B", "text": "Pha tối cung cấp O2 và H2O làm nguyên liệu trực tiếp cho pha sáng." },
+        { "key": "C", "text": "Pha sáng diễn ra ở chất nền lục lạp còn pha tối diễn ra ở màng thylakoid." },
+        { "key": "D", "text": "Pha tối chỉ diễn ra vào ban đêm khi không có ánh sáng mặt trời." }
+      ],
+      "correctKey": "A",
+      "explanation": "Pha sáng cung cấp ATP và NADPH cho pha tối; pha tối trả lại ADP, Pi và NADP+ cho pha sáng."
+    },
+    {
+      "id": "s1101-mcq-8",
+      "number": 8,
+      "prompt": "Khi nhiệt độ môi trường tăng quá cao (trên 40 °C), cường độ quang hợp ở đa số thực vật vùng ôn đới và nhiệt đới giảm mạnh chủ yếu do",
+      "options": [
+        { "key": "A", "text": "các enzyme xúc tác cho phản ứng quang hợp bị biến tính và khí khổng đóng lại." },
+        { "key": "B", "text": "lục lạp bị phân hủy hoàn toàn nên không thể hấp thụ năng lượng ánh sáng." },
+        { "key": "C", "text": "nồng độ O2 trong không khí giảm mạnh làm ngừng quá trình quang phân li nước." },
+        { "key": "D", "text": "rễ cây ngừng hút khoáng nên thiếu nguyên liệu tổng hợp diệp lục." }
+      ],
+      "correctKey": "A",
+      "explanation": "Nhiệt độ cao làm biến tính protein-enzyme của quang hợp và khiến khí khổng đóng lại chống mất nước, làm thiếu CO2."
+    },
+    {
+      "id": "s1101-mcq-9",
+      "number": 9,
+      "prompt": "Nhóm động vật nào sau đây có hình thức tiêu hóa thức ăn trong ống tiêu hóa?",
+      "options": [
+        { "key": "A", "text": "Thủy tức, san hô." },
+        { "key": "B", "text": "Trùng biến hình, trùng giày." },
+        { "key": "C", "text": "Giun dẹp, sứa." },
+        { "key": "D", "text": "Chim, thú." }
+      ],
+      "correctKey": "D",
+      "explanation": "Chim và thú có ống tiêu hóa hoàn chỉnh; thủy tức, san hô, giun dẹp, sứa có túi tiêu hóa; trùng biến hình, trùng giày chưa có cơ quan tiêu hóa."
+    },
+    {
+      "id": "s1101-mcq-10",
+      "number": 10,
+      "prompt": "Ở người, trình tự các bộ phận của ống tiêu hóa kể từ nơi thức ăn đi vào là",
+      "options": [
+        { "key": "A", "text": "miệng → thực quản → dạ dày → ruột non → ruột già → hậu môn." },
+        { "key": "B", "text": "miệng → dạ dày → thực quản → ruột non → ruột già → hậu môn." },
+        { "key": "C", "text": "miệng → thực quản → ruột non → dạ dày → ruột già → hậu môn." },
+        { "key": "D", "text": "miệng → thực quản → dạ dày → ruột già → ruột non → hậu môn." }
+      ],
+      "correctKey": "A",
+      "explanation": "Thức ăn đi theo một chiều: miệng → hầu, thực quản → dạ dày → ruột non → ruột già → hậu môn."
+    },
+    {
+      "id": "s1101-mcq-11",
+      "number": 11,
+      "prompt": "So với động vật có túi tiêu hóa, động vật có ống tiêu hóa tiêu hóa thức ăn đạt hiệu quả cao hơn vì",
+      "options": [
+        { "key": "A", "text": "dịch tiêu hóa không bị hòa loãng và thức ăn đi theo một chiều qua các bộ phận chuyên hóa." },
+        { "key": "B", "text": "thức ăn được tiêu hóa hoàn toàn bên trong từng tế bào nhờ enzyme của lysosome." },
+        { "key": "C", "text": "ống tiêu hóa có kích thước ngắn nên thời gian hấp thụ chất dinh dưỡng diễn ra rất nhanh." },
+        { "key": "D", "text": "tất cả các loại thức ăn đều được biến đổi hóa học ngay tại khoang miệng." }
+      ],
+      "correctKey": "A",
+      "explanation": "Ống tiêu hóa giúp thức ăn di chuyển 1 chiều, dịch tiêu hóa không bị hòa loãng và mỗi đoạn ống chuyên hóa cho từng chức năng."
+    },
+    {
+      "id": "s1101-mcq-12",
+      "number": 12,
+      "prompt": "Động vật nào sau đây trao đổi khí vừa qua phổi vừa qua da?",
+      "options": [
+        { "key": "A", "text": "Cá sấu." },
+        { "key": "B", "text": "Ếch đồng." },
+        { "key": "C", "text": "Cá chép." },
+        { "key": "D", "text": "Châu chấu." }
+      ],
+      "correctKey": "B",
+      "explanation": "Ếch đồng thuộc lớp Lưỡng cư, có phổi đơn giản và da trần ẩm ướt giàu mao mạch nên trao đổi khí bằng cả phổi và da."
+    },
+    {
+      "id": "s1101-mcq-13",
+      "number": 13,
+      "prompt": "Hai trong số những tác nhân phổ biến hàng đầu gây ra các bệnh về đường hô hấp ở người là",
+      "options": [
+        { "key": "A", "text": "ô nhiễm không khí và khói thuốc lá." },
+        { "key": "B", "text": "ăn uống thiếu chất xơ và uống ít nước." },
+        { "key": "C", "text": "vệ sinh răng miệng chưa đúng cách và thiếu vận động." },
+        { "key": "D", "text": "sử dụng thực phẩm nhiều dầu mỡ và đường." }
+      ],
+      "correctKey": "A",
+      "explanation": "Ô nhiễm không khí (bụi mịn, khí độc) và khói thuốc lá là tác nhân hàng đầu gây bệnh đường hô hấp."
+    },
+    {
+      "id": "s1101-mcq-14",
+      "number": 14,
+      "prompt": "Khí CO (carbon monoxide) có trong khói thuốc lá gây nguy hiểm cho hệ hô hấp và sức khỏe con người chủ yếu vì CO",
+      "options": [
+        { "key": "A", "text": "liên kết chặt với hemoglobin trong hồng cầu làm giảm khả năng vận chuyển O2 của máu." },
+        { "key": "B", "text": "kích thích phế nang giãn nở quá mức dẫn đến vỡ các mao mạch phổi." },
+        { "key": "C", "text": "làm tăng tốc độ phân chia của các tế bào niêm mạc khí quản gây bít tắc đường thở." },
+        { "key": "D", "text": "trung hòa hoàn toàn lượng khí CO2 trong máu làm mất phản xạ hít vào." }
+      ],
+      "correctKey": "A",
+      "explanation": "Ái lực của CO với hemoglobin mạnh gấp khoảng 200 lần so với O2, tạo phức bền HbCO làm máu giảm khả năng vận chuyển O2."
+    },
+    {
+      "id": "s1101-mcq-15",
+      "number": 15,
+      "prompt": "Các bộ phận chính cấu tạo nên hệ tuần hoàn ở động vật gồm",
+      "options": [
+        { "key": "A", "text": "tim, hệ mạch và dịch tuần hoàn." },
+        { "key": "B", "text": "hồng cầu, bạch cầu và tiểu cầu." },
+        { "key": "C", "text": "động mạch, mao mạch và tĩnh mạch." },
+        { "key": "D", "text": "tâm nhĩ, tâm thất và van tim." }
+      ],
+      "correctKey": "A",
+      "explanation": "Hệ tuần hoàn của động vật gồm 3 bộ phận cơ bản: dịch tuần hoàn (máu hoặc hỗn hợp máu - dịch mô), tim và hệ thống mạch máu."
+    },
+    {
+      "id": "s1101-mcq-16",
+      "number": 16,
+      "prompt": "Khi xét sự biến động của huyết áp và vận tốc máu trong hệ mạch của người bình thường, nhận định nào sau đây đúng?",
+      "options": [
+        { "key": "A", "text": "Vận tốc máu chậm nhất ở mao mạch giúp đảm bảo đủ thời gian trao đổi chất với tế bào." },
+        { "key": "B", "text": "Huyết áp tăng dần từ động mạch chủ đến mao mạch và đạt cao nhất ở tĩnh mạch chủ." },
+        { "key": "C", "text": "Vận tốc máu tỉ lệ thuận với tổng tiết diện của từng đoạn mạch trong cơ thể." },
+        { "key": "D", "text": "Ở động mạch chủ, huyết áp luôn duy trì ở mức không đổi trong suốt chu kì tim." }
+      ],
+      "correctKey": "A",
+      "explanation": "Mao mạch có tổng tiết diện lớn nhất nên máu chảy chậm nhất, tạo điều kiện trao đổi chất tối ưu giữa máu và tế bào."
+    },
+    {
+      "id": "s1101-mcq-17",
+      "number": 17,
+      "prompt": "Thành phần nào sau đây thuộc hàng rào bảo vệ vật lí và hóa học trong miễn dịch không đặc hiệu ở người?",
+      "options": [
+        { "key": "A", "text": "Da, lớp niêm mạc, lông, chất nhầy và nước mắt." },
+        { "key": "B", "text": "Kháng thể IgG do tương bào tiết ra trong máu." },
+        { "key": "C", "text": "Tế bào T độc tiết protein độc làm tan tế bào nhiễm virus." },
+        { "key": "D", "text": "Tế bào B nhớ hình thành sau khi tiêm vaccine phòng bệnh." }
+      ],
+      "correctKey": "A",
+      "explanation": "Da, niêm mạc, chất nhầy, dịch tiết (nước mắt, nước bọt, HCl dạ dày...) là tuyến phòng thủ đầu tiên thuộc miễn dịch không đặc hiệu."
+    },
+    {
+      "id": "s1101-mcq-18",
+      "number": 18,
+      "prompt": "Đáp ứng miễn dịch đặc hiệu ở người có sự tham gia trực tiếp của loại tế bào nào sau đây?",
+      "options": [
+        { "key": "A", "text": "Tế bào B và tế bào T." },
+        { "key": "B", "text": "Tế bào giết tự nhiên (NK)." },
+        { "key": "C", "text": "Đại thực bào và bạch cầu trung tính." },
+        { "key": "D", "text": "Tế bào biểu mô niêm mạc." }
+      ],
+      "correctKey": "A",
+      "explanation": "Tế bào lympho B (miễn dịch dịch thể) và tế bào lympho T (miễn dịch tế bào) là hai lực lượng trực tiếp thực hiện miễn dịch đặc hiệu."
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "s1101-tf-1",
+      "number": 1,
+      "prompt": "Khi tìm hiểu về hô hấp ở động vật và bảo vệ hệ hô hấp ở người, mỗi nhận định sau đây là đúng hay sai?",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Bề mặt trao đổi khí của động vật có đặc điểm là mỏng, ẩm ướt, có diện tích rộng và có nhiều mao mạch máu.",
+          "isTrue": true,
+          "explanation": "Đây là các đặc điểm chung giúp tối ưu tốc độ khuếch tán khí O2 và CO2 qua bề mặt trao đổi khí."
+        },
+        {
+          "key": "b",
+          "text": "Ở cá xương, dòng nước chảy qua mang cùng chiều với dòng máu chảy trong mao mạch mang giúp tối ưu hóa quá trình trao đổi khí O2.",
+          "isTrue": false,
+          "explanation": "Ở cá xương, dòng nước chảy qua mang NGƯỢC CHIỀU với dòng máu chảy trong mao mạch mang để duy trì chênh lệch phân áp O2 suốt chiều dài phiến mang."
+        },
+        {
+          "key": "c",
+          "text": "Chất hắc ín và các độc tố trong khói thuốc lá làm tê liệt lớp lông rung của phế quản, khiến bụi bẩn và vi khuẩn dễ tích tụ gây viêm đường hô hấp.",
+          "isTrue": true,
+          "explanation": "Hắc ín làm liệt tế bào lông chuyển đường hô hấp, giảm khả năng đẩy bụi và mầm bệnh ra ngoài."
+        },
+        {
+          "key": "d",
+          "text": "Người không trực tiếp hút thuốc nhưng thường xuyên hít phải khói thuốc lá thụ động từ người xung quanh vẫn có nguy cơ cao mắc các bệnh hô hấp và ung thư phổi.",
+          "isTrue": true,
+          "explanation": "Hút thuốc thụ động vẫn phơi nhiễm trực tiếp hàng nghìn hóa chất độc hại và chất gây ung thư trong khói thuốc."
+        }
+      ]
+    },
+    {
+      "id": "s1101-tf-2",
+      "number": 2,
+      "prompt": "Khi nghiên cứu về cấu tạo và hoạt động của hệ tuần hoàn ở động vật, mỗi nhận định sau đây là đúng hay sai?",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Cá xương có hệ tuần hoàn đơn với tim gồm 2 ngăn (1 tâm nhĩ và 1 tâm thất), còn thú và người có hệ tuần hoàn kép với tim gồm 4 ngăn.",
+          "isTrue": true,
+          "explanation": "Cá xương có tim 2 ngăn, 1 vòng tuần hoàn; thú và người có tim 4 ngăn, 2 vòng tuần hoàn."
+        },
+        {
+          "key": "b",
+          "text": "Ở người, động mạch phổi dẫn máu giàu CO2 từ tâm thất phải lên phổi, còn động mạch chủ dẫn máu giàu O2 từ tâm thất trái đi nuôi cơ thể.",
+          "isTrue": true,
+          "explanation": "Đúng với cấu tạo và hướng lưu thông máu của vòng tuần hoàn nhỏ và vòng tuần hoàn lớn."
+        },
+        {
+          "key": "c",
+          "text": "Trong hệ mạch ở người, vận tốc máu đạt giá trị lớn nhất ở mao mạch và thấp nhất ở động mạch chủ.",
+          "isTrue": false,
+          "explanation": "Ngược lại: vận tốc máu lớn nhất ở động mạch chủ và thấp nhất ở mao mạch."
+        },
+        {
+          "key": "d",
+          "text": "Lạm dụng rượu bia kéo dài làm tăng nhịp tim, gây xơ vữa động mạch, tăng huyết áp và làm tăng nguy cơ đột quỵ, nhồi máu cơ tim.",
+          "isTrue": true,
+          "explanation": "Rượu bia gây rối loạn chuyển hóa lipid, tổn thương thành mạch, tăng huyết áp và nguy cơ tai biến tim mạch."
+        }
+      ]
+    },
+    {
+      "id": "s1101-tf-3",
+      "number": 3,
+      "prompt": "Khi tìm hiểu về cơ chế miễn dịch và ứng dụng tiêm chủng ở người, mỗi nhận định sau đây là đúng hay sai?",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Miễn dịch không đặc hiệu mang tính bẩm sinh, bao gồm hàng rào bảo vệ vật lí, hóa học và các đáp ứng không đặc hiệu như thực bào, viêm, sốt.",
+          "isTrue": true,
+          "explanation": "Đúng với bản chất và các thành phần của miễn dịch không đặc hiệu."
+        },
+        {
+          "key": "b",
+          "text": "Trong đáp ứng miễn dịch đặc hiệu, tế bào B được hoạt hóa sẽ tăng sinh và biệt hóa thành tương bào sản xuất kháng thể đặc hiệu với kháng nguyên.",
+          "isTrue": true,
+          "explanation": "Tế bào B khi gặp kháng nguyên đặc hiệu và được T hỗ trợ kích thích sẽ biệt hóa thành tương bào tiết kháng thể và tế bào B nhớ."
+        },
+        {
+          "key": "c",
+          "text": "Việc tiêm huyết thanh chứa kháng thể kháng nọc rắn cho người bị rắn độc cắn là biện pháp tạo miễn dịch chủ động lâu dài.",
+          "isTrue": false,
+          "explanation": "Tiêm huyết thanh chứa kháng thể có sẵn là miễn dịch THỤ ĐỘNG (tác dụng nhanh nhưng ngắn hạn), không phải miễn dịch chủ động lâu dài."
+        },
+        {
+          "key": "d",
+          "text": "Tiêm vaccine phòng bệnh giúp cơ thể chủ động tạo ra các tế bào nhớ miễn dịch, nhờ đó khi mầm bệnh xâm nhập lần sau cơ thể sẽ đáp ứng nhanh và mạnh hơn.",
+          "isTrue": true,
+          "explanation": "Tế bào nhớ giúp đáp ứng miễn dịch thứ phát xảy ra nhanh, mạnh và duy trì lâu hơn."
+        }
+      ]
+    },
+    {
+      "id": "s1101-tf-4",
+      "number": 4,
+      "prompt": "Sơ đồ mô tả các thành phần trong hệ tiêu hóa ở người với các vị trí: [M] Khoang miệng, [N] Dạ dày, [P] Ruột non, [Q] Ruột già. Dựa vào sơ đồ này và những hiểu biết về sự tiêu hóa thức ăn ở người, em hãy cho biết các phát biểu sau đây là đúng hay sai.",
+      "passage": "Chú thích vị trí trên sơ đồ hệ tiêu hóa người: [M] Miệng, [N] Dạ dày, [P] Ruột non, [Q] Ruột già.",
+      "statements": [
+        {
+          "key": "a",
+          "text": "[N] là dạ dày đơn, là nơi diễn ra tiêu hóa cơ học (co bóp) lẫn tiêu hóa hóa học nhờ tiết ra pepsin + HCl để tiêu hóa cơ bản protein.",
+          "isTrue": true,
+          "explanation": "Dạ dày người là dạ dày đơn, vừa co bóp nhào trộn thức ăn vừa tiết dịch vị (HCl, pepsinogen → pepsin) tiêu hóa sơ bộ protein."
+        },
+        {
+          "key": "b",
+          "text": "[P] là ruột non, chỉ diễn ra tiêu hóa hóa học, là nơi diễn ra sự tiêu hóa protein, lipid, carbohydrate và cũng là nơi hấp thụ các chất dinh dưỡng vào máu.",
+          "isTrue": false,
+          "explanation": "Ruột non diễn ra CẢ tiêu hóa cơ học (co thắt, nhu động nhào trộn và đẩy thức ăn) LẪN tiêu hóa hóa học, không phải chỉ tiêu hóa hóa học."
+        },
+        {
+          "key": "c",
+          "text": "[M] là miệng, là nơi diễn ra tiêu hóa cơ học (nhai) và tiêu hóa hóa học tinh bột nhờ enzyme lipase.",
+          "isTrue": false,
+          "explanation": "Ở miệng, tiêu hóa hóa học tinh bột nhờ enzyme AMYLASE nước bọt, không phải lipase."
+        },
+        {
+          "key": "d",
+          "text": "[Q] là ruột già, là nơi diễn ra quá trình tái hấp thụ nước, hình thành phân và thải ra ngoài.",
+          "isTrue": true,
+          "explanation": "Ruột già có chức năng chính là hấp thụ lại nước, muối khoáng và tạo phân thải ra ngoài qua trực tràng, hậu môn."
+        }
+      ]
+    }
+  ],
+  "shortAnswer": [
+    {
+      "id": "s1101-sa-1",
+      "number": 1,
+      "prompt": "Trong sản xuất nông nghiệp, để nâng cao khả năng hấp thụ nước và muối khoáng cho cây trồng trên cạn, người nông dân áp dụng các biện pháp kĩ thuật sau: (1) Xới đất, làm cỏ sục bùn giúp đất tơi xốp, thoáng khí. (2) Bón phân đạm với nồng độ thật cao liên tục vào gốc cây khi trời nắng gắt. (3) Xây dựng hệ thống mương thoát nước kịp thời khi mưa lớn gây ngập úng. (4) Bón phân hợp lí, cân đối, đúng loại, đúng lượng kết hợp tưới nước đầy đủ theo mỗi giai đoạn sinh trưởng của cây. Có bao nhiêu biện pháp đúng trong các biện pháp trên?",
+      "acceptedAnswers": ["3"],
+      "hint": "Bón phân nồng độ quá cao khi nắng gắt sẽ gây hiện tượng cháy rễ / mất nước thẩm thấu.",
+      "explanation": "Có 3 biện pháp đúng là (1), (3) và (4)."
+    },
+    {
+      "id": "s1101-sa-2",
+      "number": 2,
+      "prompt": "Khi nói về quá trình quang hợp và hô hấp ở thực vật, cho các nhận định sau: (1) Khi cường độ ánh sáng tăng dần đến điểm bão hòa ánh sáng thì cường độ quang hợp tăng dần. (2) Hô hấp hiếu khí ở thực vật giải phóng chủ yếu năng lượng dưới dạng ATP cung cấp cho các hoạt động sống của cây. (3) Pha tối của quang hợp có thể diễn ra bình thường ngay cả khi pha sáng bị ức chế hoàn toàn trong thời gian dài. (4) Nồng độ CO2 trong không khí giảm xuống dưới điểm bù CO2 thì cây vẫn tích lũy được chất hữu cơ để sinh trưởng. Các nhận định nào đúng? (viết theo thứ tự tăng dần)",
+      "acceptedAnswers": ["12", "1, 2", "1,2"],
+      "hint": "Xét từng ý (1), (2), (3), (4) rồi ghép các chữ số đúng theo thứ tự tăng dần.",
+      "explanation": "Các nhận định đúng theo đáp án chuẩn là (1) và (2) → 12. Ý (3) sai vì pha tối cần ATP, NADPH từ pha sáng; ý (4) sai vì dưới điểm bù CO2 cây tiêu hao nhiều hơn tích lũy."
+    },
+    {
+      "id": "s1101-sa-3",
+      "number": 3,
+      "prompt": "Bảng dưới đây cho thấy nhịp tim của một số loài động vật khác nhau. Khi nói về bảng dưới đây, các nhận định nào đúng? (viết theo thứ tự tăng dần): 1. Nhịp tim tỉ lệ nghịch với khối lượng cơ thể. 2. Động vật có kích thước càng nhỏ thì tốc độ trao đổi chất càng chậm. 3. Những loài động vật có kích thước càng nhỏ thì mất nhiệt càng chậm. 4. Động vật càng nhỏ thì tỉ lệ S/V càng lớn, mất nhiệt càng nhanh.",
+      "imageUrl": "./images/sinh11-1101-nhip-tim.svg",
+      "imageCaption": "Bảng nhịp tim của một số loài động vật",
+      "acceptedAnswers": ["14", "1, 4", "1,4"],
+      "hint": "So sánh nhịp tim Voi (rất lớn) và Chuột (rất nhỏ) cùng tỉ lệ diện tích/thể tích S/V.",
+      "explanation": "Nhận định 1 và 4 đúng → 14. Động vật nhỏ có tỉ lệ S/V lớn, mất nhiệt nhanh nên trao đổi chất mạnh và nhịp tim nhanh."
+    },
+    {
+      "id": "s1101-sa-4",
+      "number": 4,
+      "prompt": "Để xây dựng chế độ ăn uống khoa học và phòng tránh các bệnh về đường tiêu hóa, có bao nhiêu biện pháp sau đây là đúng? (1) Ăn uống đủ chất dinh dưỡng, cân đối các nhóm chất và bổ sung nhiều rau xanh, chất xơ. (2) Thực hiện ăn chín, uống sôi, rửa tay sạch trước khi ăn và tẩy giun định kì. (3) Tự ý sử dụng thuốc kháng sinh liều cao mỗi khi bị rối loạn tiêu hóa nhẹ. (4) Nhịn đi đại tiện thường xuyên khi bận công việc để rèn luyện khả năng co bóp của ruột già. (5) Ăn đúng giờ, nhai kĩ thức ăn và hạn chế đồ ăn nhanh, thực phẩm chế biến sẵn nhiều dầu mỡ.",
+      "acceptedAnswers": ["3"],
+      "hint": "Loại trừ các thói quen gây hại (3) và (4).",
+      "explanation": "Có 3 biện pháp đúng là (1), (2) và (5)."
+    },
+    {
+      "id": "s1101-sa-5",
+      "number": 5,
+      "prompt": "Ở một người trưởng thành khỏe mạnh lúc nghỉ ngơi, mỗi chu kì tim kéo dài 0,8 giây, trong đó pha co tâm nhĩ chiếm 0,1 giây, pha co tâm thất chiếm 0,3 giây và pha dãn chung chiếm 0,4 giây. Tính nhịp tim trung bình của người này trong 1 phút (đơn vị: nhịp/phút).",
+      "acceptedAnswers": ["75", "75 nhịp/phút"],
+      "hint": "1 phút = 60 giây. Lấy 60 chia cho thời gian 1 chu kì tim.",
+      "explanation": "Nhịp tim = 60 / 0,8 = 75 nhịp/phút."
+    },
+    {
+      "id": "s1101-sa-6",
+      "number": 6,
+      "prompt": "Khi tìm hiểu về tác hại của rượu bia và lối sống thiếu lành mạnh đối với hệ tim mạch ở người, những nhận định nào là chính xác? (viết theo thứ tự tăng dần): (1) Rượu bia kích thích tim đập nhanh, mạnh có thể làm huyết áp tăng cao đột ngột. (2) Sử dụng rượu bia thường xuyên làm tăng hàm lượng triglyceride và cholesterol xấu trong máu, dễ gây xơ vữa động mạch. (3) Chế độ ăn quá nhiều muối, nhiều chất béo bão hòa kết hợp lười vận động làm tăng nguy cơ mắc bệnh tăng huyết áp và suy tim. (4) Uống nhiều rượu bia giúp làm giãn mạch máu bền vững nên có tác dụng phòng ngừa hoàn toàn bệnh nhồi máu cơ tim.",
+      "acceptedAnswers": ["123", "1, 2, 3", "1,2,3"],
+      "hint": "Chỉ có 1 nhận định sai nói quá về tác dụng của rượu bia.",
+      "explanation": "Các nhận định đúng là (1), (2) và (3) → 123; nhận định (4) sai."
+    }
+  ],
+  "essay": [],
+  "flashcards": [
+    {
+      "id": "s1101-fc-1",
+      "front": "Hai con đường hấp thụ nước và ion khoáng từ đất vào mạch gỗ của rễ?",
+      "back": "Con đường gian bào và con đường tế bào chất.",
+      "tag": "Trao đổi nước"
+    },
+    {
+      "id": "s1101-fc-2",
+      "front": "Trình tự 3 giai đoạn của hô hấp hiếu khí ở thực vật?",
+      "back": "Đường phân → Chu trình Krebs → Chuỗi truyền electron hô hấp.",
+      "tag": "Hô hấp TV"
+    },
+    {
+      "id": "s1101-fc-3",
+      "front": "Vì sao khí CO trong khói thuốc lá rất nguy hiểm cho hệ hô hấp?",
+      "back": "CO liên kết chặt với hemoglobin trong hồng cầu tạo phức bền, làm giảm khả năng vận chuyển O2 của máu.",
+      "tag": "Hô hấp ĐV"
+    },
+    {
+      "id": "s1101-fc-4",
+      "front": "Ở cá xương, chiều dòng nước qua mang và chiều dòng máu trong mao mạch mang như thế nào?",
+      "back": "Ngược chiều nhau, giúp tối ưu hóa sự chênh lệch phân áp O2 để trao đổi khí hiệu quả.",
+      "tag": "Hô hấp ĐV"
+    },
+    {
+      "id": "s1101-fc-5",
+      "front": "Tiêm huyết thanh kháng nọc rắn và tiêm vaccine khác nhau thế nào về loại miễn dịch?",
+      "back": "• Tiêm huyết thanh (có sẵn kháng thể): miễn dịch thụ động, tác dụng nhanh nhưng ngắn.\n• Tiêm vaccine (kháng nguyên): miễn dịch chủ động, tạo tế bào nhớ bền vững.",
+      "tag": "Miễn dịch"
+    }
+  ],
+  "summaryNotes": "Đề kiểm tra cuối học kì I - Môn Sinh học 11 (Mã đề 1101) - Đã đối chiếu và xác nhận khớp 100% với bảng đáp án chính thức trang 6 (18 TN, 4 Đúng/Sai, 6 Trả lời ngắn)."
+}

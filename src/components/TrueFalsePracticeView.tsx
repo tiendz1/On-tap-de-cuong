@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { CheckCircle2, ChevronLeft, ChevronRight, Flag, RotateCcw, XCircle } from 'lucide-react';
 import type { DeckProgress, StatementKey, TrueFalseQuestion } from '../types';
 import { calculateThptTrueFalseScore } from '../utils/srs';
+import { QuestionImage } from './QuestionImage';
 
 interface TrueFalsePracticeViewProps {
   questions: TrueFalseQuestion[];
@@ -125,6 +126,7 @@ export function TrueFalsePracticeView({
           {currentQ.topic ? ` · ${currentQ.topic}` : ''}
         </div>
         <p className="mb-4 text-base font-semibold">{currentQ.prompt}</p>
+        <QuestionImage src={currentQ.imageUrl} caption={currentQ.imageCaption} />
 
         {currentQ.passage && (
           <blockquote

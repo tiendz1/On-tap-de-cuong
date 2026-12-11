@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="420" height="220">
+  <rect width="420" height="220" fill="#ffffff"/>
+  <g font-family="Arial, sans-serif" font-size="15">
+    <rect x="10" y="10" width="400" height="36" fill="#d9f0d8" stroke="#64748b" stroke-width="1"/>
+    <text x="130" y="33" text-anchor="middle" font-weight="bold" fill="#14532d">Động vật</text>
+    <text x="330" y="33" text-anchor="middle" font-weight="bold" fill="#14532d">Nhịp tim (lần/phút)</text>
+
+    <g stroke="#94a3b8" stroke-width="1" fill="none">
+      <rect x="10" y="46" width="400" height="32"/>
+      <rect x="10" y="78" width="400" height="32"/>
+      <rect x="10" y="110" width="400" height="32"/>
+      <rect x="10" y="142" width="400" height="32"/>
+      <rect x="10" y="174" width="400" height="32"/>
+      <line x1="250" y1="10" x2="250" y2="206"/>
+    </g>
+
+    <g fill="#0f172a">
+      <text x="30" y="67" font-weight="bold">1. Voi</text><text x="330" y="67" text-anchor="middle">25 - 40</text>
+      <text x="30" y="99" font-weight="bold">2. Trâu</text><text x="330" y="99" text-anchor="middle">40 - 50</text>
+      <text x="30" y="131" font-weight="bold">3. Lợn</text><text x="330" y="131" text-anchor="middle">60 - 90</text>
+      <text x="30" y="163" font-weight="bold">4. Mèo</text><text x="330" y="163" text-anchor="middle">110 - 130</text>
+      <text x="30" y="195" font-weight="bold">5. Chuột</text><text x="330" y="195" text-anchor="middle">720 - 780</text>
+    </g>
+  </g>
+</svg>

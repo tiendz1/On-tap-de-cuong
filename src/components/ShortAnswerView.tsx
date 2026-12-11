@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import type { DeckProgress, ShortAnswerQuestion } from '../types';
 import { evaluateShortAnswer } from '../utils/essayGrader';
+import { QuestionImage } from './QuestionImage';
 
 interface ShortAnswerViewProps {
   questions: ShortAnswerQuestion[];
@@ -102,7 +103,8 @@ export function ShortAnswerView({
           {currentQ.topic ? ` · ${currentQ.topic}` : ''}
         </div>
 
-        <p className="mb-5 text-base font-medium leading-relaxed">{currentQ.prompt}</p>
+        <p className="mb-4 text-base font-medium leading-relaxed">{currentQ.prompt}</p>
+        <QuestionImage src={currentQ.imageUrl} caption={currentQ.imageCaption} />
 
         <form onSubmit={handleCheck} className="space-y-3">
           <div className="flex flex-col gap-2 sm:flex-row">

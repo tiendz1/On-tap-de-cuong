@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Eye, EyeOff, Search, StickyNote } from 'lucide-react';
 import type { StudyDeck } from '../types';
+import { QuestionImage } from './QuestionImage';
 
 interface OutlineViewProps {
   deck: StudyDeck;
@@ -142,6 +143,7 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
                       <div className="text-base font-medium">
                         <span className="font-bold">Câu {q.number}.</span> {q.prompt}
                       </div>
+                      <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                       <div className="mt-1.5 grid gap-1 text-sm sm:grid-cols-2" style={{ color: 'var(--text-secondary)' }}>
                         {q.options.map((o) => (
                           <div key={o.key}>
@@ -169,6 +171,7 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
                 {filteredTf.map((q) => (
                   <div key={q.id} className="py-4 first:pt-0 last:pb-0" style={{ borderColor: 'var(--border)' }}>
                     <div className="mb-2 text-base font-bold">Câu {q.number}. {q.prompt}</div>
+                    <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                     {q.passage && (
                       <p
                         className="font-passage mb-3 rounded-lg px-4 py-3 text-base"
@@ -207,6 +210,7 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
                     <div className="text-base font-medium">
                       <span className="font-bold">Câu {q.number}.</span> {q.prompt}
                     </div>
+                    <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                     <div
                       className={`mt-1 text-sm font-semibold ${hideAnswers ? 'spoiler-hidden' : ''}`}
                       style={{ color: 'var(--accent)' }}
@@ -228,6 +232,7 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
                     <div className="mb-2 text-base font-bold">
                       Câu {q.number}. {q.prompt}
                     </div>
+                    <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                     <div
                       className={`whitespace-pre-line text-base leading-relaxed ${hideAnswers ? 'spoiler-hidden' : ''}`}
                       style={{ color: 'var(--text-secondary)' }}

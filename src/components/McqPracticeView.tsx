@@ -9,6 +9,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { DeckProgress, McqQuestion, OptionKey } from '../types';
+import { QuestionImage } from './QuestionImage';
 
 interface McqPracticeViewProps {
   questions: McqQuestion[];
@@ -148,7 +149,8 @@ export function McqPracticeView({
           </button>
         </div>
 
-        <p className="mb-5 text-base font-medium leading-relaxed">{q.prompt}</p>
+        <p className="mb-4 text-base font-medium leading-relaxed">{q.prompt}</p>
+        <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
 
         <div className="space-y-2.5">
           {q.options.map((opt) => {

@@ -18,6 +18,7 @@ import {
   gradeEssayWithGemini,
   type EssayEvaluationResult,
 } from '../utils/essayGrader';
+import { QuestionImage } from './QuestionImage';
 
 interface EssayPracticeViewProps {
   questions: EssayQuestion[];
@@ -199,6 +200,7 @@ export function EssayPracticeView({
         </div>
 
         <p className="mb-4 text-base font-semibold leading-relaxed">{currentQ.prompt}</p>
+        <QuestionImage src={currentQ.imageUrl} caption={currentQ.imageCaption} />
 
         {showOutlineHints && (
           <div className="surface-subtle mb-4 p-4">

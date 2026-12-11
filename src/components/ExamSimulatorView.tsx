@@ -8,6 +8,7 @@ import type {
 } from '../types';
 import { evaluateEssayAnswer, evaluateShortAnswer, type EssayEvaluationResult } from '../utils/essayGrader';
 import { calculateThptTrueFalseScore } from '../utils/srs';
+import { QuestionImage } from './QuestionImage';
 
 interface ExamSimulatorViewProps {
   deck: StudyDeck;
@@ -297,6 +298,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
                   <p className="mb-3 text-base font-medium">
                     <span className="font-bold">Câu {q.number}.</span> {q.prompt}
                   </p>
+                  <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                   <div className="grid gap-2 sm:grid-cols-2">
                     {q.options.map((o) => {
                       const isPicked = picked === o.key;
@@ -346,6 +348,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
             {deck.trueFalse.map((q) => (
               <div key={q.id} className="border-b pb-5 last:border-b-0" style={{ borderColor: 'var(--border)' }}>
                 <div className="mb-2 text-base font-bold">Câu {q.number}. {q.prompt}</div>
+                <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                 {q.passage && (
                   <blockquote
                     className="font-passage mb-3 rounded-lg border-l-4 px-4 py-3 text-base"
@@ -440,6 +443,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
                   <label className="mb-1.5 block text-base font-medium">
                     <span className="font-bold">Câu {q.number}.</span> {q.prompt}
                   </label>
+                  <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                   <input
                     type="text"
                     disabled={stage === 'finished'}
@@ -476,6 +480,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
                   <p className="mb-2 text-base font-semibold">
                     Câu {q.number}. {q.prompt}
                   </p>
+                  <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                   <textarea
                     rows={6}
                     disabled={stage === 'finished'}

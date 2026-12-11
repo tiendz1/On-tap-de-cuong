@@ -16,6 +16,8 @@ export interface McqQuestion {
   options: McqOption[];
   correctKey: OptionKey;
   explanation?: string;
+  imageUrl?: string;
+  imageCaption?: string;
   needsAnswer?: boolean;
 }
 
@@ -34,6 +36,8 @@ export interface TrueFalseQuestion {
   passage: string;
   source?: string;
   statements: TrueFalseStatement[];
+  imageUrl?: string;
+  imageCaption?: string;
   needsAnswer?: boolean;
 }
 
@@ -45,6 +49,8 @@ export interface ShortAnswerQuestion {
   acceptedAnswers: string[];
   hint?: string;
   explanation?: string;
+  imageUrl?: string;
+  imageCaption?: string;
   needsAnswer?: boolean;
 }
 
@@ -64,6 +70,8 @@ export interface EssayQuestion {
   maxPoints: number;
   modelAnswer: string;
   ideaPoints: EssayIdeaPoint[];
+  imageUrl?: string;
+  imageCaption?: string;
   needsAnswer?: boolean;
 }
 
