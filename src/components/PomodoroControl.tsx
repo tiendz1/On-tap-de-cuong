@@ -88,7 +88,7 @@ export function PomodoroControl({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="btn-secondary flex h-9 items-center gap-1.5 px-2 text-sm tabular-nums sm:gap-2 sm:px-3"
+        className="btn-secondary flex h-8 items-center gap-1.5 px-2 text-sm tabular-nums sm:h-9 sm:gap-2 sm:px-3"
         title="Đồng hồ Pomodoro tập trung học tập"
       >
         <Timer className="h-4 w-4" style={{ color: running ? 'var(--accent)' : 'var(--text-secondary)' }} />

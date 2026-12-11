@@ -114,10 +114,10 @@ export function DashboardView({
       {/* Studio Overview Header Card with Animated Circular Mastery Ring */}
       <section className="surface-card animate-stagger relative overflow-hidden p-5 sm:p-7">
         <div
-          className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full opacity-45"
+          className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full opacity-55 blur-2xl"
           style={{
             background:
-              'radial-gradient(circle, var(--accent-soft) 0%, transparent 72%)',
+              'radial-gradient(circle, var(--accent-glow) 0%, transparent 70%)',
           }}
           aria-hidden="true"
         />
@@ -165,16 +165,22 @@ export function DashboardView({
             </div>
           </div>
 
-          {/* Animated SVG Mastery Ring */}
+          {/* Animated SVG Mastery Ring with Vibrant Dual-Tone Gradient */}
           <div className="flex shrink-0 items-center gap-5 self-start md:self-center">
             <div className="relative flex h-28 w-28 items-center justify-center">
               <svg className="-rotate-90" width="112" height="112" viewBox="0 0 112 112">
+                <defs>
+                  <linearGradient id="masteryRingGrad" x1="0" y1="0" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="var(--accent)" />
+                    <stop offset="100%" stopColor="var(--accent-2)" />
+                  </linearGradient>
+                </defs>
                 <circle
                   cx="56"
                   cy="56"
                   r={ringRadius}
                   fill="none"
-                  stroke="var(--bg-subtle)"
+                  stroke="var(--border)"
                   strokeWidth="9"
                 />
                 <circle
@@ -182,7 +188,7 @@ export function DashboardView({
                   cy="56"
                   r={ringRadius}
                   fill="none"
-                  stroke="var(--accent)"
+                  stroke="url(#masteryRingGrad)"
                   strokeWidth="9"
                   strokeLinecap="round"
                   strokeDasharray={ringCircumference}

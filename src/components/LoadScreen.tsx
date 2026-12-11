@@ -11,8 +11,7 @@ export function LoadScreen({ ready }: LoadScreenProps) {
   const [unmounted, setUnmounted] = useState(false);
 
   useEffect(() => {
-    const t = window.setTimeout(() => setMinElapsed(true), 680);
-    // Hard safety cap so slow network never blocks user
+    const t = window.setTimeout(() => setMinElapsed(true), 700);
     const maxT = window.setTimeout(() => {
       setMinElapsed(true);
       setLeaving(true);
@@ -44,31 +43,43 @@ export function LoadScreen({ ready }: LoadScreenProps) {
       }`}
       style={{
         backgroundColor: 'var(--bg-page)',
-        backgroundImage: 'var(--bg-page-glow)',
       }}
       role="status"
       aria-live="polite"
       aria-label="Đang tải không gian học tập Ôn Đề Cương"
     >
-      <div className="flex flex-col items-center text-center">
-        <div className="mb-4 rounded-2xl p-2 shadow-lg" style={{ backgroundColor: 'var(--bg-surface)' }}>
-          <BrandMark size={56} animated />
+      <div className="liquid-backdrop" aria-hidden="true">
+        <div className="liquid-orb liquid-orb-1" />
+        <div className="liquid-orb liquid-orb-2" />
+        <div className="liquid-orb liquid-orb-3" />
+      </div>
+
+      <div className="surface-card relative z-10 flex w-full max-w-xs flex-col items-center px-8 py-9 text-center">
+        <div className="mb-4 rounded-2xl p-2 shadow-lg" style={{ backgroundColor: 'var(--bg-subtle)' }}>
+          <BrandMark size={58} animated />
         </div>
 
-        <div className="text-2xl font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
+        <div
+          className="text-2xl font-extrabold tracking-tight"
+          style={{
+            background: 'linear-gradient(135deg, var(--accent), var(--accent-2))',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+          }}
+        >
           Ôn Đề Cương
         </div>
-        <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
+        <p className="mt-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
           Đang đồng bộ thư viện đề và không gian ôn tập...
         </p>
 
         <div
-          className="mt-5 h-1.5 w-48 overflow-hidden rounded-full"
+          className="mt-5 h-2 w-full overflow-hidden rounded-full"
           style={{ backgroundColor: 'var(--bg-subtle)' }}
         >
           <div
             className="animate-load-bar h-full w-full rounded-full"
-            style={{ background: 'linear-gradient(90deg, var(--accent), var(--warm))' }}
+            style={{ background: 'linear-gradient(90deg, var(--accent), var(--accent-2), var(--warm))' }}
           />
         </div>
       </div>

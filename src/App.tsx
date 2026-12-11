@@ -35,6 +35,7 @@ import { OutlineView } from './components/OutlineView';
 import { PomodoroControl } from './components/PomodoroControl';
 import { SettingsModal } from './components/SettingsModal';
 import { ShortAnswerView } from './components/ShortAnswerView';
+import { ThemePalettePicker } from './components/ThemePalettePicker';
 import { TrueFalsePracticeView } from './components/TrueFalsePracticeView';
 import { UploadManageView } from './components/UploadManageView';
 import {
@@ -56,6 +57,7 @@ import type {
   StudyTab,
 } from './types';
 import { reviewSrsCard } from './utils/srs';
+import { applyThemePalette } from './utils/themePalettes';
 import {
   createEmptyProgress,
   loadActiveDeckId,
@@ -105,6 +107,7 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [adminModalOpen, setAdminModalOpen] = useState(false);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+  const [deckMenuOpen, setDeckMenuOpen] = useState(false);
 
   // Subscribe to Firebase Auth & verify Admin status against Firestore `admins`
   useEffect(() => {
@@ -164,7 +167,7 @@ export default function App() {
   );
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', settings.theme);
+    applyThemePalette(settings.theme, settings.accentPreset, settings.customAccentHex);
     saveSettings(settings);
   }, [settings]);
 
@@ -427,26 +430,37 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen" style={{ color: 'var(--text-primary)' }}>
+    <div className="relative min-h-screen" style={{ color: 'var(--text-primary)' }}>
+      {/* Vibrant Multi-Orb Liquid Glass Ambient Backdrop */}
+      <div className="liquid-backdrop" aria-hidden="true">
+        <div className="liquid-orb liquid-orb-1" />
+        <div className="liquid-orb liquid-orb-2" />
+        <div className="liquid-orb liquid-orb-3" />
+      </div>
+
       {/* Animated Brand Loadscreen */}
       <LoadScreen ready={!cloudLoading} />
 
       {/* Glassmorphic Single-Line Top Header */}
       <header
         className="glass-bar sticky top-0 z-30 border-b"
-        style={{ borderColor: 'var(--border)' }}
+        style={{ borderColor: 'var(--glass-border)' }}
       >
         <div className="mx-auto flex h-15 max-w-[1380px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-5">
-          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3.5">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3.5">
             <button
               type="button"
               onClick={() => selectTab('dashboard')}
-              className="flex shrink-0 cursor-pointer items-center gap-2.5 whitespace-nowrap border-0 bg-transparent p-0 text-left"
+              className="flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap border-0 bg-transparent p-0 text-left sm:gap-2.5"
             >
-              <BrandMark size={30} />
+              <BrandMark size={28} />
               <span
-                className="text-lg font-extrabold tracking-tight sm:text-xl"
-                style={{ color: 'var(--text-primary)' }}
+                className="text-base font-extrabold tracking-tight sm:text-xl"
+                style={{
+                  background: 'linear-gradient(135deg, var(--accent), var(--accent-2))',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                }}
               >
                 Ôn Đề Cương
               </span>
@@ -455,22 +469,59 @@ export default function App() {
             <div className="hidden h-5 w-px md:block" style={{ backgroundColor: 'var(--border)' }} />
 
             <div className="relative hidden md:block">
-              <select
-                value={activeDeck.id}
-                onChange={(e) => setActiveDeckId(e.target.value)}
+              <button
+                type="button"
+                onClick={() => setDeckMenuOpen((o) => !o)}
                 aria-label="Chọn bộ đề cương"
-                className="input-field h-9 w-[260px] appearance-none pl-3 pr-8 text-sm font-medium"
+                aria-expanded={deckMenuOpen}
+                className="btn-secondary flex h-9 w-[265px] items-center justify-between gap-2 px-3 text-left text-sm font-medium"
               >
-                {decks.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {d.title}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2"
-                style={{ color: 'var(--text-secondary)' }}
-              />
+                <span className="truncate">{activeDeck.title}</span>
+                <ChevronDown
+                  className="h-4 w-4 shrink-0"
+                  style={{ color: 'var(--text-secondary)' }}
+                />
+              </button>
+              {deckMenuOpen && (
+                <>
+                  <div
+                    className="fixed inset-0 z-40"
+                    onClick={() => setDeckMenuOpen(false)}
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="surface-card animate-modal-in absolute left-0 top-11 z-50 max-h-72 w-80 overflow-y-auto p-1.5 shadow-2xl"
+                    role="listbox"
+                  >
+                    {decks.map((d) => {
+                      const selected = d.id === activeDeck.id;
+                      return (
+                        <button
+                          key={d.id}
+                          type="button"
+                          onClick={() => {
+                            setActiveDeckId(d.id);
+                            setDeckMenuOpen(false);
+                          }}
+                          className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm font-medium"
+                          style={{
+                            backgroundColor: selected ? 'var(--accent-soft)' : 'transparent',
+                            color: selected ? 'var(--accent)' : 'var(--text-primary)',
+                          }}
+                        >
+                          <span className="truncate">{d.title}</span>
+                          <span
+                            className="shrink-0 text-xs"
+                            style={{ color: 'var(--text-secondary)' }}
+                          >
+                            {d.subject}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
             </div>
           </div>
 
@@ -478,7 +529,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setAdminModalOpen(true)}
-              className="btn-secondary flex h-9 items-center gap-1.5 px-2.5 text-sm sm:px-3"
+              className="btn-secondary flex h-8 items-center gap-1.5 px-2 text-sm sm:h-9 sm:px-3"
               style={
                 isAdmin
                   ? {
@@ -500,12 +551,24 @@ export default function App() {
               onMinuteCompleted={handlePomodoroMinute}
             />
 
+            <ThemePalettePicker
+              accentPreset={settings.accentPreset}
+              customAccentHex={settings.customAccentHex}
+              onChange={(preset, customHex) =>
+                setSettings((s) => ({
+                  ...s,
+                  accentPreset: preset,
+                  customAccentHex: customHex ?? s.customAccentHex,
+                }))
+              }
+            />
+
             <button
               type="button"
               onClick={() =>
                 setSettings((s) => ({ ...s, theme: s.theme === 'light' ? 'dark' : 'light' }))
               }
-              className="btn-secondary flex h-9 w-9 items-center justify-center p-0"
+              className="btn-secondary flex h-8 w-8 items-center justify-center p-0 sm:h-9 sm:w-9"
               aria-label="Chuyển giao diện sáng tối"
               title={
                 settings.theme === 'light'
@@ -523,7 +586,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setSettingsOpen(true)}
-              className="btn-secondary flex h-9 w-9 items-center justify-center p-0"
+              className="btn-secondary flex h-8 w-8 items-center justify-center p-0 sm:h-9 sm:w-9"
               aria-label="Cài đặt AI và sao lưu"
               title="Cài đặt AI, Pomodoro & Xuất file"
             >
@@ -534,7 +597,7 @@ export default function App() {
       </header>
 
       {/* Main 2-column Desktop Workspace */}
-      <div className="mx-auto flex max-w-[1380px] gap-6 px-3.5 py-5 sm:px-5 sm:py-6">
+      <div className="relative z-10 mx-auto flex max-w-[1380px] gap-6 px-3.5 py-5 sm:px-5 sm:py-6">
         <aside className="hidden w-64 shrink-0 lg:block">
           <div className="sticky top-20 space-y-4">
             <nav

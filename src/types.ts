@@ -138,8 +138,19 @@ export interface DeckProgress {
   examHistory: ExamRecord[];
 }
 
+export type AccentPresetId =
+  | 'aurora'
+  | 'ocean'
+  | 'sunset'
+  | 'iris'
+  | 'citrus'
+  | 'amber'
+  | 'custom';
+
 export interface AppSettings {
   theme: 'light' | 'dark';
+  accentPreset: AccentPresetId;
+  customAccentHex: string;
   geminiApiKey: string;
   geminiModel: string;
   pomodoroFocusMin: number;

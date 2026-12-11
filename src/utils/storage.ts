@@ -7,6 +7,8 @@ const ACTIVE_DECK_KEY = 'on_de_cuong_active_deck_v1';
 
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'light',
+  accentPreset: 'ocean',
+  customAccentHex: '#2563eb',
   geminiApiKey: '',
   geminiModel: 'auto',
   pomodoroFocusMin: 25,
