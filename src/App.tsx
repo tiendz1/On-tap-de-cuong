@@ -11,11 +11,9 @@ import {
   LayoutDashboard,
   Layers,
   Library,
-  Moon,
   PenLine,
   Settings,
   ShieldCheck,
-  Sun,
   Target,
   Type,
   X,
@@ -529,7 +527,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setAdminModalOpen(true)}
-              className="btn-secondary flex h-8 items-center gap-1.5 px-2 text-sm sm:h-9 sm:px-3"
+              className="btn-secondary hidden h-9 items-center gap-1.5 px-3 text-sm sm:flex"
               style={
                 isAdmin
                   ? {
@@ -542,7 +540,7 @@ export default function App() {
               title="Cổng đăng nhập Quản trị viên (Admin)"
             >
               <ShieldCheck className="h-4 w-4 shrink-0" />
-              <span className="hidden sm:inline">{isAdmin ? 'Admin' : 'Đăng nhập Admin'}</span>
+              <span>{isAdmin ? 'Admin' : 'Đăng nhập Admin'}</span>
             </button>
 
             <PomodoroControl
@@ -552,8 +550,12 @@ export default function App() {
             />
 
             <ThemePalettePicker
+              theme={settings.theme}
               accentPreset={settings.accentPreset}
               customAccentHex={settings.customAccentHex}
+              onToggleTheme={() =>
+                setSettings((s) => ({ ...s, theme: s.theme === 'light' ? 'dark' : 'light' }))
+              }
               onChange={(preset, customHex) =>
                 setSettings((s) => ({
                   ...s,
@@ -562,26 +564,6 @@ export default function App() {
                 }))
               }
             />
-
-            <button
-              type="button"
-              onClick={() =>
-                setSettings((s) => ({ ...s, theme: s.theme === 'light' ? 'dark' : 'light' }))
-              }
-              className="btn-secondary flex h-8 w-8 items-center justify-center p-0 sm:h-9 sm:w-9"
-              aria-label="Chuyển giao diện sáng tối"
-              title={
-                settings.theme === 'light'
-                  ? 'Chuyển sang giao diện tối'
-                  : 'Chuyển sang giao diện sáng'
-              }
-            >
-              {settings.theme === 'light' ? (
-                <Moon className="h-4 w-4" />
-              ) : (
-                <Sun className="h-4 w-4" />
-              )}
-            </button>
 
             <button
               type="button"
@@ -825,16 +807,30 @@ export default function App() {
             className="animate-sheet-up surface-card w-full rounded-b-none rounded-t-2xl p-4 pb-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mb-3 flex items-center justify-between">
-              <span className="text-base font-bold">Chế độ học & Quản trị</span>
-              <button
-                type="button"
-                onClick={() => setMobileSheetOpen(false)}
-                className="btn-secondary p-1.5"
-                aria-label="Đóng"
-              >
-                <X className="h-4 w-4" />
-              </button>
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <span className="text-base font-bold">Chế độ học & Tiện ích</span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileSheetOpen(false);
+                    setAdminModalOpen(true);
+                  }}
+                  className="btn-secondary flex items-center gap-1 px-2.5 py-1 text-xs font-semibold"
+                  style={isAdmin ? { color: 'var(--accent)', borderColor: 'var(--accent)' } : undefined}
+                >
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  {isAdmin ? 'Admin' : 'Đăng nhập Admin'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMobileSheetOpen(false)}
+                  className="btn-secondary p-1.5"
+                  aria-label="Đóng"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
 
             <div className="mb-3">

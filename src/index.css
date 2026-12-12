@@ -119,6 +119,15 @@ body {
   opacity: 0.32;
 }
 
+@media (max-width: 639px) {
+  .liquid-orb {
+    opacity: 0.28;
+  }
+  [data-theme='dark'] .liquid-orb {
+    opacity: 0.22;
+  }
+}
+
 .liquid-orb-1 {
   width: 520px;
   height: 520px;

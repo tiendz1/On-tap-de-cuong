@@ -110,11 +110,11 @@ export function DashboardView({
   ];
 
   return (
-    <div className="space-y-6">
-      {/* Studio Overview Header Card with Animated Circular Mastery Ring */}
-      <section className="surface-card animate-stagger relative overflow-hidden p-5 sm:p-7">
+    <div className="space-y-5 sm:space-y-6">
+      {/* Compact Studio Overview Header Card */}
+      <section className="surface-card animate-stagger relative overflow-hidden p-4 sm:p-7">
         <div
-          className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full opacity-55 blur-2xl"
+          className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full opacity-45 blur-2xl"
           style={{
             background:
               'radial-gradient(circle, var(--accent-glow) 0%, transparent 70%)',
@@ -122,53 +122,53 @@ export function DashboardView({
           aria-hidden="true"
         />
 
-        <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-center">
+        <div className="relative flex flex-col justify-between gap-4 md:flex-row md:items-center md:gap-6">
           <div className="min-w-0 flex-1">
-            <h1 className="text-2xl font-extrabold tracking-tight sm:text-[30px] sm:leading-tight">
+            <h1 className="text-xl font-extrabold tracking-tight sm:text-[28px] sm:leading-tight">
               {deck.title}
             </h1>
-            <p className="mt-2 max-w-[62ch] text-base" style={{ color: 'var(--text-secondary)' }}>
+            <p className="mt-1 line-clamp-2 max-w-[62ch] text-sm sm:mt-2 sm:text-base" style={{ color: 'var(--text-secondary)' }}>
               {deck.scope || deck.institution || 'Học toàn diện mọi dạng bài kiểm tra và theo dõi tiến độ từng phần.'}
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            <div className="mt-3.5 flex flex-wrap items-center gap-3 sm:mt-5">
               {canUpload ? (
                 <button
                   type="button"
                   onClick={() => onNavigate('upload')}
-                  className="btn-primary flex items-center gap-2 px-5 py-2.5 text-sm"
+                  className="btn-primary flex items-center gap-2 px-4 py-2 text-sm sm:px-5 sm:py-2.5"
                 >
                   <FileUp className="h-4 w-4" />
-                  Quản trị & Tải đề mới
+                  Quản trị & Tải đề
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={() => onNavigate('library')}
-                  className="btn-primary flex items-center gap-2 px-5 py-2.5 text-sm"
+                  className="btn-primary flex items-center gap-2 px-4 py-2 text-sm sm:px-5 sm:py-2.5"
                 >
                   <Library className="h-4 w-4" />
-                  Chọn đề từ Thư viện
+                  Đổi bộ đề
                 </button>
               )}
 
-              <div className="flex flex-wrap items-center gap-4 text-sm tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-                <span className="flex items-center gap-1.5 font-medium">
-                  <Flame className="h-4 w-4" style={{ color: 'var(--warm)' }} />
-                  Chuỗi {settings.streakDays} ngày
+              <div className="flex items-center gap-3 text-xs tabular-nums sm:gap-4 sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
+                <span className="flex items-center gap-1 font-medium">
+                  <Flame className="h-3.5 w-3.5 sm:h-4 sm:w-4" style={{ color: 'var(--warm)' }} />
+                  {settings.streakDays} ngày
                 </span>
-                <span className="flex items-center gap-1.5 font-medium">
-                  <Clock className="h-4 w-4" style={{ color: 'var(--accent)' }} />
-                  {settings.totalStudyMinutes} phút tập trung
+                <span className="flex items-center gap-1 font-medium">
+                  <Clock className="h-3.5 w-3.5 sm:h-4 sm:w-4" style={{ color: 'var(--accent)' }} />
+                  {settings.totalStudyMinutes} phút
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Animated SVG Mastery Ring with Vibrant Dual-Tone Gradient */}
-          <div className="flex shrink-0 items-center gap-5 self-start md:self-center">
-            <div className="relative flex h-28 w-28 items-center justify-center">
-              <svg className="-rotate-90" width="112" height="112" viewBox="0 0 112 112">
+          {/* Animated SVG Mastery Ring (compact horizontal strip on mobile, full ring on sm+) */}
+          <div className="flex shrink-0 items-center justify-between gap-4 border-t pt-3.5 sm:justify-start sm:border-t-0 sm:pt-0">
+            <div className="relative flex h-20 w-20 items-center justify-center sm:h-28 sm:w-28">
+              <svg className="-rotate-90 h-full w-full" viewBox="0 0 112 112">
                 <defs>
                   <linearGradient id="masteryRingGrad" x1="0" y1="0" x2="112" y2="112" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stopColor="var(--accent)" />
@@ -197,28 +197,28 @@ export function DashboardView({
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center tabular-nums">
-                <span className="text-2xl font-extrabold" style={{ color: 'var(--accent)' }}>
+                <span className="text-lg font-extrabold sm:text-2xl" style={{ color: 'var(--accent)' }}>
                   {masteryPct}%
                 </span>
-                <span className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
+                <span className="hidden text-xs font-medium sm:block" style={{ color: 'var(--text-secondary)' }}>
                   nắm vững
                 </span>
               </div>
             </div>
 
-            <div className="space-y-1.5 text-sm tabular-nums">
+            <div className="flex flex-1 justify-around gap-4 text-sm tabular-nums sm:flex-none sm:flex-col sm:space-y-1.5">
               <div>
-                <div style={{ color: 'var(--text-secondary)' }}>Đã luyện</div>
-                <div className="text-base font-bold">
+                <div className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>Đã luyện</div>
+                <div className="text-sm font-bold sm:text-base">
                   {attemptedIds.length} / {totalQuestions} câu
                 </div>
               </div>
               <div>
-                <div style={{ color: 'var(--text-secondary)' }}>Cần ôn lại</div>
+                <div className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>Cần ôn lại</div>
                 <button
                   type="button"
                   onClick={() => onNavigate('mistakes')}
-                  className="cursor-pointer border-0 bg-transparent p-0 text-base font-bold hover:underline"
+                  className="cursor-pointer border-0 bg-transparent p-0 text-sm font-bold hover:underline sm:text-base"
                   style={{ color: progress.mistakeIds.length > 0 ? 'var(--err)' : 'var(--ok)' }}
                 >
                   {progress.mistakeIds.length} câu sai
@@ -229,53 +229,62 @@ export function DashboardView({
         </div>
       </section>
 
-      {/* 4 Interactive Practice Mode Cards */}
-      <section className="space-y-3.5">
+      {/* 4 Interactive Practice Mode Cards (compact 2x2 grid on mobile!) */}
+      <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold">Luyện tập theo dạng câu hỏi</h2>
-          <span className="text-sm tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-            Tổng {totalQuestions} câu trong đề
+          <h2 className="text-lg font-bold sm:text-xl">Luyện theo dạng bài</h2>
+          <span className="text-xs tabular-nums sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
+            {totalQuestions} câu
           </span>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
           {modeCards.map((card, i) => {
             const Icon = card.icon;
             const pct = card.stat.total > 0 ? Math.round((card.stat.good / card.stat.total) * 100) : 0;
             const disabled = card.stat.total === 0;
+            const shortTitle: Record<string, string> = {
+              mcq: 'Trắc nghiệm',
+              true_false: 'Đúng / Sai',
+              short_answer: 'Trả lời ngắn',
+              essay: 'Tự luận',
+            };
             return (
               <button
                 key={card.tab}
                 type="button"
                 onClick={() => onNavigate(card.tab)}
-                className="surface-card-interactive animate-stagger flex flex-col justify-between p-5 text-left"
-                style={{ animationDelay: `${60 + i * 55}ms` }}
+                className="surface-card-interactive animate-stagger flex flex-col justify-between p-3.5 text-left sm:p-5"
+                style={{ animationDelay: `${60 + i * 50}ms` }}
               >
                 <div>
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center justify-between gap-2">
                     <div
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11"
                       style={{ backgroundColor: card.tintBg, color: card.tint }}
                     >
-                      <Icon className="h-5 w-5" />
+                      <Icon className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
                     </div>
-                    <span className="text-sm font-bold tabular-nums" style={{ color: disabled ? 'var(--text-secondary)' : card.tint }}>
+                    <span className="text-xs font-bold tabular-nums sm:text-sm" style={{ color: disabled ? 'var(--text-secondary)' : card.tint }}>
                       {card.stat.total} câu
                     </span>
                   </div>
 
-                  <h3 className="mt-3.5 text-base font-bold">{card.label}</h3>
-                  <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  <h3 className="mt-2.5 text-sm font-bold sm:mt-3.5 sm:text-base">
+                    <span className="sm:hidden">{shortTitle[card.tab] || card.label}</span>
+                    <span className="hidden sm:inline">{card.label}</span>
+                  </h3>
+                  <p className="mt-1 hidden text-sm sm:block" style={{ color: 'var(--text-secondary)' }}>
                     {card.desc}
                   </p>
                 </div>
 
-                <div className="mt-4 space-y-2">
-                  <div className="flex items-center justify-between text-sm tabular-nums">
+                <div className="mt-3 space-y-1.5 sm:mt-4 sm:space-y-2">
+                  <div className="flex items-center justify-between text-xs tabular-nums sm:text-sm">
                     <span style={{ color: 'var(--text-secondary)' }}>
-                      Đạt chuẩn: {card.stat.good}/{card.stat.total} ({pct}%)
+                      {pct}% ({card.stat.good}/{card.stat.total})
                     </span>
-                    <span className="flex items-center gap-1 font-semibold" style={{ color: 'var(--accent)' }}>
+                    <span className="hidden items-center gap-1 font-semibold sm:flex" style={{ color: 'var(--accent)' }}>
                       Vào học
                       <ArrowRight className="h-4 w-4" />
                     </span>
@@ -297,63 +306,69 @@ export function DashboardView({
       </section>
 
       {/* Supporting Study Tools Row */}
-      <section className="space-y-3.5">
-        <h2 className="text-xl font-bold">Công cụ ôn tập chuyên sâu</h2>
-        <div className="grid gap-4 md:grid-cols-3">
+      <section className="space-y-3">
+        <h2 className="text-lg font-bold sm:text-xl">Công cụ hỗ trợ</h2>
+        <div className="grid gap-3 md:grid-cols-3 md:gap-4">
           <button
             type="button"
             onClick={() => onNavigate('outline')}
-            className="surface-card-interactive animate-stagger flex flex-col items-start p-5 text-left"
+            className="surface-card-interactive animate-stagger flex items-center gap-3.5 p-4 text-left md:flex-col md:items-start md:p-5"
             style={{ animationDelay: '220ms' }}
           >
             <div
-              className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
               style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
             >
               <BookOpen className="h-5 w-5" />
             </div>
-            <h3 className="text-base font-bold">Đọc đề cương & Che đáp án</h3>
-            <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
-              Làm mờ đáp án để tự nhẩm lại, tìm kiếm từ khóa và lưu ghi chú cá nhân.
-            </p>
+            <div>
+              <h3 className="text-sm font-bold sm:text-base">Đọc đề cương & Che đáp án</h3>
+              <p className="mt-0.5 text-xs sm:mt-1 sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
+                Làm mờ đáp án để tự nhẩm lại và lưu ghi chú riêng.
+              </p>
+            </div>
           </button>
 
           <button
             type="button"
             onClick={() => onNavigate('flashcards')}
-            className="surface-card-interactive animate-stagger flex flex-col items-start p-5 text-left"
+            className="surface-card-interactive animate-stagger flex items-center gap-3.5 p-4 text-left md:flex-col md:items-start md:p-5"
             style={{ animationDelay: '275ms' }}
           >
             <div
-              className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
               style={{ backgroundColor: 'var(--warm-soft)', color: 'var(--warm)' }}
             >
               <Layers className="h-5 w-5" />
             </div>
-            <h3 className="text-base font-bold">
-              Flashcards SM-2 ({dueFlashcards} thẻ đến hạn)
-            </h3>
-            <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
-              Lật thẻ ghi nhớ theo thuật toán lặp lại ngắt quãng chống quên kiến thức.
-            </p>
+            <div>
+              <h3 className="text-sm font-bold sm:text-base">
+                Flashcards ({dueFlashcards} thẻ đến hạn)
+              </h3>
+              <p className="mt-0.5 text-xs sm:mt-1 sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
+                Lật thẻ ghi nhớ SM-2 chống quên trước kì thi.
+              </p>
+            </div>
           </button>
 
           <button
             type="button"
             onClick={() => onNavigate('exam')}
-            className="surface-card-interactive animate-stagger flex flex-col items-start p-5 text-left"
+            className="surface-card-interactive animate-stagger flex items-center gap-3.5 p-4 text-left md:flex-col md:items-start md:p-5"
             style={{ animationDelay: '330ms' }}
           >
             <div
-              className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
               style={{ backgroundColor: 'var(--ok-soft)', color: 'var(--ok)' }}
             >
               <ClipboardCheck className="h-5 w-5" />
             </div>
-            <h3 className="text-base font-bold">Thi thử tổng hợp có bấm giờ</h3>
-            <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
-              Làm bài như kiểm tra thật, chấm điểm tự động và theo dõi lịch sử tiến bộ.
-            </p>
+            <div>
+              <h3 className="text-sm font-bold sm:text-base">Thi thử tổng hợp bấm giờ</h3>
+              <p className="mt-0.5 text-xs sm:mt-1 sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
+                Chấm điểm tự động và lưu lịch sử tiến bộ.
+              </p>
+            </div>
           </button>
         </div>
       </section>

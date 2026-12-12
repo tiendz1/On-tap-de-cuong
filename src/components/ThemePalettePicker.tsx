@@ -1,17 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Palette } from 'lucide-react';
+import { Check, Moon, Palette, Sun } from 'lucide-react';
 import type { AccentPresetId } from '../types';
 import { ACCENT_PALETTES } from '../utils/themePalettes';
 
 interface ThemePalettePickerProps {
+  theme: 'light' | 'dark';
   accentPreset: AccentPresetId;
   customAccentHex: string;
+  onToggleTheme: () => void;
   onChange: (preset: AccentPresetId, customHex?: string) => void;
 }
 
 export function ThemePalettePicker({
+  theme,
   accentPreset,
   customAccentHex,
+  onToggleTheme,
   onChange,
 }: ThemePalettePickerProps) {
   const [open, setOpen] = useState(false);
@@ -33,8 +37,8 @@ export function ThemePalettePicker({
         type="button"
         onClick={() => setOpen((o) => !o)}
         className="btn-secondary flex h-8 items-center gap-1.5 px-2 text-sm sm:h-9 sm:px-2.5"
-        title="Tinh chỉnh màu chủ đạo giao diện"
-        aria-label="Chọn màu chủ đạo giao diện"
+        title="Giao diện Sáng/Tối & Màu chủ đạo"
+        aria-label="Giao diện Sáng/Tối và Màu chủ đạo"
       >
         <span
           className="h-4 w-4 shrink-0 rounded-full border border-white/60 shadow-sm"
@@ -47,15 +51,46 @@ export function ThemePalettePicker({
 
       {open && (
         <div
-          className="surface-card animate-modal-in absolute right-0 top-11 z-50 w-80 p-4 shadow-2xl"
+          className="surface-card animate-modal-in absolute right-0 top-11 z-50 w-72 p-4 shadow-2xl sm:w-80"
           role="dialog"
-          aria-label="Chọn màu chủ đạo"
+          aria-label="Tùy chỉnh giao diện"
         >
-          <div className="mb-3 flex items-center justify-between">
-            <span className="text-sm font-bold">Màu chủ đạo Liquid Glass</span>
-            <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-              Đổi tức thì
-            </span>
+          {/* Combined Light / Dark switch */}
+          <div className="mb-3.5 flex items-center justify-between gap-2">
+            <span className="text-sm font-bold">Chế độ hiển thị</span>
+            <div
+              className="flex rounded-lg border p-0.5 text-xs font-semibold"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-subtle)' }}
+            >
+              <button
+                type="button"
+                onClick={() => theme !== 'light' && onToggleTheme()}
+                className="flex items-center gap-1 rounded-md px-2.5 py-1"
+                style={{
+                  backgroundColor: theme === 'light' ? 'var(--accent-soft)' : 'transparent',
+                  color: theme === 'light' ? 'var(--accent)' : 'var(--text-secondary)',
+                }}
+              >
+                <Sun className="h-3.5 w-3.5" />
+                Sáng
+              </button>
+              <button
+                type="button"
+                onClick={() => theme !== 'dark' && onToggleTheme()}
+                className="flex items-center gap-1 rounded-md px-2.5 py-1"
+                style={{
+                  backgroundColor: theme === 'dark' ? 'var(--accent-soft)' : 'transparent',
+                  color: theme === 'dark' ? 'var(--accent)' : 'var(--text-secondary)',
+                }}
+              >
+                <Moon className="h-3.5 w-3.5" />
+                Tối
+              </button>
+            </div>
+          </div>
+
+          <div className="mb-2 text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
+            Màu chủ đạo Liquid Glass
           </div>
 
           <div className="grid grid-cols-2 gap-2">
@@ -96,7 +131,7 @@ export function ThemePalettePicker({
               className="text-xs font-semibold"
               style={{ color: 'var(--text-secondary)' }}
             >
-              Tự chọn màu bất kì:
+              Màu tự chọn:
             </label>
             <div className="flex items-center gap-2">
               <input
