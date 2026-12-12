@@ -9,6 +9,7 @@ import type {
 import { evaluateEssayAnswer, evaluateShortAnswer, type EssayEvaluationResult } from '../utils/essayGrader';
 import { calculateThptTrueFalseScore } from '../utils/srs';
 import { QuestionImage } from './QuestionImage';
+import { RichText } from './RichText';
 
 interface ExamSimulatorViewProps {
   deck: StudyDeck;
@@ -296,7 +297,8 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
               return (
                 <div key={q.id} className="border-b pb-4 last:border-b-0" style={{ borderColor: 'var(--border)' }}>
                   <p className="mb-3 text-base font-medium">
-                    <span className="font-bold">Câu {q.number}.</span> {q.prompt}
+                    <span className="font-bold">Câu {q.number}.</span>{' '}
+                    <RichText text={q.prompt} />
                   </p>
                   <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                   <div className="grid gap-2 sm:grid-cols-2">
@@ -328,7 +330,8 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
                               : 'var(--bg-surface)',
                           }}
                         >
-                          <span className="font-bold">{o.key}.</span> {o.text}
+                          <span className="font-bold">{o.key}.</span>{' '}
+                          <RichText text={o.text} />
                         </button>
                       );
                     })}
@@ -347,14 +350,16 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
           <div className="space-y-6">
             {deck.trueFalse.map((q) => (
               <div key={q.id} className="border-b pb-5 last:border-b-0" style={{ borderColor: 'var(--border)' }}>
-                <div className="mb-2 text-base font-bold">Câu {q.number}. {q.prompt}</div>
+                <div className="mb-2 text-base font-bold">
+                  Câu {q.number}. <RichText text={q.prompt} />
+                </div>
                 <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                 {q.passage && (
                   <blockquote
                     className="font-passage mb-3 rounded-lg border-l-4 px-4 py-3 text-base"
                     style={{ borderColor: 'var(--accent)', backgroundColor: 'var(--bg-subtle)' }}
                   >
-                    {q.passage}
+                    <RichText text={q.passage} preserveNewlines />
                   </blockquote>
                 )}
                 <div className="space-y-2">
@@ -374,7 +379,8 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
                         }}
                       >
                         <div className="text-sm sm:text-base">
-                          <span className="font-bold">{s.key})</span> {s.text}
+                          <span className="font-bold">{s.key})</span>{' '}
+                          <RichText text={s.text} />
                           {stage === 'finished' && (
                             <span className="ml-2 text-sm font-semibold" style={{ color: 'var(--accent)' }}>
                               [Đáp án: {s.isTrue ? 'Đúng' : 'Sai'}]
@@ -441,7 +447,8 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
               return (
                 <div key={q.id}>
                   <label className="mb-1.5 block text-base font-medium">
-                    <span className="font-bold">Câu {q.number}.</span> {q.prompt}
+                    <span className="font-bold">Câu {q.number}.</span>{' '}
+                    <RichText text={q.prompt} />
                   </label>
                   <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                   <input
@@ -478,7 +485,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
               return (
                 <div key={q.id}>
                   <p className="mb-2 text-base font-semibold">
-                    Câu {q.number}. {q.prompt}
+                    Câu {q.number}. <RichText text={q.prompt} />
                   </p>
                   <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                   <textarea

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Plus, RotateCw } from 'lucide-react';
 import type { DeckProgress, FlashcardItem } from '../types';
 import { isCardDue } from '../utils/srs';
+import { RichText } from './RichText';
 
 interface FlashcardsViewProps {
   cards: FlashcardItem[];
@@ -224,7 +225,7 @@ export function FlashcardsView({
                     Câu hỏi
                   </div>
                   <div className="my-auto py-4 text-center text-xl font-semibold leading-relaxed">
-                    {currentCard.front}
+                    <RichText text={currentCard.front} preserveNewlines />
                   </div>
                   <div className="flex items-center justify-center gap-1.5 text-sm" style={{ color: 'var(--accent)' }}>
                     <RotateCw className="h-4 w-4" />
@@ -240,8 +241,8 @@ export function FlashcardsView({
                   <div className="text-sm font-semibold" style={{ color: 'var(--accent)' }}>
                     Đáp án & Kiến thức trọng tâm
                   </div>
-                  <div className="my-auto whitespace-pre-line py-4 text-base leading-relaxed">
-                    {currentCard.back}
+                  <div className="my-auto py-4 text-base leading-relaxed">
+                    <RichText text={currentCard.back} preserveNewlines />
                   </div>
                   <div className="text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
                     Chọn mức độ ghi nhớ của bạn bên dưới để hẹn lịch ôn tiếp

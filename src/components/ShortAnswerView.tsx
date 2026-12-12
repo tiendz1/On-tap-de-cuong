@@ -12,6 +12,7 @@ import type { DeckProgress, ShortAnswerQuestion } from '../types';
 import { evaluateShortAnswer } from '../utils/essayGrader';
 import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
+import { RichText } from './RichText';
 
 interface ShortAnswerViewProps {
   questions: ShortAnswerQuestion[];
@@ -106,7 +107,9 @@ export function ShortAnswerView({
           {currentQ.topic ? ` · ${currentQ.topic}` : ''}
         </div>
 
-        <p className="mb-4 text-base font-medium leading-relaxed">{currentQ.prompt}</p>
+        <p className="mb-4 text-base font-medium leading-relaxed">
+          <RichText text={currentQ.prompt} />
+        </p>
         <QuestionImage src={currentQ.imageUrl} caption={currentQ.imageCaption} />
 
         <form onSubmit={handleCheck} className="space-y-3">
@@ -155,7 +158,7 @@ export function ShortAnswerView({
               </button>
               {showHint && (
                 <p className="mt-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                  Gợi ý: {currentQ.hint}
+                  Gợi ý: <RichText text={currentQ.hint} />
                 </p>
               )}
             </div>
@@ -189,12 +192,12 @@ export function ShortAnswerView({
 
             <div className="mt-2 text-sm">
               <span className="font-semibold">Đáp án chấp nhận: </span>
-              {currentQ.acceptedAnswers.join(' / ')}
+              <RichText text={currentQ.acceptedAnswers.join(' / ')} />
             </div>
 
             {currentQ.explanation && (
               <p className="mt-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                {currentQ.explanation}
+                <RichText text={currentQ.explanation} />
               </p>
             )}
 

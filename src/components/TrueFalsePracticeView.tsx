@@ -4,6 +4,7 @@ import type { DeckProgress, StatementKey, TrueFalseQuestion } from '../types';
 import { calculateThptTrueFalseScore } from '../utils/srs';
 import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
+import { RichText } from './RichText';
 
 interface TrueFalsePracticeViewProps {
   questions: TrueFalseQuestion[];
@@ -130,7 +131,9 @@ export function TrueFalsePracticeView({
           Câu {currentQ.number || safeIndex + 1} / {questions.length}
           {currentQ.topic ? ` · ${currentQ.topic}` : ''}
         </div>
-        <p className="mb-4 text-base font-semibold">{currentQ.prompt}</p>
+        <p className="mb-4 text-base font-semibold">
+          <RichText text={currentQ.prompt} />
+        </p>
         <QuestionImage src={currentQ.imageUrl} caption={currentQ.imageCaption} />
 
         {currentQ.passage && (
@@ -141,7 +144,9 @@ export function TrueFalsePracticeView({
               backgroundColor: 'var(--bg-subtle)',
             }}
           >
-            <p className="m-0">{currentQ.passage}</p>
+            <p className="m-0">
+              <RichText text={currentQ.passage} preserveNewlines />
+            </p>
             {currentQ.source && (
               <footer className="mt-2.5 text-right text-sm italic" style={{ color: 'var(--text-secondary)' }}>
                 ({currentQ.source})
@@ -172,7 +177,7 @@ export function TrueFalsePracticeView({
                 <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                   <div className="flex-1 text-base leading-relaxed">
                     <span className="mr-1.5 font-bold">{stmt.key})</span>
-                    {stmt.text}
+                    <RichText text={stmt.text} />
                   </div>
 
                   <div className="flex shrink-0 items-center gap-1.5">
@@ -223,7 +228,13 @@ export function TrueFalsePracticeView({
                     <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
                       Đáp án: {stmt.isTrue ? 'Đúng' : 'Sai'}.
                     </span>{' '}
-                    {stmt.explanation ? stmt.explanation.replace(/^(Đúng|Sai)\.\s*/i, '') : ''}
+                    <RichText
+                      text={
+                        stmt.explanation
+                          ? stmt.explanation.replace(/^(Đúng|Sai)\.\s*/i, '')
+                          : ''
+                      }
+                    />
                   </div>
                 )}
               </div>

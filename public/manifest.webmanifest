@@ -1,0 +1,31 @@
+{
+  "name": "Ôn Đề Cương — Học & Luyện Thi Toàn Diện",
+  "short_name": "Ôn Đề Cương",
+  "description": "Ứng dụng ôn tập đề cương toàn diện hỗ trợ Trắc nghiệm, Đúng/Sai, Trả lời ngắn, Tự luận chấm ý, Flashcards SM-2 và công thức Toán-Lí-Hóa.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#2563eb",
+  "background_color": "#070c15",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

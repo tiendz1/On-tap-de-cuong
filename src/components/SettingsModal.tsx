@@ -1,10 +1,27 @@
-import { useState } from 'react';
-import { Download, KeyRound, Loader2, RefreshCw, RotateCcw, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  Download,
+  FileCheck2,
+  FileText,
+  KeyRound,
+  Loader2,
+  RefreshCw,
+  RotateCcw,
+  Smartphone,
+  X,
+} from 'lucide-react';
 import type { AppSettings, StudyDeck } from '../types';
 import {
   listAvailableGeminiModels,
   type GeminiModelInfo,
 } from '../utils/geminiClient';
+import { exportDeckToPdf } from '../utils/pdfExporter';
+import {
+  canPromptPwaInstall,
+  isRunningStandalone,
+  promptPwaInstall,
+  subscribePwaInstallChange,
+} from '../utils/pwa';
 
 interface SettingsModalProps {
   settings: AppSettings;
@@ -32,6 +49,12 @@ export function SettingsModal({
   const [model, setModel] = useState(settings.geminiModel || 'auto');
   const [focusMin, setFocusMin] = useState(settings.pomodoroFocusMin);
   const [breakMin, setBreakMin] = useState(settings.pomodoroBreakMin);
+  const [pwaAvailable, setPwaAvailable] = useState(() => canPromptPwaInstall());
+  const [standalone] = useState(() => isRunningStandalone());
+
+  useEffect(() => {
+    return subscribePwaInstallChange(() => setPwaAvailable(canPromptPwaInstall()));
+  }, []);
 
   const [modelOptions, setModelOptions] = useState<GeminiModelInfo[]>(() => {
     const hasCurrent = DEFAULT_MODEL_OPTIONS.some((m) => m.id === (settings.geminiModel || 'auto'));
@@ -106,12 +129,12 @@ export function SettingsModal({
       aria-modal="true"
       aria-label="Cài đặt hệ thống"
     >
-      <div className="surface-card animate-modal-in w-full max-w-lg p-6 shadow-xl">
+      <div className="surface-card animate-modal-in max-h-[90vh] w-full max-w-lg overflow-y-auto p-6 shadow-xl">
         <div
           className="mb-5 flex items-center justify-between border-b pb-3"
           style={{ borderColor: 'var(--border)' }}
         >
-          <h2 className="text-xl font-bold">Cài đặt học tập & AI</h2>
+          <h2 className="text-xl font-bold">Cài đặt, Xuất PDF & Ứng dụng</h2>
           <button
             type="button"
             onClick={onClose}
@@ -123,6 +146,63 @@ export function SettingsModal({
         </div>
 
         <div className="space-y-5">
+          {/* Export PDF & JSON quick bar */}
+          <div className="surface-subtle space-y-2.5 p-3.5">
+            <div className="text-sm font-semibold">Xuất bản in / PDF bộ đề đang học</div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => exportDeckToPdf(activeDeck, 'exam')}
+                className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
+              >
+                <FileText className="h-4 w-4" />
+                PDF đề trắng
+              </button>
+              <button
+                type="button"
+                onClick={() => exportDeckToPdf(activeDeck, 'answer_key')}
+                className="btn-primary flex items-center gap-1.5 px-3 py-1.5 text-sm"
+              >
+                <FileCheck2 className="h-4 w-4" />
+                PDF đáp án chi tiết
+              </button>
+              <button
+                type="button"
+                onClick={handleExportDeck}
+                className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
+              >
+                <Download className="h-4 w-4" />
+                File JSON
+              </button>
+            </div>
+          </div>
+
+          {/* Install PWA app */}
+          {!standalone && (
+            <div className="surface-subtle flex flex-col justify-between gap-2.5 p-3.5 sm:flex-row sm:items-center">
+              <div className="flex items-start gap-2.5">
+                <Smartphone className="mt-0.5 h-4.5 w-4.5 shrink-0" style={{ color: 'var(--accent)' }} />
+                <div>
+                  <div className="text-sm font-semibold">Cài như ứng dụng trên điện thoại (PWA)</div>
+                  <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                    {pwaAvailable
+                      ? 'Cài đặt để mở toàn màn hình và ôn bài cả khi mất mạng.'
+                      : 'Trên iPhone (Safari): bấm nút Chia sẻ → "Thêm vào MH chính". Trên Chrome Android: bấm dấu ⋮ → "Cài đặt ứng dụng".'}
+                  </div>
+                </div>
+              </div>
+              {pwaAvailable && (
+                <button
+                  type="button"
+                  onClick={() => promptPwaInstall()}
+                  className="btn-primary shrink-0 px-3.5 py-1.5 text-xs"
+                >
+                  Cài ngay
+                </button>
+              )}
+            </div>
+          )}
+
           <div>
             <label className="mb-1.5 flex items-center gap-2 text-sm font-semibold">
               <KeyRound className="h-4 w-4" style={{ color: 'var(--accent)' }} />
@@ -135,7 +215,7 @@ export function SettingsModal({
               placeholder="AIzaSy..."
               className="input-field w-full px-3 py-2 text-sm"
             />
-            <p className="mt-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
+            <p className="mt-1.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
               Dùng để tự động giải đáp án cho các câu bị thiếu khi Admin tải đề và chấm tự luận chuyên sâu bằng AI.
             </p>
           </div>
@@ -169,13 +249,9 @@ export function SettingsModal({
                 </option>
               ))}
             </select>
-            {modelHint ? (
+            {modelHint && (
               <p className="mt-1.5 text-xs" style={{ color: 'var(--accent)' }}>
                 {modelHint}
-              </p>
-            ) : (
-              <p className="mt-1.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                Chế độ "Tự động" sẽ tự dò model mới nhất (như gemini-3.8-flash) mà API Key của bạn hỗ trợ nếu model cũ ngừng phục vụ.
               </p>
             )}
           </div>
@@ -209,27 +285,17 @@ export function SettingsModal({
             className="flex flex-wrap items-center justify-between gap-2 border-t pt-4"
             style={{ borderColor: 'var(--border)' }}
           >
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handleExportDeck}
-                className="btn-secondary flex items-center gap-1.5 px-3 py-2 text-sm"
-              >
-                <Download className="h-4 w-4" />
-                Xuất đề JSON
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  onResetSampleDeck();
-                  onClose();
-                }}
-                className="btn-secondary flex items-center gap-1.5 px-3 py-2 text-sm"
-              >
-                <RotateCcw className="h-4 w-4" />
-                Khôi phục đề mẫu
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => {
+                onResetSampleDeck();
+                onClose();
+              }}
+              className="btn-secondary flex items-center gap-1.5 px-3 py-2 text-sm"
+            >
+              <RotateCcw className="h-4 w-4" />
+              Khôi phục đề mẫu
+            </button>
 
             <button
               type="button"

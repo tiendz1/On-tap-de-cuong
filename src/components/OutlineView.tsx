@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
-import { Eye, EyeOff, Search, StickyNote } from 'lucide-react';
+import { Eye, EyeOff, FileCheck2, FileText, Search, StickyNote } from 'lucide-react';
 import type { StudyDeck } from '../types';
+import { exportDeckToPdf } from '../utils/pdfExporter';
 import { QuestionImage } from './QuestionImage';
+import { RichText } from './RichText';
 
 interface OutlineViewProps {
   deck: StudyDeck;
@@ -119,6 +121,26 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
 
             <button
               type="button"
+              onClick={() => exportDeckToPdf(deck, 'exam')}
+              className="btn-secondary flex items-center justify-center gap-1.5 px-3 py-2 text-sm"
+              title="In hoặc lưu file PDF đề trắng không lộ đáp án"
+            >
+              <FileText className="h-4 w-4" />
+              Xuất PDF đề
+            </button>
+
+            <button
+              type="button"
+              onClick={() => exportDeckToPdf(deck, 'answer_key')}
+              className="btn-primary flex items-center justify-center gap-1.5 px-3.5 py-2 text-sm"
+              title="In hoặc lưu file PDF bảng đáp án & giải thích chi tiết"
+            >
+              <FileCheck2 className="h-4 w-4" />
+              Xuất PDF đáp án
+            </button>
+
+            <button
+              type="button"
               onClick={() => setHideAnswers((h) => !h)}
               className="btn-secondary flex items-center justify-center gap-1.5 px-3.5 py-2 text-sm"
               style={
@@ -128,7 +150,7 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
               }
             >
               {hideAnswers ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-              {hideAnswers ? 'Đang che đáp án (rê chuột để xem)' : 'Che đáp án để tự nhẩm'}
+              {hideAnswers ? 'Đang che đáp án' : 'Che đáp án'}
             </button>
           </div>
 
@@ -141,13 +163,15 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
                   return (
                     <div key={q.id} className="py-3.5 first:pt-0 last:pb-0" style={{ borderColor: 'var(--border)' }}>
                       <div className="text-base font-medium">
-                        <span className="font-bold">Câu {q.number}.</span> {q.prompt}
+                        <span className="font-bold">Câu {q.number}.</span>{' '}
+                        <RichText text={q.prompt} />
                       </div>
                       <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                       <div className="mt-1.5 grid gap-1 text-sm sm:grid-cols-2" style={{ color: 'var(--text-secondary)' }}>
                         {q.options.map((o) => (
                           <div key={o.key}>
-                            <span className="font-semibold">{o.key}.</span> {o.text}
+                            <span className="font-semibold">{o.key}.</span>{' '}
+                            <RichText text={o.text} />
                           </div>
                         ))}
                       </div>
@@ -155,7 +179,7 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
                         className={`mt-2 text-sm font-semibold ${hideAnswers ? 'spoiler-hidden' : ''}`}
                         style={{ color: 'var(--accent)' }}
                       >
-                        Đáp án: {q.correctKey}. {ans?.text}
+                        Đáp án: {q.correctKey}. <RichText text={ans?.text} />
                       </div>
                     </div>
                   );
@@ -170,21 +194,24 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
               <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
                 {filteredTf.map((q) => (
                   <div key={q.id} className="py-4 first:pt-0 last:pb-0" style={{ borderColor: 'var(--border)' }}>
-                    <div className="mb-2 text-base font-bold">Câu {q.number}. {q.prompt}</div>
+                    <div className="mb-2 text-base font-bold">
+                      Câu {q.number}. <RichText text={q.prompt} />
+                    </div>
                     <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                     {q.passage && (
                       <p
                         className="font-passage mb-3 rounded-lg px-4 py-3 text-base"
                         style={{ backgroundColor: 'var(--bg-subtle)' }}
                       >
-                        {q.passage}
+                        <RichText text={q.passage} preserveNewlines />
                       </p>
                     )}
                     <ul className="m-0 list-none space-y-1.5 p-0 text-base">
                       {q.statements.map((s) => (
                         <li key={s.key} className="flex items-start justify-between gap-3">
                           <span>
-                            <span className="font-semibold">{s.key})</span> {s.text}
+                            <span className="font-semibold">{s.key})</span>{' '}
+                            <RichText text={s.text} />
                           </span>
                           <span
                             className={`shrink-0 font-semibold ${hideAnswers ? 'spoiler-hidden' : ''}`}
@@ -208,14 +235,15 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
                 {filteredSa.map((q) => (
                   <div key={q.id} className="py-3 first:pt-0 last:pb-0" style={{ borderColor: 'var(--border)' }}>
                     <div className="text-base font-medium">
-                      <span className="font-bold">Câu {q.number}.</span> {q.prompt}
+                      <span className="font-bold">Câu {q.number}.</span>{' '}
+                      <RichText text={q.prompt} />
                     </div>
                     <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                     <div
                       className={`mt-1 text-sm font-semibold ${hideAnswers ? 'spoiler-hidden' : ''}`}
                       style={{ color: 'var(--accent)' }}
                     >
-                      Đáp án: {q.acceptedAnswers.join(' / ')}
+                      Đáp án: <RichText text={q.acceptedAnswers.join(' / ')} />
                     </div>
                   </div>
                 ))}
@@ -230,14 +258,14 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
                 {filteredEssay.map((q) => (
                   <div key={q.id} className="py-4 first:pt-0 last:pb-0" style={{ borderColor: 'var(--border)' }}>
                     <div className="mb-2 text-base font-bold">
-                      Câu {q.number}. {q.prompt}
+                      Câu {q.number}. <RichText text={q.prompt} />
                     </div>
                     <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                     <div
-                      className={`whitespace-pre-line text-base leading-relaxed ${hideAnswers ? 'spoiler-hidden' : ''}`}
+                      className={`text-base leading-relaxed ${hideAnswers ? 'spoiler-hidden' : ''}`}
                       style={{ color: 'var(--text-secondary)' }}
                     >
-                      {q.modelAnswer}
+                      <RichText text={q.modelAnswer} preserveNewlines />
                     </div>
                   </div>
                 ))}

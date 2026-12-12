@@ -11,6 +11,7 @@ import {
 import type { DeckProgress, McqQuestion, OptionKey } from '../types';
 import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
+import { RichText } from './RichText';
 
 interface McqPracticeViewProps {
   questions: McqQuestion[];
@@ -152,7 +153,9 @@ export function McqPracticeView({
           </button>
         </div>
 
-        <p className="mb-4 text-base font-medium leading-relaxed">{q.prompt}</p>
+        <p className="mb-4 text-base font-medium leading-relaxed">
+          <RichText text={q.prompt} />
+        </p>
         <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
 
         <div className="space-y-2.5">
@@ -196,7 +199,9 @@ export function McqPracticeView({
                 }}
               >
                 <span className="mt-0.5 font-bold">{opt.key}.</span>
-                <span className="flex-1">{opt.text}</span>
+                <span className="flex-1">
+                  <RichText text={opt.text} />
+                </span>
                 {chosen && isAnswer && (
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" style={{ color: 'var(--ok)' }} />
                 )}
@@ -224,7 +229,7 @@ export function McqPracticeView({
             </div>
             {q.explanation && (
               <p className="mt-1 text-base" style={{ color: 'var(--text-secondary)' }}>
-                {q.explanation}
+                <RichText text={q.explanation} />
               </p>
             )}
           </div>

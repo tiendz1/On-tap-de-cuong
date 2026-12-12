@@ -1,5 +1,6 @@
 import { CheckCircle2, Trash2 } from 'lucide-react';
 import type { DeckProgress, StudyDeck, StudyTab } from '../types';
+import { RichText } from './RichText';
 
 interface MistakeBankViewProps {
   deck: StudyDeck;
@@ -77,14 +78,15 @@ export function MistakeBankView({
                     <div key={q.id} className="flex flex-col justify-between gap-3 p-5 sm:flex-row sm:items-start" style={{ borderColor: 'var(--border)' }}>
                       <div>
                         <div className="text-base font-medium">
-                          <span className="font-bold">Câu {q.number}.</span> {q.prompt}
+                          <span className="font-bold">Câu {q.number}.</span>{' '}
+                          <RichText text={q.prompt} />
                         </div>
                         <div className="mt-1.5 text-sm font-semibold" style={{ color: 'var(--ok)' }}>
-                          Đáp án đúng: {q.correctKey}. {ans?.text}
+                          Đáp án đúng: {q.correctKey}. <RichText text={ans?.text} />
                         </div>
                         {q.explanation && (
                           <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                            {q.explanation}
+                            <RichText text={q.explanation} />
                           </p>
                         )}
                       </div>
@@ -119,10 +121,13 @@ export function MistakeBankView({
                 {wrongTf.map((q) => (
                   <div key={q.id} className="flex flex-col justify-between gap-3 p-5 sm:flex-row sm:items-start" style={{ borderColor: 'var(--border)' }}>
                     <div className="space-y-1.5">
-                      <div className="text-base font-bold">Câu {q.number}. {q.prompt}</div>
+                      <div className="text-base font-bold">
+                        Câu {q.number}. <RichText text={q.prompt} />
+                      </div>
                       {q.statements.map((s) => (
                         <div key={s.key} className="text-sm">
-                          <span className="font-semibold">{s.key})</span> {s.text}{' '}
+                          <span className="font-semibold">{s.key})</span>{' '}
+                          <RichText text={s.text} />{' '}
                           <span className="font-bold" style={{ color: s.isTrue ? 'var(--ok)' : 'var(--err)' }}>
                             ({s.isTrue ? 'Đúng' : 'Sai'})
                           </span>
@@ -160,10 +165,11 @@ export function MistakeBankView({
                   <div key={q.id} className="flex flex-col justify-between gap-3 p-5 sm:flex-row sm:items-start" style={{ borderColor: 'var(--border)' }}>
                     <div>
                       <div className="text-base font-medium">
-                        <span className="font-bold">Câu {q.number}.</span> {q.prompt}
+                        <span className="font-bold">Câu {q.number}.</span>{' '}
+                        <RichText text={q.prompt} />
                       </div>
                       <div className="mt-1 text-sm font-semibold" style={{ color: 'var(--ok)' }}>
-                        Đáp án: {q.acceptedAnswers.join(' / ')}
+                        Đáp án: <RichText text={q.acceptedAnswers.join(' / ')} />
                       </div>
                     </div>
                     <button
@@ -197,7 +203,7 @@ export function MistakeBankView({
                   <div key={q.id} className="flex flex-col justify-between gap-3 p-5 sm:flex-row sm:items-start" style={{ borderColor: 'var(--border)' }}>
                     <div>
                       <div className="text-base font-bold">
-                        Câu {q.number}. {q.prompt}
+                        Câu {q.number}. <RichText text={q.prompt} />
                       </div>
                       <div className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
                         Số ý trọng tâm cần đủ: {q.ideaPoints.length} ý.

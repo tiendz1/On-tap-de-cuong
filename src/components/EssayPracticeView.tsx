@@ -20,6 +20,7 @@ import {
 } from '../utils/essayGrader';
 import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
+import { RichText } from './RichText';
 
 interface EssayPracticeViewProps {
   questions: EssayQuestion[];
@@ -202,7 +203,9 @@ export function EssayPracticeView({
           </span>
         </div>
 
-        <p className="mb-4 text-base font-semibold leading-relaxed">{currentQ.prompt}</p>
+        <p className="mb-4 text-base font-semibold leading-relaxed">
+          <RichText text={currentQ.prompt} />
+        </p>
         <QuestionImage src={currentQ.imageUrl} caption={currentQ.imageCaption} />
 
         {showOutlineHints && (
@@ -412,7 +415,8 @@ export function EssayPracticeView({
                           </div>
                         )}
                         <p className="m-0 text-base leading-relaxed">
-                          <span className="font-semibold">Ý {idx + 1}:</span> {pr.point.text}
+                          <span className="font-semibold">Ý {idx + 1}:</span>{' '}
+                          <RichText text={pr.point.text} />
                         </p>
                       </div>
                     </div>
@@ -507,8 +511,8 @@ export function EssayPracticeView({
       {showModelAnswer && (
         <section className="surface-card p-5">
           <h2 className="mb-3 text-xl font-bold">Hướng dẫn trả lời đầy đủ</h2>
-          <div className="whitespace-pre-line text-base leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-            {currentQ.modelAnswer}
+          <div className="text-base leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+            <RichText text={currentQ.modelAnswer} preserveNewlines />
           </div>
         </section>
       )}
