@@ -36,7 +36,7 @@ export function ThemePalettePicker({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="btn-secondary flex h-8 items-center gap-1.5 px-2 text-sm sm:h-9 sm:px-2.5"
+        className="btn-secondary flex h-9 items-center gap-1.5 px-2.5 text-sm"
         title="Giao diện Sáng/Tối & Màu chủ đạo"
         aria-label="Giao diện Sáng/Tối và Màu chủ đạo"
       >

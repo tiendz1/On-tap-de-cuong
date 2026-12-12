@@ -201,4 +201,10 @@ export function applyThemePalette(
   root.style.setProperty('--orb-1', orb1);
   root.style.setProperty('--orb-2', orb2);
   root.style.setProperty('--orb-3', orb3);
+
+  // Sync mobile browser / PWA status bar color with current light/dark surface
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute('content', theme === 'dark' ? '#070c15' : '#eef3fb');
+  }
 }

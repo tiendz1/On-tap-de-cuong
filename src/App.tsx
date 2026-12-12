@@ -439,12 +439,12 @@ export default function App() {
       {/* Animated Brand Loadscreen */}
       <LoadScreen ready={!cloudLoading} />
 
-      {/* Glassmorphic Single-Line Top Header */}
+      {/* Glassmorphic Single-Line Top Header with Safe-Area Top Inset */}
       <header
-        className="glass-bar sticky top-0 z-30 border-b"
+        className="glass-bar safe-header sticky top-0 z-30 border-b"
         style={{ borderColor: 'var(--glass-border)' }}
       >
-        <div className="mx-auto flex h-15 max-w-[1380px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-5">
+        <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-2 px-3.5 sm:h-15 sm:gap-3 sm:px-5">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3.5">
             <button
               type="button"
@@ -568,7 +568,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setSettingsOpen(true)}
-              className="btn-secondary flex h-8 w-8 items-center justify-center p-0 sm:h-9 sm:w-9"
+              className="btn-secondary flex h-9 w-9 items-center justify-center p-0"
               aria-label="Cài đặt AI và sao lưu"
               title="Cài đặt AI, Pomodoro & Xuất file"
             >

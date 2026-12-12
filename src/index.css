@@ -366,13 +366,21 @@ body {
   transform: rotateY(180deg);
 }
 
-/* Mobile bottom dock safe-area support */
+/* Mobile top & bottom safe-area support (iOS Notch/Dynamic Island & Android edge-to-edge) */
+.safe-header {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
 .mobile-dock {
-  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
 }
 
 .mobile-main-pad {
-  padding-bottom: calc(6.75rem + env(safe-area-inset-bottom));
+  padding-bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px));
 }
 
 @media (min-width: 1024px) {

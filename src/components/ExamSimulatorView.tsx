@@ -220,7 +220,8 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
     <div className="space-y-6">
       {/* Sticky Exam Status Bar */}
       <div
-        className="surface-card sticky top-16 z-20 flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 shadow-sm"
+        className="surface-card sticky z-20 flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 shadow-sm"
+        style={{ top: 'calc(4rem + env(safe-area-inset-top, 0px))' }}
       >
         <div className="flex items-center gap-3">
           <Clock className="h-5 w-5" style={{ color: secondsLeft < 300 ? 'var(--err)' : 'var(--accent)' }} />
