@@ -1,0 +1,458 @@
+{
+  "id": "hoa-11-hk1-de-4",
+  "title": "Đề tham khảo HK1 - Hóa học 11 (Đề số 4)",
+  "subject": "Hóa học 11",
+  "institution": "Trường THPT Chuyên Lê Quý Đôn - Năm học 2026 - 2027",
+  "scope": "Ôn tập Học kì 1 (Không chuyên) - Cân bằng, Nitrogen & Sulfur, Phổ MS, Chưng cất & Chuẩn độ Oleum",
+  "createdAt": "2026-12-13T10:30:00.000Z",
+  "updatedAt": "2026-12-13T10:30:00.000Z",
+  "mcq": [
+    {
+      "id": "h11d4-mcq-1",
+      "number": 1,
+      "prompt": "Cặp chất nào sau đây là đồng đẳng của nhau?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\text{CH}_3\\text{OH}$, $\\text{CH}_3\\text{OCH}_3$."
+        },
+        {
+          "key": "B",
+          "text": "$\\text{CH}_3\\text{OCH}_3$, $\\text{CH}_3\\text{CHO}$."
+        },
+        {
+          "key": "C",
+          "text": "$\\text{HCHO}$, $\\text{CH}_3\\text{CHO}$."
+        },
+        {
+          "key": "D",
+          "text": "$\\text{CH}_3\\text{CH}_2\\text{OH}$, $\\text{C}_3\\text{H}_5(\\text{OH})_3$."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "$\\text{HCHO}$ và $\\text{CH}_3\\text{CHO}$ đều là aldehyde no, đơn chức, mạch hở và hơn kém nhau 1 nhóm $\\text{CH}_2$ nên là đồng đẳng của nhau."
+    },
+    {
+      "id": "h11d4-mcq-2",
+      "number": 2,
+      "prompt": "Nhận định nào sau đây về phân tử nitrogen là đúng?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Thể hiện cả tính oxi hóa và tính khử."
+        },
+        {
+          "key": "B",
+          "text": "Có ba liên kết đơn bền vững."
+        },
+        {
+          "key": "C",
+          "text": "Chứa nguyên tử nitrogen có số oxi hóa là $-3$."
+        },
+        {
+          "key": "D",
+          "text": "Có liên kết cộng hóa trị phân cực."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Trong phân tử $\\text{N}_2$, nguyên tử N có số oxi hóa trung gian $0$ (giữa $-3$ và $+5$) nên $\\text{N}_2$ vừa có tính oxi hóa (tác dụng $\\text{H}_2$, kim loại) vừa có tính khử (tác dụng $\\text{O}_2$ ở $3000^\\circ\\text{C}$). Các ý B, C, D sai vì $\\text{N}_2$ có 1 liên kết ba không phân cực (1 $\\sigma$, 2 $\\pi$) và số oxi hóa là $0$."
+    },
+    {
+      "id": "h11d4-mcq-3",
+      "number": 3,
+      "prompt": "Cho phản ứng hoá học sau: $\\text{Br}_2(g) + \\text{H}_2(g) \\rightleftharpoons 2\\text{HBr}(g)$. Biểu thức hằng số cân bằng ($K_C$) của phản ứng trên là",
+      "options": [
+        {
+          "key": "A",
+          "text": "$K_C = \\dfrac{[\\text{H}_2]\\cdot[\\text{Br}_2]}{[\\text{HBr}]^2}$."
+        },
+        {
+          "key": "B",
+          "text": "$K_C = \\dfrac{[\\text{HBr}]^2}{[\\text{H}_2]\\cdot[\\text{Br}_2]}$."
+        },
+        {
+          "key": "C",
+          "text": "$K_C = \\dfrac{2[\\text{HBr}]}{[\\text{Br}_2]\\cdot[\\text{H}_2]}$."
+        },
+        {
+          "key": "D",
+          "text": "$K_C = \\dfrac{[\\text{H}_2]\\cdot[\\text{Br}_2]}{2[\\text{HBr}]}$."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Hằng số cân bằng bằng tích nồng độ sản phẩm (lũy thừa theo hệ số tỉ lượng) chia cho tích nồng độ chất tham gia: $K_C = \\dfrac{[\\text{HBr}]^2}{[\\text{H}_2]\\cdot[\\text{Br}_2]}$."
+    },
+    {
+      "id": "h11d4-mcq-4",
+      "number": 4,
+      "prompt": "Chất khí (X) tan trong nước tạo ra dung dịch làm quỳ tím hoá đỏ và khí (X) có thể được dùng làm chất tẩy màu, diệt nấm mốc. Chất khí (X) là",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\text{NH}_3$."
+        },
+        {
+          "key": "B",
+          "text": "$\\text{O}_3$."
+        },
+        {
+          "key": "C",
+          "text": "$\\text{SO}_2$."
+        },
+        {
+          "key": "D",
+          "text": "$\\text{CO}_2$."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "$\\text{SO}_2$ tan trong nước tạo $\\text{H}_2\\text{SO}_3$ làm quỳ tím hóa đỏ, đồng thời có khả năng tẩy trắng giấy, đường, vải và diệt nấm mốc."
+    },
+    {
+      "id": "h11d4-mcq-5",
+      "number": 5,
+      "prompt": "Sau sự cố tràn dầu trên biển, dầu tràn được thu hồi lại thường lẫn nước biển. Để tách dầu và nước biển ra khỏi nhau, người ta dùng phương pháp nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chiết lỏng - lỏng."
+        },
+        {
+          "key": "B",
+          "text": "Kết tinh."
+        },
+        {
+          "key": "C",
+          "text": "Chiết lỏng - rắn."
+        },
+        {
+          "key": "D",
+          "text": "Chưng cất."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Dầu và nước biển là hai chất lỏng không trộn lẫn, tách thành hai lớp rõ rệt (dầu nhẹ hơn nổi trên mặt nước) nên dùng phương pháp chiết lỏng – lỏng để tách riêng."
+    },
+    {
+      "id": "h11d4-mcq-6",
+      "number": 6,
+      "prompt": "Thạch cao sống là một dạng tồn tại phổ biến của sulfur trong tự nhiên, được sử dụng làm nguyên liệu để sản xuất xi măng, phấn viết bảng,... Công thức của thạch cao sống là",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\text{BaSO}_4$."
+        },
+        {
+          "key": "B",
+          "text": "$\\text{CaSO}_4\\cdot 2\\text{H}_2\\text{O}$."
+        },
+        {
+          "key": "C",
+          "text": "$\\text{MgSO}_4$."
+        },
+        {
+          "key": "D",
+          "text": "$\\text{CuSO}_4\\cdot 5\\text{H}_2\\text{O}$."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Thạch cao sống có thành phần chính là calcium sulfate ngậm 2 phân tử nước: $\\text{CaSO}_4\\cdot 2\\text{H}_2\\text{O}$."
+    },
+    {
+      "id": "h11d4-mcq-7",
+      "number": 7,
+      "prompt": "Phát biểu nào sau đây về thuyết cấu tạo hoá học trong hoá học hữu cơ là **sai**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Trong phân tử hợp chất hữu cơ, carbon có hoá trị IV."
+        },
+        {
+          "key": "B",
+          "text": "Tính chất của các chất phụ thuộc vào thành phần phân tử và cấu tạo hoá học."
+        },
+        {
+          "key": "C",
+          "text": "Trong phân tử hợp chất hữu cơ, nguyên tử carbon chỉ liên kết với nguyên tử của các nguyên tố khác."
+        },
+        {
+          "key": "D",
+          "text": "Trong phân tử hợp chất hữu cơ, các nguyên tử liên kết với nhau theo đúng hoá trị và thứ tự liên kết."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Theo thuyết cấu tạo hóa học, nguyên tử carbon không chỉ liên kết với nguyên tử của các nguyên tố khác mà còn có thể liên kết trực tiếp với nhau tạo thành mạch carbon (không nhánh, có nhánh, vòng)."
+    },
+    {
+      "id": "h11d4-mcq-8",
+      "number": 8,
+      "prompt": "Hình sau đây là phổ khối lượng của chất hữu cơ (X). Biết mảnh ion phân tử $[\\text{M}^+]$ có giá trị $m/z$ lớn nhất. Công thức phân tử của chất (X) là",
+      "imageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NDAgMjgwIiB3aWR0aD0iNTQwIiBoZWlnaHQ9IjI4MCI+CiAgPHJlY3Qgd2lkdGg9IjU0MCIgaGVpZ2h0PSIyODAiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIvPgogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzFlMjkzYiI+CiAgICA8IS0tIEF4ZXMgLS0+CiAgICA8bGluZSB4MT0iNzIiIHkxPSIyNiIgeDI9IjcyIiB5Mj0iMjMyIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMS42Ii8+CiAgICA8bGluZSB4MT0iNzIiIHkxPSIyMzIiIHgyPSI0OTgiIHkyPSIyMzIiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgIDwhLS0gWSB0aWNrcyAmIGxhYmVscyAoMC4uMTAwLCB5ID0gMjMyIC0gMS45NSp2KSAtLT4KICAgIDx0ZXh0IHg9IjYyIiB5PSI0MSIgdGV4dC1hbmNob3I9ImVuZCI+MTAwPC90ZXh0PgogICAgPHRleHQgeD0iNjIiIHk9IjgwIiB0ZXh0LWFuY2hvcj0iZW5kIj44MDwvdGV4dD4KICAgIDx0ZXh0IHg9IjYyIiB5PSIxMTkiIHRleHQtYW5jaG9yPSJlbmQiPjYwPC90ZXh0PgogICAgPHRleHQgeD0iNjIiIHk9IjE1OCIgdGV4dC1hbmNob3I9ImVuZCI+NDA8L3RleHQ+CiAgICA8dGV4dCB4PSI2MiIgeT0iMTk3IiB0ZXh0LWFuY2hvcj0iZW5kIj4yMDwvdGV4dD4KICAgIDx0ZXh0IHg9IjYyIiB5PSIyMzYiIHRleHQtYW5jaG9yPSJlbmQiPjA8L3RleHQ+CiAgICA8IS0tIFggdGlja3MgJiBsYWJlbHMgKDAuLjkwLCBzdGVwIDE1ID0gNjhweCkgLS0+CiAgICA8dGV4dCB4PSI3MiIgeT0iMjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wPC90ZXh0PgogICAgPHRleHQgeD0iMTQwIiB5PSIyNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE1PC90ZXh0PgogICAgPHRleHQgeD0iMjA4IiB5PSIyNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjMwPC90ZXh0PgogICAgPHRleHQgeD0iMjc2IiB5PSIyNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjQ1PC90ZXh0PgogICAgPHRleHQgeD0iMzQ0IiB5PSIyNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjYwPC90ZXh0PgogICAgPHRleHQgeD0iNDEyIiB5PSIyNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjc1PC90ZXh0PgogICAgPHRleHQgeD0iNDgwIiB5PSIyNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjkwPC90ZXh0PgogICAgPHRleHQgeD0iNDgwIiB5PSIyNjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXN0eWxlPSJpdGFsaWMiIGZvbnQtc2l6ZT0iMTMiPm0vejwvdGV4dD4KICAgIDx0ZXh0IHg9IjIyIiB5PSIxMzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjEzIiB0cmFuc2Zvcm09InJvdGF0ZSgtOTAgMjIgMTMwKSI+Q8aw4budbmcgxJHhu5kgdMawxqFuZyDEkeG7kWkgKCUpPC90ZXh0PgogICAgPCEtLSBNUyBwZWFrcyAoeCA9IDcyICsgbXogKiA0LjUzMykgLS0+CiAgICA8ZyBzdHJva2U9IiNkYzI2MjYiIHN0cm9rZS13aWR0aD0iMi40Ij4KICAgICAgPCEtLSBtL3ogMzEgKDEwMCUpIC0tPgogICAgICA8bGluZSB4MT0iMjEyLjUiIHkxPSIyMzIiIHgyPSIyMTIuNSIgeTI9IjM3Ii8+CiAgICAgIDwhLS0gbS96IDQ1ICg0MiUpIC0tPgogICAgICA8bGluZSB4MT0iMjc2IiB5MT0iMjMyIiB4Mj0iMjc2IiB5Mj0iMTUwIi8+CiAgICAgIDwhLS0gbS96IDU5ICg3NCUpIC0tPgogICAgICA8bGluZSB4MT0iMzM5LjUiIHkxPSIyMzIiIHgyPSIzMzkuNSIgeTI9Ijg4Ii8+CiAgICAgIDwhLS0gbS96IDc0ICg0MiUpIC0tPgogICAgICA8bGluZSB4MT0iNDA3LjUiIHkxPSIyMzIiIHgyPSI0MDcuNSIgeTI9IjE1MCIvPgogICAgPC9nPgogICAgPCEtLSBNaW5vciBmcmFnbWVudCB0aWNrcyAtLT4KICAgIDxnIHN0cm9rZT0iI2VmNDQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjMiPgogICAgICA8bGluZSB4MT0iMTQwIiB5MT0iMjMyIiB4Mj0iMTQwIiB5Mj0iMjE2Ii8+CiAgICAgIDxsaW5lIHgxPSIxOTQiIHkxPSIyMzIiIHgyPSIxOTQiIHkyPSIyMDYiLz4KICAgICAgPGxpbmUgeDE9IjI2MiIgeTE9IjIzMiIgeDI9IjI2MiIgeTI9IjIxOCIvPgogICAgICA8bGluZSB4MT0iMzI2IiB5MT0iMjMyIiB4Mj0iMzI2IiB5Mj0iMjIwIi8+CiAgICA8L2c+CiAgICA8IS0tIFBlYWsgdmFsdWVzIC0tPgogICAgPHRleHQgeD0iMjEyLjUiIHk9IjI5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMyI+MzE8L3RleHQ+CiAgICA8dGV4dCB4PSIyNzYiIHk9IjE0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTMiPjQ1PC90ZXh0PgogICAgPHRleHQgeD0iMzM5LjUiIHk9IjgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMyI+NTk8L3RleHQ+CiAgICA8dGV4dCB4PSI0MDcuNSIgeT0iMTQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMyIgZmlsbD0iI2RjMjYyNiI+NzQ8L3RleHQ+CiAgPC9nPgo8L3N2Zz4=",
+      "imageCaption": "Phổ khối lượng (MS) của chất hữu cơ (X)",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\text{C}_3\\text{H}_8\\text{O}$."
+        },
+        {
+          "key": "B",
+          "text": "$\\text{C}_4\\text{H}_{10}\\text{O}$."
+        },
+        {
+          "key": "C",
+          "text": "$\\text{C}_4\\text{H}_8\\text{O}_2$."
+        },
+        {
+          "key": "D",
+          "text": "$\\text{C}_2\\text{H}_7\\text{N}$."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Từ phổ MS, mảnh ion phân tử $[\\text{M}^+]$ có $m/z$ lớn nhất bằng 74 → $M_X = 74$. Kiểm tra phân tử khối các đáp án: $\\text{C}_3\\text{H}_8\\text{O} = 60$; $\\text{C}_4\\text{H}_{10}\\text{O} = 74$; $\\text{C}_4\\text{H}_8\\text{O}_2 = 88$; $\\text{C}_2\\text{H}_7\\text{N} = 45$. Chọn B."
+    },
+    {
+      "id": "h11d4-mcq-9",
+      "number": 9,
+      "prompt": "Trong phòng thí nghiệm, người ta có thể phân biệt muối ammonium với một số muối khác bằng cách cho nó tác dụng với dung dịch base. Hiện tượng mô tả đúng thí nghiệm trên?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Thoát ra một chất khí màu lục nhạt, làm xanh giấy quỳ tím ẩm."
+        },
+        {
+          "key": "B",
+          "text": "Thoát ra một chất khí không màu, làm xanh giấy quỳ tím ẩm."
+        },
+        {
+          "key": "C",
+          "text": "Thoát ra một chất khí màu nâu đỏ, làm xanh giấy quỳ tím ẩm."
+        },
+        {
+          "key": "D",
+          "text": "Thoát ra một chất khí không màu, làm hồng giấy quỳ tím ẩm."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Ion $\\text{NH}_4^+ + \\text{OH}^- \\xrightarrow{t^\\circ} \\text{NH}_3\\uparrow + \\text{H}_2\\text{O}$. Khí $\\text{NH}_3$ không màu, mùi khai đặc trưng và làm xanh giấy quỳ tím ẩm."
+    },
+    {
+      "id": "h11d4-mcq-10",
+      "number": 10,
+      "prompt": "Sulfuric acid đặc được sử dụng làm khô các chất khí ẩm. Khí nào sau đây **không** thể làm khô bằng $\\text{H}_2\\text{SO}_4$ đặc?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\text{N}_2$."
+        },
+        {
+          "key": "B",
+          "text": "$\\text{NH}_3$."
+        },
+        {
+          "key": "C",
+          "text": "$\\text{Cl}_2$."
+        },
+        {
+          "key": "D",
+          "text": "$\\text{CO}_2$."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "$\\text{NH}_3$ có tính base nên phản ứng với $\\text{H}_2\\text{SO}_4$ đặc tạo muối ammonium, không thể làm khô bằng $\\text{H}_2\\text{SO}_4$ đặc. Các khí $\\text{N}_2$, $\\text{Cl}_2$, $\\text{CO}_2$ không phản ứng với $\\text{H}_2\\text{SO}_4$ đặc."
+    },
+    {
+      "id": "h11d4-mcq-11",
+      "number": 11,
+      "prompt": "Cho cân bằng hoá học sau: $4\\text{NH}_3(g) + 5\\text{O}_2(g) \\rightleftharpoons 4\\text{NO}(g) + 6\\text{H}_2\\text{O}(g)$, $\\Delta_r H^\\circ_{298} = -905\\text{ kJ}$. Tác động yếu tố nào sau đây để cân bằng trên chuyển dịch sang phải?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Giảm nhiệt độ."
+        },
+        {
+          "key": "B",
+          "text": "Tăng áp suất."
+        },
+        {
+          "key": "C",
+          "text": "Giảm nồng độ của $\\text{O}_2$."
+        },
+        {
+          "key": "D",
+          "text": "Thêm xúc tác Pt."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Phản ứng thuận tỏa nhiệt ($\\Delta_r H^\\circ_{298} = -905\\text{ kJ} < 0$) nên giảm nhiệt độ làm cân bằng chuyển dịch sang phải (chiều thuận). Tăng áp suất chuyển dịch sang trái ($9 < 10$ mol khí); giảm $[\\text{O}_2]$ chuyển dịch sang trái; xúc tác Pt không làm chuyển dịch cân bằng."
+    },
+    {
+      "id": "h11d4-mcq-12",
+      "number": 12,
+      "prompt": "Trong điều kiện thích hợp, xảy ra các phản ứng sau:\n(1) $2\\text{H}_2\\text{SO}_4 + \\text{C} \\to 2\\text{SO}_2 + \\text{CO}_2 + 2\\text{H}_2\\text{O}$\n(2) $\\text{H}_2\\text{SO}_4 + \\text{Fe(OH)}_2 \\to \\text{FeSO}_4 + 2\\text{H}_2\\text{O}$\n(3) $4\\text{H}_2\\text{SO}_4 + 2\\text{FeO} \\to \\text{Fe}_2(\\text{SO}_4)_3 + \\text{SO}_2 + 4\\text{H}_2\\text{O}$\n(4) $6\\text{H}_2\\text{SO}_4 + 2\\text{Fe} \\to \\text{Fe}_2(\\text{SO}_4)_3 + 3\\text{SO}_2 + 6\\text{H}_2\\text{O}$\n(5) $2\\text{KBr} + 2\\text{H}_2\\text{SO}_4 \\xrightarrow{t^\\circ} \\text{K}_2\\text{SO}_4 + \\text{Br}_2 + \\text{SO}_2 + 2\\text{H}_2\\text{O}$\nTrong các phản ứng trên, có bao nhiêu phản ứng xảy ra với dung dịch $\\text{H}_2\\text{SO}_4$ loãng?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1."
+        },
+        {
+          "key": "B",
+          "text": "2."
+        },
+        {
+          "key": "C",
+          "text": "3."
+        },
+        {
+          "key": "D",
+          "text": "4."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Chỉ có 1 phản ứng là (2) xảy ra với $\\text{H}_2\\text{SO}_4$ loãng (phản ứng trao đổi acid – base thông thường, không thay đổi số oxi hóa). Các phản ứng (1), (3), (4), (5) đều giải phóng $\\text{SO}_2$ (thể hiện tính oxi hóa mạnh của $\\text{S}^{+6}$) nên chỉ xảy ra với $\\text{H}_2\\text{SO}_4$ đặc, nóng."
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "h11d4-tf-1",
+      "number": 1,
+      "prompt": "Một bạn học sinh tiến hành thí nghiệm cho sulfur tác dụng với sắt (iron) như sau:\n- Trộn đều bột sulfur với bột iron theo tỉ lệ khối lượng khoảng $1 : 1,5$.\n- Lấy khoảng 2 g hỗn hợp trên vào ống nghiệm khô chịu nhiệt, dùng bông nút miệng ống nghiệm.\n- Hơ nóng đều nửa dưới ống nghiệm trên ngọn lửa đèn cồn, sau đó đun tập trung vào phần chứa hỗn hợp.",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Sản phẩm của phản ứng là iron(II) sulfide.",
+          "isTrue": true,
+          "explanation": "Đúng. Khi đun nóng: $\\text{Fe} + \\text{S} \\xrightarrow{t^\\circ} \\text{FeS}$ (iron(II) sulfide)."
+        },
+        {
+          "key": "b",
+          "text": "Hơ nóng đều nửa dưới ống nghiệm giúp ống nghiệm không bị vỡ.",
+          "isTrue": true,
+          "explanation": "Đúng. Hơ nóng đều giúp thủy tinh giãn nở nhiệt đồng đều, tránh hiện tượng sốc nhiệt làm nứt vỡ ống nghiệm."
+        },
+        {
+          "key": "c",
+          "text": "Tỉ lệ khối lượng 2 chất đầu được lấy để iron dư, sulfur hết.",
+          "isTrue": false,
+          "explanation": "Sai. Xét tỉ lệ số mol: $\\dfrac{n_{\\text{S}}}{n_{\\text{Fe}}} = \\dfrac{1/32}{1,5/56} = \\dfrac{0,03125}{0,02679} \\approx 1,17 > 1$. Vì phản ứng theo tỉ lệ mol $1 : 1$ nên sulfur lấy dư, iron phản ứng hết."
+        },
+        {
+          "key": "d",
+          "text": "Trong phản ứng trên, sulfur thể hiện tính oxi hoá và iron thể hiện tính khử.",
+          "isTrue": true,
+          "explanation": "Đúng. $\\text{S}^0$ nhận 2e xuống $\\text{S}^{-2}$ (tính oxi hóa), còn $\\text{Fe}^0$ nhường 2e lên $\\text{Fe}^{+2}$ (tính khử)."
+        }
+      ]
+    },
+    {
+      "id": "h11d4-tf-2",
+      "number": 2,
+      "prompt": "Thực hiện thí nghiệm tách cồn (70% vol) ra khỏi hỗn hợp ethanol – nước, được mô phỏng như hình sau. Hãy cho biết: $t_s(\\text{C}_2\\text{H}_5\\text{OH}) = 78,3^\\circ\\text{C}$; $t_s(\\text{H}_2\\text{O}) = 100^\\circ\\text{C}$.",
+      "passage": "",
+      "imageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMjg1IiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjI4NSI+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIyODUiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIvPgogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzBmMTcyYSI+CiAgICA8IS0tIFN0YW5kIC0tPgogICAgPGxpbmUgeDE9IjE0MCIgeTE9IjI2MCIgeDI9IjI2NSIgeTI9IjI2MCIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjQiLz4KICAgIDxsaW5lIHgxPSIxNjgiIHkxPSIzMCIgeDI9IjE2OCIgeTI9IjI2MCIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDwhLS0gSGVhdGluZyBtYW50bGUgLS0+CiAgICA8cmVjdCB4PSIxNzYiIHk9IjIwMCIgd2lkdGg9Ijg0IiBoZWlnaHQ9IjU4IiByeD0iNCIgZmlsbD0iIzQ3NTU2OSIgc3Ryb2tlPSIjMGYxNzJhIiBzdHJva2Utd2lkdGg9IjEuNiIvPgogICAgPCEtLSBEaXN0aWxsYXRpb24gZmxhc2sgLS0+CiAgICA8Y2lyY2xlIGN4PSIyMTgiIGN5PSIxODIiIHI9IjM0IiBmaWxsPSIjZjhmYWZjIiBzdHJva2U9IiMwZjE3MmEiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBhdGggZD0iTSAxODYgMTkwIEEgMzIgMzIgMCAwIDAgMjUwIDE5MCBaIiBmaWxsPSIjYmFlNmZkIi8+CiAgICA8cmVjdCB4PSIyMDgiIHk9Ijk2IiB3aWR0aD0iMjAiIGhlaWdodD0iNTQiIGZpbGw9IiNmOGZhZmMiIHN0cm9rZT0iIzBmMTcyYSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8IS0tIFRoZXJtb21ldGVyIC0tPgogICAgPGxpbmUgeDE9IjIxOCIgeTE9IjM2IiB4Mj0iMjE4IiB5Mj0iMTI4IiBzdHJva2U9IiNkYzI2MjYiIHN0cm9rZS13aWR0aD0iMi4yIi8+CiAgICA8Y2lyY2xlIGN4PSIyMTgiIGN5PSIxMjkiIHI9IjQiIGZpbGw9IiNkYzI2MjYiLz4KICAgIDxyZWN0IHg9IjIwNiIgeT0iOTAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxMCIgZmlsbD0iIzY0NzQ4YiIvPgogICAgPCEtLSBDb25kZW5zZXIgKHNsYW50ZWQgZG93bi1yaWdodCkgLS0+CiAgICA8bGluZSB4MT0iMjI4IiB5MT0iMTE0IiB4Mj0iNDI0IiB5Mj0iMjAwIiBzdHJva2U9IiMwZjE3MmEiIHN0cm9rZS13aWR0aD0iMi4yIi8+CiAgICA8cG9seWdvbiBwb2ludHM9IjI2MCwxMTggNDA4LDE4MyAzOTgsMjA1IDI1MCwxNDAiIGZpbGw9IiNkYmVhZmUiIGZpbGwtb3BhY2l0eT0iMC43IiBzdHJva2U9IiMwMjg0YzciIHN0cm9rZS13aWR0aD0iMS44Ii8+CiAgICA8IS0tIENvb2xpbmcgd2F0ZXIgaW4gKGxvd2VyIGVuZCkgJiBvdXQgKHVwcGVyIGVuZCkgLS0+CiAgICA8bGluZSB4MT0iMzgyIiB5MT0iMTk4IiB4Mj0iMzY4IiB5Mj0iMjI4IiBzdHJva2U9IiMwMjg0YzciIHN0cm9rZS13aWR0aD0iMi40Ii8+CiAgICA8bGluZSB4MT0iMjg2IiB5MT0iMTMwIiB4Mj0iMzAwIiB5Mj0iMTA0IiBzdHJva2U9IiNlZjQ0NDQiIHN0cm9rZS13aWR0aD0iMi40Ii8+CiAgICA8IS0tIEFkYXB0ZXIgJiByZWNlaXZpbmcgZmxhc2sgLS0+CiAgICA8cGF0aCBkPSJNIDQyNCAyMDAgTCA0NDQgMjA4IEwgNDQ0IDIyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGYxNzJhIiBzdHJva2Utd2lkdGg9IjIuMiIvPgogICAgPHBhdGggZD0iTSA0MzQgMjI0IEwgNDM0IDIzNCBMIDQxNiAyNjYgTCA0NzIgMjY2IEwgNDU0IDIzNCBMIDQ1NCAyMjQgWiIgZmlsbD0iI2UwZjJmZSIgc3Ryb2tlPSIjMGYxNzJhIiBzdHJva2Utd2lkdGg9IjEuOCIvPgogICAgPCEtLSBMYWJlbHMgLS0+CiAgICA8dGV4dCB4PSIyNjgiIHk9IjQ4IiBmb250LXdlaWdodD0iYm9sZCI+Tmhp4buHdCBr4bq/PC90ZXh0PgogICAgPGxpbmUgeDE9IjI2MiIgeTE9IjQ1IiB4Mj0iMjIyIiB5Mj0iNTQiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICAgIDx0ZXh0IHg9IjIwIiB5PSIxNTYiIGZvbnQtd2VpZ2h0PSJib2xkIj5Cw6xuaCBjaMawbmcgY+G6pXQ8L3RleHQ+CiAgICA8dGV4dCB4PSIyMCIgeT0iMTcyIj5jaOG7qWEgZXRoYW5vbCDigJMgbsaw4bubYzwvdGV4dD4KICAgIDxsaW5lIHgxPSIxNDIiIHkxPSIxNjQiIHgyPSIxODQiIHkyPSIxNzgiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICAgIDx0ZXh0IHg9IjM2NCIgeT0iMTI4IiBmb250LXdlaWdodD0iYm9sZCI+4buQbmcgc2luaCBow6BuPC90ZXh0PgogICAgPGxpbmUgeDE9IjM2MCIgeTE9IjEzMiIgeDI9IjM0MiIgeTI9IjE1MiIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICAgPHRleHQgeD0iMzE0IiB5PSI5OCIgZm9udC1zaXplPSIxMSIgZmlsbD0iI2RjMjYyNiIgZm9udC13ZWlnaHQ9ImJvbGQiPk7GsOG7m2MgcmE8L3RleHQ+CiAgICA8dGV4dCB4PSIzMTgiIHk9IjI0MiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzAyODRjNyIgZm9udC13ZWlnaHQ9ImJvbGQiPk7GsOG7m2MgbMOgbSBs4bqhbmggdsOgbzwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ4NCIgeT0iMjU2IiBmb250LXdlaWdodD0iYm9sZCI+QsOsbmggaOG7qW5nPC90ZXh0PgogIDwvZz4KPC9zdmc+",
+      "imageCaption": "Hệ thống chưng cất tách ethanol khỏi hỗn hợp ethanol - nước",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Thí nghiệm sử dụng ứng với phương pháp chưng cất ở áp suất thường.",
+          "isTrue": true,
+          "explanation": "Đúng. Đây là bộ dụng cụ chưng cất thường (gồm bình cầu, nhiệt kế, ống sinh hàn thẳng và bình hứng ở áp suất khí quyển)."
+        },
+        {
+          "key": "b",
+          "text": "Đầu nước vào và nước ra của ống sinh hàn được dẫn theo hướng ngược lại thì hiệu quả làm lạnh cao hơn.",
+          "isTrue": false,
+          "explanation": "Sai. Nước làm lạnh phải vào ở đầu thấp và ra ở đầu cao (ngược chiều dòng hơi đi xuống) để nước luôn ngập đầy ống sinh hàn và trao đổi nhiệt tối ưu. Nếu dẫn ngược lại thì nước không đầy ống và hiệu quả làm lạnh giảm mạnh."
+        },
+        {
+          "key": "c",
+          "text": "Nếu nhiệt kế chỉ khoảng $80^\\circ\\text{C}$ và được duy trì thì tỉ lệ mol của ethanol trong bình hứng cao hơn so với trong bình chứa ban đầu.",
+          "isTrue": true,
+          "explanation": "Đúng. Nhiệt độ $\\approx 80^\\circ\\text{C}$ gần với nhiệt độ sôi của ethanol ($78,3^\\circ\\text{C}$) và thấp hơn nhiều so với nước ($100^\\circ\\text{C}$), nên phần hơi ngưng tụ giàu ethanol hơn hẳn hỗn hợp ban đầu."
+        },
+        {
+          "key": "d",
+          "text": "Nếu nhiệt độ của nhiệt kế tăng đột ngột có thể dừng thu sản phẩm vì lượng $\\text{C}_2\\text{H}_5\\text{OH}$ trong phần hơi nhỏ hơn so với nước.",
+          "isTrue": true,
+          "explanation": "Đúng. Khi nhiệt độ tăng đột ngột tiến về $100^\\circ\\text{C}$ chứng tỏ ethanol đã chưng cất gần hết, hơi bay lên chủ yếu là hơi nước nên có thể ngừng thu sản phẩm."
+        }
+      ]
+    }
+  ],
+  "shortAnswer": [
+    {
+      "id": "h11d4-sa-1",
+      "number": 1,
+      "prompt": "Cho dãy các chất: $\\text{CaC}_2$, $\\text{C}_2\\text{F}_4$, $\\text{HCOOH}$, $\\text{C}_2\\text{H}_6\\text{O}$, $\\text{CH}_3\\text{COOH}$, $\\text{CCl}_4$, $\\text{NaCN}$, $(\\text{NH}_4)_2\\text{CO}_3$. Có bao nhiêu hợp chất hữu cơ trong dãy chất trên?",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "hint": "Loại các hợp chất vô cơ của carbon: carbide ($\\text{CaC}_2$), cyanide ($\\text{NaCN}$) và muối carbonate ($(\\text{NH}_4)_2\\text{CO}_3$).",
+      "explanation": "Có 5 hợp chất hữu cơ là: $\\text{C}_2\\text{F}_4$, $\\text{HCOOH}$, $\\text{C}_2\\text{H}_6\\text{O}$, $\\text{CH}_3\\text{COOH}$ và $\\text{CCl}_4$. Ba chất $\\text{CaC}_2$, $\\text{NaCN}$, $(\\text{NH}_4)_2\\text{CO}_3$ là hợp chất vô cơ."
+    },
+    {
+      "id": "h11d4-sa-2",
+      "number": 2,
+      "prompt": "Hợp chất citral có công thức khung phân tử như hình dưới. Tổng số nguyên tử có trong phân tử citral là bao nhiêu?",
+      "imageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NjAgMTU1IiB3aWR0aD0iNDYwIiBoZWlnaHQ9IjE1NSI+CiAgPHJlY3Qgd2lkdGg9IjQ2MCIgaGVpZ2h0PSIxNTUiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIvPgogIDxnIHN0cm9rZT0iIzBmMTcyYSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8IS0tIExlZnQgaXNvcHJvcHlsaWRlbmU6IEM4KHVwLWxlZnQpLCBDNyg2MCw5NiksIEM5KGRvd24tbGVmdCkgLS0+CiAgICA8bGluZSB4MT0iMzYiIHkxPSIxMTgiIHgyPSI3OCIgeTI9Ijk0Ii8+CiAgICA8bGluZSB4MT0iNzgiIHkxPSI5NCIgeDI9Ijc4IiB5Mj0iNDgiLz4KICAgIDwhLS0gQzc9QzYgZG91YmxlIGJvbmQgLS0+CiAgICA8bGluZSB4MT0iNzgiIHkxPSI5NCIgeDI9IjEyMiIgeTI9IjExOCIvPgogICAgPGxpbmUgeDE9Ijg0IiB5MT0iODgiIHgyPSIxMjIiIHkyPSIxMDkiLz4KICAgIDwhLS0gQzYtQzUgLS0+CiAgICA8bGluZSB4MT0iMTIyIiB5MT0iMTE4IiB4Mj0iMTY2IiB5Mj0iOTQiLz4KICAgIDwhLS0gQzUtQzQgLS0+CiAgICA8bGluZSB4MT0iMTY2IiB5MT0iOTQiIHgyPSIyMTAiIHkyPSIxMTgiLz4KICAgIDwhLS0gQzQtQzMgLS0+CiAgICA8bGluZSB4MT0iMjEwIiB5MT0iMTE4IiB4Mj0iMjU0IiB5Mj0iOTQiLz4KICAgIDwhLS0gQzMtQ0gzICh1cCkgLS0+CiAgICA8bGluZSB4MT0iMjU0IiB5MT0iOTQiIHgyPSIyNTQiIHkyPSI0OCIvPgogICAgPCEtLSBDMz1DMiBkb3VibGUgYm9uZCAtLT4KICAgIDxsaW5lIHgxPSIyNTQiIHkxPSI5NCIgeDI9IjI5OCIgeTI9IjExOCIvPgogICAgPGxpbmUgeDE9IjI2MCIgeTE9Ijg4IiB4Mj0iMjk4IiB5Mj0iMTA5Ii8+CiAgICA8IS0tIEMyLUMxIC0tPgogICAgPGxpbmUgeDE9IjI5OCIgeTE9IjExOCIgeDI9IjM0MiIgeTI9Ijk0Ii8+CiAgICA8IS0tIEMxPU8gKHVwKSAtLT4KICAgIDxsaW5lIHgxPSIzMzgiIHkxPSI5NCIgeDI9IjMzOCIgeTI9IjUyIi8+CiAgICA8bGluZSB4MT0iMzQ2IiB5MT0iOTQiIHgyPSIzNDYiIHkyPSI1MiIvPgogICAgPCEtLSBDMS1IIC0tPgogICAgPGxpbmUgeDE9IjM0MiIgeTE9Ijk0IiB4Mj0iMzgwIiB5Mj0iMTE1Ii8+CiAgPC9nPgogIDx0ZXh0IHg9IjM0MiIgeT0iNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjE3MmEiPk88L3RleHQ+CiAgPHRleHQgeD0iMzk0IiB5PSIxMjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjE3MmEiPkg8L3RleHQ+Cjwvc3ZnPg==",
+      "imageCaption": "Công thức khung phân tử của citral (C10H16O)",
+      "acceptedAnswers": [
+        "27"
+      ],
+      "hint": "Đếm số đỉnh carbon (8C mạch chính + 2 nhánh methyl = 10C), độ bất bão hòa $k = 3$ (2 nối đôi C=C và 1 C=O) để suy ra số H.",
+      "explanation": "Citral có công thức cấu tạo $(\\text{CH}_3)_2\\text{C=CH-CH}_2\\text{-CH}_2\\text{-C(CH}_3\\text{)=CH-CHO}$, tức công thức phân tử $\\text{C}_{10}\\text{H}_{16}\\text{O}$. Tổng số nguyên tử trong một phân tử là $10 + 16 + 1 = 27$."
+    },
+    {
+      "id": "h11d4-sa-3",
+      "number": 3,
+      "prompt": "Một oleum có công thức $\\text{H}_2\\text{SO}_4\\cdot n\\text{SO}_3$. Hòa tan 7,38 gam oleum vào nước thành 1,0 L dung dịch $\\text{H}_2\\text{SO}_4$. Sau đó rút 10,0 mL dung dịch acid cho vào bình tam giác, thêm vài giọt dung dịch phenolphtalein. Nhỏ từ từ dung dịch $\\text{NaOH}$ 0,10 M chứa trên burette vào bình tam giác đến khi dung dịch xuất hiện màu hồng nhạt, đọc thể tích $\\text{NaOH}$ đã dùng trên burette. Lặp lại thí nghiệm 3 lần, các giá trị thể tích $\\text{NaOH}$ đọc được lần lượt là 17,9 mL; 18,0 mL; 18,10 mL. Giá trị của $n$ là bao nhiêu?",
+      "acceptedAnswers": [
+        "8"
+      ],
+      "hint": "Tính $V_{\\text{NaOH TB}} = 18,0\\text{ mL}$, suy ra tổng $n_{\\text{H}_2\\text{SO}_4}$ trong 1,0 L rồi giải phương trình theo $n$.",
+      "explanation": "Thể tích $\\text{NaOH}$ trung bình: $\\overline{V} = \\dfrac{17,9 + 18,0 + 18,10}{3} = 18,0\\text{ mL}$. Trong 10,0 mL dung dịch: $n_{\\text{H}_2\\text{SO}_4} = \\dfrac{1}{2}n_{\\text{NaOH}} = \\dfrac{1}{2}\\times 0,018\\times 0,10 = 9\\cdot 10^{-4}\\text{ mol}$. Trong 1,0 L dung dịch: $n_{\\text{H}_2\\text{SO}_4\\text{ tổng}} = 0,09\\text{ mol}$. Từ $\\text{H}_2\\text{SO}_4\\cdot n\\text{SO}_3 + n\\text{H}_2\\text{O} \\to (n+1)\\text{H}_2\\text{SO}_4$, ta có: $\\dfrac{7,38}{98 + 80n}(n+1) = 0,09 \\Rightarrow \\dfrac{98 + 80n}{n+1} = 82 \\Rightarrow 2n = 16 \\Rightarrow n = 8$."
+    },
+    {
+      "id": "h11d4-sa-4",
+      "number": 4,
+      "prompt": "Một học sinh thực hiện thí nghiệm sau: Lấy 10 mL dung dịch $\\text{HCl}$ 0,2 M cho vào 5 mL dung dịch $\\text{NH}_3$ thu được dung dịch A. Chuẩn độ lượng $\\text{HCl}$ dư trong dung dịch A bằng dung dịch $\\text{NaOH}$ 0,1 M thấy phản ứng hết 10,2 mL. Tính nồng độ của dung dịch $\\text{NH}_3$ ban đầu. (Kết quả làm tròn đến hàng phần mười).",
+      "acceptedAnswers": [
+        "0,2",
+        "0.2",
+        "0,2 M",
+        "0.2 M",
+        "0,2M",
+        "0.2M"
+      ],
+      "hint": "Tính $n_{\\text{HCl bđ}} = 2,0\\text{ mmol}$, $n_{\\text{HCl dư}} = n_{\\text{NaOH}} = 1,02\\text{ mmol}$, suy ra $n_{\\text{NH}_3}$.",
+      "explanation": "$n_{\\text{HCl bđ}} = 10 \\times 0,2 = 2,0\\text{ mmol}$. Chuẩn độ $\\text{HCl}$ dư: $n_{\\text{HCl dư}} = n_{\\text{NaOH}} = 10,2 \\times 0,1 = 1,02\\text{ mmol}$. Do đó $n_{\\text{NH}_3} = n_{\\text{HCl pư}} = 2,0 - 1,02 = 0,98\\text{ mmol} \\Rightarrow C_M(\\text{NH}_3) = \\dfrac{0,98}{5} = 0,196\\text{ M} \\approx 0,2\\text{ M}$."
+    }
+  ],
+  "essay": [],
+  "flashcards": [
+    {
+      "id": "h11d4-fc-1",
+      "front": "Công thức hóa học của thạch cao sống là gì?",
+      "back": "$\\text{CaSO}_4\\cdot 2\\text{H}_2\\text{O}$.",
+      "tag": "Muối sulfate"
+    },
+    {
+      "id": "h11d4-fc-2",
+      "front": "Cách lắp đường nước làm lạnh trong ống sinh hàn khi chưng cất?",
+      "back": "Nước lạnh đi vào ở đầu thấp và đi ra ở đầu cao (ngược chiều dòng hơi) để nước luôn ngập đầy ống và làm lạnh hiệu quả nhất.",
+      "tag": "Chưng cất"
+    },
+    {
+      "id": "h11d4-fc-3",
+      "front": "Giá trị $m/z$ lớn nhất (mảnh ion phân tử $[\\text{M}^+]$) trên phổ khối lượng MS cho biết điều gì?",
+      "back": "Cho biết phân tử khối ($M$) của hợp chất hữu cơ cần xác định.",
+      "tag": "Phổ MS"
+    },
+    {
+      "id": "h11d4-fc-4",
+      "front": "Phương trình hòa tan oleum $\\text{H}_2\\text{SO}_4\\cdot n\\text{SO}_3$ vào nước?",
+      "back": "$\\text{H}_2\\text{SO}_4\\cdot n\\text{SO}_3 + n\\text{H}_2\\text{O} \\to (n+1)\\text{H}_2\\text{SO}_4$.",
+      "tag": "Oleum"
+    }
+  ],
+  "summaryNotes": "Đề tham khảo HK1 Hóa học 11 (Không chuyên) - Đề số 4 (Trường THPT Chuyên Lê Quý Đôn, 2026–2027). Bao gồm đầy đủ Phần I (12 câu trắc nghiệm), Phần II (2 câu Đúng/Sai = 8 ý) và Phần III (4 câu Trả lời ngắn), đã kèm đáp án chuẩn, lời giải chi tiết và hình phổ MS/hệ chưng cất/citral minh họa (không gồm Phần IV Tự luận)."
+}

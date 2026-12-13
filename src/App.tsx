@@ -292,10 +292,18 @@ export default function App() {
       if (!currentUser || !isAdmin) {
         throw new Error('Chỉ Admin mới có quyền đăng đề mới lên Database.');
       }
-      await saveDeckToCloud(deck, currentUser, false);
-      setActiveDeckId(deck.id);
+      const existing = cloudDecks.find((d) => d.id === deck.id);
+      const deckToSave: StudyDeck = existing
+        ? {
+            ...deck,
+            createdAt: existing.createdAt,
+            createdByUid: existing.createdByUid ?? currentUser.uid,
+          }
+        : deck;
+      await saveDeckToCloud(deckToSave, currentUser, Boolean(existing));
+      setActiveDeckId(deckToSave.id);
     } else {
-      setLocalDecks((prev) => [deck, ...prev]);
+      setLocalDecks((prev) => [deck, ...prev.filter((d) => d.id !== deck.id)]);
       setActiveDeckId(deck.id);
     }
   }

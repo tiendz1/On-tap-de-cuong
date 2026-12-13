@@ -1,0 +1,461 @@
+{
+  "id": "hoa-11-hk1-de-3",
+  "title": "Đề tham khảo HK1 - Hóa học 11 (Đề số 3)",
+  "subject": "Hóa học 11",
+  "institution": "Trường THPT Chuyên Lê Quý Đôn - Năm học 2026 - 2027",
+  "scope": "Ôn tập Học kì 1 (Không chuyên) - Cân bằng hóa học, Chuẩn độ, Nitrogen & Sulfur, Hóa học hữu cơ",
+  "createdAt": "2026-12-13T10:30:00.000Z",
+  "updatedAt": "2026-12-13T10:30:00.000Z",
+  "mcq": [
+    {
+      "id": "h11d3-mcq-1",
+      "number": 1,
+      "prompt": "Cho phản ứng sau: $2\\text{C}(s) + \\text{O}_2(g) \\rightleftharpoons 2\\text{CO}(g)$. Biểu thức hằng số cân bằng $K_C$ của phản ứng là",
+      "options": [
+        {
+          "key": "A",
+          "text": "$K_C = \\dfrac{[\\text{CO}]^2}{[\\text{O}_2]}$."
+        },
+        {
+          "key": "B",
+          "text": "$K_C = \\dfrac{[\\text{O}_2]}{[\\text{CO}]^2}$."
+        },
+        {
+          "key": "C",
+          "text": "$K_C = \\dfrac{[\\text{CO}]^2}{[\\text{C}]^2\\cdot[\\text{O}_2]}$."
+        },
+        {
+          "key": "D",
+          "text": "$K_C = \\dfrac{[\\text{C}]^2\\cdot[\\text{O}_2]}{[\\text{CO}]^2}$."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Chất rắn $\\text{C}(s)$ không xuất hiện trong biểu thức hằng số cân bằng $K_C$, nên $K_C = \\dfrac{[\\text{CO}]^2}{[\\text{O}_2]}$."
+    },
+    {
+      "id": "h11d3-mcq-2",
+      "number": 2,
+      "prompt": "Các dung dịch sau đây có cùng nồng độ 0,1 mol/L, dung dịch nào dẫn điện kém nhất?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\text{HF}$."
+        },
+        {
+          "key": "B",
+          "text": "$\\text{HCl}$."
+        },
+        {
+          "key": "C",
+          "text": "$\\text{H}_2\\text{SO}_4$."
+        },
+        {
+          "key": "D",
+          "text": "$\\text{HNO}_3$."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "$\\text{HF}$ là chất điện li yếu (chỉ phân li một phần nhỏ ra ion) nên nồng độ ion tự do rất thấp, dẫn điện kém nhất. Các chất $\\text{HCl}$, $\\text{H}_2\\text{SO}_4$, $\\text{HNO}_3$ đều là acid mạnh, điện li hoàn toàn."
+    },
+    {
+      "id": "h11d3-mcq-3",
+      "number": 3,
+      "prompt": "Công thức phân tử của hợp chất hữu cơ cho biết ...(1)... và ...(2)... có trong phân tử hợp chất hữu cơ. Thông tin phù hợp điền vào các chỗ trống (1), (2) trong câu trên lần lượt là:",
+      "options": [
+        {
+          "key": "A",
+          "text": "(1) thành phần nguyên tố, (2) số lượng nguyên tử của mỗi nguyên tố."
+        },
+        {
+          "key": "B",
+          "text": "(1) thành phần nguyên tố, (2) loại liên kết hoá học."
+        },
+        {
+          "key": "C",
+          "text": "(1) số lượng nguyên tử của mỗi nguyên tố, (2) trật tự liên kết giữa các nguyên tử."
+        },
+        {
+          "key": "D",
+          "text": "(1) tỉ lệ số nguyên tử của mỗi nguyên tố, (2) trật tự liên kết giữa các nguyên tử."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Công thức phân tử cho biết thành phần nguyên tố và số lượng nguyên tử thực sự của mỗi nguyên tố trong một phân tử (còn trật tự liên kết là do công thức cấu tạo biểu diễn)."
+    },
+    {
+      "id": "h11d3-mcq-4",
+      "number": 4,
+      "prompt": "Quá trình Haber – Bosch (Ha-bơ Bớt) là quá trình tổng hợp chất nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\text{NO}$."
+        },
+        {
+          "key": "B",
+          "text": "$\\text{N}_2\\text{O}$."
+        },
+        {
+          "key": "C",
+          "text": "$\\text{NH}_3$."
+        },
+        {
+          "key": "D",
+          "text": "$\\text{NO}_2$."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Quá trình Haber – Bosch tổng hợp ammonia ($\\text{NH}_3$) trong công nghiệp từ khí $\\text{N}_2$ và $\\text{H}_2$ ở áp suất cao, nhiệt độ $400 - 450^\\circ\\text{C}$ và xúc tác Fe."
+    },
+    {
+      "id": "h11d3-mcq-5",
+      "number": 5,
+      "prompt": "Khí $\\text{SO}_2$ do các nhà máy sinh ra là nguyên nhân quan trọng nhất gây ra mưa acid. Tiêu chuẩn quốc tế quy định nếu lượng $\\text{SO}_2$ vượt quá $30\\cdot 10^{-6}\\text{ mol/m}^3$ không khí thì coi là không khí bị ô nhiễm. Người ta lấy 3 mẫu không khí ở các thành phố khác nhau và phân tích hàm lượng $\\text{SO}_2$ thì thu được kết quả như bảng. Hãy xác định mẫu không khí đã bị ô nhiễm.",
+      "imageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NjAgMTY4IiB3aWR0aD0iNTYwIiBoZWlnaHQ9IjE2OCI+CiAgPHJlY3Qgd2lkdGg9IjU2MCIgaGVpZ2h0PSIxNjgiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIvPgogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzBmMTcyYSI+CiAgICA8cmVjdCB4PSIyMCIgeT0iMTQiIHdpZHRoPSI1MjAiIGhlaWdodD0iMTQwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgICA8cmVjdCB4PSIyMCIgeT0iMTQiIHdpZHRoPSI1MjAiIGhlaWdodD0iMzgiIGZpbGw9IiNmMWY1ZjkiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgIDxsaW5lIHgxPSIxODUiIHkxPSIxNCIgeDI9IjE4NSIgeTI9IjE1NCIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuMyIvPgogICAgPGxpbmUgeDE9IjIwIiB5MT0iODYiIHgyPSI1NDAiIHkyPSI4NiIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICAgPGxpbmUgeDE9IjIwIiB5MT0iMTIwIiB4Mj0iNTQwIiB5Mj0iMTIwIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICA8dGV4dCB4PSIxMDIiIHk9IjM4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCI+TeG6q3UgbmdoacOqbiBj4bupdTwvdGV4dD4KICAgIDx0ZXh0IHg9IjM2MiIgeT0iMzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIj5Iw6BtIGzGsOG7o25nIFNP4oKCIHRyb25nIDUwIGzDrXQga2jDtG5nIGtow60gKG1nKTwvdGV4dD4KICAgIDx0ZXh0IHg9IjEwMiIgeT0iNzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE8L3RleHQ+CiAgICA8dGV4dCB4PSIzNjIiIHk9Ijc0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wLDA0NTA8L3RleHQ+CiAgICA8dGV4dCB4PSIxMDIiIHk9IjEwOCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjwvdGV4dD4KICAgIDx0ZXh0IHg9IjM2MiIgeT0iMTA4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wLDA0NzA8L3RleHQ+CiAgICA8dGV4dCB4PSIxMDIiIHk9IjE0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzwvdGV4dD4KICAgIDx0ZXh0IHg9IjM2MiIgeT0iMTQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wLDA1ODA8L3RleHQ+CiAgPC9nPgo8L3N2Zz4=",
+      "imageCaption": "Bảng kết quả phân tích hàm lượng SO2 trong 50 lít không khí",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mẫu 2 và mẫu 3."
+        },
+        {
+          "key": "B",
+          "text": "Không có mẫu nào."
+        },
+        {
+          "key": "C",
+          "text": "Cả ba mẫu."
+        },
+        {
+          "key": "D",
+          "text": "Chỉ mẫu 3."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Đổi ngưỡng ô nhiễm ra khối lượng $\\text{SO}_2$ trong 50 lít ($0,05\\text{ m}^3$) không khí: $n_{\\text{SO}_2\\text{ giới hạn}} = 30\\cdot 10^{-6} \\times 0,05 = 1,5\\cdot 10^{-6}\\text{ mol} \\Rightarrow m_{\\text{giới hạn}} = 1,5\\cdot 10^{-6} \\times 64 = 9,6\\cdot 10^{-5}\\text{ g} = 0,096\\text{ mg}$. Cả 3 mẫu (0,0450; 0,0470; 0,0580 mg) đều nhỏ hơn 0,096 mg nên không có mẫu nào bị ô nhiễm."
+    },
+    {
+      "id": "h11d3-mcq-6",
+      "number": 6,
+      "prompt": "Cách pha loãng sulfuric acid đặc an toàn là",
+      "options": [
+        {
+          "key": "A",
+          "text": "rót nhanh nước vào acid và khuấy đều."
+        },
+        {
+          "key": "B",
+          "text": "rót nhanh acid vào nước và khuấy đều."
+        },
+        {
+          "key": "C",
+          "text": "rót từ từ acid vào nước và khuấy đều."
+        },
+        {
+          "key": "D",
+          "text": "rót từ từ nước vào acid và khuấy đều."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Quá trình hòa tan $\\text{H}_2\\text{SO}_4$ đặc vào nước tỏa nhiệt rất mạnh và acid nặng hơn nước. Phải rót từ từ acid vào nước và khuấy đều để nhiệt phân tán đều, tránh nước sôi đột ngột làm bắn acid gây bỏng."
+    },
+    {
+      "id": "h11d3-mcq-7",
+      "number": 7,
+      "prompt": "Ứng dụng nào sau đây của sulfur **không đúng**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dùng để lưu hóa cao su."
+        },
+        {
+          "key": "B",
+          "text": "Sản xuất sulfuric acid."
+        },
+        {
+          "key": "C",
+          "text": "Dùng làm gia vị thức ăn cho người."
+        },
+        {
+          "key": "D",
+          "text": "Sản xuất thuốc trừ sâu."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Sulfur dùng nhiều nhất để sản xuất $\\text{H}_2\\text{SO}_4$, lưu hóa cao su, sản xuất diêm, thuốc nổ, thuốc trừ sâu/diệt nấm... Sulfur không được dùng làm gia vị thức ăn cho người."
+    },
+    {
+      "id": "h11d3-mcq-8",
+      "number": 8,
+      "prompt": "Cho các hợp chất hữu cơ: $\\text{CH}_4$, $\\text{CCl}_4$, $\\text{CH}_3\\text{OH}$, $\\text{HCOOH}$, $\\text{C}_2\\text{H}_2$, $\\text{C}_8\\text{H}_{18}$, $\\text{CH}_3\\text{NH}_2$. Số hợp chất hữu cơ thuộc loại dẫn xuất của hydrocarbon là",
+      "options": [
+        {
+          "key": "A",
+          "text": "5."
+        },
+        {
+          "key": "B",
+          "text": "6."
+        },
+        {
+          "key": "C",
+          "text": "3."
+        },
+        {
+          "key": "D",
+          "text": "4."
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Có 4 dẫn xuất của hydrocarbon là $\\text{CCl}_4$, $\\text{CH}_3\\text{OH}$, $\\text{HCOOH}$ và $\\text{CH}_3\\text{NH}_2$ (chứa thêm Cl, O hoặc N). Ba chất $\\text{CH}_4$, $\\text{C}_2\\text{H}_2$, $\\text{C}_8\\text{H}_{18}$ chỉ gồm C và H nên là hydrocarbon."
+    },
+    {
+      "id": "h11d3-mcq-9",
+      "number": 9,
+      "prompt": "Glucose là hợp chất hữu cơ có nhiều trong các loại quả chín, đặc biệt là quả nho. Công thức phân tử của glucose là $\\text{C}_6\\text{H}_{12}\\text{O}_6$. Công thức đơn giản nhất của glucose là",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\text{C}_3\\text{H}_4\\text{O}_3$."
+        },
+        {
+          "key": "B",
+          "text": "$\\text{CHO}_2$."
+        },
+        {
+          "key": "C",
+          "text": "$\\text{CH}_2\\text{O}$."
+        },
+        {
+          "key": "D",
+          "text": "$\\text{C}_{1,5}\\text{H}_3\\text{O}_{1,5}$."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Chia các chỉ số của $\\text{C}_6\\text{H}_{12}\\text{O}_6$ cho ước chung lớn nhất là 6, thu được công thức đơn giản nhất là $\\text{CH}_2\\text{O}$."
+    },
+    {
+      "id": "h11d3-mcq-10",
+      "number": 10,
+      "prompt": "Hãy dựa vào phổ IR của hợp chất X có công thức $\\text{CH}_3\\text{COCH}_3$ dưới đây. Chỉ ra số sóng hấp thụ đặc trưng của nhóm C=O trong chất X là",
+      "imageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMjg1IiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjI4NSI+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIyODUiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIvPgogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMS41IiBmaWxsPSIjMWUyOTNiIj4KICAgIDxyZWN0IHg9IjY1IiB5PSIyMCIgd2lkdGg9IjUwNSIgaGVpZ2h0PSIyMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KICAgIDwhLS0gWSBsYWJlbHMgLS0+CiAgICA8dGV4dCB4PSI1NiIgeT0iMzAiIHRleHQtYW5jaG9yPSJlbmQiPjEwMDwvdGV4dD4KICAgIDx0ZXh0IHg9IjU2IiB5PSIxMjAiIHRleHQtYW5jaG9yPSJlbmQiPjUwPC90ZXh0PgogICAgPHRleHQgeD0iNTYiIHk9IjIxMCIgdGV4dC1hbmNob3I9ImVuZCI+MDwvdGV4dD4KICAgIDwhLS0gWCBsYWJlbHMgKDQwMDAgdG8gNTAwKSAtLT4KICAgIDx0ZXh0IHg9IjY1IiB5PSIyNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjQwMDA8L3RleHQ+CiAgICA8dGV4dCB4PSIyMDkiIHk9IjI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzAwMDwvdGV4dD4KICAgIDx0ZXh0IHg9IjM1MyIgeT0iMjUyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yMDAwPC90ZXh0PgogICAgPHRleHQgeD0iNDk4IiB5PSIyNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEwMDA8L3RleHQ+CiAgICA8dGV4dCB4PSIzMTgiIHk9IjI3NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTIuNSI+V2F2ZW51bWJlcnMgKGNt4oG7wrkpPC90ZXh0PgogICAgPHRleHQgeD0iMTgiIHk9IjEyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTIuNSIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDE4IDEyOCkiPiUgVHJhbnNtaXR0YW5jZTwvdGV4dD4KICAgIDwhLS0gQWNldG9uZSBzdHJ1Y3R1cmUgaW5zZXQgLS0+CiAgICA8ZyBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzBmMTcyYSI+CiAgICAgIDx0ZXh0IHg9IjI4NSIgeT0iMTEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5PPC90ZXh0PgogICAgICA8bGluZSB4MT0iMjgyIiB5MT0iMTE0IiB4Mj0iMjgyIiB5Mj0iMTMyIiBzdHJva2U9IiMwZjE3MmEiIHN0cm9rZS13aWR0aD0iMS44Ii8+CiAgICAgIDxsaW5lIHgxPSIyODgiIHkxPSIxMTQiIHgyPSIyODgiIHkyPSIxMzIiIHN0cm9rZT0iIzBmMTcyYSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICAgICAgPHRleHQgeD0iMjg1IiB5PSIxNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkM8L3RleHQ+CiAgICAgIDxsaW5lIHgxPSIyNzUiIHkxPSIxNDYiIHgyPSIyNTUiIHkyPSIxNTYiIHN0cm9rZT0iIzBmMTcyYSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICAgICAgPGxpbmUgeDE9IjI5NSIgeTE9IjE0NiIgeDI9IjMxNSIgeTI9IjE1NiIgc3Ryb2tlPSIjMGYxNzJhIiBzdHJva2Utd2lkdGg9IjEuOCIvPgogICAgICA8dGV4dCB4PSIyMzQiIHk9IjE2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SOKCg0M8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjMzNCIgeT0iMTY0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DSOKCgzwvdGV4dD4KICAgIDwvZz4KICAgIDwhLS0gSVIgVHJhY2UgKHggPSA2NSArICg0MDAwLXcpKjAuMTQ0MykgLS0+CiAgICA8IS0tIDI5OTUtPjIxMCwgMjk2NC0+MjE0LCAyOTE4LT4yMjEsIDE3MTUtPjM5NSwgMTQyMi0+NDM3LCAxMzYwLT40NDYsIDEyMTMtPjQ2NywgMTA5MC0+NDg1LCA4OTctPjUxMywgNTI3LT41NjYgLS0+CiAgICA8cGF0aCBkPSJNIDY1IDI4IEwgMTIwIDMwIEwgMTQ1IDU2IEwgMTYwIDMyIEwgMjA0IDM0IEwgMjEwIDEyNCBMIDIxNCA5NiBMIDIyMSAxMDIgTCAyMjggNDAgTCAyNjAgMjggTCAzODIgMzIgTCAzOTUgMjA2IEwgNDA4IDQyIEwgNDI0IDM4IEwgNDM3IDE4MiBMIDQ0MiAxMjUgTCA0NDYgMjAyIEwgNDU2IDU4IEwgNDY3IDE5NiBMIDQ3OCA0NCBMIDQ4NSAxMTAgTCA0OTQgMzYgTCA1MTMgNzggTCA1MjQgMzAgTCA1NTUgMzIgTCA1NjYgMTU0IEwgNTcwIDQ2IgogICAgICAgICAgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGYxNzJhIiBzdHJva2Utd2lkdGg9IjEuNiIvPgogICAgPCEtLSBQZWFrIGxhYmVscyAtLT4KICAgIDx0ZXh0IHg9IjIwNiIgeT0iMTQ0IiBmb250LXNpemU9IjEwIiBmaWxsPSIjMzM0MTU1Ij4yOTk1PC90ZXh0PgogICAgPHRleHQgeD0iMjI0IiB5PSIxMTQiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiMzMzQxNTUiPjI5MTg8L3RleHQ+CiAgICA8dGV4dCB4PSIzOTUiIHk9IjIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMS41IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2RjMjYyNiI+MTcxNTwvdGV4dD4KICAgIDx0ZXh0IHg9IjQzNCIgeT0iMTk4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjkuNSIgZmlsbD0iIzMzNDE1NSI+MTQyMjwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ1MCIgeT0iMjIyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjkuNSIgZmlsbD0iIzMzNDE1NSI+MTM2MDwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ3MiIgeT0iMjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjkuNSIgZmlsbD0iIzMzNDE1NSI+MTIxMzwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ4OCIgeT0iMTI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjkuNSIgZmlsbD0iIzMzNDE1NSI+MTA5MDwvdGV4dD4KICAgIDx0ZXh0IHg9IjUxNCIgeT0iOTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOS41IiBmaWxsPSIjMzM0MTU1Ij44OTc8L3RleHQ+CiAgPC9nPgo8L3N2Zz4=",
+      "imageCaption": "Phổ hồng ngoại (IR) của acetone (CH3COCH3)",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2995\\text{ cm}^{-1}$."
+        },
+        {
+          "key": "B",
+          "text": "$2918\\text{ cm}^{-1}$."
+        },
+        {
+          "key": "C",
+          "text": "$1715\\text{ cm}^{-1}$."
+        },
+        {
+          "key": "D",
+          "text": "$1213\\text{ cm}^{-1}$."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Liên kết C=O của ketone (acetone) cho tín hiệu hấp thụ mạnh, nhọn đặc trưng trong vùng $1715 - 1666\\text{ cm}^{-1}$, tương ứng với peak rất mạnh ở $1715\\text{ cm}^{-1}$ trên phổ."
+    },
+    {
+      "id": "h11d3-mcq-11",
+      "number": 11,
+      "prompt": "Phát biểu nào dưới đây **không đúng**? Đặc điểm của ao, hồ có hiện tượng phú dưỡng là",
+      "options": [
+        {
+          "key": "A",
+          "text": "Màu nước đục, nước ao có màu xanh đen."
+        },
+        {
+          "key": "B",
+          "text": "Rong, tảo trong ao, hồ phát triển mạnh."
+        },
+        {
+          "key": "C",
+          "text": "Tảo xanh phát triển dày đặc trong nước."
+        },
+        {
+          "key": "D",
+          "text": "Nước ao, hồ trong, các loại tảo phát triển chậm."
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Hiện tượng phú dưỡng xảy ra do dư thừa chất dinh dưỡng (N, P) làm rong tảo bùng phát dày đặc, nước có màu xanh đục/xanh đen và thiếu oxygen hòa tan; do đó phát biểu D không đúng."
+    },
+    {
+      "id": "h11d3-mcq-12",
+      "number": 12,
+      "prompt": "Cho các cặp chất sau: (a) $\\text{CH}\\equiv\\text{CH}$ và $\\text{CH}_2\\text{=C=CH}_2$; (b) $\\text{CH}\\equiv\\text{CH}$ và $\\text{CH}_3\\text{CH}_2\\text{C}\\equiv\\text{CH}$; (c) $\\text{CH}_3\\text{CH}_2\\text{OH}$ và $(\\text{CH}_3)_2\\text{CHCH}_2\\text{OH}$; (d) $\\text{C}_6\\text{H}_5\\text{OH}$ và $\\text{C}_6\\text{H}_4(\\text{OH})_2$; (e) $\\text{HCH=O}$ và $\\text{CH}_3\\text{COCH}_3$. Số cặp chất là đồng đẳng của nhau là",
+      "options": [
+        {
+          "key": "A",
+          "text": "1."
+        },
+        {
+          "key": "B",
+          "text": "2."
+        },
+        {
+          "key": "C",
+          "text": "3."
+        },
+        {
+          "key": "D",
+          "text": "4."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Có 2 cặp đồng đẳng là (b) (cùng là alkyne, hơn kém nhau 2 nhóm $\\text{CH}_2$) và (c) (cùng là alcohol no, đơn chức, mạch hở, hơn kém nhau 2 nhóm $\\text{CH}_2$). Các cặp (a) alkyne–alkadiene, (d) đơn chức–hai chức, (e) aldehyde–ketone không cùng dãy đồng đẳng."
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "h11d3-tf-1",
+      "number": 1,
+      "prompt": "Trong quy trình sản xuất sulfuric acid ($\\text{H}_2\\text{SO}_4$) có giai đoạn dùng dung dịch $\\text{H}_2\\text{SO}_4$ 98% hấp thụ sulfur trioxide ($\\text{SO}_3$) thu được oleum ($\\text{H}_2\\text{SO}_4\\cdot\\text{SO}_3$). Sulfur trioxide được tạo thành bằng cách oxi hóa sulfur dioxide bằng oxygen hoặc lượng dư không khí ở nhiệt độ $450^\\circ\\text{C} - 500^\\circ\\text{C}$, chất xúc tác vanadium(V) oxide ($\\text{V}_2\\text{O}_5$) theo phương trình hóa học: $2\\text{SO}_2(g) + \\text{O}_2(g) \\rightleftharpoons 2\\text{SO}_3(g)$, $\\Delta_r H^\\circ_{298} < 0$. Nồng độ của $\\text{SO}_2$, $\\text{O}_2$ và $\\text{SO}_3$ ở trạng thái cân bằng tương ứng là 0,8 M, 0,4 M và 3,2 M.",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Trong phản ứng trên, $\\text{SO}_2$ đóng vai trò là chất oxi hóa.",
+          "isTrue": false,
+          "explanation": "Sai. Số oxi hóa của lưu huỳnh trong $\\text{SO}_2$ tăng từ $+4$ lên $+6$ trong $\\text{SO}_3$ nên $\\text{SO}_2$ đóng vai trò là chất khử (còn $\\text{O}_2$ là chất oxi hóa)."
+        },
+        {
+          "key": "b",
+          "text": "Hằng số cân bằng $K_C$ của phản ứng trên là 40.",
+          "isTrue": true,
+          "explanation": "Đúng. $K_C = \\dfrac{[\\text{SO}_3]^2}{[\\text{SO}_2]^2\\cdot[\\text{O}_2]} = \\dfrac{3,2^2}{0,8^2 \\times 0,4} = \\dfrac{10,24}{0,256} = 40$."
+        },
+        {
+          "key": "c",
+          "text": "Khi tăng nhiệt độ của hệ phản ứng thì cân bằng chuyển dịch theo chiều nghịch.",
+          "isTrue": true,
+          "explanation": "Đúng. Vì phản ứng thuận tỏa nhiệt ($\\Delta_r H^\\circ_{298} < 0$), khi tăng nhiệt độ cân bằng chuyển dịch theo chiều thu nhiệt tức là chiều nghịch."
+        },
+        {
+          "key": "d",
+          "text": "Khi dùng dung dịch $\\text{H}_2\\text{SO}_4$ 98% hấp thụ $\\text{SO}_3$ sinh ra thì cân bằng chuyển dịch theo chiều thuận.",
+          "isTrue": true,
+          "explanation": "Đúng. Hấp thụ $\\text{SO}_3$ làm giảm nồng độ sản phẩm $\\text{SO}_3$, khiến cân bằng chuyển dịch theo chiều thuận để tạo thêm $\\text{SO}_3$."
+        }
+      ]
+    },
+    {
+      "id": "h11d3-tf-2",
+      "number": 2,
+      "prompt": "Một bạn học sinh thực hiện thí nghiệm tách $\\beta$-carotene màu vàng cam từ nước ép cà rốt như sau:\n- Cho khoảng 20 mL nước ép cà rốt vào phễu chiết. Thêm tiếp vào phễu chiết khoảng 20 mL hexane, lắc đều khoảng 2 phút.\n- Để yên phễu chiết trên giá thí nghiệm khoảng 5 phút để chất lỏng tách thành hai lớp.\n- Mở khoá phễu chiết cho phần nước ở dưới chảy xuống, còn lại phần dung dịch $\\beta$-carotene hoà tan trong hexane.",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Sau khi chiết, lớp hexane trong phễu có màu vàng cam.",
+          "isTrue": true,
+          "explanation": "Đúng. $\\beta$-carotene (màu vàng cam) chuyển từ nước ép cà rốt sang hòa tan vào lớp dung môi hexane nên lớp hexane có màu vàng cam."
+        },
+        {
+          "key": "b",
+          "text": "Thí nghiệm tách $\\beta$-carotene từ nước cà rốt dựa theo nguyên tắc chưng cất phân đoạn.",
+          "isTrue": false,
+          "explanation": "Sai. Thí nghiệm này dựa trên nguyên tắc của phương pháp chiết lỏng – lỏng (dựa vào độ tan khác nhau của chất trong hai dung môi không trộn lẫn)."
+        },
+        {
+          "key": "c",
+          "text": "Do $\\beta$-carotene là phân tử không phân cực nên hoà tan tốt trong hexane.",
+          "isTrue": true,
+          "explanation": "Đúng. Theo nguyên tắc \"chất tương tự hòa tan lẫn nhau\", $\\beta$-carotene và hexane đều là chất không phân cực nên $\\beta$-carotene tan rất tốt trong hexane."
+        },
+        {
+          "key": "d",
+          "text": "Dung dịch $\\beta$-carotene trong hexane không tan trong nước và nhẹ hơn nước nên chất lỏng trong phễu chiết tách thành hai lớp, lớp bên trên là $\\beta$-carotene hoà tan trong hexane, lớp dưới là nước.",
+          "isTrue": true,
+          "explanation": "Đúng. Hexane không trộn lẫn với nước và có khối lượng riêng nhỏ hơn nước ($\\approx 0,66\\text{ g/mL} < 1\\text{ g/mL}$) nên lớp hexane chứa $\\beta$-carotene nổi ở phía trên, nước ở lớp dưới."
+        }
+      ]
+    }
+  ],
+  "shortAnswer": [
+    {
+      "id": "h11d3-sa-1",
+      "number": 1,
+      "prompt": "Cho các phản ứng sau:\n(1) $\\text{S} + \\text{Hg} \\to \\text{HgS}$\n(2) $\\text{S} + 3\\text{F}_2 \\to \\text{SF}_6$\n(3) $\\text{S} + \\text{H}_2 \\xrightarrow{t^\\circ} \\text{H}_2\\text{S}$\n(4) $\\text{S} + \\text{O}_2 \\xrightarrow{t^\\circ} \\text{SO}_2$\n(5) $\\text{S} + 6\\text{HNO}_3 \\to \\text{H}_2\\text{SO}_4 + 6\\text{NO}_2 + 2\\text{H}_2\\text{O}$\nCó bao nhiêu phản ứng mà đơn chất sulfur đóng vai trò chất khử?",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "hint": "Sulfur là chất khử khi số oxi hóa của S tăng từ 0 lên số dương (+4 hoặc +6).",
+      "explanation": "Có 3 phản ứng mà S đóng vai trò chất khử (số oxi hóa tăng từ 0 lên dương): (2) $\\text{S}^0 \\to \\text{S}^{+6}$ ($\\text{SF}_6$), (4) $\\text{S}^0 \\to \\text{S}^{+4}$ ($\\text{SO}_2$) và (5) $\\text{S}^0 \\to \\text{S}^{+6}$ ($\\text{H}_2\\text{SO}_4$). Trong (1) và (3), S giảm từ 0 xuống -2 nên là chất oxi hóa."
+    },
+    {
+      "id": "h11d3-sa-2",
+      "number": 2,
+      "prompt": "Để xác định nồng độ của một dung dịch $\\text{HCl}$, người ta đã tiến hành chuẩn độ bằng dung dịch $\\text{NaOH}$ 0,1 M. Để chuẩn độ 10 mL dung dịch $\\text{HCl}$ này cần 20 mL dung dịch $\\text{NaOH}$. Xác định nồng độ của dung dịch $\\text{HCl}$ trên.",
+      "acceptedAnswers": [
+        "0,2",
+        "0.2",
+        "0,2 M",
+        "0.2 M",
+        "0,2M",
+        "0.2M"
+      ],
+      "hint": "Tại điểm tương đương: $C_{\\text{HCl}} \\cdot V_{\\text{HCl}} = C_{\\text{NaOH}} \\cdot V_{\\text{NaOH}}$.",
+      "explanation": "Phản ứng chuẩn độ: $\\text{HCl} + \\text{NaOH} \\to \\text{NaCl} + \\text{H}_2\\text{O}$. Tại điểm tương đương: $C_{\\text{HCl}} \\times 10 = 0,1 \\times 20 \\Rightarrow C_{\\text{HCl}} = 0,2\\text{ M}$."
+    },
+    {
+      "id": "h11d3-sa-3",
+      "number": 3,
+      "prompt": "Một lượng nhỏ caffeine thường có mặt trong đồ uống có gas, thức uống cà phê giúp gia tăng sự trao đổi chất, cơ thể tỉnh táo và tập trung công việc. Tuy nhiên, lạm dụng chất kích thích caffeine hàm lượng cao sẽ không tốt cho sức khỏe. Công thức cấu tạo của caffeine biểu diễn như hình. Phần trăm khối lượng của nitrogen trong hợp chất caffeine bằng bao nhiêu % (làm tròn kết quả đến hàng phần mười)?",
+      "imageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODAgMjIwIiB3aWR0aD0iMzgwIiBoZWlnaHQ9IjIyMCI+CiAgPHJlY3Qgd2lkdGg9IjM4MCIgaGVpZ2h0PSIyMjAiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIvPgogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8IS0tIDYtbWVtYmVyZWQgcmluZyBjb29yZHM6CiAgICAgICAgIE4xKDEyMiw3NCksIEM2KDE3NCw2NCksIEM1KDIwMiwxMDIpLCBDNCgxNzQsMTQyKSwgTjMoMTIyLDEzNCksIEMyKDEwMCwxMDQpCiAgICAgICAgIDUtbWVtYmVyZWQgcmluZzoKICAgICAgICAgQzUoMjAyLDEwMiksIE43KDI0OCw5NiksIEM4KDI2NCwxMzIpLCBOOSgyMjIsMTYyKSwgQzQoMTc0LDE0MikgLS0+CiAgICA8ZyBzdHJva2U9IiMwZjE3MmEiIHN0cm9rZS13aWR0aD0iMiI+CiAgICAgIDwhLS0gNi1yaW5nIGJvbmRzIC0tPgogICAgICA8bGluZSB4MT0iMTMzIiB5MT0iNzIiIHgyPSIxNjQiIHkyPSI2NiIvPgogICAgICA8bGluZSB4MT0iMTgxIiB5MT0iNzQiIHgyPSIxOTYiIHkyPSI5NSIvPgogICAgICA8IS0tIEM1PUM0IGRvdWJsZSBib25kIC0tPgogICAgICA8bGluZSB4MT0iMTk2IiB5MT0iMTEyIiB4Mj0iMTc4IiB5Mj0iMTM2Ii8+CiAgICAgIDxsaW5lIHgxPSIxODkiIHkxPSIxMDgiIHgyPSIxNzIiIHkyPSIxMzIiLz4KICAgICAgPGxpbmUgeDE9IjE2NCIgeTE9IjE0MiIgeDI9IjEzMyIgeTI9IjEzNiIvPgogICAgICA8bGluZSB4MT0iMTE1IiB5MT0iMTI2IiB4Mj0iMTA0IiB5Mj0iMTEyIi8+CiAgICAgIDxsaW5lIHgxPSIxMDQiIHkxPSI5NiIgeDI9IjExNSIgeTI9IjgyIi8+CiAgICAgIDwhLS0gNS1yaW5nIGJvbmRzIC0tPgogICAgICA8bGluZSB4MT0iMjEyIiB5MT0iMTAxIiB4Mj0iMjM4IiB5Mj0iOTciLz4KICAgICAgPGxpbmUgeDE9IjI1MiIgeTE9IjEwNiIgeDI9IjI2MCIgeTI9IjEyNCIvPgogICAgICA8IS0tIEM4PU45IGRvdWJsZSBib25kIC0tPgogICAgICA8bGluZSB4MT0iMjU1IiB5MT0iMTQwIiB4Mj0iMjMyIiB5Mj0iMTU2Ii8+CiAgICAgIDxsaW5lIHgxPSIyNTAiIHkxPSIxMzQiIHgyPSIyMjgiIHkyPSIxNTAiLz4KICAgICAgPGxpbmUgeDE9IjIxMiIgeTE9IjE1OCIgeDI9IjE4NCIgeTI9IjE0NiIvPgogICAgICA8IS0tIEV4b2N5Y2xpYyBDNj1PIC0tPgogICAgICA8bGluZSB4MT0iMTc4IiB5MT0iNTQiIHgyPSIxOTQiIHkyPSIzOCIvPgogICAgICA8bGluZSB4MT0iMTg0IiB5MT0iNTkiIHgyPSIyMDAiIHkyPSI0MyIvPgogICAgICA8IS0tIEV4b2N5Y2xpYyBDMj1PIC0tPgogICAgICA8bGluZSB4MT0iODgiIHkxPSIxMDAiIHgyPSI2OCIgeTI9IjEwMCIvPgogICAgICA8bGluZSB4MT0iODgiIHkxPSIxMDciIHgyPSI2OCIgeTI9IjEwNyIvPgogICAgICA8IS0tIE4xLUNIMyAtLT4KICAgICAgPGxpbmUgeDE9IjExNiIgeTE9IjYyIiB4Mj0iMTA0IiB5Mj0iNDIiLz4KICAgICAgPCEtLSBOMy1DSDMgLS0+CiAgICAgIDxsaW5lIHgxPSIxMTYiIHkxPSIxNDYiIHgyPSIxMDQiIHkyPSIxNzAiLz4KICAgICAgPCEtLSBONy1DSDMgLS0+CiAgICAgIDxsaW5lIHgxPSIyNTgiIHkxPSI5MCIgeDI9IjI4MiIgeTI9Ijc2Ii8+CiAgICAgIDwhLS0gQzgtSCAtLT4KICAgICAgPGxpbmUgeDE9IjI3NCIgeTE9IjEzNCIgeDI9IjI5NiIgeTI9IjEzOCIvPgogICAgPC9nPgogICAgPCEtLSBBdG9tcyAtLT4KICAgIDx0ZXh0IHg9IjEyMiIgeT0iNzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk48L3RleHQ+CiAgICA8dGV4dCB4PSIxNzQiIHk9IjcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DPC90ZXh0PgogICAgPHRleHQgeD0iMjAyIiB5PSIxMDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkM8L3RleHQ+CiAgICA8dGV4dCB4PSIxNzQiIHk9IjE0OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QzwvdGV4dD4KICAgIDx0ZXh0IHg9IjEyMiIgeT0iMTQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5OPC90ZXh0PgogICAgPHRleHQgeD0iOTgiIHk9IjEwOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QzwvdGV4dD4KICAgIDx0ZXh0IHg9IjI0OCIgeT0iMTAyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5OPC90ZXh0PgogICAgPHRleHQgeD0iMjY0IiB5PSIxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkM8L3RleHQ+CiAgICA8dGV4dCB4PSIyMjIiIHk9IjE2OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TjwvdGV4dD4KICAgIDwhLS0gU3Vic3RpdHVlbnRzIC0tPgogICAgPHRleHQgeD0iMjA2IiB5PSIzOCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TzwvdGV4dD4KICAgIDx0ZXh0IHg9IjU4IiB5PSIxMDkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk88L3RleHQ+CiAgICA8dGV4dCB4PSI5NiIgeT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNI4oKDPC90ZXh0PgogICAgPHRleHQgeD0iOTYiIHk9IjE4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0jigoM8L3RleHQ+CiAgICA8dGV4dCB4PSIzMDQiIHk9Ijc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DSOKCgzwvdGV4dD4KICAgIDx0ZXh0IHg9IjMwOCIgeT0iMTQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5IPC90ZXh0PgogIDwvZz4KPC9zdmc+",
+      "imageCaption": "Công thức cấu tạo của caffeine (C8H10N4O2)",
+      "acceptedAnswers": [
+        "28,9",
+        "28.9",
+        "28,9%",
+        "28.9%"
+      ],
+      "hint": "Đếm số nguyên tử từ hình: 8 C, 10 H, 4 N, 2 O ($\\text{C}_8\\text{H}_{10}\\text{N}_4\\text{O}_2$, $M = 194$).",
+      "explanation": "Từ công thức cấu tạo, caffeine có CTPT là $\\text{C}_8\\text{H}_{10}\\text{N}_4\\text{O}_2 \\Rightarrow M = 8\\times 12 + 10\\times 1 + 4\\times 14 + 2\\times 16 = 194\\text{ g/mol}$. Phần trăm khối lượng nitrogen: $\\%m_{\\text{N}} = \\dfrac{4 \\times 14}{194} \\times 100\\% = 28,87\\% \\approx 28,9\\%$."
+    },
+    {
+      "id": "h11d3-sa-4",
+      "number": 4,
+      "prompt": "Có bao nhiêu đồng phân mạch hở bền ứng với hợp chất có công thức phân tử $\\text{C}_3\\text{H}_6\\text{O}$?",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "hint": "Xét các loại nhóm chức có độ bất bão hòa $k = 1$: aldehyde, ketone, alcohol không no bền và ether không no.",
+      "explanation": "Có 4 đồng phân mạch hở bền của $\\text{C}_3\\text{H}_6\\text{O}$: (1) $\\text{CH}_3\\text{CH}_2\\text{CHO}$ (aldehyde), (2) $\\text{CH}_3\\text{COCH}_3$ (ketone), (3) $\\text{CH}_2\\text{=CH-CH}_2\\text{OH}$ (alcohol không no bền) và (4) $\\text{CH}_2\\text{=CH-O-CH}_3$ (ether không no). Các dạng enol ($-\\text{CH=CH-OH}$) không bền nên không tính."
+    }
+  ],
+  "essay": [],
+  "flashcards": [
+    {
+      "id": "h11d3-fc-1",
+      "front": "Số sóng hấp thụ đặc trưng của nhóm C=O trong acetone ($\\text{CH}_3\\text{COCH}_3$) là bao nhiêu?",
+      "back": "Khoảng $1715\\text{ cm}^{-1}$ (tín hiệu hấp thụ mạnh, sắc nhọn).",
+      "tag": "Phổ IR"
+    },
+    {
+      "id": "h11d3-fc-2",
+      "front": "Tách $\\beta$-carotene từ nước ép cà rốt bằng hexane dùng phương pháp nào?",
+      "back": "Phương pháp chiết lỏng – lỏng (vì $\\beta$-carotene không phân cực tan tốt trong hexane, nổi lên lớp trên tách khỏi nước).",
+      "tag": "Tách chất hữu cơ"
+    },
+    {
+      "id": "h11d3-fc-3",
+      "front": "4 đồng phân mạch hở bền của $\\text{C}_3\\text{H}_6\\text{O}$ gồm những chất nào?",
+      "back": "$\\text{CH}_3\\text{CH}_2\\text{CHO}$, $\\text{CH}_3\\text{COCH}_3$, $\\text{CH}_2\\text{=CH-CH}_2\\text{OH}$ và $\\text{CH}_2\\text{=CH-O-CH}_3$.",
+      "tag": "Đồng phân"
+    },
+    {
+      "id": "h11d3-fc-4",
+      "front": "Tại sao dung dịch $\\text{HF}$ 0,1 M dẫn điện kém hơn $\\text{HCl}$ 0,1 M?",
+      "back": "Vì $\\text{HF}$ là chất điện li yếu (chỉ phân li một phần thành ion), còn $\\text{HCl}$ là chất điện li mạnh (phân li hoàn toàn).",
+      "tag": "Điện li"
+    }
+  ],
+  "summaryNotes": "Đề tham khảo HK1 Hóa học 11 (Không chuyên) - Đề số 3 (Trường THPT Chuyên Lê Quý Đôn, 2026–2027). Bao gồm đầy đủ Phần I (12 câu trắc nghiệm), Phần II (2 câu Đúng/Sai = 8 ý) và Phần III (4 câu Trả lời ngắn), đã kèm đáp án chuẩn, lời giải chi tiết và bảng/phổ IR/cấu tạo caffeine minh họa (không gồm Phần IV Tự luận)."
+}

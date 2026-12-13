@@ -1,0 +1,461 @@
+{
+  "id": "hoa-11-hk1-de-5",
+  "title": "Đề tham khảo HK1 - Hóa học 11 (Đề số 5)",
+  "subject": "Hóa học 11",
+  "institution": "Trường THPT Chuyên Lê Quý Đôn - Năm học 2026 - 2027",
+  "scope": "Ôn tập Học kì 1 (Không chuyên) - Cân bằng, Acid-Base, Nitrogen & Sulfur, Sắc kí cột & Phổ IR",
+  "createdAt": "2026-12-13T10:30:00.000Z",
+  "updatedAt": "2026-12-13T10:30:00.000Z",
+  "mcq": [
+    {
+      "id": "h11d5-mcq-1",
+      "number": 1,
+      "prompt": "Cho phương trình hóa học của phản ứng sản xuất ammonia trong công nghiệp: $\\text{N}_2(g) + 3\\text{H}_2(g) \\xrightleftharpoons{\\text{xt, }t^\\circ,P} 2\\text{NH}_3(g)$, $\\Delta H = -91,8\\text{ kJ}$. Cân bằng hoá học sẽ chuyển dịch về phía tạo ra nhiều ammonia hơn khi",
+      "options": [
+        {
+          "key": "A",
+          "text": "giảm nồng độ của khí nitrogen."
+        },
+        {
+          "key": "B",
+          "text": "tăng nhiệt độ của hệ phản ứng."
+        },
+        {
+          "key": "C",
+          "text": "giảm nồng độ của khí hydrogen."
+        },
+        {
+          "key": "D",
+          "text": "tăng áp suất của hệ phản ứng."
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Chiều thuận làm giảm số mol khí (4 mol → 2 mol), nên tăng áp suất sẽ làm cân bằng chuyển dịch theo chiều thuận tạo nhiều $\\text{NH}_3$ hơn. Giảm $[\\text{N}_2]$, giảm $[\\text{H}_2]$ hoặc tăng nhiệt độ (vì chiều thuận tỏa nhiệt) đều làm cân bằng chuyển dịch theo chiều nghịch."
+    },
+    {
+      "id": "h11d5-mcq-2",
+      "number": 2,
+      "prompt": "Trong dung dịch nước, cation kim loại mạnh, gốc acid mạnh không bị thuỷ phân, còn cation kim loại trung bình và yếu bị thuỷ phân tạo môi trường acid, gốc acid yếu bị thuỷ phân tạo môi trường base. Dung dịch muối nào sau đây có $\\text{pH} < 7$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\text{FeCl}_3$."
+        },
+        {
+          "key": "B",
+          "text": "$\\text{KCl}$."
+        },
+        {
+          "key": "C",
+          "text": "$\\text{Na}_2\\text{CO}_3$."
+        },
+        {
+          "key": "D",
+          "text": "$\\text{Na}_2\\text{SO}_4$."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Muối $\\text{FeCl}_3$ tạo bởi cation kim loại trung bình $\\text{Fe}^{3+}$ (bị thủy phân sinh ion $\\text{H}^+$) và gốc acid mạnh $\\text{Cl}^-$ nên có môi trường acid ($\\text{pH} < 7$). Còn $\\text{KCl}$, $\\text{Na}_2\\text{SO}_4$ trung tính ($\\text{pH} = 7$); $\\text{Na}_2\\text{CO}_3$ có môi trường base ($\\text{pH} > 7$)."
+    },
+    {
+      "id": "h11d5-mcq-3",
+      "number": 3,
+      "prompt": "Trong các phản ứng sau, phản ứng nào nitrogen đóng vai trò chất khử?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\text{N}_2 + \\text{O}_2 \\longrightarrow 2\\text{NO}$."
+        },
+        {
+          "key": "B",
+          "text": "$\\text{N}_2 + 3\\text{H}_2 \\xrightleftharpoons{\\text{xt, }t^\\circ,P} 2\\text{NH}_3$."
+        },
+        {
+          "key": "C",
+          "text": "$3\\text{Mg} + \\text{N}_2 \\xrightarrow{t^\\circ} \\text{Mg}_3\\text{N}_2$."
+        },
+        {
+          "key": "D",
+          "text": "$6\\text{Li} + \\text{N}_2 \\xrightarrow{t^\\circ} 2\\text{Li}_3\\text{N}$."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Trong phản ứng A, số oxi hóa của nitrogen tăng từ $0$ lên $+2$ (trong $\\text{NO}$) nên $\\text{N}_2$ đóng vai trò chất khử. Trong B, C, D, số oxi hóa của N giảm từ $0$ xuống $-3$ nên là chất oxi hóa."
+    },
+    {
+      "id": "h11d5-mcq-4",
+      "number": 4,
+      "prompt": "X là hợp chất của nitrogen. X được sử dụng làm phân bón đồng thời cũng có thể được sử dụng để điều chế một lượng nhỏ khí cười ($\\text{N}_2\\text{O}$). X có thể là",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ammonium chloride."
+        },
+        {
+          "key": "B",
+          "text": "Ammonium nitrate."
+        },
+        {
+          "key": "C",
+          "text": "Ammonium nitrite."
+        },
+        {
+          "key": "D",
+          "text": "Ammonium carbonate."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Ammonium nitrate ($\\text{NH}_4\\text{NO}_3$) vừa là phân đạm giàu N (35% N), vừa bị nhiệt phân tạo khí cười: $\\text{NH}_4\\text{NO}_3 \\xrightarrow{t^\\circ} \\text{N}_2\\text{O}\\uparrow + 2\\text{H}_2\\text{O}$."
+    },
+    {
+      "id": "h11d5-mcq-5",
+      "number": 5,
+      "prompt": "Cho dung dịch $\\text{HNO}_3$ tác dụng với các chất sau: $\\text{NH}_3$, $\\text{CaO}$, $\\text{Au}$, $\\text{NaOH}$. Số phản ứng trong đó $\\text{HNO}_3$ đóng vai trò acid theo thuyết Brønsted – Lowry là",
+      "options": [
+        {
+          "key": "A",
+          "text": "4."
+        },
+        {
+          "key": "B",
+          "text": "1."
+        },
+        {
+          "key": "C",
+          "text": "3."
+        },
+        {
+          "key": "D",
+          "text": "2."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Có 3 phản ứng với $\\text{NH}_3$, $\\text{CaO}$ và $\\text{NaOH}$ — trong cả ba phản ứng này $\\text{HNO}_3$ đều nhường proton $\\text{H}^+$ (vai trò acid theo Brønsted – Lowry). Vàng ($\\text{Au}$) không phản ứng với $\\text{HNO}_3$."
+    },
+    {
+      "id": "h11d5-mcq-6",
+      "number": 6,
+      "prompt": "Ở điều kiện thường, sulfur tồn tại ở dạng tinh thể, được tạo nên từ các phân tử sulfur. Số nguyên tử trong mỗi phân tử sulfur là",
+      "options": [
+        {
+          "key": "A",
+          "text": "2."
+        },
+        {
+          "key": "B",
+          "text": "4."
+        },
+        {
+          "key": "C",
+          "text": "6."
+        },
+        {
+          "key": "D",
+          "text": "8."
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Ở điều kiện thường, tinh thể sulfur được tạo nên từ các phân tử vòng khép kín gồm 8 nguyên tử sulfur ($\\text{S}_8$)."
+    },
+    {
+      "id": "h11d5-mcq-7",
+      "number": 7,
+      "prompt": "Trong các hợp chất sau, chất nào là hợp chất hữu cơ?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\text{CO}_2$."
+        },
+        {
+          "key": "B",
+          "text": "$\\text{CH}_3\\text{COONa}$."
+        },
+        {
+          "key": "C",
+          "text": "$\\text{Na}_2\\text{CO}_3$."
+        },
+        {
+          "key": "D",
+          "text": "$\\text{Al}_4\\text{C}_3$."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "$\\text{CH}_3\\text{COONa}$ (sodium acetate) là muối của acid hữu cơ nên là hợp chất hữu cơ. Các chất $\\text{CO}_2$, $\\text{Na}_2\\text{CO}_3$, $\\text{Al}_4\\text{C}_3$ là hợp chất vô cơ."
+    },
+    {
+      "id": "h11d5-mcq-8",
+      "number": 8,
+      "prompt": "Chất lỏng cần tách được chuyển sang pha hơi, rồi làm lạnh cho hơi ngưng tụ, thu lấy chất lỏng ở khoảng nhiệt độ thích hợp đây là cách tiến hành của phương pháp nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Phương pháp chưng cất."
+        },
+        {
+          "key": "B",
+          "text": "Phương pháp chiết."
+        },
+        {
+          "key": "C",
+          "text": "Phương pháp kết tinh."
+        },
+        {
+          "key": "D",
+          "text": "Sắc kí cột."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Chuyển chất lỏng sang pha hơi rồi làm lạnh ngưng tụ để thu lấy ở khoảng nhiệt độ sôi thích hợp chính là nguyên tắc của phương pháp chưng cất."
+    },
+    {
+      "id": "h11d5-mcq-9",
+      "number": 9,
+      "prompt": "Hãy chọn phát biểu **sai**? Trong hợp chất hữu cơ",
+      "options": [
+        {
+          "key": "A",
+          "text": "các nguyên tử liên kết với nhau theo đúng hóa trị và trật tự nhất định."
+        },
+        {
+          "key": "B",
+          "text": "các nguyên tử C liên kết với nhau tạo thành mạch C dạng thẳng, vòng và nhánh."
+        },
+        {
+          "key": "C",
+          "text": "tính chất của các chất phụ thuộc vào thành phần phân tử và cấu tạo hóa học."
+        },
+        {
+          "key": "D",
+          "text": "carbon có hai hóa trị là II và IV."
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Trong tất cả các hợp chất hữu cơ, carbon luôn có hóa trị IV (phát biểu D sai)."
+    },
+    {
+      "id": "h11d5-mcq-10",
+      "number": 10,
+      "prompt": "Cặp chất nào dưới đây là đồng đẳng của nhau?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\text{CH}_3\\text{CH=CH}_2$ và $\\text{CH}_3\\text{-CH}_2\\text{-CH}_2\\text{-CH}_3$."
+        },
+        {
+          "key": "B",
+          "text": "$\\text{CH}_2\\text{=CH-CH=CH}_2$ và $\\text{CH}_3\\text{C}\\equiv\\text{C-CH}_3$."
+        },
+        {
+          "key": "C",
+          "text": "$\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_3$ và $(\\text{CH}_3)_2\\text{CHCH}_3$."
+        },
+        {
+          "key": "D",
+          "text": "$\\text{CH}_2\\text{=CH-CH=CH}_2$ và $\\text{CH}_2\\text{=C(CH}_3\\text{)-CH=CH}_2$."
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "$\\text{CH}_2\\text{=CH-CH=CH}_2$ (buta-1,3-diene) và $\\text{CH}_2\\text{=C(CH}_3\\text{)-CH=CH}_2$ (isoprene) đều là alkadiene liên hợp và hơn kém nhau 1 nhóm $\\text{CH}_2$ nên là đồng đẳng của nhau. (B và C là các cặp đồng phân)."
+    },
+    {
+      "id": "h11d5-mcq-11",
+      "number": 11,
+      "prompt": "Phương pháp sắc kí cột có thể được dùng để tách các hợp chất estriol, estradiol và estrone ra khỏi hỗn hợp. Sau một thời gian có sự tách các chất như trong sơ đồ Hình 1. Biết thứ tự giảm dần khả năng hấp phụ bởi pha tĩnh các chất trên như sau: Estriol > Estradiol > Estrone. Hãy xác định mỗi chất ở các thứ tự X, Y, Z trong Hình 1.",
+      "imageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMjgwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjI4MCI+CiAgPHJlY3Qgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyODAiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIvPgogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwZjE3MmEiPgogICAgPCEtLSBDaHJvbWF0b2dyYXBoeSBjb2x1bW4gLS0+CiAgICA8cGF0aCBkPSJNIDE1OCAyMCBMIDE1OCAyMTIgTCAxNzQgMjMyIEwgMTc0IDI1NiBMIDE4NiAyNTYgTCAxODYgMjMyIEwgMjAyIDIxMiBMIDIwMiAyMCIKICAgICAgICAgIGZpbGw9IiNmOGZhZmMiIHN0cm9rZT0iIzFlMjkzYiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8IS0tIFNvbHZlbnQgbGV2ZWwgLS0+CiAgICA8cmVjdCB4PSIxNjAiIHk9IjY0IiB3aWR0aD0iNDAiIGhlaWdodD0iNTgiIGZpbGw9IiNlMmU4ZjAiLz4KICAgIDwhLS0gQmFuZCBYICh0b3ApIC0tPgogICAgPHJlY3QgeD0iMTYwIiB5PSIxMjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSIxNCIgZmlsbD0iIzY0NzQ4YiIvPgogICAgPCEtLSBCYW5kIFkgKG1pZGRsZSkgLS0+CiAgICA8cmVjdCB4PSIxNjAiIHk9IjE1NiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjE0IiBmaWxsPSIjOTRhM2I4Ii8+CiAgICA8IS0tIEJhbmQgWiAoYm90dG9tKSAtLT4KICAgIDxyZWN0IHg9IjE2MCIgeT0iMTkwIiB3aWR0aD0iNDAiIGhlaWdodD0iMTQiIGZpbGw9IiMzMzQxNTUiLz4KICAgIDwhLS0gU3RvcGNvY2sgLS0+CiAgICA8cmVjdCB4PSIxNTAiIHk9IjIzNiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjEwIiByeD0iMyIgZmlsbD0iIzBmMTcyYSIvPgogICAgPCEtLSBMZWFkZXIgbGluZXMgJiBsYWJlbHMgLS0+CiAgICA8bGluZSB4MT0iMjA0IiB5MT0iMTMxIiB4Mj0iMjYyIiB5Mj0iMTMxIiBzdHJva2U9IiMwZjE3MmEiIHN0cm9rZS13aWR0aD0iMS42Ii8+CiAgICA8dGV4dCB4PSIyNzIiIHk9IjEzNiI+WDwvdGV4dD4KICAgIDxsaW5lIHgxPSIxNTYiIHkxPSIxNjMiIHgyPSI5OCIgeTI9IjE2MyIgc3Ryb2tlPSIjMGYxNzJhIiBzdHJva2Utd2lkdGg9IjEuNiIvPgogICAgPHRleHQgeD0iODIiIHk9IjE2OCI+WTwvdGV4dD4KICAgIDxsaW5lIHgxPSIyMDQiIHkxPSIxOTciIHgyPSIyNjIiIHkyPSIxOTciIHN0cm9rZT0iIzBmMTcyYSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgIDx0ZXh0IHg9IjI3MiIgeT0iMjAyIj5aPC90ZXh0PgogICAgPHRleHQgeD0iMTgwIiB5PSIyNzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM0NzU1NjkiPkjDrG5oIDEuIFTDoWNoIGPDoWMgaOG7o3AgY2jhuqV0IGVzdHJpb2wsIGVzdHJhZGlvbCB2w6AgZXN0cm9uZTwvdGV4dD4KICA8L2c+Cjwvc3ZnPg==",
+      "imageCaption": "Hình 1. Tách các hợp chất estriol, estradiol và estrone bằng sắc kí cột",
+      "options": [
+        {
+          "key": "A",
+          "text": "X - Estradiol, Y - Estriol, Z - Estrone."
+        },
+        {
+          "key": "B",
+          "text": "X - Estriol, Y - Estrone, Z - Estradiol."
+        },
+        {
+          "key": "C",
+          "text": "X - Estriol, Y - Estradiol, Z - Estrone."
+        },
+        {
+          "key": "D",
+          "text": "X - Estrone, Y - Estradiol, Z - Estriol."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Trong sắc kí cột, chất bị pha tĩnh hấp phụ càng mạnh sẽ di chuyển xuống càng chậm (nằm ở phía trên). Vì khả năng hấp phụ giảm dần: Estriol > Estradiol > Estrone nên từ trên xuống dưới ta có: X là Estriol, Y là Estradiol và Z là Estrone."
+    },
+    {
+      "id": "h11d5-mcq-12",
+      "number": 12,
+      "prompt": "Khi thêm từ từ dung dịch sulfuric acid đậm đặc vào cốc nước ở nhiệt độ thường, người ta nhận thấy",
+      "options": [
+        {
+          "key": "A",
+          "text": "cốc nước nóng lên do quá trình toả nhiệt."
+        },
+        {
+          "key": "B",
+          "text": "cốc nước lạnh đi do quá trình thu nhiệt."
+        },
+        {
+          "key": "C",
+          "text": "có khói trắng bốc lên do $\\text{H}_2\\text{SO}_4$ đặc có tính oxi hoá mạnh."
+        },
+        {
+          "key": "D",
+          "text": "có kết tủa trắng do $\\text{H}_2\\text{SO}_4$ tạo kết tủa với nhiều chất."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Quá trình hòa tan $\\text{H}_2\\text{SO}_4$ đặc vào nước tỏa rất nhiều nhiệt nên cốc nước nóng lên rõ rệt."
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "h11d5-tf-1",
+      "number": 1,
+      "prompt": "Cho dãy chuyển hoá dưới đây: $\\text{FeS}_2 \\xrightarrow{(1)} \\text{SO}_2 \\xrightarrow{(2)} \\text{SO}_3 \\xrightarrow{(3)} \\text{H}_2\\text{SO}_4 \\xrightarrow{(4)} (\\text{NH}_4)_2\\text{SO}_4$",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Có hai phản ứng mà nguyên tố lưu huỳnh trong hợp chất đóng vai trò là chất khử.",
+          "isTrue": true,
+          "explanation": "Đúng. Gồm phản ứng (1): $\\text{S}^{-1} \\to \\text{S}^{+4}$ và phản ứng (2): $\\text{S}^{+4} \\to \\text{S}^{+6}$ (đều tăng số oxi hóa). Phản ứng (3) và (4) không thay đổi số oxi hóa của lưu huỳnh (+6)."
+        },
+        {
+          "key": "b",
+          "text": "Sản phẩm của phản ứng (4) có thể dùng làm phân bón.",
+          "isTrue": true,
+          "explanation": "Đúng. Ammonium sulfate $(\\text{NH}_4)_2\\text{SO}_4$ là loại phân đạm phổ biến (cung cấp N và S cho cây trồng)."
+        },
+        {
+          "key": "c",
+          "text": "Không thể phân biệt $\\text{SO}_2$ và $\\text{SO}_3$ bằng dung dịch $\\text{BaCl}_2$.",
+          "isTrue": false,
+          "explanation": "Sai. Có thể phân biệt được bằng $\\text{BaCl}_2$: $\\text{SO}_3$ tan trong nước tạo $\\text{H}_2\\text{SO}_4$ rồi phản ứng với $\\text{BaCl}_2$ tạo kết tủa trắng $\\text{BaSO}_4$, còn $\\text{SO}_2$ không tạo kết tủa với $\\text{BaCl}_2$."
+        },
+        {
+          "key": "d",
+          "text": "Với 1 tấn $\\text{FeS}_2$ ban đầu thì khối lượng $(\\text{NH}_4)_2\\text{SO}_4$ thu được là 377,3 kg. Biết hiệu suất mỗi phản ứng (1), (2), (3) là 70%, của phản ứng (4) là 100%.",
+          "isTrue": false,
+          "explanation": "Sai. Theo bảo toàn nguyên tố S: $\\text{FeS}_2 \\to 2\\text{SO}_2 \\to 2\\text{SO}_3 \\to 2\\text{H}_2\\text{SO}_4 \\to 2(\\text{NH}_4)_2\\text{SO}_4$. Khối lượng $(\\text{NH}_4)_2\\text{SO}_4$ thu được là: $m = \\dfrac{1000}{120} \\times 2 \\times 132 \\times (0,7)^3 \\times 1 = 2200 \\times 0,343 = 754,6\\text{ kg}$ (377,3 kg là đáp án sai do quên hệ số 2 của S trong $\\text{FeS}_2$)."
+        }
+      ]
+    },
+    {
+      "id": "h11d5-tf-2",
+      "number": 2,
+      "prompt": "Cho phổ hồng ngoại của chất hữu cơ X ($\\text{C}_2\\text{H}_6\\text{O}$) ở Hình 2 dưới đây:",
+      "passage": "",
+      "imageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NDAgMjgwIiB3aWR0aD0iNTQwIiBoZWlnaHQ9IjI4MCI+CiAgPHJlY3Qgd2lkdGg9IjU0MCIgaGVpZ2h0PSIyODAiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIvPgogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMS41IiBmaWxsPSIjMWUyOTNiIj4KICAgIDxyZWN0IHg9IjY1IiB5PSIyMiIgd2lkdGg9IjQ0MCIgaGVpZ2h0PSIyMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgIDwhLS0gWSBsYWJlbHMgLS0+CiAgICA8dGV4dCB4PSI1OCIgeT0iMjYiIHRleHQtYW5jaG9yPSJlbmQiPjEwMDwvdGV4dD4KICAgIDx0ZXh0IHg9IjU4IiB5PSI2NiIgdGV4dC1hbmNob3I9ImVuZCI+ODA8L3RleHQ+CiAgICA8dGV4dCB4PSI1OCIgeT0iMTA2IiB0ZXh0LWFuY2hvcj0iZW5kIj42MDwvdGV4dD4KICAgIDx0ZXh0IHg9IjU4IiB5PSIxNDYiIHRleHQtYW5jaG9yPSJlbmQiPjQwPC90ZXh0PgogICAgPHRleHQgeD0iNTgiIHk9IjE4NiIgdGV4dC1hbmNob3I9ImVuZCI+MjA8L3RleHQ+CiAgICA8dGV4dCB4PSI1OCIgeT0iMjI2IiB0ZXh0LWFuY2hvcj0iZW5kIj4wPC90ZXh0PgogICAgPCEtLSBYIGxhYmVscyAtLT4KICAgIDx0ZXh0IHg9IjY1IiB5PSIyNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjQwMDA8L3RleHQ+CiAgICA8dGV4dCB4PSIxMjgiIHk9IjI0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzUwMDwvdGV4dD4KICAgIDx0ZXh0IHg9IjE5MSIgeT0iMjQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4zMDAwPC90ZXh0PgogICAgPHRleHQgeD0iMjU0IiB5PSIyNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI1MDA8L3RleHQ+CiAgICA8dGV4dCB4PSIzMTciIHk9IjI0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjAwMDwvdGV4dD4KICAgIDx0ZXh0IHg9IjM4MCIgeT0iMjQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xNTAwPC90ZXh0PgogICAgPHRleHQgeD0iNDQzIiB5PSIyNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEwMDA8L3RleHQ+CiAgICA8dGV4dCB4PSI1MDUiIHk9IjI0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NTAwPC90ZXh0PgogICAgPHRleHQgeD0iMjg1IiB5PSIyNjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjEzIj5T4buRIHPDs25nIChjbeKBu8K5KTwvdGV4dD4KICAgIDx0ZXh0IHg9IjE4IiB5PSIxMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjEzIiB0cmFuc2Zvcm09InJvdGF0ZSgtOTAgMTggMTIyKSI+xJDhu5kgdHJ1eeG7gW4gcXVhICglKTwvdGV4dD4KICAgIDwhLS0gRXRoYW5vbCBJUiBjdXJ2ZSAtLT4KICAgIDxwYXRoIGQ9Ik0gNjUgMjggTCA5NiAzNCBRIDExMiA3MiAxMjYgMTY4IFEgMTQ2IDIxOCAxNjQgMTQ4IFEgMTc4IDkyIDE4NiA3OCBMIDE5NCAyMDIgTCAyMDEgMTI0IEwgMjA4IDE1OCBMIDIyMCA0MCBMIDI1NCAyOCBMIDMyNSAzMiBMIDM1NSA1OCBMIDM3OCA4OCBMIDM5MiA5OCBMIDQxMCA1NiBMIDQyOCAxOTIgTCA0MzggMTE4IEwgNDQ0IDE5OCBMIDQ1NiA1OCBMIDQ3OCA4NiBMIDUwNSA2NCIKICAgICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBmMTcyYSIgc3Ryb2tlLXdpZHRoPSIxLjciLz4KICAgIDx0ZXh0IHg9IjE0NiIgeT0iMjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZGMyNjI2IiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMSI+4oCTT0ggKH4zMzUwKTwvdGV4dD4KICA8L2c+Cjwvc3ZnPg==",
+      "imageCaption": "Hình 2. Phổ hồng ngoại của X (C2H6O)",
+      "statements": [
+        {
+          "key": "a",
+          "text": "X có chứa nhóm chức –OH alcohol.",
+          "isTrue": true,
+          "explanation": "Đúng. Phổ IR có tín hiệu hấp thụ tù rộng, mạnh ở khoảng $3350\\text{ cm}^{-1}$, đặc trưng cho liên kết O–H của alcohol."
+        },
+        {
+          "key": "b",
+          "text": "Tổng số nguyên tử trong một phân tử X là 9.",
+          "isTrue": true,
+          "explanation": "Đúng. Với CTPT $\\text{C}_2\\text{H}_6\\text{O}$, tổng số nguyên tử trong một phân tử là $2 + 6 + 1 = 9$."
+        },
+        {
+          "key": "c",
+          "text": "Có 2 công thức cấu tạo thoả mãn tính chất của X.",
+          "isTrue": false,
+          "explanation": "Sai. Ứng với $\\text{C}_2\\text{H}_6\\text{O}$ chỉ có duy nhất 1 công thức cấu tạo chứa nhóm –OH là ethanol ($\\text{CH}_3\\text{CH}_2\\text{OH}$); đồng phân còn lại ($\\text{CH}_3\\text{OCH}_3$) là ether không có tín hiệu –OH trên phổ IR."
+        },
+        {
+          "key": "d",
+          "text": "Công thức đơn giản nhất của X là $\\text{CH}_3\\text{O}$.",
+          "isTrue": false,
+          "explanation": "Sai. Tỉ lệ số nguyên tử $\\text{C} : \\text{H} : \\text{O} = 2 : 6 : 1$ đã là tỉ lệ số nguyên tối giản, nên công thức đơn giản nhất của X vẫn là $\\text{C}_2\\text{H}_6\\text{O}$."
+        }
+      ]
+    }
+  ],
+  "shortAnswer": [
+    {
+      "id": "h11d5-sa-1",
+      "number": 1,
+      "prompt": "Trong phân tử ammonia, có bao nhiêu cặp electron dùng chung giữa nguyên tử nitrogen với các nguyên tử hydrogen?",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "hint": "Phân tử $\\text{NH}_3$ có 3 liên kết cộng hóa trị đơn N–H.",
+      "explanation": "Nguyên tử N liên kết với 3 nguyên tử H bằng 3 liên kết cộng hóa trị đơn, nên có 3 cặp electron dùng chung giữa N và H (ngoài ra N còn 1 cặp electron chưa liên kết)."
+    },
+    {
+      "id": "h11d5-sa-2",
+      "number": 2,
+      "prompt": "\"Hồ acid\" lớn nhất thế giới là hồ Kawah Ijen, miền Đông đảo Java, Indonesia. Giá trị pH của nước trong hồ dao động từ 0,13 đến 0,50 chủ yếu do sulfuric acid gây nên. Nếu lấy 10 mL mẫu nước hồ có pH bằng 0,15 thì cần bao nhiêu mL dung dịch $\\text{NaOH}$ 0,1 M để trung hoà. (Làm tròn kết quả đến hàng phần mười).",
+      "acceptedAnswers": [
+        "70,8",
+        "70.8",
+        "70,8 mL",
+        "70.8 mL",
+        "70,8mL",
+        "70.8mL"
+      ],
+      "hint": "Tính $[\\text{H}^+] = 10^{-0,15}\\text{ M}$, sau đó dùng $n_{\\text{OH}^-} = n_{\\text{H}^+}$.",
+      "explanation": "Từ $\\text{pH} = 0,15 \\Rightarrow [\\text{H}^+] = 10^{-0,15}\\text{ M}$. Khi trung hòa: $n_{\\text{OH}^-} = n_{\\text{H}^+} \\Rightarrow 0,1 \\times V_{\\text{NaOH}} = 10 \\times 10^{-0,15} \\Rightarrow V_{\\text{NaOH}} = 100 \\times 10^{-0,15} = 10^{1,85} \\approx 70,795\\text{ mL} \\approx 70,8\\text{ mL}$."
+    },
+    {
+      "id": "h11d5-sa-3",
+      "number": 3,
+      "prompt": "Phenolphthalein là chất chỉ thị màu, thường được dùng trong chuẩn độ acid – base. Công thức cấu tạo của phenolphthalein được biểu diễn như hình bên. Tổng số nguyên tử C có trong phenolphthalein là bao nhiêu?",
+      "imageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODAgMjY1IiB3aWR0aD0iMzgwIiBoZWlnaHQ9IjI2NSI+CiAgPHJlY3Qgd2lkdGg9IjM4MCIgaGVpZ2h0PSIyNjUiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIvPgogIDxnIHN0cm9rZT0iIzBmMTcyYSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPgogICAgPCEtLSBDZW50cmFsIHF1YXRlcm5hcnkgY2FyYm9uIGF0ICgxOTAsIDE0NikgLS0+CiAgICA8IS0tIFVwcGVyLWxlZnQgYmVuemVuZSByaW5nIChwYXJhLXBoZW5vbCkgLS0+CiAgICA8cG9seWdvbiBwb2ludHM9IjE3MiwxMTggMTQyLDExOCAxMjcsOTIgMTQyLDY2IDE3Miw2NiAxODcsOTIiLz4KICAgIDxsaW5lIHgxPSIxNDUiIHkxPSIxMTIiIHgyPSIxNjkiIHkyPSIxMTIiLz4KICAgIDxsaW5lIHgxPSIxMzQiIHkxPSI5MiIgeDI9IjE0NiIgeTI9IjcyIi8+CiAgICA8bGluZSB4MT0iMTY5IiB5MT0iNzIiIHgyPSIxODAiIHkyPSI5MiIvPgogICAgPGxpbmUgeDE9IjE5MCIgeTE9IjE0NiIgeDI9IjE3MiIgeTI9IjExOCIvPgogICAgPGxpbmUgeDE9IjE0MiIgeTE9IjY2IiB4Mj0iMTI4IiB5Mj0iNDQiLz4KICAgIDwhLS0gVXBwZXItcmlnaHQgYmVuemVuZSByaW5nIChwYXJhLXBoZW5vbCkgLS0+CiAgICA8cG9seWdvbiBwb2ludHM9IjIxOCwxMjQgMjQ4LDEyNCAyNjMsOTggMjQ4LDcyIDIxOCw3MiAyMDMsOTgiLz4KICAgIDxsaW5lIHgxPSIyMjEiIHkxPSIxMTgiIHgyPSIyNDUiIHkyPSIxMTgiLz4KICAgIDxsaW5lIHgxPSIyNTYiIHkxPSI5OCIgeDI9IjI0NCIgeTI9Ijc4Ii8+CiAgICA8bGluZSB4MT0iMjIxIiB5MT0iNzgiIHgyPSIyMTAiIHkyPSI5OCIvPgogICAgPGxpbmUgeDE9IjE5MCIgeTE9IjE0NiIgeDI9IjIxOCIgeTI9IjEyNCIvPgogICAgPGxpbmUgeDE9IjI2MyIgeTE9Ijk4IiB4Mj0iMjg4IiB5Mj0iODYiLz4KICAgIDwhLS0gTG93ZXItbGVmdCBiZW56ZW5lIHJpbmcgZnVzZWQgdG8gbGFjdG9uZSAtLT4KICAgIDxwb2x5Z29uIHBvaW50cz0iMTU0LDE2NiAxNTQsMTk4IDEyNiwyMTQgOTgsMTk4IDk4LDE2NiAxMjYsMTUwIi8+CiAgICA8bGluZSB4MT0iMTQ4IiB5MT0iMTcwIiB4Mj0iMTQ4IiB5Mj0iMTk0Ii8+CiAgICA8bGluZSB4MT0iMTI2IiB5MT0iMjA3IiB4Mj0iMTA0IiB5Mj0iMTk0Ii8+CiAgICA8bGluZSB4MT0iMTA0IiB5MT0iMTcwIiB4Mj0iMTI2IiB5Mj0iMTU3Ii8+CiAgICA8IS0tIDUtbWVtYmVyZWQgbGFjdG9uZSByaW5nOiBDKDE5MCwxNDYpIC0gQygxNTQsMTY2KSAtIEMoMTU0LDE5OCkgLSBDKD1PKSgxOTAsMjE0KSAtIE8oMjEwLDE4MikgLSBDKDE5MCwxNDYpIC0tPgogICAgPGxpbmUgeDE9IjE5MCIgeTE9IjE0NiIgeDI9IjE1NCIgeTI9IjE2NiIvPgogICAgPGxpbmUgeDE9IjE1NCIgeTE9IjE5OCIgeDI9IjE5MCIgeTI9IjIxNCIvPgogICAgPGxpbmUgeDE9IjE5MCIgeTE9IjIxNCIgeDI9IjIwNiIgeTI9IjE5MCIvPgogICAgPGxpbmUgeDE9IjIwNiIgeTE9IjE3MiIgeDI9IjE5MCIgeTI9IjE0NiIvPgogICAgPCEtLSBMYWN0b25lIEM9TyAtLT4KICAgIDxsaW5lIHgxPSIxODciIHkxPSIyMTQiIHgyPSIxOTYiIHkyPSIyNDAiLz4KICAgIDxsaW5lIHgxPSIxOTQiIHkxPSIyMTIiIHgyPSIyMDMiIHkyPSIyMzgiLz4KICA8L2c+CiAgPGcgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzBmMTcyYSI+CiAgICA8dGV4dCB4PSIxMTIiIHk9IjQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5ITzwvdGV4dD4KICAgIDx0ZXh0IHg9IjMwNCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk9IPC90ZXh0PgogICAgPHRleHQgeD0iMjEyIiB5PSIxODciIHRleHQtYW5jaG9yPSJtaWRkbGUiPk88L3RleHQ+CiAgICA8dGV4dCB4PSIyMDQiIHk9IjI1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TzwvdGV4dD4KICA8L2c+Cjwvc3ZnPg==",
+      "imageCaption": "Công thức cấu tạo của phenolphthalein (C20H14O4)",
+      "acceptedAnswers": [
+        "20"
+      ],
+      "hint": "Đếm số nguyên tử C của 3 vòng benzene ($3 \\times 6 = 18$) cộng thêm C trung tâm và C của nhóm C=O.",
+      "explanation": "Phân tử phenolphthalein gồm 3 vòng benzene ($3 \\times 6 = 18\\text{ C}$), 1 nguyên tử C trung tâm nối 3 vòng và 1 nguyên tử C của nhóm ester vòng ($\\text{C=O}$). Tổng số nguyên tử carbon là $18 + 1 + 1 = 20$ ($\\text{C}_{20}\\text{H}_{14}\\text{O}_4$)."
+    },
+    {
+      "id": "h11d5-sa-4",
+      "number": 4,
+      "prompt": "Oleum Z ($\\text{H}_2\\text{SO}_4\\cdot n\\text{SO}_3$) được tạo thành khi cho 100 kg dung dịch $\\text{H}_2\\text{SO}_4$ 98% hấp thụ hoàn toàn 30 kg $\\text{SO}_3$. Phần trăm khối lượng $\\text{SO}_3$ trong Z là $b\\%$. Xác định giá trị của $b$. (Không làm tròn kết quả các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần mười).",
+      "acceptedAnswers": [
+        "16,2",
+        "16.2",
+        "16,2%",
+        "16.2%"
+      ],
+      "hint": "Trong 100 kg dd $\\text{H}_2\\text{SO}_4$ 98% có 2 kg $\\text{H}_2\\text{O}$. Một phần $\\text{SO}_3$ phản ứng hết với 2 kg nước này tạo $\\text{H}_2\\text{SO}_4$, phần $\\text{SO}_3$ dư còn lại nằm trong oleum Z (tổng khối lượng 130 kg).",
+      "explanation": "Trong 100 kg dd $\\text{H}_2\\text{SO}_4$ 98% có 98 kg $\\text{H}_2\\text{SO}_4$ và 2 kg $\\text{H}_2\\text{O}$ ($n_{\\text{H}_2\\text{O}} = \\dfrac{2}{18} = \\dfrac{1}{9}\\text{ kmol}$). Phản ứng $\\text{H}_2\\text{O} + \\text{SO}_3 \\to \\text{H}_2\\text{SO}_4$ tiêu thụ $m_{\\text{SO}_3\\text{ pư}} = \\dfrac{1}{9}\\times 80 = \\dfrac{80}{9}\\text{ kg}$. Lượng $\\text{SO}_3$ còn tự do trong oleum Z là $m_{\\text{SO}_3\\text{ dư}} = 30 - \\dfrac{80}{9} = \\dfrac{190}{9}\\text{ kg}$. Tổng khối lượng Z là $100 + 30 = 130\\text{ kg} \\Rightarrow b = \\dfrac{190/9}{130}\\times 100\\% \\approx 16,239\\% \\approx 16,2\\%$."
+    }
+  ],
+  "essay": [],
+  "flashcards": [
+    {
+      "id": "h11d5-fc-1",
+      "front": "Trong sắc kí cột, chất bị pha tĩnh hấp phụ mạnh hơn sẽ nằm ở phía trên hay phía dưới?",
+      "back": "Nằm ở phía trên (di chuyển chậm hơn chất bị hấp phụ yếu).",
+      "tag": "Sắc kí cột"
+    },
+    {
+      "id": "h11d5-fc-2",
+      "front": "Làm sao phân biệt nhanh hai khí $\\text{SO}_2$ và $\\text{SO}_3$?",
+      "back": "Dùng dung dịch $\\text{BaCl}_2$: $\\text{SO}_3$ tạo kết tủa trắng $\\text{BaSO}_4$, còn $\\text{SO}_2$ không tạo kết tủa.",
+      "tag": "Sulfur"
+    },
+    {
+      "id": "h11d5-fc-3",
+      "front": "Công thức phân tử của đơn chất sulfur ở điều kiện thường và của phenolphthalein là gì?",
+      "back": "Sulfur: $\\text{S}_8$ (8 nguyên tử/phân tử). Phenolphthalein: $\\text{C}_{20}\\text{H}_{14}\\text{O}_4$ (20 nguyên tử C).",
+      "tag": "Cấu tạo chất"
+    },
+    {
+      "id": "h11d5-fc-4",
+      "front": "Phản ứng nào chứng minh phân tử $\\text{N}_2$ có tính khử?",
+      "back": "$\\text{N}_2 + \\text{O}_2 \\xrightleftharpoons{3000^\\circ\\text{C}} 2\\text{NO}$ (số oxi hóa của N tăng từ $0$ lên $+2$).",
+      "tag": "Nitrogen"
+    }
+  ],
+  "summaryNotes": "Đề tham khảo HK1 Hóa học 11 (Không chuyên) - Đề số 5 (Trường THPT Chuyên Lê Quý Đôn, 2026–2027). Bao gồm đầy đủ Phần I (12 câu trắc nghiệm), Phần II (2 câu Đúng/Sai = 8 ý) và Phần III (4 câu Trả lời ngắn), đã kèm đáp án chuẩn, lời giải chi tiết và hình sắc kí cột/phổ IR/phenolphthalein minh họa (không gồm Phần IV Tự luận)."
+}

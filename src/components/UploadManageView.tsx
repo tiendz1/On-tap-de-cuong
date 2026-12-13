@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
+  Clock,
   Cloud,
   CloudUpload,
   Download,
@@ -15,6 +16,7 @@ import {
   Sparkles,
   Trash2,
   Wand2,
+  X,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import type { AppSettings, OptionKey, QuestionKind, StudyDeck } from '../types';
@@ -30,6 +32,22 @@ import {
   generateDeckWithGemini,
   parseRawTextToDeck,
 } from '../utils/fileParser';
+
+type BatchFileStatus = 'pending' | 'processing' | 'done' | 'error';
+
+interface BatchFileItem {
+  id: string;
+  fileName: string;
+  status: BatchFileStatus;
+  detail?: string;
+}
+
+const SUPPORTED_EXTS = ['.pdf', '.docx', '.txt', '.md', '.json'];
+
+function isSupportedFile(file: File): boolean {
+  const lower = file.name.toLowerCase();
+  return SUPPORTED_EXTS.some((ext) => lower.endsWith(ext));
+}
 
 interface UploadManageViewProps {
   decks: StudyDeck[];
@@ -73,6 +91,7 @@ export function UploadManageView({
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [warnings, setWarnings] = useState<string[]>([]);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [batchQueue, setBatchQueue] = useState<BatchFileItem[]>([]);
   const [autoSolveOnUpload, setAutoSolveOnUpload] = useState(true);
   const [aiReformatOnUpload, setAiReformatOnUpload] = useState(true);
 
@@ -145,21 +164,27 @@ export function UploadManageView({
     );
   }
 
-  async function finalizeAndPublish(parsedDeck: StudyDeck, parseWarnings: string[]) {
+  async function finalizeAndPublish(
+    parsedDeck: StudyDeck,
+    parseWarnings: string[],
+    options?: { silent?: boolean; prefix?: string }
+  ): Promise<{ deck: StudyDeck; warnings: string[]; summary: string }> {
+    const prefix = options?.prefix ? `${options.prefix} ` : '';
     let finalDeck = parsedDeck;
+    const localWarnings = [...parseWarnings];
     const missing = detectMissingAnswers(parsedDeck);
     let autoSolvedNote = '';
 
     if (missing.totalMissing > 0 && autoSolveOnUpload && settings.geminiApiKey) {
       setProgressNote(
-        `Phát hiện ${missing.totalMissing} câu thiếu đáp án. Đang tự động tìm và điền đáp án bằng Gemini AI...`
+        `${prefix}Phát hiện ${missing.totalMissing} câu thiếu đáp án. Đang tự động tìm và điền đáp án bằng Gemini AI...`
       );
       try {
         const solved = await autoFillMissingAnswersWithGemini(
           parsedDeck,
           settings.geminiApiKey,
           settings.geminiModel,
-          (msg) => setProgressNote(msg),
+          (msg) => setProgressNote(`${prefix}${msg}`),
           false
         );
         finalDeck = solved.deck;
@@ -167,98 +192,218 @@ export function UploadManageView({
           autoSolvedNote = ` Đã tự động giải và điền đáp án cho ${solved.solvedCount} câu thiếu đáp án.`;
         }
         if (solved.partialError) {
-          parseWarnings.push(
+          localWarnings.push(
             `Một phần câu còn lại chưa giải kịp do máy chủ AI bận: ${solved.partialError}`
           );
         }
       } catch (aiErr) {
-        parseWarnings.push(
+        localWarnings.push(
           `Chưa tự động giải được bằng AI: ${
             aiErr instanceof Error ? aiErr.message : 'Lỗi kết nối Gemini.'
           }`
         );
       }
     } else if (missing.totalMissing > 0 && !settings.geminiApiKey) {
-      parseWarnings.unshift(
+      localWarnings.unshift(
         `Phát hiện ${missing.totalMissing} câu chưa có đáp án. Hãy nhập Gemini API Key ở mục Cài đặt rồi bấm nút "Tự động tìm & điền đáp án" bên dưới.`
       );
     }
 
-    setProgressNote(isCloudMode ? 'Đang lưu bộ đề lên Firebase Database...' : 'Đang lưu bộ đề...');
-    await onPublishNewDeck(finalDeck);
-    setWarnings(parseWarnings);
-    setStatusMsg(
-      `Đã nạp${isCloudMode ? ' và đăng lên thư viện chung' : ''} "${finalDeck.title}": ${
-        finalDeck.mcq.length
-      } TN, ${finalDeck.trueFalse.length} Đ-S, ${finalDeck.shortAnswer.length} TLN, ${
-        finalDeck.essay.length
-      } Tự luận.${autoSolvedNote}`
+    setProgressNote(
+      `${prefix}${isCloudMode ? 'Đang lưu bộ đề lên Firebase Database...' : 'Đang lưu bộ đề...'}`
     );
+    await onPublishNewDeck(finalDeck);
+
+    const shortCounts = `${finalDeck.mcq.length} TN · ${finalDeck.trueFalse.length} Đ-S · ${finalDeck.shortAnswer.length} TLN · ${finalDeck.essay.length} Tự luận`;
+    if (!options?.silent) {
+      setWarnings(localWarnings);
+      setStatusMsg(
+        `Đã nạp${isCloudMode ? ' và đăng lên thư viện chung' : ''} "${finalDeck.title}": ${
+          finalDeck.mcq.length
+        } TN, ${finalDeck.trueFalse.length} Đ-S, ${finalDeck.shortAnswer.length} TLN, ${
+          finalDeck.essay.length
+        } Tự luận.${autoSolvedNote}`
+      );
+    }
+    return {
+      deck: finalDeck,
+      warnings: localWarnings,
+      summary: `${finalDeck.title} (${shortCounts})${autoSolvedNote}`,
+    };
   }
 
-  async function processFile(file: File) {
+  async function processSingleFile(file: File, index: number, total: number) {
+    const prefix = total > 1 ? `[${index + 1}/${total} · ${file.name}]` : '';
+    setProgressNote(`${prefix ? `${prefix} ` : ''}Đang đọc nội dung file...`);
+
+    const extracted = await extractAnnotatedTextFromFile(file);
+    if (extracted.kind === 'json') {
+      return await finalizeAndPublish(extracted.deck, [], {
+        silent: total > 1,
+        prefix,
+      });
+    }
+
+    let textToParse = extracted.annotatedText;
+    let reformattedByAi = false;
+    const preWarnings: string[] = [];
+
+    if (aiReformatOnUpload && settings.geminiApiKey) {
+      setProgressNote(
+        `${prefix ? `${prefix} ` : ''}AI đang chuẩn hóa lại toàn bộ định dạng câu hỏi & đánh dấu đáp án cho bộ lọc đọc...`
+      );
+      try {
+        textToParse = await reformatTextForFilterWithGemini(
+          extracted.annotatedText,
+          settings.geminiApiKey,
+          settings.geminiModel,
+          (msg) => setProgressNote(`${prefix ? `${prefix} ` : ''}${msg}`)
+        );
+        reformattedByAi = true;
+      } catch (aiErr) {
+        preWarnings.push(
+          `AI chưa chuẩn hóa được form (${
+            aiErr instanceof Error ? aiErr.message : 'Lỗi kết nối'
+          }), hệ thống đã chuyển sang bộ lọc đọc trực tiếp.`
+        );
+      }
+    }
+
+    const parsed = parseRawTextToDeck(textToParse, file.name);
+    // Preserve original raw text in summaryNotes so Admin can re-run AI reformat anytime
+    if (!reformattedByAi) {
+      parsed.deck.summaryNotes = extracted.annotatedText;
+    }
+    return await finalizeAndPublish(parsed.deck, [...preWarnings, ...parsed.warnings], {
+      silent: total > 1,
+      prefix,
+    });
+  }
+
+  async function processFiles(incoming: File[]) {
+    if (incoming.length === 0 || busy) return;
+
+    const validFiles: File[] = [];
+    const skippedNames: string[] = [];
+    for (const f of incoming) {
+      if (isSupportedFile(f)) {
+        validFiles.push(f);
+      } else {
+        skippedNames.push(f.name);
+      }
+    }
+
+    if (validFiles.length === 0) {
+      setErrorMsg(
+        `Không có file hợp lệ. Chỉ hỗ trợ định dạng: ${SUPPORTED_EXTS.join(', ')}.`
+      );
+      return;
+    }
+
     setBusy(true);
     setErrorMsg(null);
     setStatusMsg(null);
     setWarnings([]);
-    setProgressNote('Đang đọc nội dung file...');
-    try {
-      const extracted = await extractAnnotatedTextFromFile(file);
-      if (extracted.kind === 'json') {
-        await finalizeAndPublish(extracted.deck, []);
-        return;
-      }
 
-      let textToParse = extracted.annotatedText;
-      let reformattedByAi = false;
-
-      if (aiReformatOnUpload && settings.geminiApiKey) {
-        setProgressNote(
-          'AI đang chuẩn hóa lại toàn bộ định dạng câu hỏi & đánh dấu đáp án cho bộ lọc đọc...'
-        );
-        try {
-          textToParse = await reformatTextForFilterWithGemini(
-            extracted.annotatedText,
-            settings.geminiApiKey,
-            settings.geminiModel,
-            (msg) => setProgressNote(msg)
-          );
-          reformattedByAi = true;
-        } catch (aiErr) {
-          setWarnings((prev) => [
-            ...prev,
-            `AI chưa chuẩn hóa được form (${
-              aiErr instanceof Error ? aiErr.message : 'Lỗi kết nối'
-            }), hệ thống đã chuyển sang bộ lọc đọc trực tiếp.`,
+    if (validFiles.length === 1) {
+      setBatchQueue([]);
+      try {
+        const res = await processSingleFile(validFiles[0], 0, 1);
+        if (skippedNames.length > 0) {
+          setWarnings([
+            ...res.warnings,
+            `Đã bỏ qua ${skippedNames.length} file không hỗ trợ: ${skippedNames.join(', ')}`,
           ]);
         }
+      } catch (err) {
+        setErrorMsg(err instanceof Error ? err.message : 'Không thể đọc hoặc lưu file này.');
+      } finally {
+        setBusy(false);
+        setProgressNote(null);
       }
-
-      const parsed = parseRawTextToDeck(textToParse, file.name);
-      // Preserve original raw text in summaryNotes so Admin can re-run AI reformat anytime
-      if (!reformattedByAi) {
-        parsed.deck.summaryNotes = extracted.annotatedText;
-      }
-      await finalizeAndPublish(parsed.deck, [...parsed.warnings]);
-    } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Không thể đọc hoặc lưu file này.');
-    } finally {
-      setBusy(false);
-      setProgressNote(null);
+      return;
     }
+
+    // Multi-file batch mode
+    const initialQueue: BatchFileItem[] = validFiles.map((f, idx) => ({
+      id: `${Date.now()}-${idx}-${f.name}`,
+      fileName: f.name,
+      status: 'pending',
+    }));
+    setBatchQueue(initialQueue);
+
+    const aggregatedWarnings: string[] = [];
+    if (skippedNames.length > 0) {
+      aggregatedWarnings.push(
+        `Đã bỏ qua ${skippedNames.length} file không hỗ trợ: ${skippedNames.join(', ')}`
+      );
+    }
+
+    let okCount = 0;
+    let failCount = 0;
+
+    for (let i = 0; i < validFiles.length; i++) {
+      const file = validFiles[i];
+      const itemId = initialQueue[i].id;
+      setBatchQueue((prev) =>
+        prev.map((item) =>
+          item.id === itemId
+            ? { ...item, status: 'processing', detail: 'Đang xử lý & lưu...' }
+            : item
+        )
+      );
+
+      try {
+        const result = await processSingleFile(file, i, validFiles.length);
+        okCount++;
+        for (const w of result.warnings) {
+          aggregatedWarnings.push(`[${file.name}] ${w}`);
+        }
+        setBatchQueue((prev) =>
+          prev.map((item) =>
+            item.id === itemId
+              ? { ...item, status: 'done', detail: result.summary }
+              : item
+          )
+        );
+      } catch (err) {
+        failCount++;
+        const msg = err instanceof Error ? err.message : 'Không thể đọc hoặc lưu file này.';
+        setBatchQueue((prev) =>
+          prev.map((item) =>
+            item.id === itemId ? { ...item, status: 'error', detail: msg } : item
+          )
+        );
+      }
+    }
+
+    setWarnings(aggregatedWarnings);
+    if (okCount > 0) {
+      setStatusMsg(
+        `Hoàn tất tải hàng loạt: thành công ${okCount}/${validFiles.length} file${
+          isCloudMode ? ' (đã đồng bộ lên thư viện chung Firebase)' : ''
+        }${failCount > 0 ? `, lỗi ${failCount} file` : ''}.`
+      );
+    }
+    if (failCount > 0 && okCount === 0) {
+      setErrorMsg(`Tất cả ${failCount} file đều gặp lỗi khi tải lên. Xem chi tiết trong danh sách bên dưới.`);
+    }
+    setBusy(false);
+    setProgressNote(null);
   }
 
   function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (file) processFile(file);
+    const files = e.target.files ? Array.from(e.target.files) : [];
+    if (files.length > 0) processFiles(files);
     e.target.value = '';
   }
 
   function handleDrop(e: React.DragEvent) {
     e.preventDefault();
     setDragging(false);
-    const file = e.dataTransfer.files?.[0];
-    if (file) processFile(file);
+    if (busy) return;
+    const files = e.dataTransfer.files ? Array.from(e.dataTransfer.files) : [];
+    if (files.length > 0) processFiles(files);
   }
 
   async function handleParsePastedLocal() {
@@ -764,22 +909,32 @@ export function UploadManageView({
           </div>
 
           <div
+            onDragEnter={(e) => {
+              e.preventDefault();
+              if (!busy) setDragging(true);
+            }}
             onDragOver={(e) => {
               e.preventDefault();
-              setDragging(true);
+              if (!busy) setDragging(true);
             }}
-            onDragLeave={() => setDragging(false)}
+            onDragLeave={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                setDragging(false);
+              }
+            }}
             onDrop={handleDrop}
             onClick={() => !busy && fileInputRef.current?.click()}
-            className="surface-card flex cursor-pointer flex-col items-center justify-center border-2 border-dashed px-6 py-12 text-center"
+            className="surface-card flex cursor-pointer flex-col items-center justify-center border-2 border-dashed px-6 py-12 text-center transition-all"
             style={{
               borderColor: dragging ? 'var(--accent)' : 'var(--border-strong)',
               backgroundColor: dragging ? 'var(--accent-soft)' : 'var(--bg-surface)',
+              transform: dragging ? 'scale(1.01)' : undefined,
             }}
           >
             <input
               ref={fileInputRef}
               type="file"
+              multiple
               accept=".pdf,.docx,.txt,.md,.json"
               onChange={handleFileChange}
               className="hidden"
@@ -792,12 +947,110 @@ export function UploadManageView({
             <div className="text-lg font-bold">
               {busy
                 ? 'Đang xử lý file đề cương...'
-                : 'Kéo thả file đề cương vào đây hoặc bấm để chọn file'}
+                : dragging
+                ? 'Thả các file vào đây để tải lên ngay'
+                : 'Kéo thả 1 hoặc nhiều file đề cương vào đây hoặc bấm để chọn'}
             </div>
             <p className="mt-1.5 max-w-xl text-sm" style={{ color: 'var(--text-secondary)' }}>
-              Hỗ trợ PDF, Word (.docx), Text (.txt), Markdown (.md) và JSON. Đáp án in đậm sẽ được đọc tự động; câu nào chưa có đáp án sẽ được AI tự tìm và điền vào trước khi lưu lên Database.
+              Hỗ trợ kéo thả hoặc chọn cùng lúc nhiều file PDF, Word (.docx), Text (.txt), Markdown (.md) và JSON. Hệ thống tự động xử lý lần lượt từng file và lưu lên Database.
             </p>
           </div>
+
+          {batchQueue.length > 0 && (
+            <section className="surface-card overflow-hidden">
+              <div
+                className="flex items-center justify-between gap-3 border-b px-5 py-3.5"
+                style={{ borderColor: 'var(--border)' }}
+              >
+                <div className="min-w-0">
+                  <div className="text-sm font-bold">
+                    Tiến trình tải hàng loạt (
+                    {batchQueue.filter((i) => i.status === 'done' || i.status === 'error').length}/
+                    {batchQueue.length} file)
+                  </div>
+                  <div
+                    className="mt-1.5 h-1.5 w-48 max-w-full overflow-hidden rounded-full sm:w-64"
+                    style={{ backgroundColor: 'var(--bg-subtle)' }}
+                  >
+                    <div
+                      className="h-full rounded-full transition-all duration-300"
+                      style={{
+                        width: `${Math.round(
+                          (batchQueue.filter((i) => i.status === 'done' || i.status === 'error')
+                            .length /
+                            batchQueue.length) *
+                            100
+                        )}%`,
+                        backgroundColor: 'var(--accent)',
+                      }}
+                    />
+                  </div>
+                </div>
+                {!busy && (
+                  <button
+                    type="button"
+                    onClick={() => setBatchQueue([])}
+                    className="btn-secondary flex items-center gap-1 px-2.5 py-1 text-xs"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                    Đóng
+                  </button>
+                )}
+              </div>
+              <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
+                {batchQueue.map((item) => (
+                  <div
+                    key={item.id}
+                    className="flex items-start gap-3 px-5 py-3 text-sm"
+                    style={{ borderColor: 'var(--border)' }}
+                  >
+                    {item.status === 'processing' && (
+                      <Loader2
+                        className="mt-0.5 h-4 w-4 shrink-0 animate-spin"
+                        style={{ color: 'var(--accent)' }}
+                      />
+                    )}
+                    {item.status === 'done' && (
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0"
+                        style={{ color: 'var(--ok)' }}
+                      />
+                    )}
+                    {item.status === 'error' && (
+                      <AlertTriangle
+                        className="mt-0.5 h-4 w-4 shrink-0"
+                        style={{ color: 'var(--err)' }}
+                      />
+                    )}
+                    {item.status === 'pending' && (
+                      <Clock
+                        className="mt-0.5 h-4 w-4 shrink-0"
+                        style={{ color: 'var(--text-muted)' }}
+                      />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate font-semibold">{item.fileName}</div>
+                      {item.detail && (
+                        <div
+                          className="mt-0.5 text-xs"
+                          style={{
+                            color:
+                              item.status === 'error'
+                                ? 'var(--err)'
+                                : item.status === 'done'
+                                ? 'var(--ok)'
+                                : 'var(--text-secondary)',
+                          }}
+                        >
+                          {item.detail}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           <section className="surface-card overflow-hidden">
             <div
