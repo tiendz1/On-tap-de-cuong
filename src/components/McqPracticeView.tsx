@@ -9,6 +9,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { DeckProgress, McqQuestion, OptionKey } from '../types';
+import { shuffleMcqQuestions } from '../utils/shuffle';
 import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
 import { RichText } from './RichText';
@@ -27,26 +28,27 @@ export function McqPracticeView({
   onToggleFlag,
 }: McqPracticeViewProps) {
   const [viewMode, setViewMode] = useState<'single' | 'list'>('single');
-  const [order, setOrder] = useState<string[]>(() => questions.map((q) => q.id));
+  const [workingQuestions, setWorkingQuestions] = useState<McqQuestion[]>(() => questions);
+  const [isShuffled, setIsShuffled] = useState(false);
   const [index, setIndex] = useState(0);
   const [selectedMap, setSelectedMap] = useState<Record<string, OptionKey>>({});
   const [filterFlagged, setFilterFlagged] = useState(false);
   const [burstKey, setBurstKey] = useState(0);
 
   useEffect(() => {
-    setOrder(questions.map((q) => q.id));
+    setWorkingQuestions(questions);
+    setIsShuffled(false);
     setIndex(0);
     setSelectedMap({});
   }, [questions]);
 
   const orderedQuestions = useMemo(() => {
-    const byId = new Map(questions.map((q) => [q.id, q]));
-    let list = order.map((id) => byId.get(id)).filter((q): q is McqQuestion => Boolean(q));
+    let list = workingQuestions;
     if (filterFlagged) {
       list = list.filter((q) => progress.attempts[q.id]?.flagged);
     }
     return list;
-  }, [questions, order, filterFlagged, progress.attempts]);
+  }, [workingQuestions, filterFlagged, progress.attempts]);
 
   const safeIndex = Math.min(index, Math.max(0, orderedQuestions.length - 1));
   const currentQ = orderedQuestions[safeIndex];
@@ -60,12 +62,8 @@ export function McqPracticeView({
   }
 
   function handleShuffle() {
-    const next = [...questions.map((q) => q.id)];
-    for (let i = next.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [next[i], next[j]] = [next[j], next[i]];
-    }
-    setOrder(next);
+    setWorkingQuestions(shuffleMcqQuestions(questions));
+    setIsShuffled(true);
     setIndex(0);
     setSelectedMap({});
   }
@@ -123,7 +121,7 @@ export function McqPracticeView({
 
   const sessionDone = Object.keys(selectedMap).length;
   const sessionCorrect = Object.entries(selectedMap).filter(([id, ans]) => {
-    const q = questions.find((item) => item.id === id);
+    const q = workingQuestions.find((item) => item.id === id);
     return q?.correctKey === ans;
   }).length;
 
@@ -297,9 +295,14 @@ export function McqPracticeView({
             type="button"
             onClick={handleShuffle}
             className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
+            style={
+              isShuffled
+                ? { borderColor: 'var(--accent)', color: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }
+                : undefined
+            }
           >
             <Shuffle className="h-4 w-4" />
-            Trộn câu
+            Trộn câu & đáp án
           </button>
 
           <button

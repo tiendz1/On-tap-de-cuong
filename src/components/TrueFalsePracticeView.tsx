@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, ChevronLeft, ChevronRight, Flag, RotateCcw, XCircle } from 'lucide-react';
+import { CheckCircle2, ChevronLeft, ChevronRight, Flag, RotateCcw, Shuffle, XCircle } from 'lucide-react';
 import type { DeckProgress, StatementKey, TrueFalseQuestion } from '../types';
+import { shuffleTrueFalseQuestions } from '../utils/shuffle';
 import { calculateThptTrueFalseScore } from '../utils/srs';
 import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
@@ -19,6 +20,8 @@ export function TrueFalsePracticeView({
   onRecordAttempt,
   onToggleFlag,
 }: TrueFalsePracticeViewProps) {
+  const [workingQuestions, setWorkingQuestions] = useState<TrueFalseQuestion[]>(() => questions);
+  const [isShuffled, setIsShuffled] = useState(false);
   const [index, setIndex] = useState(0);
   const [answersMap, setAnswersMap] = useState<
     Record<string, Partial<Record<StatementKey, boolean>>>
@@ -27,12 +30,22 @@ export function TrueFalsePracticeView({
   const [burstKey, setBurstKey] = useState(0);
 
   useEffect(() => {
+    setWorkingQuestions(questions);
+    setIsShuffled(false);
     setIndex(0);
     setAnswersMap({});
     setCheckedMap({});
   }, [questions]);
 
-  if (questions.length === 0) {
+  function handleShuffle() {
+    setWorkingQuestions(shuffleTrueFalseQuestions(questions));
+    setIsShuffled(true);
+    setIndex(0);
+    setAnswersMap({});
+    setCheckedMap({});
+  }
+
+  if (workingQuestions.length === 0) {
     return (
       <div className="surface-card p-8 text-center">
         <h2 className="text-xl font-bold">Chưa có câu hỏi Đúng / Sai</h2>
@@ -43,8 +56,8 @@ export function TrueFalsePracticeView({
     );
   }
 
-  const safeIndex = Math.min(index, questions.length - 1);
-  const currentQ = questions[safeIndex];
+  const safeIndex = Math.min(index, workingQuestions.length - 1);
+  const currentQ = workingQuestions[safeIndex];
   const currentAnswers = answersMap[currentQ.id] || {};
   const isChecked = Boolean(checkedMap[currentQ.id]);
   const isFlagged = Boolean(progress.attempts[currentQ.id]?.flagged);
@@ -101,7 +114,20 @@ export function TrueFalsePracticeView({
             Thang điểm chuẩn THPT: đúng 1 ý = 0.1đ, 2 ý = 0.25đ, 3 ý = 0.5đ, 4 ý = 1.0đ.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleShuffle}
+            className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
+            style={
+              isShuffled
+                ? { borderColor: 'var(--accent)', color: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }
+                : undefined
+            }
+          >
+            <Shuffle className="h-4 w-4" />
+            Trộn câu & ý
+          </button>
           <button
             type="button"
             onClick={() => onToggleFlag(currentQ.id)}
@@ -128,7 +154,7 @@ export function TrueFalsePracticeView({
 
       <div className="surface-card p-5 sm:p-6">
         <div className="mb-2 text-sm font-semibold tabular-nums" style={{ color: 'var(--accent)' }}>
-          Câu {currentQ.number || safeIndex + 1} / {questions.length}
+          Câu {currentQ.number || safeIndex + 1} / {workingQuestions.length}
           {currentQ.topic ? ` · ${currentQ.topic}` : ''}
         </div>
         <p className="mb-4 text-base font-semibold">
@@ -272,8 +298,8 @@ export function TrueFalsePracticeView({
             </button>
             <button
               type="button"
-              disabled={safeIndex >= questions.length - 1}
-              onClick={() => setIndex((i) => Math.min(questions.length - 1, i + 1))}
+              disabled={safeIndex >= workingQuestions.length - 1}
+              onClick={() => setIndex((i) => Math.min(workingQuestions.length - 1, i + 1))}
               className="btn-secondary flex items-center gap-1 px-3.5 py-2 text-sm"
             >
               Tiếp
@@ -285,7 +311,7 @@ export function TrueFalsePracticeView({
 
       {/* Question selector strip */}
       <div className="flex flex-wrap gap-2">
-        {questions.map((q, idx) => (
+        {workingQuestions.map((q, idx) => (
           <button
             key={q.id}
             type="button"

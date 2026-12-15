@@ -1,0 +1,694 @@
+{
+  "id": "sinh-11-hk1-minh-hoa-2",
+  "title": "Đề minh họa số 2 - Sinh học 11 (Học kì 1)",
+  "subject": "Sinh học 11",
+  "institution": "Ôn tập Cuối học kì I - Sinh học 11",
+  "scope": "Trao đổi nước & khoáng, Quang hợp C3/C4, Hô hấp, Tiêu hóa, Trao đổi khí, Tuần hoàn & Miễn dịch",
+  "createdAt": "2026-12-15T07:25:00.000Z",
+  "updatedAt": "2026-12-15T07:25:00.000Z",
+  "mcq": [
+    {
+      "id": "smh2-mcq-1",
+      "number": 1,
+      "prompt": "Nguyên tố dinh dưỡng khoáng thiết yếu đối với thực vật là những nguyên tố mà nếu thiếu nó thì:",
+      "options": [
+        {
+          "key": "A",
+          "text": "cây không hoàn thành được chu trình sống của mình."
+        },
+        {
+          "key": "B",
+          "text": "cây vẫn sinh trưởng bình thường nhưng năng suất giảm nhẹ."
+        },
+        {
+          "key": "C",
+          "text": "có thể thay thế hoàn toàn bằng một nguyên tố khoáng khác."
+        },
+        {
+          "key": "D",
+          "text": "lá cây chỉ bị vàng nhẹ ở các lá già phía dưới gốc."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Nguyên tố khoáng thiết yếu không thể thay thế bởi nguyên tố khác, trực tiếp tham gia chuyển hóa vật chất và nếu thiếu nó cây không hoàn thành được chu trình sống."
+    },
+    {
+      "id": "smh2-mcq-2",
+      "number": 2,
+      "prompt": "Ở thực vật trên cạn, nước và ion khoáng được hấp thụ chủ yếu qua bộ phận nào của rễ?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Miền chóp rễ."
+        },
+        {
+          "key": "B",
+          "text": "Miền sinh trưởng."
+        },
+        {
+          "key": "C",
+          "text": "Miền lông hút."
+        },
+        {
+          "key": "D",
+          "text": "Miền trưởng thành."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Tế bào lông hút ở miền lông hút có thành mỏng, không thấm cutin, không bào trung tâm lớn giúp tăng diện tích tiếp xúc và hấp thụ nước, ion khoáng hiệu quả nhất."
+    },
+    {
+      "id": "smh2-mcq-3",
+      "number": 3,
+      "prompt": "Thành phần chủ yếu của dịch mạch gỗ là:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sucrose."
+        },
+        {
+          "key": "B",
+          "text": "Nước và chất khoáng."
+        },
+        {
+          "key": "C",
+          "text": "Amino acid và hormone."
+        },
+        {
+          "key": "D",
+          "text": "Nước và sucrose."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Mạch gỗ vận chuyển dòng đi lên từ rễ lên lá chủ yếu gồm nước và các ion khoáng hòa tan (còn sucrose là thành phần chủ yếu của dịch mạch rây)."
+    },
+    {
+      "id": "smh2-mcq-4",
+      "number": 4,
+      "prompt": "Khi ngập úng kéo dài, cây trên cạn sẽ bị héo và chết. Nguyên nhân chủ yếu của hiện tượng này là do:",
+      "options": [
+        {
+          "key": "A",
+          "text": "rễ cây thiếu $\\text{O}_2$ nên hô hấp bị ức chế, lông hút bị chết không hút được nước."
+        },
+        {
+          "key": "B",
+          "text": "áp suất thẩm thấu của đất quá cao làm nước từ rễ thoát ngược ra ngoài."
+        },
+        {
+          "key": "C",
+          "text": "lượng nước trong cây quá nhiều làm vỡ toàn bộ các tế bào mạch gỗ."
+        },
+        {
+          "key": "D",
+          "text": "khí khổng mở quá rộng khiến cây thoát hơi nước nhanh hơn mức hấp thụ."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Đất ngập úng kéo dài làm thiếu $\\text{O}_2$, rễ bị ức chế hô hấp hiếu khí và chuyển sang hô hấp kị khí tích tụ chất độc (ethanol, acid lactic) làm chết lông hút → cây không hút được nước nên héo và chết."
+    },
+    {
+      "id": "smh2-mcq-5",
+      "number": 5,
+      "prompt": "Hợp chất đầu tiên được tạo thành trong chu trình Calvin là:",
+      "options": [
+        {
+          "key": "A",
+          "text": "ribulose 1,5 biphosphate."
+        },
+        {
+          "key": "B",
+          "text": "pyruvate."
+        },
+        {
+          "key": "C",
+          "text": "oxaloacetic acid."
+        },
+        {
+          "key": "D",
+          "text": "3 – Phosphoglyceric acid."
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Trong giai đoạn cố định $\\text{CO}_2$ của chu trình Calvin, RuBP (5C) kết hợp $\\text{CO}_2$ tạo hợp chất 6C không bền tách ngay thành 2 phân tử 3-Phosphoglyceric acid (3-PGA, 3C)."
+    },
+    {
+      "id": "smh2-mcq-6",
+      "number": 6,
+      "prompt": "Sản phẩm của quá trình hô hấp hiếu khí ở thực vật bao gồm:",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\text{O}_2$, $\\text{H}_2\\text{O}$ và năng lượng (ATP, nhiệt)."
+        },
+        {
+          "key": "B",
+          "text": "$\\text{CO}_2$, $\\text{H}_2\\text{O}$ và năng lượng (ATP, nhiệt)."
+        },
+        {
+          "key": "C",
+          "text": "$\\text{C}_6\\text{H}_{12}\\text{O}_6$, $\\text{O}_2$ và năng lượng ATP."
+        },
+        {
+          "key": "D",
+          "text": "$\\text{CO}_2$, rượu ethylic và năng lượng nhiệt."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Phương trình tổng quát của hô hấp hiếu khí: $\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\to 6\\text{CO}_2 + 6\\text{H}_2\\text{O} + \\text{Năng lượng (ATP + nhiệt)}$."
+    },
+    {
+      "id": "smh2-mcq-7",
+      "number": 7,
+      "prompt": "Điểm khác biệt cơ bản giữa nhóm thực vật $\\text{C}_4$ (như ngô, mía) so với thực vật $\\text{C}_3$ (như lúa, đậu) là ở thực vật $\\text{C}_4$:",
+      "options": [
+        {
+          "key": "A",
+          "text": "có hiện tượng hô hấp sáng mạnh nên năng suất sinh học thấp."
+        },
+        {
+          "key": "B",
+          "text": "có quá trình cố định $\\text{CO}_2$ diễn ra ở hai loại tế bào khác nhau và không có hô hấp sáng."
+        },
+        {
+          "key": "C",
+          "text": "khí khổng chỉ mở vào ban đêm để lấy $\\text{CO}_2$ và đóng hoàn toàn vào ban ngày."
+        },
+        {
+          "key": "D",
+          "text": "chất nhận $\\text{CO}_2$ đầu tiên là hợp chất 5 cacbon (RuBP) tại tế bào mô giậu."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Thực vật $\\text{C}_4$ cố định $\\text{CO}_2$ lần 1 ở tế bào mô giậu (chất nhận PEP) và chu trình Calvin ở tế bào bao bó mạch, không xảy ra hô hấp sáng nên năng suất cao hơn thực vật $\\text{C}_3$."
+    },
+    {
+      "id": "smh2-mcq-8",
+      "number": 8,
+      "prompt": "Nhóm động vật nào sau đây tiêu hóa thức ăn bằng hình thức túi tiêu hóa?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Trùng biến hình, trùng giày."
+        },
+        {
+          "key": "B",
+          "text": "Thủy tức, sứa, san hô."
+        },
+        {
+          "key": "C",
+          "text": "Giun đất, châu chấu, cá chép."
+        },
+        {
+          "key": "D",
+          "text": "Chim bồ câu, thỏ, người."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Ngành Ruột khoang (thủy tức, sứa, san hô) và Giun dẹp tiêu hóa thức ăn bằng túi tiêu hóa (vừa tiêu hóa ngoại bào vừa tiêu hóa nội bào)."
+    },
+    {
+      "id": "smh2-mcq-9",
+      "number": 9,
+      "prompt": "Ở người, quá trình tiêu hóa hóa học diễn ra mạnh mẽ và hoàn thiện nhất ở cơ quan nào?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Khoang miệng."
+        },
+        {
+          "key": "B",
+          "text": "Thực quản."
+        },
+        {
+          "key": "C",
+          "text": "Ruột non."
+        },
+        {
+          "key": "D",
+          "text": "Ruột già."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Ruột non nhận đầy đủ dịch mật, dịch tụy và dịch ruột chứa đủ các loại enzyme phân giải hoàn toàn carbohydrate, protein, lipid và nucleic acid thành các đơn phân để hấp thụ."
+    },
+    {
+      "id": "smh2-mcq-10",
+      "number": 10,
+      "prompt": "Chiều hướng tiến hóa của hệ tiêu hóa ở động vật thể hiện ở đặc điểm:",
+      "options": [
+        {
+          "key": "A",
+          "text": "từ tiêu hóa ngoại bào sang tiêu hóa nội bào hoàn toàn."
+        },
+        {
+          "key": "B",
+          "text": "từ ống tiêu hóa sang túi tiêu hóa để tiết kiệm năng lượng."
+        },
+        {
+          "key": "C",
+          "text": "từ chưa có cơ quan tiêu hóa → túi tiêu hóa → ống tiêu hóa."
+        },
+        {
+          "key": "D",
+          "text": "từ tiêu hóa hóa học hoàn toàn sang chỉ tiêu hóa cơ học."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Hệ tiêu hóa ở động vật tiến hóa theo chiều hướng cấu tạo ngày càng phức tạp và chuyên hóa cao: chưa có cơ quan tiêu hóa (nội bào) → túi tiêu hóa (ngoại bào + nội bào) → ống tiêu hóa (ngoại bào)."
+    },
+    {
+      "id": "smh2-mcq-11",
+      "number": 11,
+      "prompt": "Động vật nào sau đây trao đổi khí chủ yếu qua hệ thống ống khí?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Giun đất."
+        },
+        {
+          "key": "B",
+          "text": "Châu chấu."
+        },
+        {
+          "key": "C",
+          "text": "Cá chép."
+        },
+        {
+          "key": "D",
+          "text": "Ếch đồng."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Châu chấu thuộc lớp Côn trùng, trao đổi khí qua hệ thống ống khí phân nhánh đến tận từng tế bào (giun đất qua da, cá chép qua mang, ếch đồng qua phổi và da)."
+    },
+    {
+      "id": "smh2-mcq-12",
+      "number": 12,
+      "prompt": "Tác nhân hàng đầu từ môi trường và thói quen sinh hoạt gây ra các bệnh nguy hiểm ở đường hô hấp (như viêm phế quản mạn tính, ung thư phổi) là:",
+      "options": [
+        {
+          "key": "A",
+          "text": "khói thuốc lá và không khí ô nhiễm bụi mịn."
+        },
+        {
+          "key": "B",
+          "text": "uống nhiều nước lạnh vào buổi sáng sớm."
+        },
+        {
+          "key": "C",
+          "text": "ăn thức ăn chứa nhiều tinh bột và chất xơ."
+        },
+        {
+          "key": "D",
+          "text": "tập thể dục nhịp điệu ở nơi thoáng mát."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Khói thuốc lá và bụi mịn ($\\text{PM}_{2.5}$) xâm nhập sâu vào phế quản và phế nang, gây viêm mạn tính, phá hủy mô phổi và làm tăng cao nguy cơ ung thư phổi."
+    },
+    {
+      "id": "smh2-mcq-13",
+      "number": 13,
+      "prompt": "Khi nói về trao đổi khí ở động vật, phát biểu nào sau đây đúng?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ở tất cả động vật sống trong nước, quá trình trao đổi khí giữa cơ thể với môi trường đều diễn ra ở mang."
+        },
+        {
+          "key": "B",
+          "text": "Ở tất cả động vật không xương sống, quá trình trao đổi khí giữa cơ thể với môi trường đều diễn ra ở ống khí."
+        },
+        {
+          "key": "C",
+          "text": "Ở tất cả động vật sống trên cạn, quá trình trao đổi khí giữa cơ thể với môi trường đều diễn ra ở phổi."
+        },
+        {
+          "key": "D",
+          "text": "Ở tất cả các loài thú, quá trình trao đổi khí giữa cơ thể với môi trường đều diễn ra ở phổi."
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Tất cả các loài thuộc lớp Thú (kể cả cá voi, cá heo sống ở nước) đều hô hấp bằng phổi. A sai (cá voi sống ở nước nhưng hô hấp bằng phổi), B sai (giun đất qua da, tôm/cua qua mang), C sai (côn trùng qua ống khí, giun đất qua da)."
+    },
+    {
+      "id": "smh2-mcq-14",
+      "number": 14,
+      "prompt": "Sự lan truyền xung điện trong hệ dẫn truyền tim theo trình tự nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nút nhĩ thất → Nút xoang nhĩ → Bó His → Mạng lưới Purkinje."
+        },
+        {
+          "key": "B",
+          "text": "Nút xoang nhĩ → Nút nhĩ thất → Bó His → Mạng lưới Purkinje."
+        },
+        {
+          "key": "C",
+          "text": "Nút xoang nhĩ → Bó His → Nút nhĩ thất → Mạng lưới Purkinje."
+        },
+        {
+          "key": "D",
+          "text": "Mạng lưới Purkinje → Bó His → Nút nhĩ thất → Nút xoang nhĩ."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Nút xoang nhĩ tự phát xung điện truyền ra cơ tâm nhĩ (làm tâm nhĩ co) → nút nhĩ thất → bó His → mạng lưới Purkinje (làm tâm thất co)."
+    },
+    {
+      "id": "smh2-mcq-15",
+      "number": 15,
+      "prompt": "Nhóm động vật nào sau đây có hệ tuần hoàn đơn?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cá chép."
+        },
+        {
+          "key": "B",
+          "text": "Ếch đồng."
+        },
+        {
+          "key": "C",
+          "text": "Thằn lằn."
+        },
+        {
+          "key": "D",
+          "text": "Bồ câu."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Cá chép (lớp Cá) có hệ tuần hoàn đơn với tim 2 ngăn. Ếch đồng (lưỡng cư), thằn lằn (bò sát) và bồ câu (chim) đều có hệ tuần hoàn kép."
+    },
+    {
+      "id": "smh2-mcq-16",
+      "number": 16,
+      "prompt": "Trong hệ mạch của người, vận tốc máu chảy chậm nhất ở mao mạch vì:",
+      "options": [
+        {
+          "key": "A",
+          "text": "huyết áp trong mao mạch bằng 0."
+        },
+        {
+          "key": "B",
+          "text": "tổng tiết diện của hệ thống mao mạch là lớn nhất."
+        },
+        {
+          "key": "C",
+          "text": "thành mao mạch rất dày và có nhiều sợi đàn hồi."
+        },
+        {
+          "key": "D",
+          "text": "mao mạch nằm xa tim nhất nên lực đẩy của tim không tới được."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Vận tốc máu tỉ lệ nghịch với tổng tiết diện của đoạn mạch. Hệ mao mạch có số lượng khổng lồ nên tổng tiết diện lớn nhất → vận tốc máu chậm nhất."
+    },
+    {
+      "id": "smh2-mcq-17",
+      "number": 17,
+      "prompt": "Đáp ứng nào sau đây không phải là đáp ứng của miễn dịch không đặc hiệu?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Thực bào."
+        },
+        {
+          "key": "B",
+          "text": "Sốt."
+        },
+        {
+          "key": "C",
+          "text": "Viêm."
+        },
+        {
+          "key": "D",
+          "text": "Hình thành kháng thể."
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Hình thành kháng thể (do tương bào biệt hóa từ tế bào lympho B sản xuất) là đáp ứng của miễn dịch ĐẶC HIỆU (miễn dịch dịch thể)."
+    },
+    {
+      "id": "smh2-mcq-18",
+      "number": 18,
+      "prompt": "Một người bị mắc bệnh lupus ban đỏ hệ thống (hệ miễn dịch sản sinh kháng thể tấn công chính các tế bào, mô khỏe mạnh của cơ thể). Bệnh lí này thuộc nhóm nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bệnh tự miễn."
+        },
+        {
+          "key": "B",
+          "text": "Hội chứng suy giảm miễn dịch mắc phải."
+        },
+        {
+          "key": "C",
+          "text": "Bệnh truyền nhiễm cấp tính."
+        },
+        {
+          "key": "D",
+          "text": "Phản ứng dị ứng tức thì với phấn hoa."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Bệnh tự miễn xảy ra khi hệ miễn dịch mất khả năng phân biệt kháng nguyên lạ và tự kháng nguyên, quay lại tấn công các tế bào và mô khỏe mạnh của chính cơ thể."
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "smh2-tf-1",
+      "number": 1,
+      "prompt": "Khi nghiên cứu về mối quan hệ giữa quang hợp, hô hấp và năng suất cây trồng ở một số loài thực vật, các nhận định sau đây là đúng hay sai?",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Quang hợp là quá trình lục lạp hấp thụ và sử dụng năng lượng ánh sáng để tổng hợp chất hữu cơ từ $\\text{CO}_2$ và $\\text{H}_2\\text{O}$, đồng thời giải phóng $\\text{O}_2$.",
+          "isTrue": true,
+          "explanation": "Đúng. Đây là khái niệm và bản chất chính xác của quá trình quang hợp ở thực vật."
+        },
+        {
+          "key": "b",
+          "text": "Pha tối của quang hợp có thể diễn ra bình thường trong bóng tối hoàn toàn và kéo dài ngay cả khi pha sáng bị ngừng trệ.",
+          "isTrue": false,
+          "explanation": "Sai. Pha tối cần ATP và NADPH do pha sáng tạo ra nên nếu pha sáng ngừng trệ kéo dài thì pha tối cũng sẽ ngừng theo."
+        },
+        {
+          "key": "c",
+          "text": "Sản phẩm của quang hợp (chất hữu cơ và $\\text{O}_2$) là nguyên liệu cho hô hấp, ngược lại $\\text{CO}_2$ và $\\text{H}_2\\text{O}$ từ hô hấp là nguyên liệu cho quang hợp.",
+          "isTrue": true,
+          "explanation": "Đúng. Quang hợp và hô hấp là hai quá trình ngược chiều nhau nhưng phụ thuộc chặt chẽ, cung cấp nguyên liệu và sản phẩm qua lại cho nhau."
+        },
+        {
+          "key": "d",
+          "text": "Để bảo quản hạt thóc, hạt ngô giống sau thu hoạch được lâu mà vẫn giữ được khả năng nảy mầm, người ta thường duy trì độ ẩm của hạt ở mức cao (khoảng 25–30%) nhằm làm giảm cường độ hô hấp xuống mức tối thiểu.",
+          "isTrue": false,
+          "explanation": "Sai. Phải phơi khô để duy trì độ ẩm THẤP (khoảng 10–13%) nhằm đưa hô hấp về mức tối thiểu; độ ẩm cao (25–30%) sẽ kích thích hạt hô hấp mạnh, nảy mầm và dễ nấm mốc hư hỏng."
+        }
+      ]
+    },
+    {
+      "id": "smh2-tf-2",
+      "number": 2,
+      "prompt": "Cho các nhận định về trao đổi khí ở động vật. Mỗi nhận định dưới đây là đúng hay sai?",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Cá xương trao đổi khí hiệu quả trong môi trường nước nhờ hệ thống mang với các cung mang, phiến mang mỏng, giàu mao mạch.",
+          "isTrue": true,
+          "explanation": "Đúng. Cấu trúc mang với cung mang, sợi mang, phiến mang mỏng giàu mao mạch cùng dòng chảy ngược chiều giúp cá trao đổi khí cực kì hiệu quả trong nước."
+        },
+        {
+          "key": "b",
+          "text": "Ở côn trùng, oxygen được vận chuyển đến các tế bào chủ yếu nhờ hệ tuần hoàn.",
+          "isTrue": false,
+          "explanation": "Sai. Ở côn trùng, khí $\\text{O}_2$ được dẫn trực tiếp qua hệ thống ống khí phân nhánh nhỏ đến tận từng tế bào, không qua hệ tuần hoàn."
+        },
+        {
+          "key": "c",
+          "text": "Phổi của chim có cấu tạo gồm nhiều phế nang giúp tăng diện tích bề mặt trao đổi khí khi chim bay ở trên cao.",
+          "isTrue": false,
+          "explanation": "Sai. Phổi chim không có phế nang mà cấu tạo từ hệ thống ống khí (mao mạch khí) thông với hệ thống túi khí trước và sau, giúp trao đổi khí cả khi hít vào lẫn thở ra."
+        },
+        {
+          "key": "d",
+          "text": "Trẻ em thường xuyên hít phải khói thuốc lá thụ động có nguy cơ mắc bệnh hô hấp, hen suyễn và suy giảm chức năng phổi.",
+          "isTrue": true,
+          "explanation": "Đúng. Hệ hô hấp của trẻ em còn đang phát triển nên rất nhạy cảm với các độc tố trong khói thuốc lá thụ động."
+        }
+      ]
+    },
+    {
+      "id": "smh2-tf-3",
+      "number": 3,
+      "prompt": "Khi nói về hệ tuần hoàn ở người, mỗi nhận định sau đây là đúng hay sai?",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Tim người có 4 ngăn riêng biệt gồm 2 tâm nhĩ và 2 tâm thất.",
+          "isTrue": true,
+          "explanation": "Đúng. Tim người gồm 4 ngăn tách biệt hoàn toàn: tâm nhĩ phải, tâm nhĩ trái, tâm thất phải và tâm thất trái."
+        },
+        {
+          "key": "b",
+          "text": "Ở vòng tuần hoàn nhỏ, máu giàu $\\text{CO}_2$ từ tâm thất phải được bơm theo động mạch phổi đi lên phổi để trao đổi khí.",
+          "isTrue": true,
+          "explanation": "Đúng. Vòng tuần hoàn nhỏ đưa máu giàu $\\text{CO}_2$ từ tâm thất phải → động mạch phổi → phổi (nhận $\\text{O}_2$) → tĩnh mạch phổi → tâm nhĩ trái."
+        },
+        {
+          "key": "c",
+          "text": "Tĩnh mạch chủ dẫn máu giàu $\\text{O}_2$ từ các cơ quan về đổ vào tâm nhĩ phải của tim.",
+          "isTrue": false,
+          "explanation": "Sai. Tĩnh mạch chủ dẫn máu giàu $\\text{CO}_2$ (nghèo $\\text{O}_2$) từ các cơ quan trở về tâm nhĩ phải."
+        },
+        {
+          "key": "d",
+          "text": "Máu trong các tĩnh mạch đổ về tim luôn giàu $\\text{CO}_2$.",
+          "isTrue": false,
+          "explanation": "Sai. Tĩnh mạch phổi đổ về tâm nhĩ trái dẫn máu giàu $\\text{O}_2$ vừa trao đổi khí từ phổi về."
+        }
+      ]
+    },
+    {
+      "id": "smh2-tf-4",
+      "number": 4,
+      "prompt": "Khi nói về miễn dịch đặc hiệu ở người, mỗi nhận định sau đây là đúng hay sai?",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Miễn dịch đặc hiệu gồm hai loại là miễn dịch dịch thể và miễn dịch tế bào.",
+          "isTrue": true,
+          "explanation": "Đúng. Miễn dịch dịch thể do tế bào B (kháng thể) đảm nhận, miễn dịch tế bào do tế bào T độc đảm nhận."
+        },
+        {
+          "key": "b",
+          "text": "Miễn dịch đặc hiệu phản ứng đặc hiệu chống lại những mầm bệnh riêng biệt khi chúng xâm nhập vào cơ thể, là phản ứng giữa tế bào miễn dịch và kháng thể.",
+          "isTrue": false,
+          "explanation": "Sai. Miễn dịch đặc hiệu thực chất là phản ứng giữa tế bào miễn dịch / kháng thể với KHÁNG NGUYÊN (không phải phản ứng giữa tế bào miễn dịch với kháng thể)."
+        },
+        {
+          "key": "c",
+          "text": "Tiêm vaccine phòng bệnh sởi cho trẻ em là hình thức tạo ra miễn dịch thụ động vì cơ thể nhận trực tiếp kháng thể có sẵn từ bên ngoài.",
+          "isTrue": false,
+          "explanation": "Sai. Tiêm vaccine đưa kháng nguyên đã bất hoạt/làm yếu vào cơ thể để cơ thể tự sản sinh kháng thể và tế bào nhớ, nên là miễn dịch CHỦ ĐỘNG."
+        },
+        {
+          "key": "d",
+          "text": "Virus HIV tấn công và phá hủy tế bào lympho T hỗ trợ (T-CD4), làm suy yếu dần cả miễn dịch dịch thể và miễn dịch tế bào của người bệnh.",
+          "isTrue": true,
+          "explanation": "Đúng. Tế bào T hỗ trợ tiết cytokine hoạt hóa cả tế bào B và tế bào T độc, nên khi HIV phá hủy T-CD4 sẽ gây suy giảm miễn dịch toàn diện."
+        }
+      ]
+    }
+  ],
+  "shortAnswer": [
+    {
+      "id": "smh2-sa-1",
+      "number": 1,
+      "prompt": "Một em bé có nhịp tim 150 lần/phút. Biết thể tích máu trong tâm thất trái cuối tâm trương là 65 ml và cuối tâm thu là 30 ml. Tính lưu lượng tim (lượng máu bơm vào động mạch trong 1 phút) của em bé này.",
+      "acceptedAnswers": [
+        "5250",
+        "5250 ml",
+        "5250ml",
+        "5,25",
+        "5.25",
+        "5,25 lít",
+        "5.25 lít",
+        "5,25 l",
+        "5.25 l"
+      ],
+      "hint": "Thể tích tâm thu = $65 - 30 = 35\\text{ ml}$. Lưu lượng tim = Thể tích tâm thu $\\times$ Nhịp tim.",
+      "explanation": "Thể tích tâm thu = $65 - 30 = 35\\text{ ml/nhịp}$. Lưu lượng tim = $35 \\times 150 = 5250\\text{ ml/phút}$ ($= 5,25\\text{ lít/phút}$)."
+    },
+    {
+      "id": "smh2-sa-2",
+      "number": 2,
+      "prompt": "Cho các cơ quan sau trong ống tiêu hóa của người: (1) Khoang miệng, (2) Thực quản, (3) Dạ dày, (4) Ruột non, (5) Ruột già. Có bao nhiêu cơ quan vừa diễn ra tiêu hóa cơ học vừa diễn ra tiêu hóa hóa học?",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "hint": "Xét xem nơi nào vừa nghiền/co bóp thức ăn vừa tiết dịch chứa enzyme tiêu hóa.",
+      "explanation": "Có 3 cơ quan vừa diễn ra tiêu hóa cơ học vừa diễn ra tiêu hóa hóa học là: (1) Khoang miệng, (3) Dạ dày và (4) Ruột non."
+    },
+    {
+      "id": "smh2-sa-3",
+      "number": 3,
+      "prompt": "Cho các biện pháp sau: (1) Ăn chín, uống sôi; (2) Tẩy giun định kì 6 tháng/lần; (3) Tự ý mua và dùng kháng sinh liều cao mỗi khi đau bụng nhẹ; (4) Rửa tay bằng xà phòng trước khi ăn; (5) Bổ sung chất xơ từ rau xanh và uống đủ nước hằng ngày. Có bao nhiêu biện pháp đúng giúp bảo vệ và phòng tránh bệnh đường tiêu hóa?",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "hint": "Loại trừ biện pháp lạm dụng thuốc kháng sinh.",
+      "explanation": "Có 4 biện pháp đúng là (1), (2), (4) và (5). Biện pháp (3) sai vì tự ý dùng kháng sinh gây loạn khuẩn đường ruột và kháng kháng sinh."
+    },
+    {
+      "id": "smh2-sa-4",
+      "number": 4,
+      "prompt": "Hình biểu thị chu kì hoạt động của tim người trưởng thành và bình thường sau. Trong 1 chu kì tim, thời gian tâm thất làm việc chiếm bao nhiêu phần trăm?",
+      "imageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2ODAgMTcyIiB3aWR0aD0iNjgwIiBoZWlnaHQ9IjE3MiI+CiAgPHJlY3Qgd2lkdGg9IjY4MCIgaGVpZ2h0PSIxNzIiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIvPgogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzFlMjkzYiI+CiAgICA8dGV4dCB4PSI1NiIgeT0iMjQiIGZpbGw9IiNkYzI2MjYiIGZvbnQtc2l6ZT0iMTIiPihnacOieSk8L3RleHQ+CiAgICA8dGV4dCB4PSIxMDYiIHk9IjI0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wPC90ZXh0PgogICAgPHRleHQgeD0iMTQwIiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MCwxPC90ZXh0PgogICAgPHRleHQgeD0iMTc0IiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MCwyPC90ZXh0PgogICAgPHRleHQgeD0iMjA4IiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MCwzPC90ZXh0PgogICAgPHRleHQgeD0iMjQyIiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MCw0PC90ZXh0PgogICAgPHRleHQgeD0iMjc2IiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MCw1PC90ZXh0PgogICAgPHRleHQgeD0iMzEwIiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MCw2PC90ZXh0PgogICAgPHRleHQgeD0iMzQ0IiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MCw3PC90ZXh0PgogICAgPHRleHQgeD0iMzc4IiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MCw4PC90ZXh0PgogICAgPHRleHQgeD0iNDEyIiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MCwxPC90ZXh0PgogICAgPHRleHQgeD0iNDQ2IiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MCwyPC90ZXh0PgogICAgPHRleHQgeD0iNDgwIiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MCwzPC90ZXh0PgogICAgPHRleHQgeD0iNTE0IiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MCw0PC90ZXh0PgogICAgPHRleHQgeD0iNTQ4IiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MCw1PC90ZXh0PgogICAgPHRleHQgeD0iNTgyIiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MCw2PC90ZXh0PgogICAgPHRleHQgeD0iNjE2IiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MCw3PC90ZXh0PgogICAgPHRleHQgeD0iNjUwIiB5PSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MCw4PC90ZXh0PgoKICAgIDx0ZXh0IHg9IjE4IiB5PSI1NCIgZmlsbD0iI2RjMjYyNiIgZm9udC13ZWlnaHQ9ImJvbGQiPlTDom0gbmjEqTwvdGV4dD4KICAgIDx0ZXh0IHg9IjE4IiB5PSI4OCIgZmlsbD0iI2RjMjYyNiIgZm9udC13ZWlnaHQ9ImJvbGQiPlTDom0gdGjhuqV0PC90ZXh0PgoKICAgIDxyZWN0IHg9IjEwNiIgeT0iMzQiIHdpZHRoPSIzNCIgaGVpZ2h0PSIzMiIgZmlsbD0iI2RjMjYyNiIvPgogICAgPHJlY3QgeD0iMTQwIiB5PSI2NiIgd2lkdGg9IjEwMiIgaGVpZ2h0PSIzMiIgZmlsbD0iIzBlYTVlOSIvPgogICAgPHJlY3QgeD0iMzc4IiB5PSIzNCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjMyIiBmaWxsPSIjZGMyNjI2Ii8+CiAgICA8cmVjdCB4PSI0MTIiIHk9IjY2IiB3aWR0aD0iMTAyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjMGVhNWU5Ii8+CgogICAgPGcgc3Ryb2tlPSIjMWUzYThhIiBzdHJva2Utd2lkdGg9IjEuMiIgZmlsbD0ibm9uZSI+CiAgICAgIDxyZWN0IHg9IjEwNiIgeT0iMzQiIHdpZHRoPSI1NDQiIGhlaWdodD0iNjQiLz4KICAgICAgPGxpbmUgeDE9IjEwNiIgeTE9IjY2IiB4Mj0iNjUwIiB5Mj0iNjYiLz4KICAgICAgPGxpbmUgeDE9IjE0MCIgeTE9IjM0IiB4Mj0iMTQwIiB5Mj0iOTgiLz4KICAgICAgPGxpbmUgeDE9IjE3NCIgeTE9IjM0IiB4Mj0iMTc0IiB5Mj0iOTgiLz4KICAgICAgPGxpbmUgeDE9IjIwOCIgeTE9IjM0IiB4Mj0iMjA4IiB5Mj0iOTgiLz4KICAgICAgPGxpbmUgeDE9IjI0MiIgeTE9IjM0IiB4Mj0iMjQyIiB5Mj0iOTgiLz4KICAgICAgPGxpbmUgeDE9IjI3NiIgeTE9IjM0IiB4Mj0iMjc2IiB5Mj0iOTgiLz4KICAgICAgPGxpbmUgeDE9IjMxMCIgeTE9IjM0IiB4Mj0iMzEwIiB5Mj0iOTgiLz4KICAgICAgPGxpbmUgeDE9IjM0NCIgeTE9IjM0IiB4Mj0iMzQ0IiB5Mj0iOTgiLz4KICAgICAgPGxpbmUgeDE9IjM3OCIgeTE9IjM0IiB4Mj0iMzc4IiB5Mj0iOTgiLz4KICAgICAgPGxpbmUgeDE9IjQxMiIgeTE9IjM0IiB4Mj0iNDEyIiB5Mj0iOTgiLz4KICAgICAgPGxpbmUgeDE9IjQ0NiIgeTE9IjM0IiB4Mj0iNDQ2IiB5Mj0iOTgiLz4KICAgICAgPGxpbmUgeDE9IjQ4MCIgeTE9IjM0IiB4Mj0iNDgwIiB5Mj0iOTgiLz4KICAgICAgPGxpbmUgeDE9IjUxNCIgeTE9IjM0IiB4Mj0iNTE0IiB5Mj0iOTgiLz4KICAgICAgPGxpbmUgeDE9IjU0OCIgeTE9IjM0IiB4Mj0iNTQ4IiB5Mj0iOTgiLz4KICAgICAgPGxpbmUgeDE9IjU4MiIgeTE9IjM0IiB4Mj0iNTgyIiB5Mj0iOTgiLz4KICAgICAgPGxpbmUgeDE9IjYxNiIgeTE9IjM0IiB4Mj0iNjE2IiB5Mj0iOTgiLz4KICAgIDwvZz4KCiAgICA8ZyBzdHJva2U9IiMyNTYzZWIiIHN0cm9rZS13aWR0aD0iMS42Ij4KICAgICAgPGxpbmUgeDE9IjEwOCIgeTE9IjExMiIgeDI9IjEzOCIgeTI9IjExMiIvPgogICAgICA8bGluZSB4MT0iMTQyIiB5MT0iMTEyIiB4Mj0iMjQwIiB5Mj0iMTEyIi8+CiAgICAgIDxsaW5lIHgxPSIyNDQiIHkxPSIxMTIiIHgyPSIzNzYiIHkyPSIxMTIiLz4KICAgICAgPGxpbmUgeDE9IjEwOCIgeTE9IjE0MiIgeDI9IjM3NiIgeTI9IjE0MiIvPgogICAgICA8bGluZSB4MT0iMzgwIiB5MT0iMTQyIiB4Mj0iNjQ4IiB5Mj0iMTQyIi8+CiAgICA8L2c+CiAgICA8dGV4dCB4PSIxMjMiIHk9IjEzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2RjMjYyNiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTIiPlsxXTwvdGV4dD4KICAgIDx0ZXh0IHg9IjE5MSIgeT0iMTMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZGMyNjI2IiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxMiI+WzJdPC90ZXh0PgogICAgPHRleHQgeD0iMzEwIiB5PSIxMzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNkYzI2MjYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjEyIj5bM108L3RleHQ+CiAgICA8dGV4dCB4PSIyNDIiIHk9IjE2MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2RjMjYyNiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTIiPls0XTwvdGV4dD4KICA8L2c+Cjwvc3ZnPg==",
+      "imageCaption": "Biểu đồ chu kì hoạt động của tim người trưởng thành và bình thường (0,8 giây/chu kì)",
+      "acceptedAnswers": [
+        "37,5",
+        "37.5",
+        "37,5%",
+        "37.5%"
+      ],
+      "hint": "Tâm thất co (làm việc) từ $0,1\\text{ s}$ đến $0,4\\text{ s}$ trong tổng chu kì $0,8\\text{ s}$.",
+      "explanation": "Thời gian tâm thất co = $0,4 - 0,1 = 0,3\\text{ giây}$. Tỉ lệ thời gian tâm thất làm việc trong 1 chu kì tim là $\\dfrac{0,3}{0,8} \\times 100\\% = 37,5\\%$."
+    },
+    {
+      "id": "smh2-sa-5",
+      "number": 5,
+      "prompt": "Cho các nhận định sau về bệnh ung thư:\nI. Ung thư là sự tăng sinh không kiểm soát được của một số loại tế bào trong cơ thể dẫn đến sự hình thành các khối u chèn ép các cơ quan trong cơ thể.\nII. U ác tính là trường hợp các tế bào của khối u có khả năng tách khỏi mô ban đầu di chuyển đến nơi khác, tạo nên nhiều khối u khác nhau.\nIII. Nguyên nhân gây ra ung thư có thể là do đột biến gen, đột biến NST.\nIV. Một số bệnh ung thư đã có vaccine phòng ngừa.\nCó bao nhiêu nhận định đúng?",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "hint": "Kiểm tra cả 4 nhận định (lưu ý hiện đã có vaccine HPV ngừa ung thư cổ tử cung, vaccine viêm gan B giảm nguy cơ ung thư gan).",
+      "explanation": "Cả 4 nhận định I, II, III, IV đều đúng."
+    },
+    {
+      "id": "smh2-sa-6",
+      "number": 6,
+      "prompt": "Cho các động vật sau đây: giun đất, châu chấu, gián, cá chép, ếch đồng, sư tử, thủy tức, cá voi. Có bao nhiêu động vật có hệ tuần hoàn kép?",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "hint": "Hệ tuần hoàn kép có ở Lưỡng cư, Bò sát, Chim và Thú (lưu ý cá voi thuộc lớp Thú).",
+      "explanation": "Có 3 động vật có hệ tuần hoàn kép là: ếch đồng (Lưỡng cư), sư tử (Thú) và cá voi (Thú). (Cá chép: tuần hoàn đơn; giun đất: hệ tuần hoàn kín không phân đơn/kép kiểu ĐVCXS; châu chấu, gián: tuần hoàn hở; thủy tức: chưa có hệ tuần hoàn)."
+    }
+  ],
+  "essay": [],
+  "flashcards": [
+    {
+      "id": "smh2-fc-1",
+      "front": "Hợp chất ổn định đầu tiên tạo thành trong chu trình Calvin là gì?",
+      "back": "3 – Phosphoglyceric acid (3-PGA, hợp chất 3 carbon).",
+      "tag": "Quang hợp"
+    },
+    {
+      "id": "smh2-fc-2",
+      "front": "Trình tự lan truyền xung điện trong hệ dẫn truyền tim?",
+      "back": "Nút xoang nhĩ → Nút nhĩ thất → Bó His → Mạng lưới Purkinje.",
+      "tag": "Tuần hoàn"
+    },
+    {
+      "id": "smh2-fc-3",
+      "front": "Tại sao vận tốc máu chảy chậm nhất ở mao mạch?",
+      "back": "Vì tổng tiết diện của hệ thống mao mạch là lớn nhất (vận tốc máu tỉ lệ nghịch với tổng tiết diện).",
+      "tag": "Tuần hoàn"
+    },
+    {
+      "id": "smh2-fc-4",
+      "front": "Tỉ lệ thời gian làm việc của tâm nhĩ, tâm thất và pha dãn chung trong 1 chu kì tim 0,8 giây?",
+      "back": "Tâm nhĩ co: $0,1/0,8 = 12,5\\%$; Tâm thất co: $0,3/0,8 = 37,5\\%$; Dãn chung: $0,4/0,8 = 50\\%$.",
+      "tag": "Tuần hoàn"
+    }
+  ],
+  "summaryNotes": "Đề minh họa số 2 - Sinh học 11 Học kì 1 (18 Trắc nghiệm · 4 Đúng/Sai = 16 ý · 6 Trả lời ngắn). Đã xóa toàn bộ đáp án bị dính ở cuối các câu Phần III trong file gốc, chuẩn hóa mục III (sửa lỗi gõ IIII) và nhúng biểu đồ chu kì tim SVG sắc nét."
+}

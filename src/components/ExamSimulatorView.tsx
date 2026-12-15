@@ -1,12 +1,21 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, Clock, Play, RotateCcw, Send } from 'lucide-react';
+import { CheckCircle2, Clock, Play, RotateCcw, Send, Shuffle } from 'lucide-react';
 import type {
+  EssayQuestion,
   ExamRecord,
+  McqQuestion,
   OptionKey,
+  ShortAnswerQuestion,
   StatementKey,
   StudyDeck,
+  TrueFalseQuestion,
 } from '../types';
 import { evaluateEssayAnswer, evaluateShortAnswer, type EssayEvaluationResult } from '../utils/essayGrader';
+import {
+  shuffleArray,
+  shuffleMcqQuestions,
+  shuffleTrueFalseQuestions,
+} from '../utils/shuffle';
 import { calculateThptTrueFalseScore } from '../utils/srs';
 import { QuestionImage } from './QuestionImage';
 import { RichText } from './RichText';
@@ -23,6 +32,12 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
   const [includeTf, setIncludeTf] = useState(deck.trueFalse.length > 0);
   const [includeSa, setIncludeSa] = useState(deck.shortAnswer.length > 0);
   const [includeEssay, setIncludeEssay] = useState(deck.essay.length > 0);
+  const [shuffleExam, setShuffleExam] = useState(true);
+
+  const [examMcq, setExamMcq] = useState<McqQuestion[]>(() => deck.mcq);
+  const [examTf, setExamTf] = useState<TrueFalseQuestion[]>(() => deck.trueFalse);
+  const [examSa, setExamSa] = useState<ShortAnswerQuestion[]>(() => deck.shortAnswer);
+  const [examEssay, setExamEssay] = useState<EssayQuestion[]>(() => deck.essay);
 
   const [secondsLeft, setSecondsLeft] = useState(45 * 60);
   const [startedAt, setStartedAt] = useState<number>(0);
@@ -60,6 +75,25 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
   });
 
   function handleStart() {
+    const nextMcq = (shuffleExam ? shuffleMcqQuestions(deck.mcq) : deck.mcq).map((q, idx) => ({
+      ...q,
+      number: idx + 1,
+    }));
+    const nextTf = (shuffleExam ? shuffleTrueFalseQuestions(deck.trueFalse) : deck.trueFalse).map(
+      (q, idx) => ({ ...q, number: idx + 1 })
+    );
+    const nextSa = (shuffleExam ? shuffleArray(deck.shortAnswer) : deck.shortAnswer).map(
+      (q, idx) => ({ ...q, number: idx + 1 })
+    );
+    const nextEssay = (shuffleExam ? shuffleArray(deck.essay) : deck.essay).map((q, idx) => ({
+      ...q,
+      number: idx + 1,
+    }));
+
+    setExamMcq(nextMcq);
+    setExamTf(nextTf);
+    setExamSa(nextSa);
+    setExamEssay(nextEssay);
     setMcqAns({});
     setTfAns({});
     setSaAns({});
@@ -71,10 +105,10 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
   }
 
   function handleSubmitExam() {
-    const activeMcq = includeMcq ? deck.mcq : [];
-    const activeTf = includeTf ? deck.trueFalse : [];
-    const activeSa = includeSa ? deck.shortAnswer : [];
-    const activeEssay = includeEssay ? deck.essay : [];
+    const activeMcq = includeMcq ? examMcq : [];
+    const activeTf = includeTf ? examTf : [];
+    const activeSa = includeSa ? examSa : [];
+    const activeEssay = includeEssay ? examEssay : [];
 
     // Scoring: MCQ 0.25 each, TF up to 1.0 each (THPT rule), SA 0.25 each, Essay maxPoints each
     let mcqScore = 0;
@@ -202,6 +236,18 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
             </label>
           </div>
 
+          <div className="border-t pt-4" style={{ borderColor: 'var(--border)' }}>
+            <label className="flex cursor-pointer items-center gap-2.5 text-base font-medium">
+              <input
+                type="checkbox"
+                checked={shuffleExam}
+                onChange={(e) => setShuffleExam(e.target.checked)}
+              />
+              <Shuffle className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
+              <span>Trộn thứ tự câu hỏi và đảo vị trí đáp án (A/B/C/D, a/b/c/d)</span>
+            </label>
+          </div>
+
           <button
             type="button"
             disabled={!canStart}
@@ -289,11 +335,11 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
       )}
 
       {/* Section I: MCQ */}
-      {includeMcq && deck.mcq.length > 0 && (
+      {includeMcq && examMcq.length > 0 && (
         <section className="surface-card p-5 sm:p-6">
           <h2 className="mb-4 text-xl font-bold">Phần I. Câu trắc nghiệm nhiều phương án lựa chọn</h2>
           <div className="space-y-5">
-            {deck.mcq.map((q) => {
+            {examMcq.map((q) => {
               const picked = mcqAns[q.id];
               return (
                 <div key={q.id} className="border-b pb-4 last:border-b-0" style={{ borderColor: 'var(--border)' }}>
@@ -345,11 +391,11 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
       )}
 
       {/* Section II: True / False */}
-      {includeTf && deck.trueFalse.length > 0 && (
+      {includeTf && examTf.length > 0 && (
         <section className="surface-card p-5 sm:p-6">
           <h2 className="mb-4 text-xl font-bold">Phần II. Câu trắc nghiệm Đúng / Sai</h2>
           <div className="space-y-6">
-            {deck.trueFalse.map((q) => (
+            {examTf.map((q) => (
               <div key={q.id} className="border-b pb-5 last:border-b-0" style={{ borderColor: 'var(--border)' }}>
                 <div className="mb-2 text-base font-bold">
                   Câu {q.number}. <RichText text={q.prompt} />
@@ -437,11 +483,11 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
       )}
 
       {/* Section III: Short Answer */}
-      {includeSa && deck.shortAnswer.length > 0 && (
+      {includeSa && examSa.length > 0 && (
         <section className="surface-card p-5 sm:p-6">
           <h2 className="mb-4 text-xl font-bold">Phần III. Câu hỏi Trả lời ngắn</h2>
           <div className="space-y-4">
-            {deck.shortAnswer.map((q) => {
+            {examSa.map((q) => {
               const val = saAns[q.id] || '';
               const ok =
                 stage === 'finished' && evaluateShortAnswer(q.acceptedAnswers, val).isCorrect;
@@ -477,11 +523,11 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
       )}
 
       {/* Section IV: Essay */}
-      {includeEssay && deck.essay.length > 0 && (
+      {includeEssay && examEssay.length > 0 && (
         <section className="surface-card p-5 sm:p-6">
           <h2 className="mb-4 text-xl font-bold">Phần IV. Tự luận</h2>
           <div className="space-y-6">
-            {deck.essay.map((q) => {
+            {examEssay.map((q) => {
               const ev = report?.essayDetails[q.id];
               return (
                 <div key={q.id}>
