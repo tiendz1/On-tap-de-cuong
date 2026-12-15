@@ -924,7 +924,7 @@ export function UploadManageView({
             }}
             onDrop={handleDrop}
             onClick={() => !busy && fileInputRef.current?.click()}
-            className="surface-card flex cursor-pointer flex-col items-center justify-center border-2 border-dashed px-6 py-12 text-center transition-all"
+            className="surface-card flex cursor-pointer flex-col items-center justify-center border-2 border-dashed px-6 py-12 text-center transition-[border-color,background-color,transform] duration-200"
             style={{
               borderColor: dragging ? 'var(--accent)' : 'var(--border-strong)',
               backgroundColor: dragging ? 'var(--accent-soft)' : 'var(--bg-surface)',
@@ -973,7 +973,7 @@ export function UploadManageView({
                     style={{ backgroundColor: 'var(--bg-subtle)' }}
                   >
                     <div
-                      className="h-full rounded-full transition-all duration-300"
+                      className="h-full rounded-full transition-[width] duration-300"
                       style={{
                         width: `${Math.round(
                           (batchQueue.filter((i) => i.status === 'done' || i.status === 'error')

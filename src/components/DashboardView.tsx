@@ -111,18 +111,9 @@ export function DashboardView({
 
   return (
     <div className="space-y-5 sm:space-y-6">
-      {/* Compact Studio Overview Header Card */}
-      <section className="surface-card animate-stagger relative overflow-hidden p-4 sm:p-7">
-        <div
-          className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full opacity-45 blur-2xl"
-          style={{
-            background:
-              'radial-gradient(circle, var(--accent-glow) 0%, transparent 70%)',
-          }}
-          aria-hidden="true"
-        />
-
-        <div className="relative flex flex-col justify-between gap-4 md:flex-row md:items-center md:gap-6">
+      {/* Clean Solid Overview Card */}
+      <section className="surface-card animate-stagger relative p-4 sm:p-7">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center md:gap-6">
           <div className="min-w-0 flex-1">
             <h1 className="text-xl font-extrabold tracking-tight sm:text-[28px] sm:leading-tight">
               {deck.title}
@@ -165,22 +156,19 @@ export function DashboardView({
             </div>
           </div>
 
-          {/* Animated SVG Mastery Ring (compact horizontal strip on mobile, full ring on sm+) */}
-          <div className="flex shrink-0 items-center justify-between gap-4 border-t pt-3.5 sm:justify-start sm:border-t-0 sm:pt-0">
+          {/* Animated Solid SVG Mastery Ring */}
+          <div
+            className="flex shrink-0 items-center justify-between gap-4 border-t pt-3.5 sm:justify-start sm:border-t-0 sm:pt-0"
+            style={{ borderColor: 'var(--border)' }}
+          >
             <div className="relative flex h-20 w-20 items-center justify-center sm:h-28 sm:w-28">
               <svg className="-rotate-90 h-full w-full" viewBox="0 0 112 112">
-                <defs>
-                  <linearGradient id="masteryRingGrad" x1="0" y1="0" x2="112" y2="112" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="var(--accent)" />
-                    <stop offset="100%" stopColor="var(--accent-2)" />
-                  </linearGradient>
-                </defs>
                 <circle
                   cx="56"
                   cy="56"
                   r={ringRadius}
                   fill="none"
-                  stroke="var(--border)"
+                  stroke="var(--bg-subtle)"
                   strokeWidth="9"
                 />
                 <circle
@@ -188,7 +176,7 @@ export function DashboardView({
                   cy="56"
                   r={ringRadius}
                   fill="none"
-                  stroke="url(#masteryRingGrad)"
+                  stroke="var(--accent)"
                   strokeWidth="9"
                   strokeLinecap="round"
                   strokeDasharray={ringCircumference}
@@ -254,8 +242,8 @@ export function DashboardView({
                 key={card.tab}
                 type="button"
                 onClick={() => onNavigate(card.tab)}
-                className="surface-card-interactive animate-stagger flex flex-col justify-between p-3.5 text-left sm:p-5"
-                style={{ animationDelay: `${60 + i * 50}ms` }}
+                className="surface-card-interactive group animate-stagger flex flex-col justify-between p-3.5 text-left sm:p-5"
+                style={{ animationDelay: `${50 + i * 45}ms` }}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -286,7 +274,7 @@ export function DashboardView({
                     </span>
                     <span className="hidden items-center gap-1 font-semibold sm:flex" style={{ color: 'var(--accent)' }}>
                       Vào học
-                      <ArrowRight className="h-4 w-4" />
+                      <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
                     </span>
                   </div>
                   <div

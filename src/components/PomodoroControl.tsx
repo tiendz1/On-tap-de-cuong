@@ -99,7 +99,7 @@ export function PomodoroControl({
 
       {open && (
         <div
-          className="surface-card absolute right-0 top-11 z-40 w-64 p-4 shadow-lg"
+          className="surface-popover animate-popover-in absolute right-0 top-11 z-40 w-64 p-4"
           role="dialog"
           aria-label="Đồng hồ Pomodoro"
         >

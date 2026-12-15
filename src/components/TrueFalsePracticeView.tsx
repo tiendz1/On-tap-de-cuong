@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, ChevronLeft, ChevronRight, Flag, RotateCcw, Shuffle, XCircle } from 'lucide-react';
+import { CheckCircle2, Flag, RotateCcw, Shuffle, XCircle } from 'lucide-react';
 import type { DeckProgress, StatementKey, TrueFalseQuestion } from '../types';
 import { shuffleTrueFalseQuestions } from '../utils/shuffle';
 import { calculateThptTrueFalseScore } from '../utils/srs';
 import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
+import { QuestionNavBar } from './QuestionNavBar';
 import { RichText } from './RichText';
 
 interface TrueFalsePracticeViewProps {
@@ -22,6 +23,7 @@ export function TrueFalsePracticeView({
 }: TrueFalsePracticeViewProps) {
   const [workingQuestions, setWorkingQuestions] = useState<TrueFalseQuestion[]>(() => questions);
   const [isShuffled, setIsShuffled] = useState(false);
+  const [shuffleTick, setShuffleTick] = useState(0);
   const [index, setIndex] = useState(0);
   const [answersMap, setAnswersMap] = useState<
     Record<string, Partial<Record<StatementKey, boolean>>>
@@ -40,6 +42,7 @@ export function TrueFalsePracticeView({
   function handleShuffle() {
     setWorkingQuestions(shuffleTrueFalseQuestions(questions));
     setIsShuffled(true);
+    setShuffleTick((t) => t + 1);
     setIndex(0);
     setAnswersMap({});
     setCheckedMap({});
@@ -125,7 +128,7 @@ export function TrueFalsePracticeView({
                 : undefined
             }
           >
-            <Shuffle className="h-4 w-4" />
+            <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
             Trộn câu & ý
           </button>
           <button
@@ -152,7 +155,22 @@ export function TrueFalsePracticeView({
         </div>
       </div>
 
-      <div className="surface-card p-5 sm:p-6">
+      <QuestionNavBar
+        items={workingQuestions.map((q, idx) => {
+          const checked = Boolean(checkedMap[q.id]);
+          const ans = answersMap[q.id] || {};
+          const rightAll = checked && q.statements.every((s) => ans[s.key] === s.isTrue);
+          return {
+            id: q.id,
+            label: `Câu ${q.number || idx + 1}`,
+            status: checked ? (rightAll ? 'correct' : 'wrong') : 'idle',
+          };
+        })}
+        currentIndex={safeIndex}
+        onSelectIndex={setIndex}
+      />
+
+      <div key={`${currentQ.id}-${shuffleTick}`} className="surface-card animate-question-swap p-5 sm:p-6">
         <div className="mb-2 text-sm font-semibold tabular-nums" style={{ color: 'var(--accent)' }}>
           Câu {currentQ.number || safeIndex + 1} / {workingQuestions.length}
           {currentQ.topic ? ` · ${currentQ.topic}` : ''}
@@ -218,7 +236,7 @@ export function TrueFalsePracticeView({
                         type="button"
                         disabled={isChecked}
                         onClick={() => handleSelectStatement(stmt.key, true)}
-                        className="rounded-md px-3 py-1 font-semibold"
+                        className="tf-toggle-btn rounded-md px-3 py-1 font-semibold"
                         style={{
                           backgroundColor: picked === true ? 'var(--accent)' : 'transparent',
                           color: picked === true ? 'var(--accent-text)' : 'var(--text-secondary)',
@@ -230,7 +248,7 @@ export function TrueFalsePracticeView({
                         type="button"
                         disabled={isChecked}
                         onClick={() => handleSelectStatement(stmt.key, false)}
-                        className="rounded-md px-3 py-1 font-semibold"
+                        className="tf-toggle-btn rounded-md px-3 py-1 font-semibold"
                         style={{
                           backgroundColor: picked === false ? 'var(--accent)' : 'transparent',
                           color: picked === false ? 'var(--accent-text)' : 'var(--text-secondary)',
@@ -250,7 +268,7 @@ export function TrueFalsePracticeView({
                 </div>
 
                 {isChecked && (
-                  <div className="mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  <div className="animate-reveal-down mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
                     <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
                       Đáp án: {stmt.isTrue ? 'Đúng' : 'Sai'}.
                     </span>{' '}
@@ -285,47 +303,7 @@ export function TrueFalsePracticeView({
               {correctCount === currentQ.statements.length && <CelebrationBurst triggerKey={burstKey} />}
             </div>
           )}
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              disabled={safeIndex === 0}
-              onClick={() => setIndex((i) => Math.max(0, i - 1))}
-              className="btn-secondary flex items-center gap-1 px-3.5 py-2 text-sm"
-            >
-              <ChevronLeft className="h-4 w-4" />
-              Trước
-            </button>
-            <button
-              type="button"
-              disabled={safeIndex >= workingQuestions.length - 1}
-              onClick={() => setIndex((i) => Math.min(workingQuestions.length - 1, i + 1))}
-              className="btn-secondary flex items-center gap-1 px-3.5 py-2 text-sm"
-            >
-              Tiếp
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
         </div>
-      </div>
-
-      {/* Question selector strip */}
-      <div className="flex flex-wrap gap-2">
-        {workingQuestions.map((q, idx) => (
-          <button
-            key={q.id}
-            type="button"
-            onClick={() => setIndex(idx)}
-            className="rounded-lg border px-3 py-1.5 text-sm font-medium tabular-nums"
-            style={{
-              borderColor: idx === safeIndex ? 'var(--accent)' : 'var(--border)',
-              backgroundColor: idx === safeIndex ? 'var(--accent-soft)' : 'var(--bg-surface)',
-              color: idx === safeIndex ? 'var(--accent)' : 'var(--text-primary)',
-            }}
-          >
-            Câu {q.number || idx + 1}
-          </button>
-        ))}
       </div>
     </div>
   );

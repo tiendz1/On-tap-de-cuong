@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Flag,
   Lightbulb,
   RotateCcw,
@@ -12,6 +10,7 @@ import type { DeckProgress, ShortAnswerQuestion } from '../types';
 import { evaluateShortAnswer } from '../utils/essayGrader';
 import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
+import { QuestionNavBar } from './QuestionNavBar';
 import { RichText } from './RichText';
 
 interface ShortAnswerViewProps {
@@ -101,7 +100,20 @@ export function ShortAnswerView({
         </button>
       </div>
 
-      <div className="surface-card p-5 sm:p-6">
+      <QuestionNavBar
+        items={questions.map((q, idx) => {
+          const att = progress.attempts[q.id];
+          return {
+            id: q.id,
+            label: q.number || idx + 1,
+            status: att ? (att.lastScore >= 0.75 ? 'correct' : 'wrong') : 'idle',
+          };
+        })}
+        currentIndex={safeIndex}
+        onSelectIndex={goTo}
+      />
+
+      <div key={currentQ.id} className="surface-card animate-question-swap p-5 sm:p-6">
         <div className="mb-2 text-sm font-semibold tabular-nums" style={{ color: 'var(--accent)' }}>
           Câu {currentQ.number || safeIndex + 1} / {questions.length}
           {currentQ.topic ? ` · ${currentQ.topic}` : ''}
@@ -157,7 +169,7 @@ export function ShortAnswerView({
                 {showHint ? 'Ẩn gợi ý' : 'Xem gợi ý'}
               </button>
               {showHint && (
-                <p className="mt-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                <p className="animate-reveal-down mt-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
                   Gợi ý: <RichText text={currentQ.hint} />
                 </p>
               )}
@@ -212,30 +224,6 @@ export function ShortAnswerView({
             )}
           </div>
         )}
-
-        <div className="mt-6 flex items-center justify-between border-t pt-4" style={{ borderColor: 'var(--border)' }}>
-          <button
-            type="button"
-            disabled={safeIndex === 0}
-            onClick={() => goTo(safeIndex - 1)}
-            className="btn-secondary flex items-center gap-1.5 px-3.5 py-2 text-sm"
-          >
-            <ChevronLeft className="h-4 w-4" />
-            Câu trước
-          </button>
-          <span className="text-sm tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-            {safeIndex + 1} / {questions.length}
-          </span>
-          <button
-            type="button"
-            disabled={safeIndex >= questions.length - 1}
-            onClick={() => goTo(safeIndex + 1)}
-            className="btn-primary flex items-center gap-1.5 px-3.5 py-2 text-sm"
-          >
-            Câu tiếp
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
       </div>
     </div>
   );

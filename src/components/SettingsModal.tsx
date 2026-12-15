@@ -124,12 +124,12 @@ export function SettingsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4"
+      className="animate-backdrop-fade fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Cài đặt hệ thống"
     >
-      <div className="surface-card animate-modal-in max-h-[90vh] w-full max-w-lg overflow-y-auto p-6 shadow-xl">
+      <div className="surface-popover animate-modal-in max-h-[90vh] w-full max-w-lg overflow-y-auto p-6">
         <div
           className="mb-5 flex items-center justify-between border-b pb-3"
           style={{ borderColor: 'var(--border)' }}

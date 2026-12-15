@@ -437,36 +437,27 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen" style={{ color: 'var(--text-primary)' }}>
-      {/* Vibrant Multi-Orb Liquid Glass Ambient Backdrop */}
-      <div className="liquid-backdrop" aria-hidden="true">
-        <div className="liquid-orb liquid-orb-1" />
-        <div className="liquid-orb liquid-orb-2" />
-        <div className="liquid-orb liquid-orb-3" />
-      </div>
-
-      {/* Animated Brand Loadscreen */}
+      {/* Animated Solid Brand Loadscreen */}
       <LoadScreen ready={!cloudLoading} />
 
-      {/* Glassmorphic Single-Line Top Header with Safe-Area Top Inset */}
+      {/* Solid Crisp Single-Line Top Header with Safe-Area Top Inset */}
       <header
-        className="glass-bar safe-header sticky top-0 z-30 border-b"
-        style={{ borderColor: 'var(--glass-border)' }}
+        className="solid-bar safe-header sticky top-0 z-30 border-b"
+        style={{ borderColor: 'var(--border)' }}
       >
         <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-2 px-3.5 sm:h-15 sm:gap-3 sm:px-5">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3.5">
             <button
               type="button"
               onClick={() => selectTab('dashboard')}
-              className="flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap border-0 bg-transparent p-0 text-left sm:gap-2.5"
+              className="group flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap border-0 bg-transparent p-0 text-left sm:gap-2.5"
             >
-              <BrandMark size={28} />
+              <span className="transition-transform duration-150 group-hover:scale-105 group-active:scale-95">
+                <BrandMark size={28} />
+              </span>
               <span
                 className="text-base font-extrabold tracking-tight sm:text-xl"
-                style={{
-                  background: 'linear-gradient(135deg, var(--accent), var(--accent-2))',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                }}
+                style={{ color: 'var(--text-primary)' }}
               >
                 Ôn Đề Cương
               </span>
@@ -496,7 +487,7 @@ export default function App() {
                     aria-hidden="true"
                   />
                   <div
-                    className="surface-card animate-modal-in absolute left-0 top-11 z-50 max-h-72 w-80 overflow-y-auto p-1.5 shadow-2xl"
+                    className="surface-popover animate-popover-in absolute left-0 top-11 z-50 max-h-72 w-80 overflow-y-auto p-1.5"
                     role="listbox"
                   >
                     {decks.map((d) => {
@@ -586,91 +577,102 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main 2-column Desktop Workspace */}
-      <div className="relative z-10 mx-auto flex max-w-[1380px] gap-6 px-3.5 py-5 sm:px-5 sm:py-6">
-        <aside className="hidden w-64 shrink-0 lg:block">
-          <div className="sticky top-20 space-y-4">
-            <nav
-              className="surface-card space-y-0.5 p-2.5"
-              aria-label="Điều hướng chế độ học"
-            >
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = activeTab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => selectTab(item.id)}
-                    className="nav-item flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-medium"
-                    style={{
-                      backgroundColor: isActive ? 'var(--accent-soft)' : 'transparent',
-                      color: isActive ? 'var(--accent)' : 'var(--text-primary)',
-                      fontWeight: isActive ? 600 : 500,
-                    }}
-                  >
-                    {isActive && (
-                      <span
-                        className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full"
-                        style={{ backgroundColor: 'var(--accent)' }}
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span className="flex items-center gap-2.5">
-                      <Icon className="h-4 w-4 shrink-0" />
-                      <span>{item.label}</span>
-                    </span>
-                    {typeof item.count === 'number' && (
-                      <span
-                        className="text-sm tabular-nums"
-                        style={{
-                          color:
-                            item.id === 'mistakes' && item.count > 0
-                              ? 'var(--err)'
-                              : isActive
-                              ? 'var(--accent)'
-                              : 'var(--text-secondary)',
-                          fontWeight: item.id === 'mistakes' && item.count > 0 ? 700 : 500,
-                        }}
-                      >
-                        {item.count}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </nav>
+      {/* Horizontal Desktop Navigation Bar */}
+      <nav
+        className="hidden border-b lg:block"
+        style={{
+          backgroundColor: 'var(--bg-surface)',
+          borderColor: 'var(--border)',
+        }}
+        aria-label="Điều hướng chế độ học"
+      >
+        <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-4 px-5 py-2">
+          <div className="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto py-0.5">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeTab === item.id;
+              const shortDesktopLabels: Partial<Record<StudyTab, string>> = {
+                library: 'Thư viện',
+                outline: 'Đề cương',
+                essay: 'Tự luận',
+                flashcards: 'Flashcards',
+                exam: 'Thi thử',
+                mistakes: 'Câu sai',
+                upload: isFirebaseConfigured ? 'Quản trị' : 'Tải đề',
+              };
+              const label = shortDesktopLabels[item.id] || item.label;
 
-            {/* Compact Sidebar Study Progress Card */}
-            <div className="surface-card p-4">
-              <div className="flex items-center justify-between text-sm">
-                <span className="font-medium" style={{ color: 'var(--text-secondary)' }}>
-                  Tiến độ bộ hiện tại
-                </span>
-                <span className="font-bold tabular-nums" style={{ color: 'var(--accent)' }}>
-                  {deckMasteryPct}%
-                </span>
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => selectTab(item.id)}
+                  className="nav-tab-h flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium"
+                  style={{
+                    backgroundColor: isActive ? 'var(--accent-soft)' : 'transparent',
+                    color: isActive ? 'var(--accent)' : 'var(--text-secondary)',
+                    fontWeight: isActive ? 600 : 500,
+                  }}
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span>{label}</span>
+                  {typeof item.count === 'number' && (
+                    <span
+                      className="rounded-md px-1.5 py-0.5 text-xs tabular-nums"
+                      style={{
+                        backgroundColor:
+                          item.id === 'mistakes' && item.count > 0
+                            ? 'var(--err-soft)'
+                            : isActive
+                            ? 'var(--bg-surface)'
+                            : 'var(--bg-subtle)',
+                        color:
+                          item.id === 'mistakes' && item.count > 0
+                            ? 'var(--err)'
+                            : isActive
+                            ? 'var(--accent)'
+                            : 'var(--text-secondary)',
+                        fontWeight: item.id === 'mistakes' && item.count > 0 ? 700 : 600,
+                      }}
+                    >
+                      {item.count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Compact Horizontal Progress Meter */}
+          <div
+            className="hidden shrink-0 items-center gap-2.5 border-l pl-4 xl:flex"
+            style={{ borderColor: 'var(--border)' }}
+            title={`Đã đạt chuẩn ${masteredDeckCount} / ${totalDeckQuestions} câu hỏi`}
+          >
+            <div className="text-right">
+              <div className="text-xs font-semibold tabular-nums" style={{ color: 'var(--accent)' }}>
+                {deckMasteryPct}% nắm vững
               </div>
               <div
-                className="mt-2 h-2 w-full overflow-hidden rounded-full"
+                className="mt-1 h-1.5 w-24 overflow-hidden rounded-full"
                 style={{ backgroundColor: 'var(--bg-subtle)' }}
               >
                 <div
                   className="progress-fill h-full rounded-full"
                   style={{
                     width: `${deckMasteryPct}%`,
-                    background: 'linear-gradient(90deg, var(--accent), var(--warm))',
+                    backgroundColor: 'var(--accent)',
                   }}
                 />
               </div>
-              <div className="mt-2 text-xs tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-                Đã đạt chuẩn {masteredDeckCount} / {totalDeckQuestions} câu hỏi
-              </div>
             </div>
           </div>
-        </aside>
+        </div>
+      </nav>
 
-        <main className="mobile-main-pad min-w-0 flex-1 lg:pb-12">
+      {/* Main Centered Study Workspace */}
+      <div className="relative z-10 mx-auto max-w-[1140px] px-3.5 py-5 sm:px-5 sm:py-6">
+        <main className="mobile-main-pad min-w-0 lg:pb-12">
           <div key={`${activeDeck.id}-${activeTab}`} className="animate-view-enter">
             {activeTab === 'dashboard' && (
               <DashboardView
@@ -805,14 +807,14 @@ export default function App() {
       {/* Mobile Bottom Sheet for Practice Modes & Deck Switcher */}
       {mobileSheetOpen && (
         <div
-          className="fixed inset-0 z-40 flex items-end bg-black/45 lg:hidden"
+          className="animate-backdrop-fade fixed inset-0 z-40 flex items-end bg-black/50 lg:hidden"
           onClick={() => setMobileSheetOpen(false)}
           role="dialog"
           aria-modal="true"
           aria-label="Chọn chế độ luyện tập"
         >
           <div
-            className="animate-sheet-up surface-card w-full rounded-b-none rounded-t-2xl p-4 pb-6 shadow-2xl"
+            className="animate-sheet-up surface-popover w-full rounded-b-none rounded-t-2xl p-4 pb-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between gap-2">
@@ -902,9 +904,9 @@ export default function App() {
         </div>
       )}
 
-      {/* Native-feeling Mobile Bottom Navigation Dock */}
+      {/* Solid Crisp Mobile Bottom Navigation Dock */}
       <nav
-        className="glass-bar mobile-dock fixed inset-x-0 bottom-0 z-30 border-t lg:hidden"
+        className="solid-bar mobile-dock fixed inset-x-0 bottom-0 z-30 border-t lg:hidden"
         style={{ borderColor: 'var(--border)' }}
         aria-label="Thanh điều hướng di động"
       >
@@ -931,15 +933,16 @@ export default function App() {
                 onClick={() =>
                   isSheet ? setMobileSheetOpen((o) => !o) : selectTab(tab.id)
                 }
-                className="relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-xs font-medium"
+                className="dock-tab relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-xs font-medium"
                 style={{
                   color: isActive ? 'var(--accent)' : 'var(--text-secondary)',
                 }}
               >
                 <span
-                  className="relative flex h-7 w-11 items-center justify-center rounded-full"
+                  className="dock-pill relative flex h-7 w-11 items-center justify-center rounded-full"
                   style={{
                     backgroundColor: isActive ? 'var(--accent-soft)' : 'transparent',
+                    transform: isActive ? 'scale(1.04)' : 'scale(1)',
                   }}
                 >
                   <Icon className="h-4.5 w-4.5" />

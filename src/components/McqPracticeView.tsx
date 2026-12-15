@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Flag,
   RotateCcw,
   Shuffle,
@@ -12,6 +10,7 @@ import type { DeckProgress, McqQuestion, OptionKey } from '../types';
 import { shuffleMcqQuestions } from '../utils/shuffle';
 import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
+import { QuestionNavBar } from './QuestionNavBar';
 import { RichText } from './RichText';
 
 interface McqPracticeViewProps {
@@ -30,6 +29,7 @@ export function McqPracticeView({
   const [viewMode, setViewMode] = useState<'single' | 'list'>('single');
   const [workingQuestions, setWorkingQuestions] = useState<McqQuestion[]>(() => questions);
   const [isShuffled, setIsShuffled] = useState(false);
+  const [shuffleTick, setShuffleTick] = useState(0);
   const [index, setIndex] = useState(0);
   const [selectedMap, setSelectedMap] = useState<Record<string, OptionKey>>({});
   const [filterFlagged, setFilterFlagged] = useState(false);
@@ -64,6 +64,7 @@ export function McqPracticeView({
   function handleShuffle() {
     setWorkingQuestions(shuffleMcqQuestions(questions));
     setIsShuffled(true);
+    setShuffleTick((t) => t + 1);
     setIndex(0);
     setSelectedMap({});
   }
@@ -130,7 +131,10 @@ export function McqPracticeView({
     const isFlagged = Boolean(progress.attempts[q.id]?.flagged);
 
     return (
-      <div key={q.id} className="surface-card p-5 sm:p-6">
+      <div
+        key={`${q.id}-${shuffleTick}`}
+        className={`surface-card p-5 sm:p-6 ${viewMode === 'single' ? 'animate-question-swap' : ''}`}
+      >
         <div className="mb-3 flex items-start justify-between gap-3">
           <div className="text-sm font-semibold tabular-nums" style={{ color: 'var(--accent)' }}>
             Câu {q.number || displayIdx + 1}
@@ -213,7 +217,7 @@ export function McqPracticeView({
 
         {chosen && (
           <div
-            className="mt-4 rounded-lg border p-4 text-sm"
+            className="animate-reveal-down mt-4 rounded-xl border p-4 text-sm"
             style={{
               borderColor: chosen === q.correctKey ? 'var(--ok)' : 'var(--err)',
               backgroundColor: 'var(--bg-subtle)',
@@ -301,7 +305,7 @@ export function McqPracticeView({
                 : undefined
             }
           >
-            <Shuffle className="h-4 w-4" />
+            <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
             Trộn câu & đáp án
           </button>
 
@@ -322,65 +326,20 @@ export function McqPracticeView({
         </div>
       ) : viewMode === 'single' && currentQ ? (
         <div className="space-y-4">
+          <QuestionNavBar
+            items={orderedQuestions.map((q, idx) => {
+              const ans = selectedMap[q.id];
+              return {
+                id: q.id,
+                label: q.number || idx + 1,
+                status: ans ? (ans === q.correctKey ? 'correct' : 'wrong') : 'idle',
+              };
+            })}
+            currentIndex={safeIndex}
+            onSelectIndex={setIndex}
+          />
+
           {renderQuestionCard(currentQ, safeIndex)}
-
-          <div className="flex items-center justify-between">
-            <button
-              type="button"
-              disabled={safeIndex === 0}
-              onClick={() => setIndex((i) => Math.max(0, i - 1))}
-              className="btn-secondary flex items-center gap-1.5 px-4 py-2 text-sm"
-            >
-              <ChevronLeft className="h-4 w-4" />
-              Câu trước
-            </button>
-            <span className="text-sm font-medium tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-              {safeIndex + 1} / {orderedQuestions.length}
-            </span>
-            <button
-              type="button"
-              disabled={safeIndex >= orderedQuestions.length - 1}
-              onClick={() => setIndex((i) => Math.min(orderedQuestions.length - 1, i + 1))}
-              className="btn-primary flex items-center gap-1.5 px-4 py-2 text-sm"
-            >
-              Câu tiếp
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-
-          {/* Quick jump palette */}
-          <div className="surface-card p-4">
-            <div className="mb-2.5 text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
-              Điều hướng nhanh
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {orderedQuestions.map((q, idx) => {
-                const ans = selectedMap[q.id];
-                const isActive = idx === safeIndex;
-                let bg = 'var(--bg-subtle)';
-                let color = 'var(--text-primary)';
-                if (ans) {
-                  bg = ans === q.correctKey ? 'var(--ok-soft)' : 'var(--err-soft)';
-                  color = ans === q.correctKey ? 'var(--ok)' : 'var(--err)';
-                }
-                return (
-                  <button
-                    key={q.id}
-                    type="button"
-                    onClick={() => setIndex(idx)}
-                    className="h-8 w-9 rounded-md border text-sm font-semibold tabular-nums"
-                    style={{
-                      backgroundColor: bg,
-                      color,
-                      borderColor: isActive ? 'var(--accent)' : 'var(--border)',
-                    }}
-                  >
-                    {q.number || idx + 1}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
         </div>
       ) : (
         <div className="space-y-4">

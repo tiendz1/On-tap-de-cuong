@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Eye,
   EyeOff,
   Flag,
@@ -20,6 +18,7 @@ import {
 } from '../utils/essayGrader';
 import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
+import { QuestionNavBar } from './QuestionNavBar';
 import { RichText } from './RichText';
 
 interface EssayPracticeViewProps {
@@ -167,32 +166,27 @@ export function EssayPracticeView({
         </div>
       </div>
 
-      {/* Question selector tabs */}
+      {/* Horizontal Top Question Nav Bar */}
       {questions.length > 1 && (
-        <div className="flex flex-wrap gap-2">
-          {questions.map((q, idx) => (
-            <button
-              key={q.id}
-              type="button"
-              onClick={() => {
-                setIndex(idx);
-                setShowModelAnswer(false);
-              }}
-              className="rounded-lg border px-3.5 py-1.5 text-sm font-semibold tabular-nums"
-              style={{
-                borderColor: idx === safeIndex ? 'var(--accent)' : 'var(--border)',
-                backgroundColor: idx === safeIndex ? 'var(--accent-soft)' : 'var(--bg-surface)',
-                color: idx === safeIndex ? 'var(--accent)' : 'var(--text-primary)',
-              }}
-            >
-              Câu tự luận {q.number || idx + 1} ({q.maxPoints}đ)
-            </button>
-          ))}
-        </div>
+        <QuestionNavBar
+          items={questions.map((q, idx) => {
+            const ev = evaluations[q.id];
+            return {
+              id: q.id,
+              label: `Câu ${q.number || idx + 1} (${q.maxPoints}đ)`,
+              status: ev ? (ev.overallScorePct >= 70 ? 'correct' : 'wrong') : 'idle',
+            };
+          })}
+          currentIndex={safeIndex}
+          onSelectIndex={(idx) => {
+            setIndex(idx);
+            setShowModelAnswer(false);
+          }}
+        />
       )}
 
       {/* Prompt & Writing studio */}
-      <div className="surface-card p-5 sm:p-6">
+      <div key={currentQ.id} className="surface-card animate-question-swap p-5 sm:p-6">
         <div className="mb-2 flex items-center justify-between text-sm font-semibold">
           <span style={{ color: 'var(--accent)' }}>
             Câu {currentQ.number || safeIndex + 1} · Thang điểm {currentQ.maxPoints} điểm ·{' '}
@@ -263,27 +257,6 @@ export function EssayPracticeView({
                 <Sparkles className="h-4 w-4" style={{ color: 'var(--accent)' }} />
               )}
               {settings.geminiApiKey ? 'Chấm sâu bằng Gemini AI' : 'Gắn Gemini AI để chấm sâu'}
-            </button>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              disabled={safeIndex === 0}
-              onClick={() => setIndex((i) => Math.max(0, i - 1))}
-              className="btn-secondary flex items-center gap-1 px-3 py-2 text-sm"
-            >
-              <ChevronLeft className="h-4 w-4" />
-              Trước
-            </button>
-            <button
-              type="button"
-              disabled={safeIndex >= questions.length - 1}
-              onClick={() => setIndex((i) => Math.min(questions.length - 1, i + 1))}
-              className="btn-secondary flex items-center gap-1 px-3 py-2 text-sm"
-            >
-              Tiếp
-              <ChevronRight className="h-4 w-4" />
             </button>
           </div>
         </div>

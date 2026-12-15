@@ -11,11 +11,11 @@ export function LoadScreen({ ready }: LoadScreenProps) {
   const [unmounted, setUnmounted] = useState(false);
 
   useEffect(() => {
-    const t = window.setTimeout(() => setMinElapsed(true), 700);
+    const t = window.setTimeout(() => setMinElapsed(true), 620);
     const maxT = window.setTimeout(() => {
       setMinElapsed(true);
       setLeaving(true);
-    }, 1500);
+    }, 1400);
     return () => {
       window.clearTimeout(t);
       window.clearTimeout(maxT);
@@ -30,7 +30,7 @@ export function LoadScreen({ ready }: LoadScreenProps) {
 
   useEffect(() => {
     if (!leaving) return;
-    const t = window.setTimeout(() => setUnmounted(true), 340);
+    const t = window.setTimeout(() => setUnmounted(true), 300);
     return () => window.clearTimeout(t);
   }, [leaving]);
 
@@ -41,31 +41,22 @@ export function LoadScreen({ ready }: LoadScreenProps) {
       className={`loadscreen-overlay fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 ${
         leaving ? 'is-leaving' : ''
       }`}
-      style={{
-        backgroundColor: 'var(--bg-page)',
-      }}
+      style={{ backgroundColor: 'var(--bg-page)' }}
       role="status"
       aria-live="polite"
       aria-label="Đang tải không gian học tập Ôn Đề Cương"
     >
-      <div className="liquid-backdrop" aria-hidden="true">
-        <div className="liquid-orb liquid-orb-1" />
-        <div className="liquid-orb liquid-orb-2" />
-        <div className="liquid-orb liquid-orb-3" />
-      </div>
-
-      <div className="surface-card relative z-10 flex w-full max-w-xs flex-col items-center px-8 py-9 text-center">
-        <div className="mb-4 rounded-2xl p-2 shadow-lg" style={{ backgroundColor: 'var(--bg-subtle)' }}>
-          <BrandMark size={58} animated />
+      <div className="surface-card flex w-full max-w-xs flex-col items-center px-8 py-9 text-center">
+        <div
+          className="mb-4 rounded-2xl border p-2.5"
+          style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border)' }}
+        >
+          <BrandMark size={52} animated />
         </div>
 
         <div
           className="text-2xl font-extrabold tracking-tight"
-          style={{
-            background: 'linear-gradient(135deg, var(--accent), var(--accent-2))',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-          }}
+          style={{ color: 'var(--text-primary)' }}
         >
           Ôn Đề Cương
         </div>
@@ -74,12 +65,12 @@ export function LoadScreen({ ready }: LoadScreenProps) {
         </p>
 
         <div
-          className="mt-5 h-2 w-full overflow-hidden rounded-full"
+          className="mt-5 h-1.5 w-full overflow-hidden rounded-full"
           style={{ backgroundColor: 'var(--bg-subtle)' }}
         >
           <div
             className="animate-load-bar h-full w-full rounded-full"
-            style={{ background: 'linear-gradient(90deg, var(--accent), var(--accent-2), var(--warm))' }}
+            style={{ backgroundColor: 'var(--accent)' }}
           />
         </div>
       </div>
