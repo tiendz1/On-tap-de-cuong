@@ -1,0 +1,892 @@
+{
+  "id": "lich-su-11-on-tap-cuoi-hk1-26-27",
+  "title": "Hoangnhi",
+  "subject": "Lịch sử 11",
+  "institution": "Đề cương ôn tập kiểm tra cuối Học kì I",
+  "scope": "Liên bang CHXHCN Xô viết; Chủ nghĩa xã hội từ 1945 đến nay; Quá trình xâm lược và cai trị của chủ nghĩa thực dân ở Đông Nam Á; Công cuộc cải cách ở Vương quốc Xiêm",
+  "createdAt": "2026-12-16T13:50:00.000Z",
+  "updatedAt": "2026-12-16T13:50:00.000Z",
+  "mcq": [
+    {
+      "id": "ls11-ck1-mcq-1",
+      "number": 1,
+      "topic": "Liên bang CHXHCN Xô viết",
+      "prompt": "Sau cách mạng tháng Hai năm 1917, giai cấp tư sản ở nước Nga đã thành lập",
+      "options": [
+        { "key": "A", "text": "Chính phủ tư sản lâm thời." },
+        { "key": "B", "text": "Chính phủ dân tộc dân chủ." },
+        { "key": "C", "text": "Chính quyền Xô viết." },
+        { "key": "D", "text": "Chính phủ dân chủ cộng hòa." }
+      ],
+      "correctKey": "A",
+      "explanation": "Sau Cách mạng tháng Hai năm 1917, ở nước Nga hình thành cục diện hai chính quyền song song tồn tại: Chính phủ tư sản lâm thời của giai cấp tư sản và các Xô viết đại biểu công nhân, nông dân và binh lính."
+    },
+    {
+      "id": "ls11-ck1-mcq-2",
+      "number": 2,
+      "topic": "Liên bang CHXHCN Xô viết",
+      "prompt": "Sau Cách mạng tháng Hai năm 1917, chính quyền cách mạng của quần chúng nhân dân được thiết lập ở nước Nga được gọi là",
+      "options": [
+        { "key": "A", "text": "chính phủ tư sản lâm thời." },
+        { "key": "B", "text": "chính phủ dân tộc dân chủ." },
+        { "key": "C", "text": "chính quyền Xô viết." },
+        { "key": "D", "text": "chính phủ dân chủ cộng hòa." }
+      ],
+      "correctKey": "C",
+      "explanation": "Trong Cách mạng tháng Hai năm 1917, quần chúng công nhân, nông dân và binh lính đã bầu ra các Xô viết đại biểu — gọi là chính quyền Xô viết."
+    },
+    {
+      "id": "ls11-ck1-mcq-3",
+      "number": 3,
+      "topic": "Liên bang CHXHCN Xô viết",
+      "prompt": "Khi mới thành lập, Liên bang Cộng hòa xã hội chủ nghĩa Xô viết gồm 4 nước Cộng hòa là",
+      "options": [
+        { "key": "A", "text": "Nga, U-crai-na, Bê-lô-rút-xi-a và Ngoại Cáp-ca-dơ." },
+        { "key": "B", "text": "Nga, Hung-ga-ri, Bê-lô-rút-xi-a và Ngoại Cáp-ca-dơ." },
+        { "key": "C", "text": "Nga, Hung-ga-ri, Bung-ga-ri và Ngoại Cáp-ca-dơ." },
+        { "key": "D", "text": "Liên Xô, Hung-ga-ri, Bung-ga-ri và Ngoại Cáp-ca-dơ." }
+      ],
+      "correctKey": "A",
+      "explanation": "Ngày 30/12/1922, Đại hội lần thứ nhất các Xô viết toàn Liên bang đã thành lập Liên bang CHXHCN Xô viết gồm 4 nước cộng hòa đầu tiên: Nga, U-crai-na, Bê-lô-rút-xi-a và Ngoại Cáp-ca-dơ."
+    },
+    {
+      "id": "ls11-ck1-mcq-4",
+      "number": 4,
+      "topic": "Liên bang CHXHCN Xô viết",
+      "prompt": "Năm 1924, Hiến pháp đầu tiên của Liên Xô đã",
+      "options": [
+        { "key": "A", "text": "hoàn thành quá trình thành lập nhà nước Liên Xô" },
+        { "key": "B", "text": "kết thúc cuộc chiến tranh bảo vệ tổ quốc." },
+        { "key": "C", "text": "giải quyết yêu cầu hòa bình cho nhân dân" },
+        { "key": "D", "text": "giải quyết vấn đề ruộng đất cho nông dân." }
+      ],
+      "correctKey": "A",
+      "explanation": "Tháng 1/1924, bản Hiến pháp đầu tiên của Liên Xô được thông qua, chính thức hoàn thành quá trình thành lập Nhà nước Liên bang CHXHCN Xô viết."
+    },
+    {
+      "id": "ls11-ck1-mcq-5",
+      "number": 5,
+      "topic": "Liên bang CHXHCN Xô viết",
+      "prompt": "Mục tiêu của việc thành lập Liên bang Cộng hòa xã hội chủ nghĩa Xô viết là",
+      "options": [
+        { "key": "A", "text": "chống lại sự tấn công của 14 nước đế quốc." },
+        { "key": "B", "text": "thực hiện hiệu quả chính sách kinh tế mới." },
+        { "key": "C", "text": "hợp tác, giúp đỡ lẫn nhau để cùng phát triển." },
+        { "key": "D", "text": "chống lại cuộc tấn công của phát xít Đức." }
+      ],
+      "correctKey": "C",
+      "explanation": "Đến năm 1922, trình độ phát triển kinh tế – xã hội giữa các nước cộng hòa Xô viết không đồng đều, đặt ra yêu cầu phải liên minh, hợp tác, giúp đỡ lẫn nhau để cùng phát triển."
+    },
+    {
+      "id": "ls11-ck1-mcq-6",
+      "number": 6,
+      "topic": "Liên bang CHXHCN Xô viết",
+      "prompt": "Một trong những tư tưởng chỉ đạo của Lê-nin trong việc thành lập Liên bang Cộng hòa xã hội chủ nghĩa Xô viết năm 1922 là",
+      "options": [
+        { "key": "A", "text": "sự bình đẳng về mọi mặt." },
+        { "key": "B", "text": "phân biệt về tôn giáo." },
+        { "key": "C", "text": "đồng hóa về văn hóa." },
+        { "key": "D", "text": "phân biệt về chủng tộc." }
+      ],
+      "correctKey": "A",
+      "explanation": "Tư tưởng chỉ đạo của V.I. Lê-nin khi thành lập Liên bang Xô viết là: sự bình đẳng về mọi mặt, quyền dân tộc tự quyết và xây dựng một cộng đồng anh em giữa các dân tộc."
+    },
+    {
+      "id": "ls11-ck1-mcq-7",
+      "number": 7,
+      "topic": "Liên bang CHXHCN Xô viết",
+      "prompt": "Đối với Liên Xô, sự ra đời của Liên bang Cộng hòa xã hội chủ nghĩa Xô Viết không có ý nghĩa nào sau đây?",
+      "options": [
+        { "key": "A", "text": "Thể hiện sức mạnh đoàn kết, giúp đỡ nhau giữa các dân tộc Xô viết." },
+        { "key": "B", "text": "Phù hợp với lợi ích chung của các dân tộc trên đất nước Xô viết." },
+        { "key": "C", "text": "Tăng cường vị thế của Nhà nước Liên Xô trên trường quốc tế." },
+        { "key": "D", "text": "Tạo tiền đề cho sự ra đời của hệ thống tư bản chủ nghĩa trên thế giới." }
+      ],
+      "correctKey": "D",
+      "explanation": "Sự ra đời của Liên bang Xô viết tạo tiền đề cho sự ra đời của hệ thống xã hội chủ nghĩa trên thế giới (chứ không phải hệ thống tư bản chủ nghĩa)."
+    },
+    {
+      "id": "ls11-ck1-mcq-8",
+      "number": 8,
+      "topic": "Liên bang CHXHCN Xô viết",
+      "prompt": "Nội dung nào sau đây phản ánh đúng sự ra đời của Liên bang Cộng hòa xã hội chủ nghĩa Xô viết năm 1922?",
+      "options": [
+        { "key": "A", "text": "Phù hợp với lợi ích chung của các dân tộc trên đất nước Xô viết." },
+        { "key": "B", "text": "Phù hợp với xu thế phát triển chung của thế giới lúc bấy giờ." },
+        { "key": "C", "text": "Đáp ứng được nhiệm vụ cấp bách trong đấu tranh chống ngoại xâm." },
+        { "key": "D", "text": "Chưa phù hợp với nguyện vọng các dân tộc trên đất nước Xô viết." }
+      ],
+      "correctKey": "A",
+      "explanation": "Sự thành lập Liên bang Xô viết năm 1922 trên nguyên tắc tự nguyện, bình đẳng phù hợp với lợi ích chung của tất cả các dân tộc trên đất nước Xô viết."
+    },
+    {
+      "id": "ls11-ck1-mcq-9",
+      "number": 9,
+      "topic": "Liên bang CHXHCN Xô viết",
+      "prompt": "Liên bang Cộng hòa xã hội chủ nghĩa Xô viết ra đời năm 1922 đã",
+      "options": [
+        { "key": "A", "text": "đánh dấu Liên Xô hoàn thành công cuộc đấu tranh chống thù trong, giặc ngoài." },
+        { "key": "B", "text": "chứng tỏ chế độ quân chủ chuyên chế do Nga hoàng đứng đầu hoàn toàn sụp đổ." },
+        { "key": "C", "text": "đánh dấu sự xác lập chế độ xã hội chủ nghĩa trên toàn lãnh thổ Liên Xô rộng lớn." },
+        { "key": "D", "text": "đánh dấu Liên Xô đã hoàn thành công cuộc xây dựng chế độ xã hội chủ nghĩa." }
+      ],
+      "correctKey": "C",
+      "explanation": "Sự ra đời của Liên bang CHXHCN Xô viết (12/1922) đã đánh dấu sự xác lập chế độ xã hội chủ nghĩa trên toàn lãnh thổ Liên Xô rộng lớn."
+    },
+    {
+      "id": "ls11-ck1-mcq-10",
+      "number": 10,
+      "topic": "Liên bang CHXHCN Xô viết",
+      "prompt": "Nội dung nào dưới đây không phải là tư tưởng chỉ đạo của Lê-nin trong việc thành lập Liên bang Cộng hòa xã hội chủ nghĩa Xô viết?",
+      "options": [
+        { "key": "A", "text": "Sự bình đẳng về mọi mặt giữa các dân tộc." },
+        { "key": "B", "text": "Quyền dân tộc tự quyết của các dân tộc." },
+        { "key": "C", "text": "Xây dựng một cộng đồng anh em giữa các dân tộc." },
+        { "key": "D", "text": "Dùng bạo lực để xây dựng nền chuyên chính vô sản." }
+      ],
+      "correctKey": "D",
+      "explanation": "Lê-nin kiên quyết phản đối cưỡng ép, bạo lực giữa các dân tộc; Liên bang được thành lập dựa trên bình đẳng, quyền tự quyết và tinh thần cộng đồng anh em."
+    },
+    {
+      "id": "ls11-ck1-mcq-11",
+      "number": 11,
+      "topic": "Liên bang CHXHCN Xô viết",
+      "prompt": "Nội dung nào sau đây không phản ánh đúng ý nghĩa sự ra đời của Liên bang Cộng hòa xã hội chủ nghĩa Xô viết đối với Liên Xô?",
+      "options": [
+        { "key": "A", "text": "Giải quyết đúng đắn vấn đề dân tộc trên đất nước Xô viết." },
+        { "key": "B", "text": "Cổ vũ phong trào giải phóng dân tộc ở các nước thuộc địa." },
+        { "key": "C", "text": "Củng cố và tăng cường vị thế của Liên Xô trên trường quốc tế." },
+        { "key": "D", "text": "Tạo điều kiện để các nước cộng hòa phát triển kinh tế - xã hội." }
+      ],
+      "correctKey": "B",
+      "explanation": "Cổ vũ phong trào giải phóng dân tộc ở các nước thuộc địa là ý nghĩa quốc tế của sự ra đời Liên bang Xô viết, không phải ý nghĩa trong nước (đối với Liên Xô)."
+    },
+    {
+      "id": "ls11-ck1-mcq-12",
+      "number": 12,
+      "topic": "Liên bang CHXHCN Xô viết",
+      "prompt": "Sự ra đời của Liên bang cộng hòa xã hội chủ nghĩa Xô Viết đã",
+      "options": [
+        { "key": "A", "text": "giải phóng các dân tộc trên toàn thế giới." },
+        { "key": "B", "text": "lãnh đạo phong trào công nhân ở các nước tư bản." },
+        { "key": "C", "text": "tạo nên sức mạnh tổng hợp để xây dựng CNXH và bảo vệ đất nước." },
+        { "key": "D", "text": "đập tan âm mưu xâm lược của các nước đế quốc." }
+      ],
+      "correctKey": "C",
+      "explanation": "Việc hợp nhất các nước cộng hòa Xô viết đã tạo nên sức mạnh tổng hợp to lớn để nhân dân Liên Xô xây dựng chủ nghĩa xã hội và bảo vệ đất nước."
+    },
+    {
+      "id": "ls11-ck1-mcq-13",
+      "number": 13,
+      "topic": "Chủ nghĩa xã hội từ 1945 đến nay",
+      "prompt": "Quốc gia nào sau đây ở châu Á chọn con đường phát triển lên chủ nghĩa xã hội?",
+      "options": [
+        { "key": "A", "text": "Trung Quốc." },
+        { "key": "B", "text": "Nhật Bản." },
+        { "key": "C", "text": "Thái Lan." },
+        { "key": "D", "text": "Hàn Quốc." }
+      ],
+      "correctKey": "A",
+      "explanation": "Tháng 10/1949, nước Cộng hòa Nhân dân Trung Hoa thành lập và lựa chọn con đường phát triển lên chủ nghĩa xã hội; Nhật Bản, Thái Lan, Hàn Quốc phát triển theo con đường tư bản chủ nghĩa."
+    },
+    {
+      "id": "ls11-ck1-mcq-14",
+      "number": 14,
+      "topic": "Chủ nghĩa xã hội từ 1945 đến nay",
+      "prompt": "Quốc gia nào sau đây ở Mĩ la tinh chọn con đường phát triển lên chủ nghĩa xã hội?",
+      "options": [
+        { "key": "A", "text": "Cuba." },
+        { "key": "B", "text": "Braxin." },
+        { "key": "C", "text": "Áchentina." },
+        { "key": "D", "text": "Mêhicô." }
+      ],
+      "correctKey": "A",
+      "explanation": "Sau thắng lợi của Cách mạng Cu-ba năm 1959, từ năm 1961 Cu-ba chính thức bước vào thời kì xây dựng chủ nghĩa xã hội ở khu vực Mĩ La-tinh."
+    },
+    {
+      "id": "ls11-ck1-mcq-15",
+      "number": 15,
+      "topic": "Chủ nghĩa xã hội từ 1945 đến nay",
+      "prompt": "Trong công cuộc cải cách, mở cửa (12/1978), Trung Quốc xác định lấy phát triển lĩnh vực nào làm trung tâm?",
+      "options": [
+        { "key": "A", "text": "kinh tế." },
+        { "key": "B", "text": "chính trị." },
+        { "key": "C", "text": "quân sự." },
+        { "key": "D", "text": "văn hóa." }
+      ],
+      "correctKey": "A",
+      "explanation": "Đường lối cải cách, mở cửa từ tháng 12/1978 của Trung Quốc xác định lấy phát triển kinh tế làm trung tâm."
+    },
+    {
+      "id": "ls11-ck1-mcq-16",
+      "number": 16,
+      "topic": "Chủ nghĩa xã hội từ 1945 đến nay",
+      "prompt": "Mục tiêu chủ yếu của công cuộc cải cách, mở cửa ở Trung Quốc (1978) là",
+      "options": [
+        { "key": "A", "text": "đưa Trung Quốc thành quốc gia giàu mạnh, dân chủ, văn minh." },
+        { "key": "B", "text": "mở rộng quan hệ hợp tác toàn diện với các nước tư bản phát triển." },
+        { "key": "C", "text": "hoàn thành triệt để cuộc cách mạng dân tộc dân chủ nhân dân." },
+        { "key": "D", "text": "phát triển kinh tế xã hội chủ nghĩa do Nhà nước nắm độc quyền." }
+      ],
+      "correctKey": "A",
+      "explanation": "Công cuộc cải cách, mở cửa ở Trung Quốc hướng tới xây dựng chủ nghĩa xã hội đặc sắc Trung Quốc với mục tiêu biến Trung Quốc thành quốc gia giàu mạnh, dân chủ và văn minh."
+    },
+    {
+      "id": "ls11-ck1-mcq-17",
+      "number": 17,
+      "topic": "Chủ nghĩa xã hội từ 1945 đến nay",
+      "prompt": "Trong những năm 1944-1945, các nước Đông Âu nổi dậy giành chính quyền xuất phát từ điều kiện khách quan thuận lợi nào sau đây?",
+      "options": [
+        { "key": "A", "text": "Phát xít Nhật đã bị tiêu diệt hoàn toàn." },
+        { "key": "B", "text": "Chiến tranh thế giới II lan rộng sang châu Á." },
+        { "key": "C", "text": "Khối Đồng minh chống phát xít được thành lập." },
+        { "key": "D", "text": "Thất bại của chủ nghĩa phát xít ở châu Âu." }
+      ],
+      "correctKey": "D",
+      "explanation": "Trong những năm 1944–1945, thắng lợi của Hồng quân Liên Xô và thất bại của chủ nghĩa phát xít ở châu Âu đã tạo điều kiện khách quan thuận lợi để nhân dân các nước Đông Âu nổi dậy giành chính quyền."
+    },
+    {
+      "id": "ls11-ck1-mcq-18",
+      "number": 18,
+      "topic": "Chủ nghĩa xã hội từ 1945 đến nay",
+      "prompt": "Nguyên nhân khách quan dẫn đến sự sụp đổ chủ nghĩa xã hội ở Liên Xô và Đông Âu là",
+      "options": [
+        { "key": "A", "text": "đường lối lãnh đạo chủ quan, duy ý chí." },
+        { "key": "B", "text": "chưa khai thác tốt thành tựu khoa học kĩ thuật." },
+        { "key": "C", "text": "công cuộc cải tổ đất nước có nhiều sai lầm." },
+        { "key": "D", "text": "sự chống phá quyết liệt của các thế lực thù địch." }
+      ],
+      "correctKey": "D",
+      "explanation": "Các phương án A, B, C đều là nguyên nhân chủ quan bên trong; sự chống phá quyết liệt của các thế lực thù địch (nhất là từ bên ngoài) là nguyên nhân khách quan."
+    },
+    {
+      "id": "ls11-ck1-mcq-19",
+      "number": 19,
+      "topic": "Chủ nghĩa xã hội từ 1945 đến nay",
+      "prompt": "Một trong những nguyên nhân chủ quan dẫn đến sự sụp đổ của chế độ xã hội chủ nghĩa ở Liên Xô và Đông Âu là",
+      "options": [
+        { "key": "A", "text": "sự chống phá của các thế lực thù địch." },
+        { "key": "B", "text": "đường lối lãnh đạo chủ quan, duy ý chí." },
+        { "key": "C", "text": "không chịu tiến hành cải tổ đất nước." },
+        { "key": "D", "text": "niềm tin của các tầng lớp nhân dân suy giảm." }
+      ],
+      "correctKey": "B",
+      "explanation": "Đường lối lãnh đạo mang tính chủ quan, duy ý chí, quan liêu, bao cấp, chậm đổi mới cơ chế quản lí là nguyên nhân chủ quan sâu xa dẫn đến khủng hoảng và sụp đổ ở Liên Xô và Đông Âu."
+    },
+    {
+      "id": "ls11-ck1-mcq-20",
+      "number": 20,
+      "topic": "Chủ nghĩa xã hội từ 1945 đến nay",
+      "prompt": "Một trong những khó khăn của Cuba trong công cuộc xây dựng chủ nghĩa xã hội từ 1991 đến nay là",
+      "options": [
+        { "key": "A", "text": "lệnh cấm vận kéo dài của Mĩ và phương Tây." },
+        { "key": "B", "text": "sự chống phá quyết liệt của các thế lực thù địch." },
+        { "key": "C", "text": "mô hình kinh tế tập trung bao cấp kém hiệu quả." },
+        { "key": "D", "text": "mâu thuẫn sắc tộc, tôn giáo không thể điều hòa." }
+      ],
+      "correctKey": "A",
+      "explanation": "Từ năm 1991 đến nay, Cu-ba tiếp tục kiên định con đường CNXH nhưng gặp nhiều khó khăn do lệnh cấm vận kinh tế, thương mại kéo dài của Mĩ và phương Tây."
+    },
+    {
+      "id": "ls11-ck1-mcq-21",
+      "number": 21,
+      "topic": "Chủ nghĩa xã hội từ 1945 đến nay",
+      "prompt": "Quốc gia nào dưới đây không đi theo con đường xã hội chủ nghĩa?",
+      "options": [
+        { "key": "A", "text": "Cộng hòa xã hội chủ nghĩa Việt Nam." },
+        { "key": "B", "text": "Cộng hòa Dân chủ Nhân dân Lào." },
+        { "key": "C", "text": "Cộng hòa nhân dân Trung Hoa." },
+        { "key": "D", "text": "Đại Hàn Dân Quốc." }
+      ],
+      "correctKey": "D",
+      "explanation": "Đại Hàn Dân Quốc (Hàn Quốc) đi theo con đường tư bản chủ nghĩa; Việt Nam, Lào và Trung Quốc đều đi theo con đường xã hội chủ nghĩa."
+    },
+    {
+      "id": "ls11-ck1-mcq-22",
+      "number": 22,
+      "topic": "Chủ nghĩa xã hội từ 1945 đến nay",
+      "prompt": "Từ nửa cuối những năm 70 - đầu những năm 80 của thế kỉ XX, các nước xã hội chủ nghĩa ở Đông Âu và Liên Xô",
+      "options": [
+        { "key": "A", "text": "bước vào giai đoạn phát triển đỉnh cao." },
+        { "key": "B", "text": "ra đời và bước đầu đạt được nhiều thành tựu." },
+        { "key": "C", "text": "lâm vào suy thoái, khủng hoảng trên nhiều lĩnh vực." },
+        { "key": "D", "text": "tiến hành cải cách, đưa đất nước thoát khỏi khủng hoảng." }
+      ],
+      "correctKey": "C",
+      "explanation": "Từ nửa sau thập niên 1970 đến thập niên 1980, các nước xã hội chủ nghĩa ở Đông Âu và Liên Xô lâm vào tình trạng trì trệ, suy thoái và khủng hoảng kinh tế – xã hội trầm trọng."
+    },
+    {
+      "id": "ls11-ck1-mcq-23",
+      "number": 23,
+      "topic": "Chủ nghĩa xã hội từ 1945 đến nay",
+      "prompt": "Công cuộc xây dựng chủ nghĩa xã hội từ sau năm 1991 tiếp tục được duy trì và đẩy mạnh ở những quốc gia nào sau đây?",
+      "options": [
+        { "key": "A", "text": "Trung Quốc, Việt Nam, Lào, Cu-ba." },
+        { "key": "B", "text": "Trung Quốc, Nga, Việt Nam, Lào." },
+        { "key": "C", "text": "Hàn Quốc, Triều Tiên, Việt Nam, Cu-ba." },
+        { "key": "D", "text": "Lào, Cu-ba, Hàn Quốc, Nhật Bản." }
+      ],
+      "correctKey": "A",
+      "explanation": "Sau khi chế độ XHCN sụp đổ ở Liên Xô và Đông Âu (1991), công cuộc xây dựng CNXH tiếp tục được duy trì và đẩy mạnh ở Trung Quốc, Việt Nam, Lào và Cu-ba."
+    },
+    {
+      "id": "ls11-ck1-mcq-24",
+      "number": 24,
+      "topic": "Chủ nghĩa xã hội từ 1945 đến nay",
+      "prompt": "Thành tựu trong công cuộc xây dựng chủ nghĩa xã hội ở Trung Quốc, Việt Nam, Lào, Cu-ba từ năm 1991 đã chứng minh",
+      "options": [
+        { "key": "A", "text": "sức sống của chủ nghĩa xã hội trong một thế giới có nhiều biến động." },
+        { "key": "B", "text": "chủ nghĩa tư bản không còn là một hệ thống duy nhất trên thế giới." },
+        { "key": "C", "text": "chủ nghĩa xã hội ngày càng phát triển và mở rộng về không gian địa lí." },
+        { "key": "D", "text": "chủ nghĩa xã hội đã trở thành một hệ thống trên phạm vi thế giới." }
+      ],
+      "correctKey": "A",
+      "explanation": "Những thành tựu to lớn về kinh tế, xã hội của Trung Quốc, Việt Nam, Lào, Cu-ba từ năm 1991 đến nay chứng minh sức sống mãnh liệt của chủ nghĩa xã hội trong một thế giới nhiều biến động."
+    },
+    {
+      "id": "ls11-ck1-mcq-25",
+      "number": 25,
+      "topic": "Chủ nghĩa xã hội từ 1945 đến nay",
+      "prompt": "Những thành tựu của công cuộc đổi mới, cải cách ở các nước châu Á, khu vực Mỹ La-tinh là cơ sở để khẳng định",
+      "options": [
+        { "key": "A", "text": "con đường đi lên chủ nghĩa xã hội phù hợp với xu thế phát triển của thời đại." },
+        { "key": "B", "text": "chủ nghĩa xã hội ngày càng phát triển và mở rộng về không gian địa lí." },
+        { "key": "C", "text": "chủ nghĩa tư bản không còn là một hệ thống duy nhất trên thế giới." },
+        { "key": "D", "text": "chủ nghĩa xã hội đã trở thành một hệ thống trên phạm vi thế giới." }
+      ],
+      "correctKey": "A",
+      "explanation": "Thành tựu đổi mới, cải cách ở các nước XHCN châu Á và Mĩ La-tinh khẳng định con đường đi lên chủ nghĩa xã hội phù hợp với thực tiễn và xu thế phát triển của thời đại."
+    },
+    {
+      "id": "ls11-ck1-mcq-26",
+      "number": 26,
+      "topic": "Chủ nghĩa xã hội từ 1945 đến nay",
+      "prompt": "Từ năm 1976 đến nay, nhân dân Việt Nam thực hiện nhiệm vụ chiến lược nào sau đây?",
+      "options": [
+        { "key": "A", "text": "Xây dựng chủ nghĩa xã hội." },
+        { "key": "B", "text": "Kháng chiến chống Pháp." },
+        { "key": "C", "text": "Kháng chiến chống Mĩ." },
+        { "key": "D", "text": "Giải phóng dân tộc." }
+      ],
+      "correctKey": "A",
+      "explanation": "Sau thắng lợi năm 1975 và thống nhất đất nước về mặt nhà nước năm 1976, cả nước Việt Nam cùng bước vào thời kì đi lên xây dựng chủ nghĩa xã hội."
+    },
+    {
+      "id": "ls11-ck1-mcq-27",
+      "number": 27,
+      "topic": "Chủ nghĩa xã hội từ 1945 đến nay",
+      "prompt": "Miền Bắc Việt Nam tiến lên xây dựng chủ nghĩa xã hội sau thắng lợi của",
+      "options": [
+        { "key": "A", "text": "cuộc kháng chiến chống thực dân Pháp năm 1954." },
+        { "key": "B", "text": "Hiệp định Pari về Việt Nam được kí kết năm 1973." },
+        { "key": "C", "text": "cuộc kháng chiến chống Mĩ và tay sai năm 1975." },
+        { "key": "D", "text": "quá trình thống nhất hai miền Nam – Bắc năm 1976." }
+      ],
+      "correctKey": "A",
+      "explanation": "Sau thắng lợi của cuộc kháng chiến chống thực dân Pháp năm 1954, miền Bắc Việt Nam hoàn toàn được giải phóng và bước đầu xây dựng chủ nghĩa xã hội."
+    },
+    {
+      "id": "ls11-ck1-mcq-28",
+      "number": 28,
+      "topic": "Xâm lược và cai trị Đông Nam Á",
+      "prompt": "Từ thế kỉ XVI, các nước phương Tây bắt đầu xâm nhập vào khu vực Đông Nam Á thông qua hoạt động",
+      "options": [
+        { "key": "A", "text": "buôn bán và truyền giáo." },
+        { "key": "B", "text": "đầu tư phát triển kinh tế." },
+        { "key": "C", "text": "mở rộng giao lưu văn hóa." },
+        { "key": "D", "text": "xây dựng cơ sở hạ tầng." }
+      ],
+      "correctKey": "A",
+      "explanation": "Từ đầu thế kỉ XVI, sau các cuộc phát kiến địa lí, thực dân phương Tây bắt đầu mở rộng xâm nhập vào Đông Nam Á thông qua hoạt động buôn bán và truyền giáo."
+    },
+    {
+      "id": "ls11-ck1-mcq-29",
+      "number": 29,
+      "topic": "Xâm lược và cai trị Đông Nam Á",
+      "prompt": "Các nước thực dân phương Tây xâm lược Đông Nam Á trong bối cảnh phần lớn các nước ở đây",
+      "options": [
+        { "key": "A", "text": "có nền kinh tế phát triển mạnh mẽ." },
+        { "key": "B", "text": "có tình hình chính trị, xã hội ổn định." },
+        { "key": "C", "text": "chế độ phong kiến phát triển đỉnh cao." },
+        { "key": "D", "text": "chế độ phong kiến suy thoái, khủng hoảng." }
+      ],
+      "correctKey": "D",
+      "explanation": "Khi thực dân phương Tây đẩy mạnh xâm lược, phần lớn các quốc gia Đông Nam Á đều có chế độ phong kiến bước vào thời kì suy thoái, khủng hoảng về chính trị, kinh tế, xã hội."
+    },
+    {
+      "id": "ls11-ck1-mcq-30",
+      "number": 30,
+      "topic": "Xâm lược và cai trị Đông Nam Á",
+      "prompt": "Giữa thế kỉ XVI, Phi-líp-pin bị thực dân phương Tây nào xâm lược và thống trị?",
+      "options": [
+        { "key": "A", "text": "Anh." },
+        { "key": "B", "text": "Pháp." },
+        { "key": "C", "text": "Hà Lan." },
+        { "key": "D", "text": "Tây Ban Nha." }
+      ],
+      "correctKey": "D",
+      "explanation": "Giữa thế kỉ XVI, thực dân Tây Ban Nha xâm lược và thống trị Phi-líp-pin (đến năm 1898, sau chiến tranh Mĩ – Tây Ban Nha, Phi-líp-pin chuyển thành thuộc địa của Mĩ)."
+    },
+    {
+      "id": "ls11-ck1-mcq-31",
+      "number": 31,
+      "topic": "Công cuộc cải cách ở Xiêm",
+      "prompt": "Xiêm là nước duy nhất ở Đông Nam Á giữ được độc lập tương đối về chính trị vì một trong những lí do nào sau đây?",
+      "options": [
+        { "key": "A", "text": "Do thực hiện đường lối ngoại giao mềm dẻo." },
+        { "key": "B", "text": "Do Xiêm là nước có tiềm lực mạnh về kinh tế." },
+        { "key": "C", "text": "Xiêm liên minh quân sự chặt chẽ với nước Mỹ." },
+        { "key": "D", "text": "Xiêm đã tiến hành cuộc cách mạng tư sản sớm." }
+      ],
+      "correctKey": "A",
+      "explanation": "Nhờ tiến hành công cuộc cải cách đất nước kết hợp chính sách ngoại giao mềm dẻo (lợi dụng mâu thuẫn Anh – Pháp, chấp nhận cắt nhượng một số vùng lãnh thổ phụ thuộc), Xiêm giữ được độc lập tương đối về chính trị."
+    },
+    {
+      "id": "ls11-ck1-mcq-32",
+      "number": 32,
+      "topic": "Xâm lược và cai trị Đông Nam Á",
+      "prompt": "Cuối thế kỉ XIX, Việt Nam, Lào, Campuchia đã trở thành thuộc địa của thực dân",
+      "options": [
+        { "key": "A", "text": "Anh" },
+        { "key": "B", "text": "Pháp" },
+        { "key": "C", "text": "Tây Ban Nha" },
+        { "key": "D", "text": "Bồ Đào Nha" }
+      ],
+      "correctKey": "B",
+      "explanation": "Trải qua gần nửa thế kỉ tiến hành chiến tranh xâm lược (từ 1858 đến cuối thế kỉ XIX), thực dân Pháp đã hoàn thành việc xâm chiếm ba nước Đông Dương: Việt Nam, Lào và Cam-pu-chia."
+    },
+    {
+      "id": "ls11-ck1-mcq-33",
+      "number": 33,
+      "topic": "Xâm lược và cai trị Đông Nam Á",
+      "prompt": "Đầu thế kỉ XX, hầu hết các nước trong khu vực Đông Nam Á đều trở thành",
+      "options": [
+        { "key": "A", "text": "các nước dân chủ cộng hòa độc lập" },
+        { "key": "B", "text": "thuộc địa của thực dân phương Tây." },
+        { "key": "C", "text": "trung tâm hàng hải lớn trên thế giới." },
+        { "key": "D", "text": "các quốc gia phong kiến độc lập, tự chủ." }
+      ],
+      "correctKey": "B",
+      "explanation": "Đến đầu thế kỉ XX, hầu hết các quốc gia Đông Nam Á đều trở thành thuộc địa của thực dân phương Tây (trừ Vương quốc Xiêm giữ được nền độc lập tương đối)."
+    },
+    {
+      "id": "ls11-ck1-mcq-34",
+      "number": 34,
+      "topic": "Xâm lược và cai trị Đông Nam Á",
+      "prompt": "Một trong những chính sách cai trị về kinh tế của thực dân phương Tây đối với các nước Đông Nam Á từ cuối thế kỉ XIX là",
+      "options": [
+        { "key": "A", "text": "vơ vét tài nguyên thiên nhiên." },
+        { "key": "B", "text": "đưa quân đội trực tiếp cai trị." },
+        { "key": "C", "text": "tập trung phát triển công nghiệp nặng." },
+        { "key": "D", "text": "truyền bá và áp đặt Thiên chúa giáo." }
+      ],
+      "correctKey": "A",
+      "explanation": "Về kinh tế, thực dân phương Tây thi hành chính sách vơ vét tài nguyên thiên nhiên, bóc lột sức lao động, biến các thuộc địa thành nơi cung cấp nguyên liệu và thị trường tiêu thụ hàng hóa cho chính quốc."
+    },
+    {
+      "id": "ls11-ck1-mcq-35",
+      "number": 35,
+      "topic": "Xâm lược và cai trị Đông Nam Á",
+      "prompt": "Một trong những chính sách cai trị về văn hóa, xã hội của thực dân phương Tây đối với các nước Đông Nam Á từ cuối thế kỉ XIX là",
+      "options": [
+        { "key": "A", "text": "thực hiện chính sách chia để trị" },
+        { "key": "B", "text": "cử học sinh giỏi đi du học phương Tây" },
+        { "key": "C", "text": "thực hiện chính sách ngu dân." },
+        { "key": "D", "text": "xây dựng cơ sở hạ tầng hiện đại." }
+      ],
+      "correctKey": "C",
+      "explanation": "Về văn hóa – xã hội, thực dân phương Tây thi hành chính sách ngu dân, kìm hãm nhân dân thuộc địa trong tình trạng lạc hậu, nghèo đói và làm xói mòn các giá trị truyền thống."
+    },
+    {
+      "id": "ls11-ck1-mcq-36",
+      "number": 36,
+      "topic": "Xâm lược và cai trị Đông Nam Á",
+      "prompt": "Tiếp sau các cuộc phát kiến địa lý, tư bản phương Tây có hoạt động nào sau đây ở Đông Nam Á?",
+      "options": [
+        { "key": "A", "text": "Xâm nhập thị trường và xâm lược thuộc địa" },
+        { "key": "B", "text": "Đầu tư phát triển kinh tế nông nghiệp" },
+        { "key": "C", "text": "Chỉ tập trung vào truyền bá Thiên chúa giáo" },
+        { "key": "D", "text": "Đầu tư phát triển các khu công nghiệp" }
+      ],
+      "correctKey": "A",
+      "explanation": "Tiếp sau các cuộc phát kiến địa lí, tư bản phương Tây đẩy mạnh buôn bán, xâm nhập thị trường rồi từng bước tiến hành chiến tranh xâm lược thuộc địa ở Đông Nam Á."
+    },
+    {
+      "id": "ls11-ck1-mcq-37",
+      "number": 37,
+      "topic": "Công cuộc cải cách ở Xiêm",
+      "prompt": "Công cuộc cải cách toàn diện ở nước Xiêm cuối thế kỉ XIX chủ yếu được tiến hành dưới thời trị vì của vua",
+      "options": [
+        { "key": "A", "text": "Rama V." },
+        { "key": "B", "text": "Nô-rô-đôm." },
+        { "key": "C", "text": "Minh Trị." },
+        { "key": "D", "text": "Quang Tự." }
+      ],
+      "correctKey": "A",
+      "explanation": "Công cuộc cải cách ở Vương quốc Xiêm được khởi xướng từ thời vua Ra-ma IV và tiến hành toàn diện, sâu rộng nhất dưới thời vua Ra-ma V (Chu-la-long-con, trị vì 1868–1910)."
+    },
+    {
+      "id": "ls11-ck1-mcq-38",
+      "number": 38,
+      "topic": "Công cuộc cải cách ở Xiêm",
+      "prompt": "Nội dung nào sau đây phản ánh đúng bối cảnh lịch sử của vương quốc Xiêm cuối thế kỉ XIX?",
+      "options": [
+        { "key": "A", "text": "Đất nước phát triển mạnh theo con đường tư bản chủ nghĩa." },
+        { "key": "B", "text": "Đứng trước sự đe dọa xâm lược của thực dân phương Tây." },
+        { "key": "C", "text": "Chế độ phong kiến bước vào thời kì phát triển thịnh đạt." },
+        { "key": "D", "text": "Các cuộc khởi nghĩa của nông dân diễn ra liên tiếp." }
+      ],
+      "correctKey": "B",
+      "explanation": "Từ giữa đến cuối thế kỉ XIX, Vương quốc Xiêm đứng trước nguy cơ bị thực dân phương Tây (đặc biệt là Anh từ phía Tây và Pháp từ phía Đông) đe dọa xâm lược."
+    },
+    {
+      "id": "ls11-ck1-mcq-39",
+      "number": 39,
+      "topic": "Công cuộc cải cách ở Xiêm",
+      "prompt": "Nhận thức được mối đe dọa của chủ nghĩa thực dân và nhu cầu phát triển đất nước, từ nửa sau thế kỉ XIX, triều đình Xiêm đã có hoạt động nào sau đây?",
+      "options": [
+        { "key": "A", "text": "Tiến hành công cuộc cải cách đất nước theo hướng hiện đại" },
+        { "key": "B", "text": "Mở lớp dạy tiếng Anh và tiếng Pháp cho quan lại theo học" },
+        { "key": "C", "text": "Mua các phát minh của nước ngoài ứng dụng vào sản xuất" },
+        { "key": "D", "text": "Cắt một phần đất đai cho Anh và Pháp để đổi lấy hòa bình" }
+      ],
+      "correctKey": "A",
+      "explanation": "Trước nguy cơ bị xâm lược và nhu cầu phát triển đất nước, các vua Ra-ma IV và đặc biệt là Ra-ma V đã tiến hành công cuộc cải cách toàn diện đất nước theo hướng hiện đại (mô hình phương Tây)."
+    },
+    {
+      "id": "ls11-ck1-mcq-40",
+      "number": 40,
+      "topic": "Xâm lược và cai trị Đông Nam Á",
+      "prompt": "Đâu không phải là thủ đoạn thực dân phương Tây thực hiện để xâm nhập vào khu vực Đông Nam Á từ thế kỉ XVI?",
+      "options": [
+        { "key": "A", "text": "Buôn bán." },
+        { "key": "B", "text": "Truyền đạo." },
+        { "key": "C", "text": "Cải cách." },
+        { "key": "D", "text": "Chiến tranh xâm lược." }
+      ],
+      "correctKey": "C",
+      "explanation": "Các thủ đoạn xâm nhập và xâm lược của thực dân phương Tây ở Đông Nam Á gồm: buôn bán, truyền đạo, xâm nhập thị trường, ép kí hiệp ước bất bình đẳng và chiến tranh xâm lược; \"cải cách\" không phải thủ đoạn xâm nhập của thực dân."
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "ls11-ck1-tf-1",
+      "number": 1,
+      "topic": "Liên bang CHXHCN Xô viết",
+      "prompt": "Cho đoạn tư liệu sau:",
+      "passage": "“Liên Xô, nhà nước chuyên chính vô sản đầu tiên, đã tỏ ra có sức mạnh phi thường. Ngay từ khi mới thành lập, Liên Xô chẳng những đập tan được bọn phản cách mạng trong nước, mà còn đánh thắng cuộc can thiệp vũ trang của 14 nước đế quốc, chưa đầy 30 năm sau lại đánh thắng hoàn toàn bọn phát xít Đức – Ý – Nhật, chẳng những bảo vệ được Nhà nước Xô viết mình mà còn góp phần to lớn giải phóng nhiều nước khác, cứu cả loài người khỏi ách nô lệ của chủ nghĩa phát xít.”",
+      "source": "Hồ Chí Minh, Cách mạng Tháng Mười vĩ đại mở ra con đường giải phóng cho các dân tộc, trích trong: Hồ Chí Minh, Toàn tập, Tập 15, NXB Chính trị quốc gia Sự thật, Hà Nội, 2011",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Đoạn tư liệu cung cấp thông tin về nhà nước chuyên chính vô sản đầu tiên trên thế giới là Liên Xô.",
+          "isTrue": true,
+          "explanation": "Đúng. Đoạn trích mở đầu trực tiếp bằng câu: “Liên Xô, nhà nước chuyên chính vô sản đầu tiên, đã tỏ ra có sức mạnh phi thường”."
+        },
+        {
+          "key": "b",
+          "text": "Liên Xô đã góp phần quan trọng vào tiêu diệt chủ nghĩa phát xít, giải phóng nhân loại.",
+          "isTrue": true,
+          "explanation": "Đúng. Đoạn tư liệu khẳng định Liên Xô “đánh thắng hoàn toàn bọn phát xít Đức – Ý – Nhật... góp phần to lớn giải phóng nhiều nước khác, cứu cả loài người khỏi ách nô lệ của chủ nghĩa phát xít”."
+        },
+        {
+          "key": "c",
+          "text": "Sự ra đời của Liên Xô bắt nguồn từ nguyên tắc tự quyết và có chính sách cưỡng chế của nước Nga.",
+          "isTrue": false,
+          "explanation": "Sai. Liên bang Xô viết ra đời dựa trên nguyên tắc bình đẳng, tự nguyện và quyền dân tộc tự quyết theo tư tưởng Lê-nin, không có chính sách cưỡng chế của nước Nga."
+        },
+        {
+          "key": "d",
+          "text": "Liên Xô đánh thắng phát xít Nhật là điều kiện thuận lợi để Việt Nam giành thắng lợi trong Cách mạng tháng Tám năm 1945.",
+          "isTrue": true,
+          "explanation": "Đúng. Tháng 8/1945, Liên Xô tuyên chiến và nhanh chóng tiêu diệt đạo quân Quan Đông của phát xít Nhật, buộc Nhật đầu hàng Đồng minh không điều kiện, tạo thời cơ khách quan thuận lợi để nhân dân Việt Nam Tổng khởi nghĩa giành chính quyền."
+        }
+      ]
+    },
+    {
+      "id": "ls11-ck1-tf-2",
+      "number": 2,
+      "topic": "Liên bang CHXHCN Xô viết",
+      "prompt": "Cho đoạn tư liệu sau đây:",
+      "passage": "Đến năm 1922, nước Nga Xô viết và các nước cộng hòa Xô viết đồng minh có sự phát triển không đồng đều về kinh tế, văn hóa, chính trị. Trong khi Nga là nước có nền kinh tế công nghiệp tương đối phát triển (nhờ thực hiện chính sách Kinh tế mới), các nước khác vẫn trong tình trạng nông nghiệp lạc hậu. Các nước cộng hòa Xô viết cũng chưa có sự thống nhất về các chính sách phát triển kinh tế, văn hóa, giáo dục,... Điều đó đặt ra yêu cầu phải hợp tác, giúp đỡ lẫn nhau để cùng phát triển.",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Liên bang Cộng hòa xã hội chủ nghĩa Xô viết được thành lập năm 1922 trong bối cảnh kinh tế nước Nga và các nước Xô viết khác có sự phát triển tương đối đồng đều.",
+          "isTrue": false,
+          "explanation": "Sai. Đoạn tư liệu nêu rõ đến năm 1922, nước Nga Xô viết và các nước cộng hòa Xô viết đồng minh có sự phát triển không đồng đều (Nga công nghiệp tương đối phát triển, các nước khác vẫn nông nghiệp lạc hậu)."
+        },
+        {
+          "key": "b",
+          "text": "Một trong những nguyên nhân thúc đẩy sự thành lập Liên bang Cộng hòa xã hội chủ nghĩa Xô viết là do nhu cầu hợp tác, giúp đỡ nhau để cùng phát triển.",
+          "isTrue": true,
+          "explanation": "Đúng. Chính sự chênh lệch trình độ phát triển giữa các nước cộng hòa Xô viết đã đặt ra yêu cầu hợp tác, giúp đỡ lẫn nhau để cùng phát triển."
+        },
+        {
+          "key": "c",
+          "text": "Trước khi thành lập Liên bang Xô viết, các nước cộng hòa Xô viết đã có sự thống nhất bước đầu về các chính sách phát triển.",
+          "isTrue": false,
+          "explanation": "Sai. Đoạn tư liệu chỉ rõ: “Các nước cộng hòa Xô viết cũng chưa có sự thống nhất về các chính sách phát triển kinh tế, văn hóa, giáo dục,...”."
+        },
+        {
+          "key": "d",
+          "text": "Năm 1922, kinh tế nước Nga phát triển là do thực hiện chính sách Kinh tế mới do Lê-nin đề xướng.",
+          "isTrue": true,
+          "explanation": "Đúng. Từ tháng 3/1921, nước Nga Xô viết thực hiện Chính sách Kinh tế mới (NEP) do V.I. Lê-nin đề xướng, giúp kinh tế công nghiệp phục hồi và tương đối phát triển vào năm 1922."
+        }
+      ]
+    },
+    {
+      "id": "ls11-ck1-tf-3",
+      "number": 3,
+      "topic": "Chủ nghĩa xã hội từ 1945 đến nay",
+      "prompt": "Cho đoạn tư liệu sau đây:",
+      "passage": "Thắng lợi của Hồng quân Liên Xô trong việc tiêu diệt chủ nghĩa phát xít ở Châu Âu tạo điều kiện thuận lợi cho nhân dân các nước Đông Âu nổi dậy giành chính quyền, thành lập nhà nước dân chủ nhân dân. Sau khi thành lập chính quyền dân chủ nhân dân, các nước Đông Âu hoàn thành việc thực hiện nhiệm vụ của cách mạng dân chủ nhân dân: tiến hành cải cách ruộng đất, quốc hữu hóa các nhà máy, xí nghiệp của tư bản, thực hiện các quyền tự do, dân chủ...",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Khi Chiến tranh thế giới thứ hai đang diễn ra quyết liệt, các nước Đông Âu đã có ý tưởng thành lập nhà nước dân chủ nhân dân.",
+          "isTrue": false,
+          "explanation": "Sai. Đoạn tư liệu không đề cập điều này; sự ra đời của các nhà nước dân chủ nhân dân ở Đông Âu diễn ra vào giai đoạn cuối và sau Chiến tranh thế giới thứ hai (1944–1949) nhờ điều kiện thuận lợi từ thắng lợi của Hồng quân Liên Xô tiêu diệt phát xít ở châu Âu."
+        },
+        {
+          "key": "b",
+          "text": "Sau Chiến tranh thế giới thứ hai, sự ra đời của các nhà nước dân chủ nhân dân Đông Âu đánh dấu Chủ nghĩa xã hội được xác lập và trở thành hệ thống trên toàn thế giới.",
+          "isTrue": false,
+          "explanation": "Sai. Chủ nghĩa xã hội vượt ra khỏi phạm vi một nước và trở thành một hệ thống thế giới, nhưng không phải “trên toàn thế giới” vì trên thế giới vẫn tồn tại hệ thống tư bản chủ nghĩa."
+        },
+        {
+          "key": "c",
+          "text": "Quốc hữu hóa các nhà máy, xí nghiệp của tư bản là một trong các nhiệm vụ của cuộc cách mạng dân chủ nhân dân ở Đông Âu.",
+          "isTrue": true,
+          "explanation": "Đúng. Đoạn tư liệu ghi rõ nhiệm vụ cách mạng dân chủ nhân dân ở Đông Âu gồm cải cách ruộng đất, quốc hữu hóa các nhà máy, xí nghiệp của tư bản và thực hiện các quyền tự do, dân chủ."
+        },
+        {
+          "key": "d",
+          "text": "Thể chế nhà nước dân chủ nhân dân của các nước Đông Âu được thành lập sau Chiến tranh thế giới thứ hai.",
+          "isTrue": true,
+          "explanation": "Đúng. Trong bối cảnh thắng lợi tiêu diệt phát xít ở châu Âu và ngay sau Chiến tranh thế giới thứ hai (1945–1949), thể chế nhà nước dân chủ nhân dân được xác lập và hoàn thiện ở các nước Đông Âu."
+        }
+      ]
+    },
+    {
+      "id": "ls11-ck1-tf-4",
+      "number": 4,
+      "topic": "Chủ nghĩa xã hội từ 1945 đến nay",
+      "prompt": "Cho đoạn tư liệu sau đây:",
+      "passage": "Hội nghị Trung ương 3 (khóa XI) của Ban Chấp hành Trung ương Đảng Cộng sản Trung Quốc (12/1978) đã quyết định thực hiện cải cách, mở cửa, xây dựng hiện đại hóa xã hội chủ nghĩa. Đường lối này được nâng lên thành đường lối chung tại Đại hội XII (1982) và Đại hội XIII (1987) của Đảng Cộng sản Trung Quốc: lấy phát triển kinh tế làm trung tâm, tiến hành cải cách, mở cửa, chuyển nền kinh tế kế hoạch hóa tập trung sang nền kinh tế thị trường xã hội chủ nghĩa linh hoạt hơn nhằm hiện đại hóa và xây dựng chủ nghĩa xã hội đặc sắc Trung Quốc, với mục tiêu biến Trung Quốc thành quốc gia giàu mạnh, dân chủ và văn minh.",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Tại Đại hội XIII (1987), Ban Chấp hành Trung ương Đảng Cộng sản Trung Quốc đã quyết định cải cách, mở cửa đất nước.",
+          "isTrue": false,
+          "explanation": "Sai. Quyết định thực hiện cải cách, mở cửa được đề ra từ Hội nghị Trung ương 3 (khóa XI) tháng 12/1978; còn Đại hội XII (1982) và Đại hội XIII (1987) nâng đường lối này lên thành đường lối chung."
+        },
+        {
+          "key": "b",
+          "text": "Công cuộc cải cách, mở cửa của Trung Quốc nhằm mục tiêu cuối cùng là chuyển đổi cách thức hoạt động của nền kinh tế theo hướng hiện đại.",
+          "isTrue": false,
+          "explanation": "Sai. Chuyển đổi nền kinh tế chỉ là nội dung/biện pháp; mục tiêu cuối cùng là hiện đại hóa, xây dựng chủ nghĩa xã hội đặc sắc Trung Quốc và biến Trung Quốc thành quốc gia giàu mạnh, dân chủ và văn minh."
+        },
+        {
+          "key": "c",
+          "text": "Nội dung đường lối cải cách – mở cửa ở Trung Quốc được xây dựng và hoàn thiện trong khoảng thời gian từ 1978 đến 1987.",
+          "isTrue": true,
+          "explanation": "Đúng. Đường lối cải cách – mở cửa được khởi xướng tại Hội nghị Trung ương 3 khóa XI (12/1978), sau đó tiếp tục bổ sung và nâng lên thành đường lối chung tại Đại hội XII (1982) và Đại hội XIII (1987). (Lưu ý: Phiếu viết tay gốc khoanh S ở ý này là bị nhầm)."
+        },
+        {
+          "key": "d",
+          "text": "Trong nội dung đường lối cải cách, mở cửa, Trung Quốc xác định sẽ xây dựng một mô hình xã hội chủ nghĩa mang màu sắc riêng của đất nước mình.",
+          "isTrue": true,
+          "explanation": "Đúng. Trung Quốc xác định mục tiêu “xây dựng chủ nghĩa xã hội đặc sắc Trung Quốc” — tức là mô hình CNXH mang đặc điểm riêng phù hợp thực tiễn Trung Quốc."
+        }
+      ]
+    },
+    {
+      "id": "ls11-ck1-tf-5",
+      "number": 5,
+      "topic": "Chủ nghĩa xã hội từ 1945 đến nay",
+      "prompt": "Cho đoạn tư liệu sau đây:",
+      "passage": "Từ năm 1945 đến năm 1949, các nước Đông Âu tiến hành cải cách ruộng đất, xóa bỏ chế độ chiếm hữu ruộng đất của địa chủ, quốc hữu hóa các xí nghiệp của tư bản, ban hành các quyền tự do dân chủ. Từ năm 1950 đến nửa đầu thập niên 1970, công cuộc xây dựng chủ nghĩa xã hội ở Đông Âu nhận được sự giúp đỡ của Liên Xô đã đạt được nhiều tiến bộ: công nghiệp hóa, điện khí hóa, phát triển nông nghiệp,... Nửa sau thập niên 1970 và trong thập niên 1980, các nước Đông Âu lâm vào suy thoái, khủng hoảng kinh tế - xã hội trầm trọng.",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Quá trình phát triển của chủ nghĩa xã hội ở Đông Âu từ sau chiến tranh thế giới thứ hai đến hết thập niên 1980 chia thành 3 giai đoạn khác nhau.",
+          "isTrue": true,
+          "explanation": "Đúng. Đoạn tư liệu chia rõ thành 3 giai đoạn: (1) 1945–1949; (2) 1950 đến nửa đầu thập niên 1970; (3) nửa sau thập niên 1970 và thập niên 1980."
+        },
+        {
+          "key": "b",
+          "text": "Một trong những nhiệm vụ trọng tâm của các nước Đông Âu từ 1945 – 1949 là phát triển chủ nghĩa xã hội.",
+          "isTrue": false,
+          "explanation": "Sai. Từ 1945–1949, nhiệm vụ trọng tâm của Đông Âu là hoàn thành cách mạng dân chủ nhân dân (cải cách ruộng đất, quốc hữu hóa, ban hành tự do dân chủ); từ năm 1950 mới bước vào công cuộc xây dựng chủ nghĩa xã hội."
+        },
+        {
+          "key": "c",
+          "text": "Công cuộc xây dựng chủ nghĩa xã hội ở các nước Đông Âu đạt được nhiều thành tựu chủ yếu nhờ tinh thần tự lực tự cường, không có sự giúp đỡ từ bên ngoài.",
+          "isTrue": false,
+          "explanation": "Sai. Đoạn tư liệu nêu rõ công cuộc xây dựng chủ nghĩa xã hội ở Đông Âu “nhận được sự giúp đỡ của Liên Xô đã đạt được nhiều tiến bộ”."
+        },
+        {
+          "key": "d",
+          "text": "Nền kinh tế - xã hội các nước Đông Âu bắt đầu có dấu hiệu suy thoái, khủng hoảng từ thập niên 1980.",
+          "isTrue": false,
+          "explanation": "Sai. Các nước Đông Âu bắt đầu lâm vào suy thoái, khủng hoảng từ nửa sau thập niên 1970 (chứ không phải từ thập niên 1980)."
+        }
+      ]
+    },
+    {
+      "id": "ls11-ck1-tf-6",
+      "number": 6,
+      "topic": "Chủ nghĩa xã hội từ 1945 đến nay",
+      "prompt": "Cho đoạn tư liệu sau đây:",
+      "passage": "Thắng lợi của Liên Xô và các nước Đồng minh (Anh – Pháp – Mĩ) cùng lực lượng dân chủ thế giới chống phát xít trong chiến tranh thế giới thứ hai đã tạo điều kiện cho phong trào giải phóng dân tộc bùng nổ mạnh mẽ, dẫn đến sự ra đời nhiều nước xã hội chủ nghĩa ở châu Á và ở Cu-ba (khu vực Mĩ Latinh).",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Sau chiến tranh thế giới thứ hai, hệ thống xã hội chủ nghĩa mở rộng sang châu Á và khu vực Mĩ Latinh.",
+          "isTrue": true,
+          "explanation": "Đúng. Hệ thống XHCN đã mở rộng từ châu Âu sang nhiều nước ở châu Á (Trung Quốc, Triều Tiên, Việt Nam, Lào...) và sang Mĩ La-tinh (Cu-ba)."
+        },
+        {
+          "key": "b",
+          "text": "Hiện nay, Cu-ba là quốc gia duy nhất ở khu vực Mĩ Latinh đi theo con đường xã hội chủ nghĩa.",
+          "isTrue": true,
+          "explanation": "Đúng. Hiện nay, trong 4 nước kiên định con đường CNXH (Trung Quốc, Việt Nam, Lào, Cu-ba), Cu-ba là quốc gia duy nhất ở khu vực Mĩ La-tinh."
+        },
+        {
+          "key": "c",
+          "text": "Lực lượng phát xít bị đánh bại trong chiến tranh thế giới thứ hai tạo điều kiện thuận lợi cho sự ra đời của nhiều nước xã hội chủ nghĩa.",
+          "isTrue": true,
+          "explanation": "Đúng. Thắng lợi chống phát xít của Liên Xô và Đồng minh đã tạo điều kiện khách quan thuận lợi để phong trào giải phóng dân tộc thắng lợi và nhiều nước XHCN ra đời."
+        },
+        {
+          "key": "d",
+          "text": "Nguyên nhân quyết định sự phát triển của phong trào giải phóng dân tộc sau chiến tranh thế giới thứ hai là do thắng lợi phe Đồng minh trong cuộc chiến chống phát xít.",
+          "isTrue": false,
+          "explanation": "Sai. Thắng lợi của phe Đồng minh chỉ là điều kiện khách quan thuận lợi; nguyên nhân quyết định là ý thức dân tộc và cuộc đấu tranh tự giải phóng của chính nhân dân các nước thuộc địa, phụ thuộc."
+        }
+      ]
+    },
+    {
+      "id": "ls11-ck1-tf-7",
+      "number": 7,
+      "topic": "Xâm lược và cai trị Đông Nam Á",
+      "prompt": "Cho đoạn tư liệu sau đây:",
+      "passage": "Công cuộc xâm lược Đông Nam Á của thực dân phương Tây diễn ra trong khoảng gần bốn thế kỉ. Từ thế kỉ XVI, bằng nhiều thủ đoạn khác nhau, từ xâm nhập thị trường đến các cuộc chiến tranh xâm lược và cạnh tranh quyết liệt với nhau, đến đầu thế kỉ XX, các nước thực dân phương Tây đã hoàn thành quá trình thôn tính Đông Nam Á. Đến đầu thế kỉ XX, các nước trong khu vực đều trở thành thuộc địa của chủ nghĩa thực dân, trừ Vương quốc Xiêm giữ được nền độc lập nhưng bị lệ thuộc nước ngoài về nhiều mặt và trở thành “vùng đệm” giữa khu vực thuộc địa của Anh và Pháp.",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Quá trình xâm lược của thực dân phương Tây đối với khu vực Đông Nam Á diễn ra trong thời gian dài, từ thế kỉ XVI đến đầu thế kỉ XX.",
+          "isTrue": true,
+          "explanation": "Đúng. Đoạn tư liệu ghi rõ quá trình xâm lược kéo dài gần bốn thế kỉ, từ thế kỉ XVI đến đầu thế kỉ XX."
+        },
+        {
+          "key": "b",
+          "text": "Chiến tranh xâm lược là hình thức duy nhất các nước thực dân phương Tây sử dụng để xâm lược Đông Nam Á.",
+          "isTrue": false,
+          "explanation": "Sai. Thực dân phương Tây sử dụng nhiều thủ đoạn khác nhau: buôn bán, truyền giáo, xâm nhập thị trường, ép kí hiệp ước bất bình đẳng bên cạnh chiến tranh xâm lược."
+        },
+        {
+          "key": "c",
+          "text": "Đến đầu thế kỉ XX, Xiêm là quốc gia duy nhất khu vực Đông Nam Á giữ được độc lập hoàn toàn trước làn sóng xâm lược của thực dân phương Tây.",
+          "isTrue": false,
+          "explanation": "Sai. Xiêm chỉ giữ được độc lập tương đối về chính trị nhưng vẫn “bị lệ thuộc nước ngoài về nhiều mặt và trở thành vùng đệm giữa khu vực thuộc địa của Anh và Pháp”, không phải độc lập hoàn toàn."
+        },
+        {
+          "key": "d",
+          "text": "Trong quá trình xâm lược Đông Nam Á, các nước thực dân phương Tây có sự cạnh tranh quyết liệt với nhau.",
+          "isTrue": true,
+          "explanation": "Đúng. Đoạn tư liệu nêu rõ thực dân phương Tây vừa xâm lược vừa “cạnh tranh quyết liệt với nhau” để tranh giành thuộc địa tại Đông Nam Á."
+        }
+      ]
+    },
+    {
+      "id": "ls11-ck1-tf-8",
+      "number": 8,
+      "topic": "Công cuộc cải cách ở Xiêm",
+      "prompt": "Cho đoạn tư liệu sau đây:",
+      "passage": "“Từ năm 1892, Ra-ma V tiến hành cuộc cải cách hành chính. Sau khi cử nhiều đoàn đi nghiên cứu thể chế của một số nước châu Âu, giai cấp thống trị Xiêm coi mô hình nhà nước quân chủ lập hiến của đế quốc Đức là phù hợp với tình hình Xiêm. Vua vẫn là người có quyền lực tối cao trong toàn quốc. Bên cạnh vua có Hội đồng nhà nước đóng vai trò cơ quan tư vấn, khởi thảo luật pháp. Bộ máy hành pháp của triều đình được thay thế bằng Hội đồng Chính phủ gồm 12 bộ trưởng”",
+      "source": "Vũ Dương Ninh, Lịch sử Vương quốc Thái Lan, NXB Giáo dục, 1994, tr.92",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Đoạn trích cung cấp thông tin về cải cách của vua Ra-ma V trên tất cả mọi lĩnh vực.",
+          "isTrue": false,
+          "explanation": "Sai. Đoạn trích chỉ cung cấp thông tin về cuộc cải cách hành chính (bộ máy nhà nước) của vua Ra-ma V, không đề cập đến kinh tế, giáo dục hay ngoại giao."
+        },
+        {
+          "key": "b",
+          "text": "Cuộc cải cách hành chính của vua Ra-ma V bắt đầu được tiến hành từ cuối thế kỉ XVIII.",
+          "isTrue": false,
+          "explanation": "Sai. Năm 1892 thuộc cuối thế kỉ XIX (không phải cuối thế kỉ XVIII)."
+        },
+        {
+          "key": "c",
+          "text": "Thể chế nhà nước quân chủ lập hiến mà Xiêm xây dựng từ cuộc cải cách của vua Ra-ma V là học tập theo mô hình của phương Tây.",
+          "isTrue": true,
+          "explanation": "Đúng. Xiêm cử nhiều đoàn đi nghiên cứu thể chế châu Âu và chọn mô hình nhà nước quân chủ lập hiến của đế quốc Đức (phương Tây)."
+        },
+        {
+          "key": "d",
+          "text": "Với cải cách của vua Ra-ma V, Hội đồng nhà nước đóng vai trò lập pháp, còn Hội đồng Chính phủ đóng vai trò hành pháp.",
+          "isTrue": true,
+          "explanation": "Đúng. Theo đoạn trích, Hội đồng nhà nước đóng vai trò tư vấn, khởi thảo luật pháp (lập pháp), còn Hội đồng Chính phủ gồm 12 bộ trưởng thay thế bộ máy hành pháp của triều đình."
+        }
+      ]
+    }
+  ],
+  "shortAnswer": [],
+  "essay": [],
+  "flashcards": [
+    {
+      "id": "ls11-ck1-fc-1",
+      "front": "4 nước cộng hòa đầu tiên thành lập Liên bang CHXHCN Xô viết (30/12/1922) là những nước nào?",
+      "back": "Nga, U-crai-na, Bê-lô-rút-xi-a và Ngoại Cáp-ca-dơ. Đến tháng 1/1924, Hiến pháp đầu tiên của Liên Xô hoàn thành quá trình thành lập nhà nước Liên bang.",
+      "tag": "Liên bang Xô viết"
+    },
+    {
+      "id": "ls11-ck1-fc-2",
+      "front": "3 tư tưởng chỉ đạo của V.I. Lê-nin khi thành lập Liên bang Xô viết (1922)?",
+      "back": "1) Sự bình đẳng về mọi mặt giữa các dân tộc;\n2) Quyền dân tộc tự quyết của các dân tộc;\n3) Xây dựng một cộng đồng anh em giữa các dân tộc.",
+      "tag": "Liên bang Xô viết"
+    },
+    {
+      "id": "ls11-ck1-fc-3",
+      "front": "Phân biệt ý nghĩa trong nước và ý nghĩa quốc tế của sự ra đời Liên bang CHXHCN Xô viết?",
+      "back": "• Trong nước: Phù hợp lợi ích chung các dân tộc; tạo sức mạnh đoàn kết phát triển KT–XH, tăng vị thế Liên Xô; giải quyết đúng đắn vấn đề dân tộc.\n• Quốc tế: Trở thành biểu tượng, chỗ dựa tinh thần–vật chất cho phong trào cách mạng thế giới; cổ vũ phong trào giải phóng dân tộc; tạo tiền đề ra đời hệ thống XHCN.",
+      "tag": "Liên bang Xô viết"
+    },
+    {
+      "id": "ls11-ck1-fc-4",
+      "front": "Các mốc mở rộng CNXH ở châu Á và Mĩ La-tinh?",
+      "back": "• Châu Á: Mông Cổ (1924), Triều Tiên (9/1948), Trung Quốc (10/1949), Việt Nam (miền Bắc 1954; cả nước 1975–1976), Lào (cuối 1975).\n• Mĩ La-tinh: Cu-ba (CM thành công 1959, bước vào xây dựng CNXH từ 1961).",
+      "tag": "CNXH 1945 - nay"
+    },
+    {
+      "id": "ls11-ck1-fc-5",
+      "front": "4 nguyên nhân dẫn đến khủng hoảng và sụp đổ CNXH ở Đông Âu và Liên Xô?",
+      "back": "1) Chủ quan: Đường lối lãnh đạo chủ quan, duy ý chí, quan liêu, bao cấp, chậm đổi mới;\n2) Chủ quan: Không áp dụng kịp thời thành tựu KH–CN;\n3) Chủ quan: Cải cách, cải tổ sai lầm nghiêm trọng về đường lối, cách thức;\n4) Khách quan: Sự chống phá quyết liệt của các thế lực thù địch trong và ngoài nước.",
+      "tag": "CNXH 1945 - nay"
+    },
+    {
+      "id": "ls11-ck1-fc-6",
+      "front": "Thực dân phương Tây đã phân chia thuộc địa ở Đông Nam Á (Hải đảo & Lục địa) như thế nào?",
+      "back": "• Hải đảo: Phi-líp-pin (Tây Ban Nha từ giữa TK XVI → Mĩ từ 1898); In-đô-nê-xi-a (Hà Lan); Ma-lai-xi-a, Xin-ga-po, Bru-nây (Anh).\n• Lục địa: Miến Điện (Anh); Việt Nam, Lào, Cam-pu-chia (Pháp).\n• Riêng Xiêm giữ được độc lập tương đối, trở thành “vùng đệm” giữa Anh và Pháp.",
+      "tag": "Xâm lược ĐNÁ"
+    },
+    {
+      "id": "ls11-ck1-fc-7",
+      "front": "Chính sách cai trị của thực dân phương Tây ở Đông Nam Á trên 3 lĩnh vực?",
+      "back": "• Chính trị: Chia để trị; cai trị trực tiếp hoặc gián tiếp nhưng quyền lực tập trung trong tay thực dân.\n• Kinh tế: Vơ vét tài nguyên, bóc lột, biến thuộc địa thành nơi cung cấp nguyên liệu và thị trường tiêu thụ cho chính quốc.\n• Văn hóa – xã hội: Chính sách ngu dân, kìm hãm trong lạc hậu nghèo đói, làm xói mòn giá trị truyền thống.",
+      "tag": "Cai trị ĐNÁ"
+    },
+    {
+      "id": "ls11-ck1-fc-8",
+      "front": "Nội dung và ý nghĩa chính của công cuộc cải cách ở Vương quốc Xiêm (Ra-ma IV, Ra-ma V)?",
+      "back": "• Nội dung: Kinh tế (miễn giảm thuế nông nghiệp, khai khẩn, khuyến khích công nghiệp/đường sắt, mở cửa); Hành chính (theo mô hình phương Tây); Giáo dục (chú trọng, 1898 công bố Chương trình giáo dục đầu tiên); Ngoại giao (xóa bỏ hiệp ước bất bình đẳng, ngoại giao mềm dẻo, cắt nhượng một số vùng đất cho Anh – Pháp).\n• Ý nghĩa: Giải phóng sức lao động, phát triển theo hướng TBCN, thoát khỏi số phận thuộc địa và giữ được độc lập, chủ quyền.",
+      "tag": "Cải cách ở Xiêm"
+    }
+  ],
+  "summaryNotes": "### 1. Ý nghĩa của sự ra đời Liên bang Cộng hòa xã hội chủ nghĩa Xô viết\n- **Ý nghĩa trong nước:**\n  + Phù hợp với lợi ích chung của các dân tộc trên đất nước Xô viết.\n  + Sức mạnh của tình đoàn kết và sự hợp tác, giúp đỡ giữa các dân tộc tạo điều kiện cho sự phát triển nhanh chóng về kinh tế – xã hội, tăng cường vị thế của Liên Xô trên trường quốc tế.\n  + Mở ra con đường giải quyết đúng đắn vấn đề dân tộc trên cơ sở bình đẳng và sự giúp đỡ lẫn nhau.\n- **Ý nghĩa quốc tế:**\n  + Trở thành biểu tượng và là chỗ dựa về tinh thần, vật chất to lớn cho phong trào cách mạng thế giới.\n  + Cổ vũ phong trào giải phóng dân tộc ở những nước thuộc địa ở châu Á, châu Phi và khu vực Mĩ La-tinh, đồng thời tạo tiền đề cho sự ra đời của hệ thống xã hội chủ nghĩa.\n\n### 2. Sự mở rộng của chủ nghĩa xã hội ở châu Á và khu vực Mĩ La-tinh\n- **Ở châu Á:**\n  + **Mông Cổ:** Năm 1924 hoàn thành cách mạng dân tộc dân chủ; sau CTTG II tiếp tục tiến hành xây dựng CNXH.\n  + **Triều Tiên:** Tháng 9/1948, nước CHDCND Triều Tiên thành lập; sau chiến tranh Nam – Bắc Triều Tiên tiến hành xây dựng CNXH.\n  + **Trung Quốc:** Tháng 10/1949, nước CHND Trung Hoa thành lập, đi lên xây dựng CNXH.\n  + **Việt Nam:** Năm 1954, kháng chiến chống Pháp thắng lợi, miền Bắc giải phóng và bước đầu xây dựng CNXH; năm 1975 giải phóng miền Nam, thống nhất đất nước (1976), cả nước đi lên xây dựng CNXH.\n  + **Lào:** Cuối năm 1975, kháng chiến chống Mĩ thắng lợi, nước CHDCND Lào thành lập, đi lên xây dựng CNXH.\n- **Ở khu vực Mĩ La-tinh:**\n  + Sau thắng lợi của Cách mạng Cu-ba năm 1959, nước Cộng hòa Cu-ba thành lập. Từ năm 1961, Cu-ba bước vào thời kì xây dựng CNXH nhưng đối mặt nhiều khó khăn do chính sách cấm vận của Mĩ và phương Tây.\n  → CNXH từ một nước đã trở thành một hệ thống thế giới, trải dài từ châu Âu sang châu Á tới Mĩ La-tinh.\n\n### 3. Nguyên nhân khủng hoảng, sụp đổ của CNXH ở Đông Âu và Liên Xô\n- Đường lối lãnh đạo của Đảng mang tính chủ quan, duy ý chí, quan liêu, bao cấp, chậm đổi mới cơ chế và hệ thống quản lí kinh tế.\n- Thành tựu của cuộc cách mạng khoa học – công nghệ không được áp dụng kịp thời vào sản xuất dẫn tới trì trệ kéo dài về kinh tế, sa sút, khủng hoảng lòng tin trong xã hội.\n- Quá trình cải cách, cải tổ phạm sai lầm nghiêm trọng về đường lối, cách thức tiến hành.\n- Sự chống phá của các thế lực thù địch ở trong nước và ngoài nước góp phần làm gia tăng bất ổn và rối loạn.\n\n### 4. Quá trình xâm lược của chủ nghĩa thực dân phương Tây ở Đông Nam Á\n- **Bối cảnh:** Đầu thế kỉ XVI, phương Tây xâm nhập qua buôn bán và truyền giáo; phần lớn các nước Đông Nam Á có chế độ phong kiến suy thoái, khủng hoảng về chính trị, kinh tế, xã hội.\n- **Đông Nam Á hải đảo (xâm lược sớm):**\n  + Giàu tài nguyên, nguồn hương liệu, hàng hóa phong phú, nhiều thương cảng sầm uất.\n  + Giữa TK XVI: Tây Ban Nha xâm lược Phi-líp-pin; sau chiến tranh Mĩ – Tây Ban Nha (1898), Phi-líp-pin thành thuộc địa của Mĩ.\n  + Cuối TK XVI – giữa TK XIX: Hà Lan xâm nhập và hoàn thành xâm lược In-đô-nê-xi-a.\n  + Đầu TK XX: Ma-lai-xi-a, Xin-ga-po, Bru-nây rơi vào tay thực dân Anh.\n- **Đông Nam Á lục địa (xâm lược muộn hơn, bắt đầu TK XIX):**\n  + Thực dân Anh sau nhiều năm chiến tranh chiếm Miến Điện.\n  + Thực dân Pháp trải qua chiến tranh xâm lược gần nửa thế kỉ hoàn thành xâm chiếm 3 nước Đông Dương (Việt Nam, Lào, Cam-pu-chia).\n  + Đầu TK XX: Thực dân phương Tây hoàn thành xâm lược ĐNÁ; riêng **Xiêm** giữ được độc lập tương đối nhưng lệ thuộc nhiều mặt và trở thành “vùng đệm” giữa Anh và Pháp.\n- **Nhận xét:** Diễn ra liên tục, kéo dài 4 thế kỉ và phức tạp; sớm ở hải đảo, muộn hơn ở lục địa; tiến hành bằng nhiều thủ đoạn (buôn bán, xâm nhập thị trường, chiến tranh xâm lược, cạnh tranh quyết liệt). *(Lưu ý: Bản in đề cương ghi “Sự phân chia thuộc địa giữa các nước đế quốc tại khu vực ĐNÁ đồng đều” — về mặt kiến thức lịch sử chuẩn là **không đồng đều**).* \n\n### 5. Chính sách cai trị của thực dân phương Tây ở Đông Nam Á\n- **Chính trị:** Chính sách “chia để trị”, duy trì thế lực phong kiến địa phương làm công cụ; cai trị trực tiếp hay gián tiếp nhưng quyền lực tập trung trong tay chính quyền thực dân.\n- **Kinh tế:** Vơ vét, bóc lột, khai thác thuộc địa, biến thuộc địa thành nơi cung cấp nguyên liệu và thị trường tiêu thụ hàng hóa cho chính quốc.\n- **Văn hóa – xã hội:** Kìm hãm người dân thuộc địa trong tình trạng lạc hậu, nghèo đói (chính sách ngu dân); làm xói mòn giá trị truyền thống của các quốc gia Đông Nam Á.\n\n### 6. Công cuộc cải cách ở Vương quốc Xiêm\n- **Bối cảnh:** Giữa thế kỉ XIX, Xiêm đứng trước đe dọa xâm lược của thực dân phương Tây. Dưới thời vua Ra-ma IV, đặc biệt vua Ra-ma V tiến hành cải cách, mở cửa buôn bán với nước ngoài.\n- **Nội dung cải cách:**\n  + *Kinh tế:* Miễn trừ và giảm thuế nông nghiệp, tạo điều kiện khai khẩn đất mới, quy định quản lí ruộng đất hiện đại; khuyến khích đầu tư công nghiệp, đường sắt, mở cửa nền kinh tế.\n  + *Hành chính:* Cải cách hành chính theo mô hình phương Tây.\n  + *Giáo dục:* Được nhà vua đặc biệt chú trọng; năm 1898 công bố Chương trình giáo dục đầu tiên ở Xiêm.\n  + *Ngoại giao:* Tiến hành biện pháp nhằm xóa bỏ các hiệp ước bất bình đẳng đã kí; ngoại giao mềm dẻo, cắt nhượng một số vùng lãnh thổ cho Pháp và Anh để bảo vệ độc lập.\n- **Kết quả, ý nghĩa:** Giải phóng sức lao động, thúc đẩy sản xuất, đưa Xiêm phát triển theo con đường TBCN; giúp Xiêm thoát khỏi số phận thuộc địa, phụ thuộc, giữ vững độc lập và chủ quyền đất nước."
+}

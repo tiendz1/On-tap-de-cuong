@@ -1,5 +1,12 @@
-import { CheckCircle2, Trash2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { CheckCircle2, Shuffle, Trash2 } from 'lucide-react';
 import type { DeckProgress, StudyDeck, StudyTab } from '../types';
+import {
+  shuffleEssayQuestions,
+  shuffleMcqQuestions,
+  shuffleShortAnswerQuestions,
+  shuffleTrueFalseQuestions,
+} from '../utils/shuffle';
 import { RichText } from './RichText';
 
 interface MistakeBankViewProps {
@@ -19,12 +26,39 @@ export function MistakeBankView({
 }: MistakeBankViewProps) {
   const mistakeSet = new Set(progress.mistakeIds);
 
-  const wrongMcq = deck.mcq.filter((q) => mistakeSet.has(q.id));
-  const wrongTf = deck.trueFalse.filter((q) => mistakeSet.has(q.id));
-  const wrongSa = deck.shortAnswer.filter((q) => mistakeSet.has(q.id));
-  const wrongEssay = deck.essay.filter((q) => mistakeSet.has(q.id));
+  const baseWrongMcq = deck.mcq.filter((q) => mistakeSet.has(q.id));
+  const baseWrongTf = deck.trueFalse.filter((q) => mistakeSet.has(q.id));
+  const baseWrongSa = deck.shortAnswer.filter((q) => mistakeSet.has(q.id));
+  const baseWrongEssay = deck.essay.filter((q) => mistakeSet.has(q.id));
+
+  const [shuffleTick, setShuffleTick] = useState(0);
+  const [shuffledData, setShuffledData] = useState<{
+    mcq: typeof baseWrongMcq;
+    tf: typeof baseWrongTf;
+    sa: typeof baseWrongSa;
+    essay: typeof baseWrongEssay;
+  } | null>(null);
+
+  useEffect(() => {
+    setShuffledData(null);
+  }, [deck.id, progress.mistakeIds]);
+
+  const wrongMcq = shuffledData ? shuffledData.mcq : baseWrongMcq;
+  const wrongTf = shuffledData ? shuffledData.tf : baseWrongTf;
+  const wrongSa = shuffledData ? shuffledData.sa : baseWrongSa;
+  const wrongEssay = shuffledData ? shuffledData.essay : baseWrongEssay;
 
   const total = wrongMcq.length + wrongTf.length + wrongSa.length + wrongEssay.length;
+
+  function handleShuffleMistakes() {
+    setShuffledData({
+      mcq: shuffleMcqQuestions(baseWrongMcq),
+      tf: shuffleTrueFalseQuestions(baseWrongTf),
+      sa: shuffleShortAnswerQuestions(baseWrongSa),
+      essay: shuffleEssayQuestions(baseWrongEssay),
+    });
+    setShuffleTick((t) => t + 1);
+  }
 
   return (
     <div className="space-y-5">
@@ -37,14 +71,29 @@ export function MistakeBankView({
         </div>
 
         {total > 0 && (
-          <button
-            type="button"
-            onClick={onClearAll}
-            className="btn-secondary flex items-center gap-1.5 self-start px-3.5 py-2 text-sm"
-          >
-            <Trash2 className="h-4 w-4" />
-            Xóa toàn bộ sổ sai
-          </button>
+          <div className="flex flex-wrap items-center gap-2 self-start">
+            <button
+              type="button"
+              onClick={handleShuffleMistakes}
+              className="btn-secondary flex items-center gap-1.5 px-3.5 py-2 text-sm"
+              style={
+                shuffledData
+                  ? { borderColor: 'var(--accent)', color: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }
+                  : undefined
+              }
+            >
+              <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
+              Trộn câu sai
+            </button>
+            <button
+              type="button"
+              onClick={onClearAll}
+              className="btn-secondary flex items-center gap-1.5 px-3.5 py-2 text-sm"
+            >
+              <Trash2 className="h-4 w-4" />
+              Xóa toàn bộ sổ sai
+            </button>
+          </div>
         )}
       </div>
 
@@ -166,7 +215,7 @@ export function MistakeBankView({
                     <div>
                       <div className="text-base font-medium">
                         <span className="font-bold">Câu {q.number}.</span>{' '}
-                        <RichText text={q.prompt} />
+                        <RichText text={q.prompt} preserveNewlines />
                       </div>
                       <div className="mt-1 text-sm font-semibold" style={{ color: 'var(--ok)' }}>
                         Đáp án: <RichText text={q.acceptedAnswers.join(' / ')} />

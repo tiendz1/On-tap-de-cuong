@@ -4,10 +4,12 @@ import {
   Flag,
   Lightbulb,
   RotateCcw,
+  Shuffle,
   XCircle,
 } from 'lucide-react';
 import type { DeckProgress, ShortAnswerQuestion } from '../types';
 import { evaluateShortAnswer } from '../utils/essayGrader';
+import { shuffleShortAnswerQuestions } from '../utils/shuffle';
 import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
 import { QuestionNavBar } from './QuestionNavBar';
@@ -26,6 +28,9 @@ export function ShortAnswerView({
   onRecordAttempt,
   onToggleFlag,
 }: ShortAnswerViewProps) {
+  const [workingQuestions, setWorkingQuestions] = useState<ShortAnswerQuestion[]>(() => questions);
+  const [isShuffled, setIsShuffled] = useState(false);
+  const [shuffleTick, setShuffleTick] = useState(0);
   const [index, setIndex] = useState(0);
   const [inputVal, setInputVal] = useState('');
   const [showHint, setShowHint] = useState(false);
@@ -33,13 +38,25 @@ export function ShortAnswerView({
   const [burstKey, setBurstKey] = useState(0);
 
   useEffect(() => {
+    setWorkingQuestions(questions);
+    setIsShuffled(false);
     setIndex(0);
     setInputVal('');
     setShowHint(false);
     setResult(null);
   }, [questions]);
 
-  if (questions.length === 0) {
+  function handleShuffle() {
+    setWorkingQuestions(shuffleShortAnswerQuestions(questions));
+    setIsShuffled(true);
+    setShuffleTick((t) => t + 1);
+    setIndex(0);
+    setInputVal('');
+    setShowHint(false);
+    setResult(null);
+  }
+
+  if (workingQuestions.length === 0) {
     return (
       <div className="surface-card p-8 text-center">
         <h2 className="text-xl font-bold">Chưa có câu hỏi Trả lời ngắn</h2>
@@ -50,8 +67,8 @@ export function ShortAnswerView({
     );
   }
 
-  const safeIndex = Math.min(index, questions.length - 1);
-  const currentQ = questions[safeIndex];
+  const safeIndex = Math.min(index, workingQuestions.length - 1);
+  const currentQ = workingQuestions[safeIndex];
   const isFlagged = Boolean(progress.attempts[currentQ.id]?.flagged);
 
   function goTo(nextIdx: number) {
@@ -85,23 +102,39 @@ export function ShortAnswerView({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onToggleFlag(currentQ.id)}
-          className="btn-secondary flex items-center gap-1.5 self-start px-3 py-1.5 text-sm"
-          style={
-            isFlagged
-              ? { borderColor: 'var(--warn)', color: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }
-              : undefined
-          }
-        >
-          <Flag className="h-4 w-4" />
-          {isFlagged ? 'Đã đánh dấu' : 'Đánh dấu'}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleShuffle}
+            className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
+            style={
+              isShuffled
+                ? { borderColor: 'var(--accent)', color: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }
+                : undefined
+            }
+          >
+            <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
+            Trộn câu & ý
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onToggleFlag(currentQ.id)}
+            className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
+            style={
+              isFlagged
+                ? { borderColor: 'var(--warn)', color: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }
+                : undefined
+            }
+          >
+            <Flag className="h-4 w-4" />
+            {isFlagged ? 'Đã đánh dấu' : 'Đánh dấu'}
+          </button>
+        </div>
       </div>
 
       <QuestionNavBar
-        items={questions.map((q, idx) => {
+        items={workingQuestions.map((q, idx) => {
           const att = progress.attempts[q.id];
           return {
             id: q.id,
@@ -113,14 +146,14 @@ export function ShortAnswerView({
         onSelectIndex={goTo}
       />
 
-      <div key={currentQ.id} className="surface-card animate-question-swap p-5 sm:p-6">
+      <div key={`${currentQ.id}-${shuffleTick}`} className="surface-card animate-question-swap p-5 sm:p-6">
         <div className="mb-2 text-sm font-semibold tabular-nums" style={{ color: 'var(--accent)' }}>
-          Câu {currentQ.number || safeIndex + 1} / {questions.length}
+          Câu {currentQ.number || safeIndex + 1} / {workingQuestions.length}
           {currentQ.topic ? ` · ${currentQ.topic}` : ''}
         </div>
 
         <p className="mb-4 text-base font-medium leading-relaxed">
-          <RichText text={currentQ.prompt} />
+          <RichText text={currentQ.prompt} preserveNewlines />
         </p>
         <QuestionImage src={currentQ.imageUrl} caption={currentQ.imageCaption} />
 

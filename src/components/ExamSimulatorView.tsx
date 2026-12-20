@@ -12,8 +12,9 @@ import type {
 } from '../types';
 import { evaluateEssayAnswer, evaluateShortAnswer, type EssayEvaluationResult } from '../utils/essayGrader';
 import {
-  shuffleArray,
+  shuffleEssayQuestions,
   shuffleMcqQuestions,
+  shuffleShortAnswerQuestions,
   shuffleTrueFalseQuestions,
 } from '../utils/shuffle';
 import { calculateThptTrueFalseScore } from '../utils/srs';
@@ -82,10 +83,10 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
     const nextTf = (shuffleExam ? shuffleTrueFalseQuestions(deck.trueFalse) : deck.trueFalse).map(
       (q, idx) => ({ ...q, number: idx + 1 })
     );
-    const nextSa = (shuffleExam ? shuffleArray(deck.shortAnswer) : deck.shortAnswer).map(
+    const nextSa = (shuffleExam ? shuffleShortAnswerQuestions(deck.shortAnswer) : deck.shortAnswer).map(
       (q, idx) => ({ ...q, number: idx + 1 })
     );
-    const nextEssay = (shuffleExam ? shuffleArray(deck.essay) : deck.essay).map((q, idx) => ({
+    const nextEssay = (shuffleExam ? shuffleEssayQuestions(deck.essay) : deck.essay).map((q, idx) => ({
       ...q,
       number: idx + 1,
     }));
@@ -244,7 +245,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
                 onChange={(e) => setShuffleExam(e.target.checked)}
               />
               <Shuffle className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
-              <span>Trộn thứ tự câu hỏi và đảo vị trí đáp án (A/B/C/D, a/b/c/d)</span>
+              <span>Trộn thứ tự câu hỏi và đảo vị trí đáp án / ý con (tất cả các phần)</span>
             </label>
           </div>
 
@@ -495,7 +496,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
                 <div key={q.id}>
                   <label className="mb-1.5 block text-base font-medium">
                     <span className="font-bold">Câu {q.number}.</span>{' '}
-                    <RichText text={q.prompt} />
+                    <RichText text={q.prompt} preserveNewlines />
                   </label>
                   <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                   <input

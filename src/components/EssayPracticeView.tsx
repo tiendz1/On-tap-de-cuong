@@ -7,6 +7,7 @@ import {
   Flag,
   Lightbulb,
   Loader2,
+  Shuffle,
   Sparkles,
   XCircle,
 } from 'lucide-react';
@@ -16,6 +17,7 @@ import {
   gradeEssayWithGemini,
   type EssayEvaluationResult,
 } from '../utils/essayGrader';
+import { shuffleEssayQuestions } from '../utils/shuffle';
 import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
 import { QuestionNavBar } from './QuestionNavBar';
@@ -52,6 +54,9 @@ export function EssayPracticeView({
   onToggleFlag,
   onOpenSettings,
 }: EssayPracticeViewProps) {
+  const [workingQuestions, setWorkingQuestions] = useState<EssayQuestion[]>(() => questions);
+  const [isShuffled, setIsShuffled] = useState(false);
+  const [shuffleTick, setShuffleTick] = useState(0);
   const [index, setIndex] = useState(0);
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [evaluations, setEvaluations] = useState<Record<string, EssayEvaluationResult>>({});
@@ -61,12 +66,22 @@ export function EssayPracticeView({
   const [burstKey, setBurstKey] = useState(0);
 
   useEffect(() => {
+    setWorkingQuestions(questions);
+    setIsShuffled(false);
     setIndex(0);
     setShowOutlineHints(false);
     setShowModelAnswer(false);
   }, [questions]);
 
-  if (questions.length === 0) {
+  function handleShuffle() {
+    setWorkingQuestions(shuffleEssayQuestions(questions));
+    setIsShuffled(true);
+    setShuffleTick((t) => t + 1);
+    setIndex(0);
+    setShowModelAnswer(false);
+  }
+
+  if (workingQuestions.length === 0) {
     return (
       <div className="surface-card p-8 text-center">
         <h2 className="text-xl font-bold">Chưa có câu hỏi Tự luận</h2>
@@ -77,8 +92,8 @@ export function EssayPracticeView({
     );
   }
 
-  const safeIndex = Math.min(index, questions.length - 1);
-  const currentQ = questions[safeIndex];
+  const safeIndex = Math.min(index, workingQuestions.length - 1);
+  const currentQ = workingQuestions[safeIndex];
   const draft = drafts[currentQ.id] || '';
   const evalResult = evaluations[currentQ.id];
   const currentAi = aiState[currentQ.id];
@@ -132,6 +147,22 @@ export function EssayPracticeView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {workingQuestions.length > 1 && (
+            <button
+              type="button"
+              onClick={handleShuffle}
+              className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
+              style={
+                isShuffled
+                  ? { borderColor: 'var(--accent)', color: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }
+                  : undefined
+              }
+            >
+              <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
+              Trộn câu
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => onToggleFlag(currentQ.id)}
@@ -167,9 +198,9 @@ export function EssayPracticeView({
       </div>
 
       {/* Horizontal Top Question Nav Bar */}
-      {questions.length > 1 && (
+      {workingQuestions.length > 1 && (
         <QuestionNavBar
-          items={questions.map((q, idx) => {
+          items={workingQuestions.map((q, idx) => {
             const ev = evaluations[q.id];
             return {
               id: q.id,
@@ -186,7 +217,7 @@ export function EssayPracticeView({
       )}
 
       {/* Prompt & Writing studio */}
-      <div key={currentQ.id} className="surface-card animate-question-swap p-5 sm:p-6">
+      <div key={`${currentQ.id}-${shuffleTick}`} className="surface-card animate-question-swap p-5 sm:p-6">
         <div className="mb-2 flex items-center justify-between text-sm font-semibold">
           <span style={{ color: 'var(--accent)' }}>
             Câu {currentQ.number || safeIndex + 1} · Thang điểm {currentQ.maxPoints} điểm ·{' '}

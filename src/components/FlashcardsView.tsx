@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Plus, RotateCw } from 'lucide-react';
+import { Plus, RotateCw, Shuffle } from 'lucide-react';
 import type { DeckProgress, FlashcardItem } from '../types';
+import { shuffleFlashcards } from '../utils/shuffle';
 import { isCardDue } from '../utils/srs';
 import { RichText } from './RichText';
 
@@ -17,6 +18,9 @@ export function FlashcardsView({
   onRateCard,
   onAddCard,
 }: FlashcardsViewProps) {
+  const [workingCards, setWorkingCards] = useState<FlashcardItem[]>(() => cards);
+  const [isShuffled, setIsShuffled] = useState(false);
+  const [shuffleTick, setShuffleTick] = useState(0);
   const [onlyDue, setOnlyDue] = useState(false);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -25,10 +29,25 @@ export function FlashcardsView({
   const [newBack, setNewBack] = useState('');
   const [newTag, setNewTag] = useState('');
 
+  useEffect(() => {
+    setWorkingCards(cards);
+    setIsShuffled(false);
+    setIndex(0);
+    setFlipped(false);
+  }, [cards]);
+
+  function handleShuffle() {
+    setWorkingCards(shuffleFlashcards(cards));
+    setIsShuffled(true);
+    setShuffleTick((t) => t + 1);
+    setIndex(0);
+    setFlipped(false);
+  }
+
   const visibleCards = useMemo(() => {
-    if (!onlyDue) return cards;
-    return cards.filter((c) => isCardDue(progress.srs[c.id]));
-  }, [cards, onlyDue, progress.srs]);
+    if (!onlyDue) return workingCards;
+    return workingCards.filter((c) => isCardDue(progress.srs[c.id]));
+  }, [workingCards, onlyDue, progress.srs]);
 
   const safeIndex = Math.min(index, Math.max(0, visibleCards.length - 1));
   const currentCard = visibleCards[safeIndex];
@@ -121,6 +140,22 @@ export function FlashcardsView({
               Đến hạn ({dueCount})
             </button>
           </div>
+
+          {cards.length > 1 && (
+            <button
+              type="button"
+              onClick={handleShuffle}
+              className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
+              style={
+                isShuffled
+                  ? { borderColor: 'var(--accent)', color: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }
+                  : undefined
+              }
+            >
+              <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
+              Trộn thẻ
+            </button>
+          )}
 
           <button
             type="button"

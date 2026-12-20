@@ -1,0 +1,1615 @@
+{
+  "id": "sinh-11-hk1-nguyen-khuyen-brvt-26-27",
+  "title": "Đề cương ôn kiểm tra cuối HK I - Sinh học 11 (THPT Nguyễn Khuyến - BRVT)",
+  "subject": "Sinh học 11",
+  "institution": "Trường THPT Nguyễn Khuyến - BRVT (Năm học 2026 - 2027)",
+  "scope": "Dinh dưỡng & Tiêu hóa ở động vật, Hô hấp ở động vật, Tuần hoàn máu & Bảo vệ sức khỏe tim mạch",
+  "createdAt": "2026-12-16T13:40:00.000Z",
+  "updatedAt": "2026-12-16T13:40:00.000Z",
+  "mcq": [
+    {
+      "id": "snk-mcq-1",
+      "number": 1,
+      "prompt": "Việc sử dụng thực phẩm sạch trong bữa ăn hằng ngày có vai trò quan trọng đối với sức khoẻ con người chủ yếu vì",
+      "options": [
+        {
+          "key": "A",
+          "text": "hạn chế đưa vi sinh vật gây bệnh và chất độc hại xâm nhập vào hệ tiêu hoá."
+        },
+        {
+          "key": "B",
+          "text": "giảm hoàn toàn nhu cầu tiết enzyme thuỷ phân thức ăn của dạ dày và ruột non."
+        },
+        {
+          "key": "C",
+          "text": "đẩy nhanh tốc độ hấp thụ các chất dinh dưỡng qua lớp biểu mô lông ruột."
+        },
+        {
+          "key": "D",
+          "text": "thay thế toàn bộ vai trò của hệ miễn dịch trong việc bảo vệ đường ruột."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Thực phẩm sạch không nhiễm mầm bệnh, hóa chất bảo vệ thực vật hay độc tố nên hạn chế đưa tác nhân gây hại xâm nhập vào hệ tiêu hóa."
+    },
+    {
+      "id": "snk-mcq-2",
+      "number": 2,
+      "prompt": "Vì sao sử dụng thực phẩm sạch, rõ nguồn gốc lại góp phần phòng tránh hiệu quả nhiều bệnh lí mạn tính ở người?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vì giúp giảm lượng acid HCl tiết ra nhằm bảo vệ lớp niêm mạc dạ dày."
+        },
+        {
+          "key": "B",
+          "text": "Vì giúp ngăn ngừa sự tích luỹ lâu dài hoá chất tồn dư và độc tố trong cơ thể."
+        },
+        {
+          "key": "C",
+          "text": "Vì giúp tăng cường nhu động ruột non để rút ngắn thời gian tiêu hoá thức ăn."
+        },
+        {
+          "key": "D",
+          "text": "Vì giúp kích thích tuyến tuỵ tăng tiết hormone điều hoà đường huyết ổn định."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Hóa chất tồn dư (thuốc trừ sâu, kim loại nặng, chất bảo quản cấm...) tích lũy lâu ngày trong cơ thể là nguyên nhân dẫn tới nhiều bệnh mạn tính và ung thư."
+    },
+    {
+      "id": "snk-mcq-3",
+      "number": 3,
+      "prompt": "Trong đời sống hằng ngày, việc ưu tiên chọn thực phẩm tươi sạch và chế biến hợp vệ sinh mang lại lợi ích nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Giúp giảm nguy cơ ngộ độc thực phẩm và bảo vệ niêm mạc đường tiêu hoá."
+        },
+        {
+          "key": "B",
+          "text": "Giúp tăng cường tiết dịch mật để nhũ tương hoá toàn bộ chất xơ khó tiêu."
+        },
+        {
+          "key": "C",
+          "text": "Giúp rút ngắn quãng đường di chuyển của thức ăn qua thực quản và dạ dày."
+        },
+        {
+          "key": "D",
+          "text": "Giúp ngăn cản hoàn toàn sự phân giải protein thành amino acid ở ruột non."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Thực phẩm tươi sạch và chế biến hợp vệ sinh giúp loại bỏ vi sinh vật gây bệnh và độc tố, giảm nguy cơ ngộ độc thực phẩm và bảo vệ niêm mạc ống tiêu hóa."
+    },
+    {
+      "id": "snk-mcq-4",
+      "number": 4,
+      "prompt": "Để phòng tránh bệnh học đường liên quan đến dinh dưỡng như suy dinh dưỡng hoặc béo phì ở học sinh, biện pháp nào sau đây phù hợp?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cân đối khẩu phần ăn theo lứa tuổi và kết hợp vận động thể lực đều đặn hằng ngày."
+        },
+        {
+          "key": "B",
+          "text": "Bỏ bữa sáng thường xuyên trong tuần và ăn nhiều thức ăn nhanh giàu chất béo bão hoà."
+        },
+        {
+          "key": "C",
+          "text": "Chỉ ăn thực phẩm giàu tinh bột đơn giản và hạn chế tối đa rau xanh, trái cây tươi."
+        },
+        {
+          "key": "D",
+          "text": "Uống nhiều nước ngọt có ga thay nước lọc và ngồi học liên tục nhiều giờ liền."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Chế độ ăn cân đối đủ 4 nhóm chất phù hợp lứa tuổi kết hợp vận động thể lực đều đặn giúp cân bằng năng lượng nạp vào và tiêu hao, phòng tránh cả suy dinh dưỡng lẫn béo phì."
+    },
+    {
+      "id": "snk-mcq-5",
+      "number": 5,
+      "prompt": "Vì sao vệ sinh an toàn thực phẩm và ăn uống điều độ lại giúp hạn chế các bệnh về đường tiêu hoá như viêm loét dạ dày – tá tràng hoặc tiêu chảy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vì giúp ngăn ngừa vi sinh vật gây bệnh, độc tố và giảm kích thích quá mức lên niêm mạc."
+        },
+        {
+          "key": "B",
+          "text": "Vì giúp làm mất hoàn toàn hệ vi sinh vật có ích đang cư trú ở ruột già và trực tràng."
+        },
+        {
+          "key": "C",
+          "text": "Vì giúp giảm mạnh nhu động của ống tiêu hoá để giữ thức ăn lưu lại lâu hơn nữa."
+        },
+        {
+          "key": "D",
+          "text": "Vì giúp tăng tiết acid dịch vị liên tục ngay cả khi dạ dày đang hoàn toàn rỗng."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Ăn uống hợp vệ sinh ngăn mầm bệnh (gây tiêu chảy) còn ăn uống điều độ đúng giờ tránh tiết acid dịch vị lên niêm mạc dạ dày rỗng (ngăn viêm loét dạ dày – tá tràng)."
+    },
+    {
+      "id": "snk-mcq-6",
+      "number": 6,
+      "prompt": "Ở động vật, có những hình thức trao đổi khí chủ yếu?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Qua bề mặt cơ thể và qua mang."
+        },
+        {
+          "key": "B",
+          "text": "Qua bề mặt cơ thể, qua hệ thống ống khí và qua mang."
+        },
+        {
+          "key": "C",
+          "text": "Qua bề mặt cơ thể, qua hệ thống ống khí, qua mang và qua phổi."
+        },
+        {
+          "key": "D",
+          "text": "Qua bề mặt cơ thể, qua hệ thống túi khí, qua mang, qua phổi."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Ở động vật có 4 hình thức trao đổi khí chủ yếu: qua bề mặt cơ thể, qua hệ thống ống khí, qua mang và qua phổi."
+    },
+    {
+      "id": "snk-mcq-7",
+      "number": 7,
+      "prompt": "Hình thức trao đổi khí qua hệ thống ống khí có ở nhóm động vật nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Côn trùng (châu chấu, bướm, ong) và một số chân khớp trên cạn."
+        },
+        {
+          "key": "B",
+          "text": "Thủy tức, giun dẹp, giun tròn và các loài động vật lưỡng cư."
+        },
+        {
+          "key": "C",
+          "text": "Cá xương, thân mềm ở nước và động vật giáp xác ở nước."
+        },
+        {
+          "key": "D",
+          "text": "Bò sát, chim và động vật có vú sống chủ yếu trên cạn."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Côn trùng và một số chân khớp sống trên cạn trao đổi khí trực tiếp giữa tế bào và không khí thông qua hệ thống ống khí phân nhánh."
+    },
+    {
+      "id": "snk-mcq-8",
+      "number": 8,
+      "prompt": "Nhóm bệnh nào sau đây thuộc các bệnh về đường hô hấp ở người?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Viêm phế quản, hen suyễn, viêm phổi và lao phổi."
+        },
+        {
+          "key": "B",
+          "text": "Tăng huyết áp, xơ vữa động mạch, suy tim và thấp tim."
+        },
+        {
+          "key": "C",
+          "text": "Viêm loét dạ dày, trào ngược thực quản, viêm gan và táo bón."
+        },
+        {
+          "key": "D",
+          "text": "Suy thận mạn, viêm cầu thận, sỏi thận và viêm bàng quang."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Viêm phế quản, hen suyễn, viêm phổi và lao phổi đều là bệnh đường hô hấp (B: tim mạch, C: tiêu hóa, D: tiết niệu)."
+    },
+    {
+      "id": "snk-mcq-9",
+      "number": 9,
+      "prompt": "Bệnh hen suyễn (hen phế quản) ở đường hô hấp thường biểu hiện bằng hiện tượng nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Co thắt cơ trơn phế quản, phù nề niêm mạc và tăng tiết chất nhầy gây khó thở."
+        },
+        {
+          "key": "B",
+          "text": "Vỡ các vách ngăn phế nang làm giảm mạnh diện tích bề mặt trao đổi khí."
+        },
+        {
+          "key": "C",
+          "text": "Nhiễm vi khuẩn Mycobacterium tuberculosis làm xuất hiện các nốt lao ở phổi."
+        },
+        {
+          "key": "D",
+          "text": "Tích tụ dịch viêm trong khoang màng phổi làm chèn ép lá phổi."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Hen phế quản đặc trưng bởi tình trạng viêm mạn tính làm co thắt cơ trơn phế quản, phù nề niêm mạc và tăng tiết đờm nhầy gây hẹp đường thở và khó thở (B là khí phế thũng, C là lao phổi, D là tràn dịch màng phổi)."
+    },
+    {
+      "id": "snk-mcq-10",
+      "number": 10,
+      "prompt": "Việc xử phạt người hút thuốc lá nơi công cộng có ý nghĩa chủ yếu nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hạn chế hút thuốc thụ động, bảo vệ sức khoẻ người xung quanh và giữ môi trường trong lành."
+        },
+        {
+          "key": "B",
+          "text": "Làm tăng nguồn thu ngân sách nhà nước và giảm chi phí sản xuất thuốc lá trong nước."
+        },
+        {
+          "key": "C",
+          "text": "Khuyến khích người hút thuốc chuyển sang sử dụng thuốc lá điện tử tại nơi làm việc."
+        },
+        {
+          "key": "D",
+          "text": "Thay thế hoàn toàn các biện pháp tuyên truyền về tác hại của khói thuốc lá."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Xử phạt hút thuốc nơi công cộng nhằm bảo vệ cộng đồng khỏi tác hại của khói thuốc thụ động và giữ không khí trong lành."
+    },
+    {
+      "id": "snk-mcq-11",
+      "number": 11,
+      "prompt": "Quy định cấm trẻ em dưới 16 tuổi hút thuốc lá mang lại ý nghĩa quan trọng nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bảo vệ cơ thể đang phát triển, ngăn ngừa nghiện nicotine sớm và giảm nguy cơ bệnh tật."
+        },
+        {
+          "key": "B",
+          "text": "Giúp trẻ em tăng chiều cao nhanh hơn và cải thiện khả năng ghi nhớ tức thì."
+        },
+        {
+          "key": "C",
+          "text": "Tạo điều kiện để trẻ em sử dụng thuốc lá hợp pháp khi bước sang tuổi 17."
+        },
+        {
+          "key": "D",
+          "text": "Giảm áp lực học tập cho học sinh ở bậc trung học cơ sở và trung học phổ thông."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Trẻ em có phổi và hệ thần kinh đang phát triển, rất dễ tổn thương và lệ thuộc nicotine sớm; quy định này bảo vệ sức khỏe lâu dài cho thế hệ trẻ."
+    },
+    {
+      "id": "snk-mcq-12",
+      "number": 12,
+      "prompt": "Quá trình hô hấp ở động vật có vai trò thiết yếu đối với sự sống chủ yếu vì giúp",
+      "options": [
+        {
+          "key": "A",
+          "text": "cung cấp $\\text{O}_2$ cho hô hấp tế bào tạo năng lượng ATP và đào thải $\\text{CO}_2$ sinh ra."
+        },
+        {
+          "key": "B",
+          "text": "tổng hợp trực tiếp chất hữu cơ từ $\\text{CO}_2$ và nước nhờ năng lượng ánh sáng."
+        },
+        {
+          "key": "C",
+          "text": "dự trữ chất béo dưới da để ổn định thân nhiệt và bảo vệ cơ quan nội tạng."
+        },
+        {
+          "key": "D",
+          "text": "phân giải chất dinh dưỡng phức tạp thành chất đơn giản để hấp thụ vào máu."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Hô hấp lấy $\\text{O}_2$ cung cấp cho quá trình oxi hóa chất hữu cơ tạo ATP trong tế bào, đồng thời thải $\\text{CO}_2$ ra ngoài đảm bảo cân bằng nội môi."
+    },
+    {
+      "id": "snk-mcq-13",
+      "number": 13,
+      "prompt": "Vì sao ếch đồng có thể sống cả ở dưới nước và trên cạn nhưng da của chúng luôn phải giữ ẩm để hỗ trợ trao đổi khí?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vì khí $\\text{O}_2$ và $\\text{CO}_2$ cần hoà tan trong lớp dịch ẩm trên da mới khuếch tán qua màng tế bào được."
+        },
+        {
+          "key": "B",
+          "text": "Vì nước trên da giúp làm tăng nhiệt độ cơ thể để ếch thích nghi với môi trường cạn."
+        },
+        {
+          "key": "C",
+          "text": "Vì lớp dịch ẩm giúp ngăn cản hoàn toàn sự thoát hơi nước qua bề mặt cơ thể ếch."
+        },
+        {
+          "key": "D",
+          "text": "Vì khí $\\text{O}_2$ đi qua da sẽ chuyển hoá trực tiếp thành glucose cung cấp cho cơ vân."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Bề mặt trao đổi khí luôn cần ẩm ướt để các phân tử khí $\\text{O}_2$ và $\\text{CO}_2$ hòa tan vào dịch trước khi khuếch tán qua màng tế bào."
+    },
+    {
+      "id": "snk-mcq-14",
+      "number": 14,
+      "prompt": "Khói thuốc lá và không khí bị ô nhiễm bụi mịn, khí độc gây hại cho hệ hô hấp chủ yếu do",
+      "options": [
+        {
+          "key": "A",
+          "text": "làm tổn thương niêm mạc, làm liệt lông rung đường dẫn khí và giảm hiệu quả trao đổi khí."
+        },
+        {
+          "key": "B",
+          "text": "làm tăng số lượng phế nang chức năng và đẩy nhanh tốc độ khuếch tán khí qua phổi."
+        },
+        {
+          "key": "C",
+          "text": "làm tăng độ ẩm không khí trong khí quản và tăng cường hoạt động của lớp chất nhầy."
+        },
+        {
+          "key": "D",
+          "text": "làm giảm lượng CO trong máu và tăng khả năng liên kết $\\text{O}_2$ của hemoglobin."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Hắc ín, bụi mịn và khí độc làm tê liệt lông rung đẩy bụi, gây viêm niêm mạc, phá hủy vách phế nang và làm giảm hiệu quả trao đổi khí."
+    },
+    {
+      "id": "snk-mcq-15",
+      "number": 15,
+      "prompt": "Duy trì tập luyện thể dục, thể thao đều đặn mang lại lợi ích nào sau đây cho hoạt động hô hấp?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tăng sức mạnh cơ hô hấp, tăng dung tích sống và nâng cao hiệu quả thông khí phổi."
+        },
+        {
+          "key": "B",
+          "text": "Giảm nhu cầu sử dụng $\\text{O}_2$ của cơ thể và duy trì nhịp thở ở mức chậm nhất."
+        },
+        {
+          "key": "C",
+          "text": "Giảm số lượng mao mạch quanh phế nang để hạn chế sự trao đổi khí quá mức."
+        },
+        {
+          "key": "D",
+          "text": "Thay thế trao đổi khí ở phổi bằng trao đổi khí trực tiếp qua lớp biểu bì cơ thể."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Luyện tập đều đặn giúp phát triển cơ hoành và cơ liên sườn, mở rộng lồng ngực, tăng dung tích sống và tăng hiệu quả thông khí phổi."
+    },
+    {
+      "id": "snk-mcq-16",
+      "number": 16,
+      "prompt": "Hệ vận chuyển ở động vật thường gồm những thành phần chủ yếu nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dịch tuần hoàn, tim và hệ thống mạch máu."
+        },
+        {
+          "key": "B",
+          "text": "Máu, bạch huyết, phổi và các ống dẫn khí."
+        },
+        {
+          "key": "C",
+          "text": "Tim, động mạch, mao mạch và các hạch bạch huyết."
+        },
+        {
+          "key": "D",
+          "text": "Dịch mô, tâm nhĩ, tâm thất và các tĩnh mạch chủ."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Hệ tuần hoàn (hệ vận chuyển) ở động vật gồm 3 thành phần cơ bản: dịch tuần hoàn, tim và hệ thống mạch máu."
+    },
+    {
+      "id": "snk-mcq-17",
+      "number": 17,
+      "prompt": "Ở động vật, có những dạng hệ tuần hoàn nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hệ tuần hoàn hở và hệ tuần hoàn kín (tuần hoàn đơn, tuần hoàn kép)."
+        },
+        {
+          "key": "B",
+          "text": "Hệ tuần hoàn hở, hệ tuần hoàn kín và hệ tuần hoàn bạch huyết đơn."
+        },
+        {
+          "key": "C",
+          "text": "Hệ tuần hoàn đơn, hệ tuần hoàn kép và hệ tuần hoàn qua mang."
+        },
+        {
+          "key": "D",
+          "text": "Hệ tuần hoàn động mạch, hệ tuần hoàn tĩnh mạch và hệ mao mạch."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Hệ tuần hoàn ở động vật gồm hệ tuần hoàn hở và hệ tuần hoàn kín (trong đó hệ tuần hoàn kín gồm tuần hoàn đơn ở cá và tuần hoàn kép ở lưỡng cư, bò sát, chim, thú)."
+    },
+    {
+      "id": "snk-mcq-18",
+      "number": 18,
+      "prompt": "Dựa vào sơ đồ cấu tạo hệ mạch, hệ mạch của động vật có hệ tuần hoàn kín gồm các thành phần nào?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Động mạch, mao mạch và tĩnh mạch."
+        },
+        {
+          "key": "B",
+          "text": "Động mạch, khoang cơ thể và tĩnh mạch."
+        },
+        {
+          "key": "C",
+          "text": "Tâm nhĩ, khoang trộn dịch và tâm thất."
+        },
+        {
+          "key": "D",
+          "text": "Mao mạch, dịch mô và ống khí chủ."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Ở hệ tuần hoàn kín, máu lưu thông liên tục trong hệ mạch kín gồm động mạch → mao mạch → tĩnh mạch."
+    },
+    {
+      "id": "snk-mcq-19",
+      "number": 19,
+      "prompt": "Trong hệ mạch của người, vận tốc máu chảy chậm nhất ở bộ phận nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Động mạch chủ."
+        },
+        {
+          "key": "B",
+          "text": "Tiểu động mạch."
+        },
+        {
+          "key": "C",
+          "text": "Mao mạch."
+        },
+        {
+          "key": "D",
+          "text": "Tĩnh mạch chủ."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Tổng tiết diện hệ mao mạch là lớn nhất nên vận tốc máu chảy chậm nhất ở mao mạch, đảm bảo đủ thời gian trao đổi chất với tế bào."
+    },
+    {
+      "id": "snk-mcq-20",
+      "number": 20,
+      "prompt": "Tim người có cấu tạo gồm mấy ngăn?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 ngăn: 1 tâm nhĩ và 1 tâm thất."
+        },
+        {
+          "key": "B",
+          "text": "3 ngăn: 2 tâm nhĩ và 1 tâm thất."
+        },
+        {
+          "key": "C",
+          "text": "4 ngăn: 2 tâm nhĩ và 2 tâm thất."
+        },
+        {
+          "key": "D",
+          "text": "5 ngăn: 2 tâm nhĩ và 3 tâm thất."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Tim người có 4 ngăn hoàn chỉnh: tâm nhĩ phải, tâm nhĩ trái, tâm thất phải và tâm thất trái, không pha trộn máu giàu và nghèo $\\text{O}_2$."
+    },
+    {
+      "id": "snk-mcq-21",
+      "number": 21,
+      "prompt": "Một chu kì hoạt động của tim ở người gồm các pha nào theo trình tự nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pha co tâm nhĩ → Pha co tâm thất → Pha dãn chung."
+        },
+        {
+          "key": "B",
+          "text": "Pha co tâm thất → Pha co tâm nhĩ → Pha dãn chung."
+        },
+        {
+          "key": "C",
+          "text": "Pha dãn chung → Pha co tâm nhĩ → Pha co tâm thất."
+        },
+        {
+          "key": "D",
+          "text": "Pha co tâm nhĩ → Pha dãn chung → Pha co tâm thất."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Chu kì tim (khoảng 0,8 giây) bắt đầu bằng pha co tâm nhĩ (0,1 s) → pha co tâm thất (0,3 s) → pha dãn chung (0,4 s)."
+    },
+    {
+      "id": "snk-mcq-22",
+      "number": 22,
+      "prompt": "Hoạt động của tim mạch được điều hoà bằng những cơ chế nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cơ chế thần kinh và cơ chế thể dịch."
+        },
+        {
+          "key": "B",
+          "text": "Cơ chế thẩm thấu và cơ chế khuếch tán."
+        },
+        {
+          "key": "C",
+          "text": "Cơ chế phản xạ tuỷ và cơ chế tiêu hoá."
+        },
+        {
+          "key": "D",
+          "text": "Cơ chế tự phát nhịp và cơ chế hô hấp."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Hoạt động tim mạch được điều hòa chặt chẽ thông qua hai cơ chế phối hợp là cơ chế thần kinh (giao cảm, đối giao cảm) và cơ chế thể dịch (hormone, nồng độ khí trong máu)."
+    },
+    {
+      "id": "snk-mcq-23",
+      "number": 23,
+      "prompt": "Trong điều hoà tim mạch bằng cơ chế thể dịch, những yếu tố nào sau đây có thể làm thay đổi hoạt động của tim, mạch?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hormone (adrenaline, noradrenaline, thyroxine...) và nồng độ $\\text{CO}_2$, $\\text{O}_2$ trong máu."
+        },
+        {
+          "key": "B",
+          "text": "Xung thần kinh từ trung khu điều hoà tim mạch ở hành não gửi tới tim."
+        },
+        {
+          "key": "C",
+          "text": "Sức đàn hồi của thành động mạch chủ và áp lực nước lên thành mạch."
+        },
+        {
+          "key": "D",
+          "text": "Sự đóng mở của các van nhĩ thất và van bán nguyệt trong chu kì tim."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Điều hòa thể dịch diễn ra qua các chất hóa học vận chuyển trong máu như hormone (adrenaline, noradrenaline, thyroxine...) và nồng độ $\\text{CO}_2$, $\\text{O}_2$, pH máu."
+    },
+    {
+      "id": "snk-mcq-24",
+      "number": 24,
+      "prompt": "Tập thể dục, thể thao thường xuyên có vai trò nào sau đây đối với tuần hoàn máu?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tăng sức co bóp của cơ tim, tăng lưu lượng máu và tăng độ đàn hồi thành mạch."
+        },
+        {
+          "key": "B",
+          "text": "Giảm thể tích tâm thu, tăng nhịp tim khi nghỉ ngơi và làm thành mạch xơ cứng."
+        },
+        {
+          "key": "C",
+          "text": "Giảm số lượng mao mạch ở cơ vân và làm hạ huyết áp xuống mức rất thấp."
+        },
+        {
+          "key": "D",
+          "text": "Làm giảm lượng máu lưu thông qua phổi và hạn chế trao đổi khí ở mô."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Luyện tập thể thao đều đặn giúp cơ tim khỏe, tăng thể tích tâm thu, tăng lưu lượng máu khi vận động và tăng tính đàn hồi thành mạch máu."
+    },
+    {
+      "id": "snk-mcq-25",
+      "number": 25,
+      "prompt": "Nhóm bệnh nào sau đây gồm các bệnh thường gặp về hệ tuần hoàn ở người?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tăng huyết áp, xơ vữa động mạch, suy tim và nhồi máu cơ tim."
+        },
+        {
+          "key": "B",
+          "text": "Viêm phế quản, hen suyễn, viêm phổi và khí phế thũng."
+        },
+        {
+          "key": "C",
+          "text": "Viêm loét dạ dày, trào ngược thực quản, viêm gan và táo bón."
+        },
+        {
+          "key": "D",
+          "text": "Suy thận mạn, viêm cầu thận, sỏi thận và đái tháo đường."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Tăng huyết áp, xơ vữa động mạch, suy tim và nhồi máu cơ tim là các bệnh lí tim mạch điển hình."
+    },
+    {
+      "id": "snk-mcq-26",
+      "number": 26,
+      "prompt": "Dựa vào sơ đồ cấu tạo hệ tuần hoàn ở động vật, điểm khác biệt cơ bản giúp phân biệt hệ tuần hoàn hở với hệ tuần hoàn kín là",
+      "options": [
+        {
+          "key": "A",
+          "text": "ở hệ tuần hoàn hở máu chảy qua khoang trộn dịch mô, còn ở hệ tuần hoàn kín máu chảy liên tục trong mạch kín."
+        },
+        {
+          "key": "B",
+          "text": "ở hệ tuần hoàn hở tim luôn có 4 ngăn, còn ở hệ tuần hoàn kín tim chỉ có 2 ngăn hoặc 3 ngăn."
+        },
+        {
+          "key": "C",
+          "text": "ở hệ tuần hoàn hở máu luôn có áp lực cao và tốc độ nhanh, còn ở hệ tuần hoàn kín máu có áp lực thấp."
+        },
+        {
+          "key": "D",
+          "text": "ở hệ tuần hoàn hở chỉ có ở động vật có vú, còn ở hệ tuần hoàn kín chỉ có ở thân mềm và chân khớp."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Hệ tuần hoàn hở không có hệ mao mạch khép kín, máu đổ vào khoang cơ thể trộn lẫn dịch mô; hệ tuần hoàn kín có mao mạch nối động mạch với tĩnh mạch nên máu luôn chảy trong mạch kín."
+    },
+    {
+      "id": "snk-mcq-27",
+      "number": 27,
+      "prompt": "Thành tâm thất trái dày và khoẻ hơn thành tâm nhĩ cũng như thành tâm thất phải nhằm đáp ứng chức năng nào sau đây của tim?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bơm máu với áp lực lớn để đẩy máu đi theo vòng tuần hoàn lớn nuôi khắp cơ thể."
+        },
+        {
+          "key": "B",
+          "text": "Nhận máu giàu $\\text{O}_2$ từ tĩnh mạch chủ và đẩy máu sang tâm thất phải."
+        },
+        {
+          "key": "C",
+          "text": "Bơm máu với áp lực thấp để đưa máu qua động mạch phổi lên trao đổi khí ở phổi."
+        },
+        {
+          "key": "D",
+          "text": "Ngăn không cho máu chảy ngược từ tĩnh mạch phổi vào tâm nhĩ trái."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Tâm thất trái phải tạo áp lực rất lớn để đẩy máu đi qua vòng tuần hoàn lớn (quãng đường dài, sức cản lớn) tới tất cả các cơ quan trong cơ thể."
+    },
+    {
+      "id": "snk-mcq-28",
+      "number": 28,
+      "prompt": "Tính tự động của tim được duy trì nhịp nhàng nhờ khả năng tự phát xung điện theo chu kì của hệ dẫn truyền tim, bắt đầu từ",
+      "options": [
+        {
+          "key": "A",
+          "text": "nút xoang nhĩ phát xung truyền đến hai tâm nhĩ, nút nhĩ thất, bó His và mạng Purkinje."
+        },
+        {
+          "key": "B",
+          "text": "nút nhĩ thất phát xung truyền ngược lên tâm nhĩ rồi xuống tâm thất qua van nhĩ thất."
+        },
+        {
+          "key": "C",
+          "text": "mạng Purkinje phát xung truyền từ mỏm tim lên tâm thất rồi sang nút xoang nhĩ."
+        },
+        {
+          "key": "D",
+          "text": "bó His phát xung trực tiếp làm tâm nhĩ và tâm thất co đồng thời cùng một lúc."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Trình tự phát và dẫn truyền xung điện chuẩn: Nút xoang nhĩ → cơ hai tâm nhĩ → nút nhĩ thất → bó His → mạng lưới Purkinje."
+    },
+    {
+      "id": "snk-mcq-29",
+      "number": 29,
+      "prompt": "Khi đo huyết áp cho một người trưởng thành tại nhà và thu được kết quả 148/94 mmHg lặp lại nhiều lần ở trạng thái nghỉ ngơi, nhận định nào sau đây phù hợp?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Người này có chỉ số huyết áp cao hơn mức bình thường, cần theo dõi thêm và đi khám để đánh giá nguy cơ tăng huyết áp."
+        },
+        {
+          "key": "B",
+          "text": "Người này có chỉ số huyết áp bình thường, không cần lưu ý chế độ ăn mặn hay vận động thể lực."
+        },
+        {
+          "key": "C",
+          "text": "Chỉ số 148 mmHg là huyết áp tâm trương và 94 mmHg là huyết áp tâm thu ở mức thấp."
+        },
+        {
+          "key": "D",
+          "text": "Kết quả này cho thấy tim đã ngừng phát nhịp tự động và máu không lưu thông qua động mạch."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Huyết áp bình thường quanh 120/80 mmHg; mức $\\ge 140/90\\text{ mmHg}$ lặp lại khi nghỉ ngơi là dấu hiệu tăng huyết áp, cần theo dõi và thăm khám y tế."
+    },
+    {
+      "id": "snk-mcq-30",
+      "number": 30,
+      "prompt": "Một người trung niên có chỉ số huyết áp đo được thường xuyên là 152/96 mmHg, thừa cân và ít vận động. Biện pháp nào sau đây phù hợp nhất để hỗ trợ phòng ngừa biến chứng tim mạch cho người này?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Giảm cân, hạn chế ăn mặn, tập thể dục vừa sức đều đặn và theo dõi huyết áp theo tư vấn y tế."
+        },
+        {
+          "key": "B",
+          "text": "Tăng lượng muối ăn để cân bằng áp suất thẩm thấu trong máu và ngừng mọi hoạt động thể lực."
+        },
+        {
+          "key": "C",
+          "text": "Uống một lượng nhỏ rượu bia mỗi buổi tối để làm giãn tạm thời các động mạch vành."
+        },
+        {
+          "key": "D",
+          "text": "Tự ý ngưng thuốc hạ huyết áp ngay khi thấy hết đau đầu mà không cần kiểm tra lại."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Kiểm soát cân nặng, ăn nhạt, tập thể dục vừa sức đều đặn và tuân thủ phác đồ theo dõi của bác sĩ là nền tảng kiểm soát tăng huyết áp."
+    },
+    {
+      "id": "snk-mcq-31",
+      "number": 31,
+      "prompt": "Để hạn chế hình thành mảng xơ vữa làm hẹp lòng động mạch vành ở người trưởng thành, cần ưu tiên điều chỉnh thói quen nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Giảm chất béo bão hoà, không hút thuốc lá, tăng vận động thể lực và kiểm soát mỡ máu, huyết áp."
+        },
+        {
+          "key": "B",
+          "text": "Tăng cường tiêu thụ mỡ động vật, đồ chiên rán, thực phẩm chế biến sẵn và hút thuốc lá."
+        },
+        {
+          "key": "C",
+          "text": "Chỉ ăn thực phẩm giàu tinh bột tinh chế và hạn chế uống nước trong suốt cả ngày."
+        },
+        {
+          "key": "D",
+          "text": "Ngồi làm việc liên tục nhiều giờ không đổi tư thế và thức khuya kéo dài vào ban đêm."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Mảng xơ vữa hình thành từ lắng đọng cholesterol xấu (LDL) và tổn thương nội mạc mạch; giảm chất béo bão hòa, bỏ thuốc lá và vận động đều giúp ngăn ngừa hiệu quả."
+    },
+    {
+      "id": "snk-mcq-32",
+      "number": 32,
+      "prompt": "Một học sinh thấy ông của mình thường xuyên ăn canh mặn, kho mặn và hay căng thẳng khi làm việc. Dựa trên hiểu biết về điều hoà tim mạch và huyết áp, lời khuyên nào sau đây hợp lí nhất?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Giảm lượng muối trong khẩu phần ăn, ngủ đủ giấc, giữ tinh thần thư thái và đi bộ nhẹ nhàng."
+        },
+        {
+          "key": "B",
+          "text": "Tăng lượng muối trong bữa ăn hằng ngày để giữ nước và làm tăng thể tích máu lưu thông."
+        },
+        {
+          "key": "C",
+          "text": "Làm việc căng thẳng liên tục để rèn luyện khả năng thích nghi của hệ thần kinh giao cảm."
+        },
+        {
+          "key": "D",
+          "text": "Uống nhiều cà phê đặc vào buổi tối để tăng nhịp tim và duy trì huyết áp ở mức cao."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Ăn mặn giữ nước làm tăng thể tích máu và huyết áp; stress kéo dài kích thích giao cảm tăng nhịp tim và co mạch. Giảm muối, thư giãn, ngủ đủ và vận động nhẹ là hợp lí nhất."
+    },
+    {
+      "id": "snk-mcq-33",
+      "number": 33,
+      "prompt": "Trong gia đình có người mắc bệnh tăng huyết áp hoặc xơ vữa động mạch, để chủ động phòng bệnh tim mạch từ sớm cho các thành viên, gia đình nên thực hiện giải pháp nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Xây dựng bữa ăn cân đối nhiều rau xanh, trái cây, ít muối và chất béo bão hoà; duy trì rèn luyện thể lực."
+        },
+        {
+          "key": "B",
+          "text": "Tăng cường các món chiên rán, nội tạng động vật và hạn chế vận động để tiết kiệm năng lượng cho tim."
+        },
+        {
+          "key": "C",
+          "text": "Chỉ đo huyết áp khi cơ thể xuất hiện triệu chứng choáng váng, đau tức ngực hoặc khó thở rõ rệt."
+        },
+        {
+          "key": "D",
+          "text": "Thay thế hoàn toàn nước lọc bằng nước ngọt có ga và thức uống tăng lực để bổ sung năng lượng."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Chế độ dinh dưỡng lành mạnh giàu rau quả, ít muối, ít chất béo bão hòa kết hợp vận động giúp dự phòng chủ động các bệnh tim mạch."
+    },
+    {
+      "id": "snk-mcq-34",
+      "number": 34,
+      "prompt": "Một nhân viên văn phòng phải ngồi làm việc trước máy tính nhiều giờ mỗi ngày và ít vận động. Để bảo vệ hệ tuần hoàn và giảm nguy cơ suy giãn tĩnh mạch chi dưới, người này nên áp dụng cách nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Đứng dậy đi lại, thực hiện các động tác co duỗi chân sau mỗi 45–60 phút làm việc và tập thể dục đều đặn."
+        },
+        {
+          "key": "B",
+          "text": "Bắt chéo hai chân liên tục khi ngồi làm việc để tăng áp lực đẩy máu về tim qua tĩnh mạch chủ."
+        },
+        {
+          "key": "C",
+          "text": "Ngồi bất động suốt buổi làm việc để giảm sự co bóp của cơ vân quanh thành tĩnh mạch chân."
+        },
+        {
+          "key": "D",
+          "text": "Mặc quần áo bó sát vùng bẹn và đùi để giữ cố định các tĩnh mạch nông ở chi dưới."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Sự co bóp của cơ vân chi dưới kết hợp van tĩnh mạch giúp đẩy máu từ chân về tim; đứng dậy vận động co duỗi chân định kì giúp máu lưu thông tốt, tránh ứ trệ gây suy giãn tĩnh mạch."
+    },
+    {
+      "id": "snk-mcq-35",
+      "number": 35,
+      "prompt": "Khi tư vấn chế độ sinh hoạt nhằm phòng tránh rối loạn nhịp tim và tổn thương cơ tim ở người trưởng thành, nội dung nào sau đây cần được nhấn mạnh?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Không lạm dụng rượu bia, không hút thuốc lá, kiểm soát stress và duy trì giấc ngủ đủ, đúng giờ."
+        },
+        {
+          "key": "B",
+          "text": "Sử dụng rượu bia thường xuyên để giảm căng thẳng thần kinh và làm giãn mạch máu ngoại vi."
+        },
+        {
+          "key": "C",
+          "text": "Uống nhiều nước tăng lực chứa hàm lượng cao caffeine để duy trì trạng thái hưng phấn của tim."
+        },
+        {
+          "key": "D",
+          "text": "Tập luyện thể lực cường độ tối đa đột ngột sau thời gian dài không vận động để tăng sức bền."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Rượu bia, thuốc lá, stress kéo dài, thiếu ngủ và lạm dụng caffeine đều dễ gây rối loạn nhịp tim và tổn thương cơ tim."
+    },
+    {
+      "id": "snk-mcq-36",
+      "number": 36,
+      "prompt": "Một người lớn tuổi có tiền sử mỡ máu cao được bác sĩ khuyến nghị điều chỉnh chế độ ăn uống để phòng ngừa bệnh mạch vành. Cách lựa chọn thực phẩm nào sau đây phù hợp nhất?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ưu tiên cá, dầu thực vật, rau xanh, ngũ cốc nguyên hạt và hạn chế mỡ động vật, da gia cầm."
+        },
+        {
+          "key": "B",
+          "text": "Ưu tiên thịt mỡ, bơ động vật, đồ ăn nhanh và giảm tối đa rau xanh, trái cây giàu chất xơ."
+        },
+        {
+          "key": "C",
+          "text": "Tăng cường thực phẩm chứa nhiều đường đơn và muối ăn để cung cấp nhanh năng lượng cho cơ tim."
+        },
+        {
+          "key": "D",
+          "text": "Chỉ ăn thực phẩm chiên ngập dầu vào bữa tối và nhịn ăn sáng để giảm tổng lượng thức ăn."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Cá và dầu thực vật giàu acid béo không bão hòa tốt cho mạch máu, chất xơ hòa tan giúp giảm hấp thu cholesterol xấu, hạn chế xơ vữa mạch vành."
+    },
+    {
+      "id": "snk-mcq-37",
+      "number": 37,
+      "prompt": "Vì sao việc duy trì tập thể dục, thể thao mức độ phù hợp và đều đặn lại giúp phòng tránh bệnh tăng huyết áp ở người trung niên?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Giúp tăng tính đàn hồi của thành mạch, cải thiện tuần hoàn máu và giảm sức cản ngoại vi kéo dài."
+        },
+        {
+          "key": "B",
+          "text": "Giúp làm giảm số lượng mao mạch ở cơ vân và làm hạ thấp huyết áp xuống mức tối thiểu."
+        },
+        {
+          "key": "C",
+          "text": "Giúp làm tăng nhịp tim lúc nghỉ ngơi và làm thành mạch dày lên, kém đàn hồi theo thời gian."
+        },
+        {
+          "key": "D",
+          "text": "Giúp làm giảm thể tích tâm thu để giảm áp lực máu tác động lên thành động mạch chủ."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Tập thể dục đều đặn giúp mạch máu đàn hồi tốt hơn, tăng sinh mao mạch cơ vân và giảm sức cản ngoại vi, từ đó giữ huyết áp ổn định."
+    },
+    {
+      "id": "snk-mcq-38",
+      "number": 38,
+      "prompt": "Một học sinh nhận thấy người thân có thói quen hút thuốc lá nhiều năm và thường xuyên ăn mặn. Nếu vận dụng kiến thức về tuần hoàn để giải thích và thuyết phục người thân thay đổi, học sinh nên lập luận như thế nào?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hút thuốc lá và ăn mặn kéo dài làm tổn thương thành mạch, tăng huyết áp và tăng nguy cơ xơ vữa, đột quỵ."
+        },
+        {
+          "key": "B",
+          "text": "Hút thuốc lá và ăn mặn chỉ ảnh hưởng đến phổi và thận, không tác động gì đến tim hay mạch máu."
+        },
+        {
+          "key": "C",
+          "text": "Hút thuốc lá giúp làm sạch lòng mạch máu còn ăn mặn giúp ổn định nhịp tim ở người lớn tuổi."
+        },
+        {
+          "key": "D",
+          "text": "Chỉ cần ăn nhiều thịt đỏ là có thể trung hoà hoàn toàn tác hại của thuốc lá và muối đối với tim mạch."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Nicotine và độc tố khói thuốc gây co mạch, tổn thương nội mạc mạch; ăn mặn giữ nước làm tăng huyết áp — cả hai kết hợp làm tăng rất cao nguy cơ xơ vữa động mạch và đột quỵ."
+    },
+    {
+      "id": "snk-mcq-39",
+      "number": 39,
+      "prompt": "Khi xây dựng kế hoạch rèn luyện sức khoẻ nhằm phòng ngừa các bệnh tim mạch cho bản thân và gia đình, nguyên tắc nào sau đây thể hiện sự vận dụng khoa học nhất?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Phối hợp hợp lí giữa dinh dưỡng lành mạnh, vận động thể lực đều đặn, tránh chất gây hại và khám định kì."
+        },
+        {
+          "key": "B",
+          "text": "Chỉ tập trung vào một biện pháp duy nhất như uống thực phẩm chức năng mà không thay đổi lối sống."
+        },
+        {
+          "key": "C",
+          "text": "Áp dụng chế độ ăn kiêng cực đoan và tập luyện nặng ngay từ tuần đầu tiên để thấy hiệu quả nhanh."
+        },
+        {
+          "key": "D",
+          "text": "Chỉ điều chỉnh chế độ ăn khi đã được chẩn đoán mắc bệnh suy tim hoặc nhồi máu cơ tim."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Phòng bệnh tim mạch hiệu quả nhất là phối hợp toàn diện: ăn uống lành mạnh, vận động phù hợp, tránh thuốc lá/rượu bia và khám sức khỏe định kì."
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "snk-tf-1",
+      "number": 1,
+      "prompt": "Một nhóm học sinh tìm hiểu về mối liên hệ giữa chế độ dinh dưỡng, các bệnh về tiêu hoá và bệnh học đường ở lứa tuổi học sinh trung học phổ thông. Hãy xác định tính Đúng hoặc Sai cho mỗi nhận định sau:",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Việc ăn uống thất thường, bỏ bữa sáng hoặc lạm dụng đồ ăn cay nóng làm tăng nguy cơ tổn thương niêm mạc dạ dày, dẫn đến bệnh viêm loét dạ dày – tá tràng.",
+          "isTrue": true,
+          "explanation": "Đúng. Ăn uống không đúng giờ khiến acid dịch vị HCl tác động trực tiếp lên niêm mạc dạ dày rỗng, kết hợp đồ ăn cay nóng gây kích ứng và viêm loét."
+        },
+        {
+          "key": "b",
+          "text": "Suy dinh dưỡng và thừa cân, béo phì đều là các bệnh học đường liên quan đến mất cân đối dinh dưỡng giữa năng lượng nạp vào và năng lượng tiêu hao.",
+          "isTrue": true,
+          "explanation": "Đúng. Nạp thiếu kéo dài gây suy dinh dưỡng; nạp dư thừa năng lượng so với mức tiêu hao gây thừa cân, béo phì."
+        },
+        {
+          "key": "c",
+          "text": "Để đáp ứng nhu cầu phát triển nhanh về thể chất ở tuổi vị thành niên, học sinh nên tăng tối đa tinh bột tinh chế và thức ăn nhanh trong các bữa ăn hằng ngày.",
+          "isTrue": false,
+          "explanation": "Sai. Thức ăn nhanh và tinh bột tinh chế chứa nhiều đường, muối và chất béo xấu nhưng nghèo vi chất, dễ gây béo phì và rối loạn chuyển hóa; cần chế độ ăn cân đối đủ 4 nhóm chất."
+        },
+        {
+          "key": "d",
+          "text": "Khi một học sinh có dấu hiệu béo phì độ nhẹ, biện pháp phù hợp là điều chỉnh giảm bớt chất béo bão hoà, đường đơn, tăng cường rau xanh và duy trì vận động thể lực đều đặn.",
+          "isTrue": true,
+          "explanation": "Đúng. Điều chỉnh khẩu phần hợp lí (không nhịn ăn cực đoan) kết hợp tăng vận động giúp kiểm soát cân nặng an toàn ở tuổi đang lớn."
+        }
+      ]
+    },
+    {
+      "id": "snk-tf-2",
+      "number": 2,
+      "prompt": "Khi tìm hiểu về vệ sinh an toàn thực phẩm và cách phòng tránh các bệnh đường tiêu hoá ở người, một học sinh đưa ra các nhận định dưới đây. Hãy xác định tính Đúng hoặc Sai cho mỗi nhận định:",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Thức ăn bị nhiễm vi sinh vật gây bệnh hoặc độc tố làm rối loạn hoạt động tiết dịch và nhu động ruột, gây tiêu chảy cấp hoặc ngộ độc thực phẩm.",
+          "isTrue": true,
+          "explanation": "Đúng. Vi khuẩn, virus hoặc độc tố trong thực phẩm bẩn kích thích niêm mạc ruột tăng tiết dịch và tăng nhu động gây đau bụng, nôn mửa, tiêu chảy cấp."
+        },
+        {
+          "key": "b",
+          "text": "Thói quen ăn ít rau xanh giàu chất xơ và uống ít nước làm giảm khối lượng phân, giảm nhu động ruột già nên dễ dẫn đến bệnh táo bón.",
+          "isTrue": true,
+          "explanation": "Đúng. Chất xơ và nước giúp làm mềm phân và kích thích nhu động đại tràng; thiếu hai yếu tố này rất dễ gây táo bón."
+        },
+        {
+          "key": "c",
+          "text": "Để phòng tránh giun sán kí sinh và nhiễm khuẩn đường ruột, cần thực hiện ăn chín, uống sôi, rửa tay bằng xà phòng trước khi ăn và hạn chế thực phẩm tươi sống không rõ nguồn gốc.",
+          "isTrue": true,
+          "explanation": "Đúng. Đây là các biện pháp vệ sinh phòng bệnh đường tiêu hóa cơ bản và hiệu quả nhất."
+        },
+        {
+          "key": "d",
+          "text": "Khi bị tiêu chảy cấp do ngộ độc thực phẩm nhẹ, người bệnh cần nhịn uống nước hoàn toàn để giảm số lần đi ngoài và giữ nước cho cơ thể.",
+          "isTrue": false,
+          "explanation": "Sai. Khi bị tiêu chảy, cơ thể mất rất nhiều nước và chất điện giải nên cần BÙ NƯỚC và điện giải (như dung dịch oresol) kịp thời, tuyệt đối không nhịn uống nước."
+        }
+      ]
+    },
+    {
+      "id": "snk-tf-3",
+      "number": 3,
+      "prompt": "Một gia đình có ba thế hệ cùng chung sống gồm trẻ nhỏ đang độ tuổi mẫu giáo, thanh niên lao động chân tay nặng và người cao tuổi có hệ tiêu hoá suy giảm. Dựa trên hiểu biết về dinh dưỡng và tiêu hoá, hãy xác định tính Đúng hoặc Sai cho mỗi nhận định sau:",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Trẻ em thiếu hụt vitamin D và khoáng chất canxi trong khẩu phần ăn kéo dài dễ mắc bệnh còi xương, chậm phát triển chiều cao.",
+          "isTrue": true,
+          "explanation": "Đúng. Canxi là thành phần cấu tạo xương và vitamin D giúp hấp thụ canxi ở ruột; thiếu kéo dài dẫn đến còi xương, chậm lớn."
+        },
+        {
+          "key": "b",
+          "text": "Ở người cao tuổi, quá trình tiết dịch tiêu hoá và nhu động ống tiêu hoá thường suy giảm nên khả năng tiêu hoá hoá học và hấp thụ chất dinh dưỡng kém hơn người trẻ.",
+          "isTrue": true,
+          "explanation": "Đúng. Theo tuổi tác, các tuyến tiêu hóa giảm tiết enzyme/dịch vị và cơ trơn ống tiêu hóa giảm co bóp khiến khả năng tiêu hóa và hấp thụ suy giảm."
+        },
+        {
+          "key": "c",
+          "text": "Người lao động chân tay nặng cần xây dựng khẩu phần ăn có mức năng lượng cao hơn người cao tuổi, đảm bảo đủ carbohydrate, lipid, protein, vitamin, khoáng chất và nước.",
+          "isTrue": true,
+          "explanation": "Đúng. Người lao động nặng tiêu hao nhiều năng lượng hơn nên nhu cầu năng lượng và các chất dinh dưỡng cao hơn người cao tuổi ít vận động."
+        },
+        {
+          "key": "d",
+          "text": "Người cao tuổi nên ưu tiên các món ăn mềm, dễ tiêu hoá, chia nhỏ bữa ăn trong ngày và hạn chế thực phẩm nhiều dầu mỡ để giảm áp lực cho hệ tiêu hoá.",
+          "isTrue": true,
+          "explanation": "Đúng. Thức ăn mềm, ít dầu mỡ và chia nhỏ bữa giúp giảm gánh nặng tiêu hóa cho dạ dày, gan, tụy và tăng hiệu quả hấp thụ ở người cao tuổi."
+        }
+      ]
+    },
+    {
+      "id": "snk-tf-4",
+      "number": 4,
+      "prompt": "Trong giờ thực hành đo chỉ tiêu sinh lí ở lớp 11, một học sinh đo nhịp tim (số nhịp/phút) và huyết áp của bạn mình ở hai thời điểm: sau khi ngồi nghỉ yên tĩnh 10 phút được nhịp tim 72 nhịp/phút, huyết áp 118/76 mmHg; sau khi chạy bộ tại chỗ 3 phút được nhịp tim 128 nhịp/phút, huyết áp 142/84 mmHg. Hãy xác định tính Đúng hoặc Sai cho mỗi nhận định sau:",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Ở cả hai thời điểm đo, trị số huyết áp tâm thu (118 mmHg và 142 mmHg) đều cao hơn trị số huyết áp tâm trương (76 mmHg và 84 mmHg) do áp lực máu lên thành động mạch lớn nhất khi tâm thất co đẩy máu vào động mạch.",
+          "isTrue": true,
+          "explanation": "Đúng. Huyết áp tâm thu (ứng lúc tâm thất co) luôn lớn hơn huyết áp tâm trương (ứng lúc tâm thất dãn)."
+        },
+        {
+          "key": "b",
+          "text": "Khi chuyển từ trạng thái nghỉ ngơi sang vận động mạnh, nhịp tim tăng từ 72 nhịp/phút lên 128 nhịp/phút nhờ sự điều hoà của cơ chế thần kinh (tăng cường xung thần kinh giao cảm) và cơ chế thể dịch (tăng tiết hormone adrenaline, noradrenaline...).",
+          "isTrue": true,
+          "explanation": "Đúng. Khi vận động, thần kinh giao cảm và tuyến thượng thận tiết adrenaline, noradrenaline làm tim đập nhanh và mạnh hơn để cung cấp đủ máu và $\\text{O}_2$ cho cơ."
+        },
+        {
+          "key": "c",
+          "text": "Nếu một học sinh khi nghỉ ngơi yên tĩnh có nhịp tim ổn định ở mức 96 nhịp/phút và huyết áp đo lặp lại nhiều lần ở mức 148/94 mmHg, học sinh này cần được theo dõi sức khoẻ và đi khám y tế để đánh giá nguy cơ tăng huyết áp.",
+          "isTrue": true,
+          "explanation": "Đúng. Huyết áp $\\ge 140/90\\text{ mmHg}$ lặp lại khi nghỉ ngơi là cao bất thường (nhất là ở học sinh), cần thăm khám y tế sớm."
+        },
+        {
+          "key": "d",
+          "text": "Để hạ nhanh chỉ số huyết áp từ 142/84 mmHg về mức thấp nhất ngay sau khi vận động, người đo nên nín thở trong 20–30 giây và ngồi bất động hoàn toàn.",
+          "isTrue": false,
+          "explanation": "Sai. Sau khi vận động nên đi bộ chậm thả lỏng và hít thở sâu, đều để nhịp tim và huyết áp trở về bình thường từ từ; nín thở và dừng đột ngột rất nguy hiểm cho tim mạch."
+        }
+      ]
+    },
+    {
+      "id": "snk-tf-5",
+      "number": 5,
+      "prompt": "Một nhóm học sinh thực hành đo huyết áp và nhịp tim cho một người trung niên (48 tuổi) có tiền sử ăn mặn và uống rượu bia thường xuyên. Kết quả đo buổi sáng khi nghỉ ngơi là 150/95 mmHg, nhịp tim 88 nhịp/phút; sau 15 phút nghỉ ngơi thêm vẫn giữ ở mức 148/94 mmHg. Dựa trên hiểu biết về tuần hoàn, hãy xác định tính Đúng hoặc Sai cho mỗi nhận định sau:",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Chỉ số huyết áp 150/95 mmHg và 148/94 mmHg đo được khi nghỉ ngơi đều vượt mức huyết áp bình thường, phản ánh áp lực máu tác động lên thành động mạch đang ở mức cao.",
+          "isTrue": true,
+          "explanation": "Đúng. Cả hai lần đo khi nghỉ ngơi đều $\\ge 140/90\\text{ mmHg}$, cho thấy người này đang bị tăng huyết áp."
+        },
+        {
+          "key": "b",
+          "text": "Lạm dụng rượu bia kéo dài gây hại cho sức khoẻ tổng thể và tác động xấu đến hệ tim mạch như làm tăng huyết áp, tổn thương cơ tim và tăng nguy cơ rối loạn nhịp tim, đột quỵ, nhồi máu cơ tim.",
+          "isTrue": true,
+          "explanation": "Đúng. Rượu bia là yếu tố nguy cơ hàng đầu gây tăng huyết áp mạn tính, suy yếu cơ tim và biến chứng đột quỵ."
+        },
+        {
+          "key": "c",
+          "text": "Để hỗ trợ kiểm soát chỉ số huyết áp và phòng ngừa biến chứng tim mạch, người này nên giảm lượng muối ăn hằng ngày, hạn chế hoặc ngưng rượu bia, duy trì vận động thể lực vừa sức và tuân thủ tư vấn y tế.",
+          "isTrue": true,
+          "explanation": "Đúng. Thay đổi lối sống khoa học kết hợp theo dõi y tế là biện pháp chuẩn để kiểm soát tăng huyết áp."
+        },
+        {
+          "key": "d",
+          "text": "Để làm giảm chỉ số huyết áp 150/95 mmHg một cách bền vững, người này nên uống thêm 1–2 lon bia mỗi tối để làm giãn mạch máu lâu dài.",
+          "isTrue": false,
+          "explanation": "Sai. Uống rượu bia thường xuyên làm tăng huyết áp và tăng nguy cơ biến chứng tim mạch chứ không hề hạ huyết áp bền vững."
+        }
+      ]
+    },
+    {
+      "id": "snk-tf-6",
+      "number": 6,
+      "prompt": "Trong buổi ngoại khoá rèn luyện thể lực, hai học sinh cùng lớp 11 có thể trạng tương đương đo nhịp tim lúc nghỉ ngơi: bạn An (tập luyện thể thao đều đặn 4 buổi/tuần trong 1 năm) có nhịp tim 64 nhịp/phút; bạn Bình (ít vận động thể lực, thường xuyên ăn thức ăn nhanh nhiều chất béo) có nhịp tim 84 nhịp/phút. Hãy xác định tính Đúng hoặc Sai cho mỗi nhận định sau:",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Nhịp tim lúc nghỉ ngơi của bạn An (64 nhịp/phút) thấp hơn bạn Bình (84 nhịp/phút) liên quan đến hiệu quả bơm máu của tim khi nghỉ ngơi ở người rèn luyện thể lực thường xuyên tốt hơn.",
+          "isTrue": true,
+          "explanation": "Đúng. Người tập thể thao đều đặn có cơ tim khỏe và thể tích tâm thu lớn hơn, nên lúc nghỉ chỉ cần nhịp tim chậm hơn vẫn đảm bảo đủ lưu lượng máu nuôi cơ thể."
+        },
+        {
+          "key": "b",
+          "text": "Ở cả hai bạn, hoạt động co bóp nhịp nhàng theo chu kì của tim được duy trì nhờ hệ dẫn truyền tim phát xung điện tự động, bắt đầu từ nút xoang nhĩ.",
+          "isTrue": true,
+          "explanation": "Đúng. Nút xoang nhĩ tự phát xung nhịp nhàng truyền qua hệ dẫn truyền tim duy trì tính tự động của tim ở mọi người."
+        },
+        {
+          "key": "c",
+          "text": "Để cải thiện sức khoẻ tim mạch và giảm nguy cơ xơ vữa động mạch, bạn Bình nên xây dựng lịch tập thể dục đều đặn, giảm chất béo bão hoà và tăng cường rau xanh, trái cây trong khẩu phần ăn.",
+          "isTrue": true,
+          "explanation": "Đúng. Kết hợp vận động đều đặn và ăn uống lành mạnh giúp cải thiện hiệu suất tim và giảm nguy cơ xơ vữa động mạch."
+        },
+        {
+          "key": "d",
+          "text": "Nếu bạn Bình muốn bắt kịp thể lực của bạn An ngay trong tuần đầu tiên, bạn nên chạy tốc độ tối đa liên tục 45 phút mỗi ngày mà không cần khởi động hay điều chỉnh chế độ ăn.",
+          "isTrue": false,
+          "explanation": "Sai. Tập luyện cường độ quá cao đột ngột khi chưa quen và không khởi động dễ gây chấn thương, kiệt sức và quá tải tim mạch; cần tăng dần cường độ phù hợp."
+        }
+      ]
+    }
+  ],
+  "shortAnswer": [],
+  "essay": [
+    {
+      "id": "snk-essay-1",
+      "number": 1,
+      "prompt": "Mô tả quá trình tiêu hoá thức ăn diễn ra trong khoang miệng của người.",
+      "maxPoints": 1,
+      "modelAnswer": "- Tiêu hoá cơ học: Hoạt động của miệng và lưỡi làm nhỏ thức ăn, trộn thức ăn với nước bọt.\n- Tiêu hoá hoá học: Enzyme amylase trong nước bọt thuỷ phân tinh bột trong thức ăn thành đường maltose.\n* Phản xạ nuốt có tác dụng chuyển thức ăn từ miệng xuống thực quản. Thực quản co bóp tạo ra nhu động kiểu làn sóng, đẩy thức ăn xuống dạ dày.",
+      "ideaPoints": [
+        {
+          "id": "snk-e1-1",
+          "section": "Tiêu hoá cơ học",
+          "text": "Hoạt động của miệng và lưỡi làm nhỏ thức ăn, trộn thức ăn với nước bọt.",
+          "keywords": [
+            "cơ học",
+            "miệng|răng",
+            "lưỡi",
+            "làm nhỏ|nghiền",
+            "nước bọt"
+          ],
+          "weight": 0.35
+        },
+        {
+          "id": "snk-e1-2",
+          "section": "Tiêu hoá hoá học",
+          "text": "Enzyme amylase trong nước bọt thuỷ phân tinh bột thành đường maltose.",
+          "keywords": [
+            "hoá học|hóa học",
+            "amylase",
+            "tinh bột",
+            "maltose"
+          ],
+          "weight": 0.4
+        },
+        {
+          "id": "snk-e1-3",
+          "section": "Nuốt & đẩy thức ăn",
+          "text": "Phản xạ nuốt chuyển thức ăn xuống thực quản; nhu động thực quản đẩy thức ăn xuống dạ dày.",
+          "keywords": [
+            "phản xạ nuốt|nuốt",
+            "thực quản",
+            "nhu động",
+            "dạ dày"
+          ],
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "id": "snk-essay-2",
+      "number": 2,
+      "prompt": "Mô tả quá trình tiêu hoá thức ăn diễn ra trong dạ dày của người.",
+      "maxPoints": 1,
+      "modelAnswer": "- Tiêu hoá cơ học: Hoạt động co bóp của dạ dày làm nhỏ thêm thức ăn và trộn đều thức ăn với dịch vị.\n- Tiêu hoá hoá học: Enzyme pepsin và HCl trong dịch vị dạ dày phân giải protein thành các peptide.\n* Dạ dày co bóp theo kiểu sóng nhu động, đẩy thức ăn từ dạ dày qua môn vị (cơ vòng ngăn cách dạ dày với tá tràng) vào ruột non.",
+      "ideaPoints": [
+        {
+          "id": "snk-e2-1",
+          "section": "Tiêu hoá cơ học",
+          "text": "Hoạt động co bóp của dạ dày làm nhỏ thêm thức ăn và trộn đều thức ăn với dịch vị.",
+          "keywords": [
+            "cơ học",
+            "co bóp",
+            "dịch vị",
+            "trộn đều|làm nhỏ"
+          ],
+          "weight": 0.35
+        },
+        {
+          "id": "snk-e2-2",
+          "section": "Tiêu hoá hoá học",
+          "text": "Enzyme pepsin và HCl trong dịch vị phân giải protein thành các peptide.",
+          "keywords": [
+            "pepsin",
+            "HCl",
+            "protein",
+            "peptide"
+          ],
+          "weight": 0.4
+        },
+        {
+          "id": "snk-e2-3",
+          "section": "Đẩy xuống ruột non",
+          "text": "Sóng nhu động dạ dày đẩy thức ăn qua môn vị (cơ vòng ngăn dạ dày với tá tràng) vào ruột non.",
+          "keywords": [
+            "nhu động",
+            "môn vị",
+            "ruột non|tá tràng"
+          ],
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "id": "snk-essay-3",
+      "number": 3,
+      "prompt": "Mô tả quá trình tiêu hoá thức ăn diễn ra trong ruột non của người.",
+      "maxPoints": 1,
+      "modelAnswer": "- Tiêu hoá cơ học: Nhu động của ruột non trộn đều thức ăn với dịch mật, dịch tuỵ, dịch ruột và đẩy thức ăn di chuyển trong ruột non về phía ruột già.\n- Tiêu hoá hoá học: Enzyme trong dịch tuỵ, dịch ruột thuỷ phân hoàn toàn các chất dinh dưỡng thành chất đơn giản có thể hấp thụ được.\n* Phần còn lại của thức ăn hầu như không còn chất dinh dưỡng đi vào ruột già và được biến đổi thành phân. Nhu động của ruột già đẩy phân về phía trực tràng, thải ra ngoài qua hậu môn.",
+      "ideaPoints": [
+        {
+          "id": "snk-e3-1",
+          "section": "Tiêu hoá cơ học",
+          "text": "Nhu động ruột non trộn đều thức ăn với dịch mật, dịch tuỵ, dịch ruột và đẩy thức ăn về phía ruột già.",
+          "keywords": [
+            "nhu động",
+            "dịch mật",
+            "dịch tuỵ|dịch tụy",
+            "dịch ruột"
+          ],
+          "weight": 0.35
+        },
+        {
+          "id": "snk-e3-2",
+          "section": "Tiêu hoá hoá học",
+          "text": "Enzyme trong dịch tuỵ, dịch ruột thuỷ phân hoàn toàn chất dinh dưỡng thành chất đơn giản hấp thụ được.",
+          "keywords": [
+            "enzyme",
+            "thuỷ phân|thủy phân|phân giải",
+            "đơn giản",
+            "hấp thụ"
+          ],
+          "weight": 0.4
+        },
+        {
+          "id": "snk-e3-3",
+          "section": "Thải bã qua ruột già",
+          "text": "Phần còn lại đi vào ruột già biến đổi thành phân, đẩy về trực tràng và thải ra ngoài qua hậu môn.",
+          "keywords": [
+            "ruột già",
+            "phân",
+            "trực tràng",
+            "hậu môn"
+          ],
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "id": "snk-essay-4",
+      "number": 4,
+      "prompt": "Vận dụng những hiểu biết về hô hấp, hãy đề xuất một số biện pháp giúp hệ hô hấp khoẻ mạnh, hoạt động hiệu quả.",
+      "maxPoints": 1,
+      "modelAnswer": "- Rèn luyện thể chất và hít thở đúng cách: Tập thể dục đều đặn (bơi lội, chạy bộ, hít thở sâu) giúp phát triển cơ hô hấp và tăng dung tích sống của phổi; luôn thở bằng mũi để không khí được lọc sạch, làm ấm và làm ẩm trước khi vào phế nang.\n- Tránh tác nhân gây hại từ không khí: Không hút thuốc lá, tránh khói thuốc thụ động; đeo khẩu trang đạt chuẩn ở nơi bụi mịn hoặc đông người nhằm bảo vệ lớp lông rung và vách phế nang.\n- Giữ môi trường sống thông thoáng: Mở cửa lưu thông khí, trồng thêm cây xanh và vệ sinh không gian sống thường xuyên để đảm bảo nguồn cung cấp O2, hạn chế CO2 và mầm bệnh.\n- Tăng cường miễn dịch và vệ sinh đường thở: Tiêm vaccine phòng bệnh hô hấp đầy đủ (cúm, phế cầu...), giữ ấm vùng cổ – ngực khi trời lạnh, vệ sinh mũi họng bằng nước muối sinh lý và ăn uống đủ chất, uống đủ nước.",
+      "ideaPoints": [
+        {
+          "id": "snk-e4-1",
+          "section": "Rèn luyện & hít thở",
+          "text": "Tập thể dục đều đặn, hít thở sâu (tăng dung tích sống, cơ hô hấp) và thở bằng mũi (lọc sạch, làm ấm, làm ẩm).",
+          "keywords": [
+            "thể dục",
+            "hít thở sâu|dung tích sống",
+            "thở bằng mũi"
+          ],
+          "weight": 0.25
+        },
+        {
+          "id": "snk-e4-2",
+          "section": "Tránh tác nhân gây hại",
+          "text": "Không hút thuốc lá, tránh khói thuốc thụ động, đeo khẩu trang nơi bụi mịn/đông người.",
+          "keywords": [
+            "thuốc lá",
+            "khẩu trang",
+            "bụi mịn|lông rung"
+          ],
+          "weight": 0.25
+        },
+        {
+          "id": "snk-e4-3",
+          "section": "Môi trường sống",
+          "text": "Mở cửa thông thoáng, trồng cây xanh và vệ sinh không gian sống thường xuyên.",
+          "keywords": [
+            "thông thoáng|mở cửa",
+            "cây xanh",
+            "vệ sinh"
+          ],
+          "weight": 0.25
+        },
+        {
+          "id": "snk-e4-4",
+          "section": "Miễn dịch & vệ sinh đường thở",
+          "text": "Tiêm vaccine phòng bệnh hô hấp, giữ ấm cổ–ngực, rửa mũi họng nước muối sinh lý, ăn uống đủ chất.",
+          "keywords": [
+            "vaccine|vắc xin",
+            "giữ ấm",
+            "nước muối sinh lý|nước muối sinh lí"
+          ],
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "id": "snk-essay-5",
+      "number": 5,
+      "prompt": "Vận dụng hiểu biết về hoạt động hô hấp ở người, hãy đề xuất và giải thích cơ sở khoa học của các biện pháp rèn luyện thể chất, vệ sinh và nâng cao sức đề kháng giúp hệ hô hấp hoạt động hiệu quả.",
+      "maxPoints": 1,
+      "modelAnswer": "- Tập thể dục đều đặn và hít thở sâu: Giúp phát triển cơ hô hấp (cơ hoành, cơ liên sườn) và tăng dung tích sống của phổi.\n- Duy trì thói quen thở bằng mũi: Giúp không khí được lọc sạch bụi, làm ấm và làm ẩm trước khi đi vào phế nang.\n- Giữ ấm vùng cổ – ngực và vệ sinh mũi họng bằng nước muối sinh lý: Bảo vệ niêm mạc đường dẫn khí, loại bỏ tác nhân gây viêm nhiễm đường hô hấp trên.\n- Tiêm vaccine đầy đủ và ăn uống đủ chất, uống đủ nước: Tăng cường miễn dịch đặc hiệu và duy trì độ ẩm cho lớp niêm mạc hô hấp hoạt động trơn tru.",
+      "ideaPoints": [
+        {
+          "id": "snk-e5-1",
+          "section": "Tập thể dục & hít thở sâu",
+          "text": "Phát triển cơ hô hấp (cơ hoành, cơ liên sườn) và tăng dung tích sống của phổi.",
+          "keywords": [
+            "thể dục",
+            "cơ hoành|cơ liên sườn|cơ hô hấp",
+            "dung tích sống"
+          ],
+          "weight": 0.25
+        },
+        {
+          "id": "snk-e5-2",
+          "section": "Thở bằng mũi",
+          "text": "Lọc sạch bụi, làm ấm và làm ẩm không khí trước khi vào phế nang.",
+          "keywords": [
+            "thở bằng mũi",
+            "lọc sạch|làm ấm",
+            "làm ẩm|phế nang"
+          ],
+          "weight": 0.25
+        },
+        {
+          "id": "snk-e5-3",
+          "section": "Giữ ấm & vệ sinh mũi họng",
+          "text": "Giữ ấm cổ – ngực, vệ sinh mũi họng bằng nước muối sinh lý giúp bảo vệ niêm mạc, loại bỏ mầm bệnh.",
+          "keywords": [
+            "giữ ấm",
+            "nước muối sinh lý|nước muối sinh lí",
+            "niêm mạc"
+          ],
+          "weight": 0.25
+        },
+        {
+          "id": "snk-e5-4",
+          "section": "Vaccine & dinh dưỡng",
+          "text": "Tiêm vaccine đầy đủ, ăn uống đủ chất và uống đủ nước tăng cường miễn dịch đặc hiệu và giữ ẩm niêm mạc.",
+          "keywords": [
+            "vaccine|vắc xin",
+            "miễn dịch",
+            "uống đủ nước|đủ chất"
+          ],
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "id": "snk-essay-6",
+      "number": 6,
+      "prompt": "Chất lượng không khí ảnh hưởng trực tiếp đến quá trình trao đổi khí ở phổi. Vận dụng hiểu biết về hô hấp, hãy đề xuất và giải thích các biện pháp kiểm soát môi trường sống nhằm bảo vệ phổi và đường dẫn khí khỏe mạnh.",
+      "maxPoints": 1,
+      "modelAnswer": "- Mở cửa thông gió, vệ sinh không gian sống thường xuyên: Đảm bảo lưu thông không khí, tăng nồng độ O2 và hạn chế tích tụ CO2, mầm bệnh.\n- Trồng nhiều cây xanh quanh khu vực sinh sống và học tập: Giúp điều hòa không khí, cung cấp O2 và hấp thụ bớt bụi bẩn, khí độc.\n- Không hút thuốc lá và tránh tiếp xúc khói thuốc thụ động: Ngăn chặn khí CO (trong đề ghi CO2) làm giảm khả năng vận chuyển O2 của máu và bảo vệ lớp lông rung khí – phế quản.\n- Đeo khẩu trang đạt chuẩn ở nơi nhiều bụi mịn hoặc đông người: Ngăn bụi mịn và vi sinh vật xâm nhập gây tổn thương vách phế nang.",
+      "ideaPoints": [
+        {
+          "id": "snk-e6-1",
+          "section": "Thông gió & vệ sinh",
+          "text": "Mở cửa thông gió, vệ sinh không gian sống giúp lưu thông không khí, tăng O2, hạn chế CO2 và mầm bệnh.",
+          "keywords": [
+            "mở cửa|thông gió",
+            "vệ sinh",
+            "O2|CO2"
+          ],
+          "weight": 0.25
+        },
+        {
+          "id": "snk-e6-2",
+          "section": "Trồng cây xanh",
+          "text": "Trồng nhiều cây xanh giúp điều hòa không khí, cung cấp O2, hấp thụ bụi bẩn và khí độc.",
+          "keywords": [
+            "cây xanh",
+            "điều hòa|O2",
+            "bụi|khí độc"
+          ],
+          "weight": 0.25
+        },
+        {
+          "id": "snk-e6-3",
+          "section": "Tránh khói thuốc lá",
+          "text": "Không hút thuốc lá, tránh khói thuốc thụ động để bảo vệ khả năng vận chuyển O2 của máu và lớp lông rung khí – phế quản.",
+          "keywords": [
+            "thuốc lá",
+            "vận chuyển O2|CO|CO2",
+            "lông rung"
+          ],
+          "weight": 0.25
+        },
+        {
+          "id": "snk-e6-4",
+          "section": "Đeo khẩu trang",
+          "text": "Đeo khẩu trang đạt chuẩn nơi bụi mịn hoặc đông người để ngăn bụi mịn, vi sinh vật làm tổn thương vách phế nang.",
+          "keywords": [
+            "khẩu trang",
+            "bụi mịn",
+            "phế nang"
+          ],
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "id": "snk-essay-7",
+      "number": 7,
+      "prompt": "Vì sao thành của các tâm thất lại dày hơn rõ rệt so với thành của các tâm nhĩ và thành tâm thất trái lại dày hơn thành tâm thất phải?",
+      "maxPoints": 1,
+      "modelAnswer": "- Tâm thất dày hơn tâm nhĩ: Tâm nhĩ chỉ đẩy máu xuống tâm thất ngay dưới với áp lực thấp, còn các tâm thất phải tạo lực co bóp lớn hơn để đẩy máu vào động mạch đi xa hơn.\n- Tâm thất trái dày hơn tâm thất phải: Tâm thất trái bơm máu vào vòng tuần hoàn lớn đi khắp cơ thể (quãng đường dài, sức cản và huyết áp cao), trong khi tâm thất phải chỉ bơm máu lên phổi qua vòng tuần hoàn nhỏ ngắn hơn với sức cản thấp và mao mạch mỏng manh.",
+      "ideaPoints": [
+        {
+          "id": "snk-e7-1",
+          "section": "Tâm thất dày hơn tâm nhĩ",
+          "text": "Tâm nhĩ chỉ đẩy máu xuống tâm thất ngay dưới (áp lực thấp), còn tâm thất phải tạo lực lớn đẩy máu vào động mạch đi xa hơn.",
+          "keywords": [
+            "tâm nhĩ",
+            "áp lực thấp",
+            "tâm thất",
+            "động mạch|lực co bóp"
+          ],
+          "weight": 0.5
+        },
+        {
+          "id": "snk-e7-2",
+          "section": "Tâm thất trái dày hơn tâm thất phải",
+          "text": "Tâm thất trái bơm máu vào vòng tuần hoàn lớn đi khắp cơ thể (đường dài, sức cản và huyết áp cao), còn tâm thất phải chỉ bơm lên phổi (vòng tuần hoàn nhỏ ngắn, sức cản thấp).",
+          "keywords": [
+            "tâm thất trái",
+            "vòng tuần hoàn lớn|khắp cơ thể",
+            "tâm thất phải",
+            "phổi|vòng tuần hoàn nhỏ"
+          ],
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "snk-essay-8",
+      "number": 8,
+      "prompt": "Ở người bị hẹp van ba lá, dòng máu từ tâm nhĩ phải xuống tâm thất phải bị cản trở. Vì sao tình trạng này kéo dài sẽ dẫn đến suy tim phải và phù ở hai chân?",
+      "maxPoints": 1,
+      "modelAnswer": "- Suy tim phải: Máu khó chảy qua van hẹp buộc tâm nhĩ phải phải tăng cường co bóp liên tục, cơ tâm nhĩ phải phì đại, lâu ngày giãn rộng và suy yếu.\n- Phù hai chân: Máu ứ đọng ở tâm nhĩ phải làm tăng áp lực ngược dòng lên tĩnh mạch chủ dưới. Áp lực máu trong mao mạch ở chân tăng cao đẩy nước từ huyết tương thoát ra dịch mô, gây phù nề.",
+      "ideaPoints": [
+        {
+          "id": "snk-e8-1",
+          "section": "Suy tim phải",
+          "text": "Máu khó qua van hẹp buộc tâm nhĩ phải tăng cường co bóp liên tục → cơ phì đại, lâu ngày giãn rộng và suy yếu.",
+          "keywords": [
+            "van hẹp|cản trở",
+            "tâm nhĩ phải",
+            "tăng cường co bóp|phì đại",
+            "giãn rộng|suy yếu"
+          ],
+          "weight": 0.5
+        },
+        {
+          "id": "snk-e8-2",
+          "section": "Phù hai chân",
+          "text": "Máu ứ đọng làm tăng áp lực ngược dòng lên tĩnh mạch chủ dưới và mao mạch ở chân → đẩy nước từ huyết tương thoát ra dịch mô gây phù nề.",
+          "keywords": [
+            "ứ đọng",
+            "tĩnh mạch chủ dưới",
+            "áp lực",
+            "huyết tương|dịch mô|phù"
+          ],
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "snk-essay-9",
+      "number": 9,
+      "prompt": "Ở người bị hẹp van động mạch chủ, nhịp tim và độ dày thành tâm thất trái sẽ thay đổi như thế nào so với người bình thường? Giải thích.",
+      "maxPoints": 1,
+      "modelAnswer": "- Độ dày thành tâm thất trái tăng lên: Do van động mạch chủ hẹp làm tăng sức cản dòng máu khi tâm thất trái co bóp đẩy máu vào động mạch chủ. Thành tâm thất trái phải co bóp mạnh hơn để thắng sức cản này, lâu ngày làm các tế bào cơ tim phì đại, khiến thành tâm thất trái dày lên.\n- Nhịp tim tăng lên: Do van hẹp nên lượng máu tống vào động mạch chủ trong mỗi nhịp co bóp bị giảm. Để đảm bảo lượng máu cung cấp cho các cơ quan mỗi phút không bị thiếu hụt, tim phải điều hòa bằng cách tăng nhịp đập.",
+      "ideaPoints": [
+        {
+          "id": "snk-e9-1",
+          "section": "Độ dày thành tâm thất trái tăng lên",
+          "text": "Van động mạch chủ hẹp làm tăng sức cản dòng máu → tâm thất trái phải co bóp mạnh hơn, lâu ngày tế bào cơ tim phì đại làm thành tâm thất trái dày lên.",
+          "keywords": [
+            "dày lên|tăng lên",
+            "sức cản",
+            "co bóp mạnh",
+            "phì đại"
+          ],
+          "weight": 0.5
+        },
+        {
+          "id": "snk-e9-2",
+          "section": "Nhịp tim tăng lên",
+          "text": "Van hẹp làm giảm lượng máu tống ra mỗi nhịp → để đảm bảo lưu lượng máu nuôi các cơ quan mỗi phút, tim phải tăng nhịp đập.",
+          "keywords": [
+            "nhịp tim tăng",
+            "lượng máu|mỗi nhịp",
+            "giảm",
+            "cung cấp|lưu lượng"
+          ],
+          "weight": 0.5
+        }
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "snk-fc-1",
+      "front": "4 hình thức trao đổi khí chủ yếu ở động vật là gì?",
+      "back": "1) Qua bề mặt cơ thể; 2) Qua hệ thống ống khí; 3) Qua mang; 4) Qua phổi.",
+      "tag": "Hô hấp"
+    },
+    {
+      "id": "snk-fc-2",
+      "front": "Trình tự 3 pha của một chu kì tim ở người?",
+      "back": "Pha co tâm nhĩ (0,1 s) → Pha co tâm thất (0,3 s) → Pha dãn chung (0,4 s).",
+      "tag": "Tuần hoàn"
+    },
+    {
+      "id": "snk-fc-3",
+      "front": "Trình tự dẫn truyền xung điện của hệ dẫn truyền tim?",
+      "back": "Nút xoang nhĩ → Cơ hai tâm nhĩ → Nút nhĩ thất → Bó His → Mạng lưới Purkinje.",
+      "tag": "Tuần hoàn"
+    },
+    {
+      "id": "snk-fc-4",
+      "front": "Tiêu hóa hóa học ở khoang miệng, dạ dày và ruột non diễn ra nhờ những dịch/enzyme chính nào?",
+      "back": "Khoang miệng: amylase (tinh bột → maltose); Dạ dày: pepsin + HCl (protein → peptide); Ruột non: dịch mật, dịch tụy, dịch ruột (thủy phân hoàn toàn thành chất đơn giản).",
+      "tag": "Tiêu hóa"
+    },
+    {
+      "id": "snk-fc-5",
+      "front": "Vì sao thành tâm thất trái dày hơn tâm thất phải?",
+      "back": "Tâm thất trái bơm máu vào vòng tuần hoàn lớn đi khắp cơ thể (đường dài, sức cản và huyết áp cao), còn tâm thất phải chỉ bơm lên phổi (vòng tuần hoàn nhỏ ngắn, sức cản thấp).",
+      "tag": "Tuần hoàn"
+    },
+    {
+      "id": "snk-fc-6",
+      "front": "Hẹp van động mạch chủ làm thay đổi độ dày thành tâm thất trái và nhịp tim như thế nào?",
+      "back": "Thành tâm thất trái dày lên (phì đại do phải co bóp mạnh thắng sức cản van hẹp) và nhịp tim tăng lên (để bù lại lượng máu tống ra mỗi nhịp bị giảm).",
+      "tag": "Bệnh lí tim mạch"
+    }
+  ],
+  "summaryNotes": "Đề cương ôn kiểm tra cuối học kỳ I – Môn Sinh học 11 – Trường THPT Nguyễn Khuyến - BRVT (Năm học 2026 - 2027). Bao gồm trọn bộ 39 câu Trắc nghiệm (đã bỏ nhãn lộ đáp án trong đề gốc + bổ sung giải thích), 6 câu Đúng/Sai = 24 ý (đã giải đầy đủ) và 9 câu Tự luận kèm đáp án mẫu và biểu điểm chấm ý tự động."
+}

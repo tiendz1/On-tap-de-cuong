@@ -1,0 +1,874 @@
+{
+  "id": "vat-li-11-hk1-de-cuong-26-27",
+  "title": "Đề cương ôn tập Vật lí 11 (Năm học 2026 - 2027)",
+  "subject": "Vật lí 11",
+  "institution": "Ôn tập Học kì I - Vật lí 11 (Năm học 2026 - 2027)",
+  "scope": "Dao động điều hòa, Con lắc, Dao động tắt dần/cộng hưởng, Sóng cơ, Giao thoa sóng, Sóng điện từ & Giao thoa ánh sáng",
+  "createdAt": "2026-12-15T12:20:00.000Z",
+  "updatedAt": "2026-12-15T12:20:00.000Z",
+  "mcq": [
+    {
+      "id": "vl11-mcq-1",
+      "number": 1,
+      "prompt": "Một vật dao động điều hòa dọc theo trục $Ox$ với phương trình $x = A\\cos(\\omega t + \\varphi)$ (trong đó $A, \\omega$ là các hằng số dương). Đại lượng $\\omega$ được gọi là",
+      "options": [
+        {
+          "key": "A",
+          "text": "pha ban đầu của dao động."
+        },
+        {
+          "key": "B",
+          "text": "tần số góc của dao động."
+        },
+        {
+          "key": "C",
+          "text": "pha của dao động tại thời điểm $t$."
+        },
+        {
+          "key": "D",
+          "text": "biên độ dao động của vật."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Trong phương trình $x = A\\cos(\\omega t + \\varphi)$: $A$ là biên độ, $\\omega$ là tần số góc, $(\\omega t + \\varphi)$ là pha dao động tại thời điểm $t$, và $\\varphi$ là pha ban đầu."
+    },
+    {
+      "id": "vl11-mcq-2",
+      "number": 2,
+      "prompt": "Trong dao động điều hòa, đại lượng xác định vị trí của vật so với vị trí cân bằng tại mỗi thời điểm được gọi là",
+      "options": [
+        {
+          "key": "A",
+          "text": "biên độ."
+        },
+        {
+          "key": "B",
+          "text": "chu kì."
+        },
+        {
+          "key": "C",
+          "text": "li độ."
+        },
+        {
+          "key": "D",
+          "text": "tần số."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Li độ $x$ là tọa độ xác định vị trí của vật so với vị trí cân bằng (gốc $O$) tại mỗi thời điểm."
+    },
+    {
+      "id": "vl11-mcq-3",
+      "number": 3,
+      "prompt": "Một chất điểm dao động điều hòa với phương trình li độ $x = A\\cos(\\omega t + \\varphi)$. Phương trình vận tốc tức thời của chất điểm là",
+      "options": [
+        {
+          "key": "A",
+          "text": "$v = -\\omega A\\sin(\\omega t + \\varphi)$."
+        },
+        {
+          "key": "B",
+          "text": "$v = \\omega A\\sin(\\omega t + \\varphi)$."
+        },
+        {
+          "key": "C",
+          "text": "$v = -\\omega^2 A\\cos(\\omega t + \\varphi)$."
+        },
+        {
+          "key": "D",
+          "text": "$v = \\omega A\\cos(\\omega t + \\varphi)$."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Vận tốc tức thời là đạo hàm bậc nhất của li độ theo thời gian: $v = x' = -\\omega A\\sin(\\omega t + \\varphi)$."
+    },
+    {
+      "id": "vl11-mcq-4",
+      "number": 4,
+      "prompt": "Bộ phận giảm xóc trên xe máy và ô tô hoạt động dựa trên ứng dụng của hiện tượng vật lí nào sau đây?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dao động cưỡng bức."
+        },
+        {
+          "key": "B",
+          "text": "Hiện tượng cộng hưởng cơ."
+        },
+        {
+          "key": "C",
+          "text": "Dao động tắt dần."
+        },
+        {
+          "key": "D",
+          "text": "Dao động duy trì."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Bộ phận giảm xóc (giảm chấn dầu/lò xo) ứng dụng dao động tắt dần nhanh để dập tắt dao động của khung xe khi đi qua chỗ xóc, giúp xe êm ái."
+    },
+    {
+      "id": "vl11-mcq-5",
+      "number": 5,
+      "prompt": "Khi một vật dao động điều hòa thì cơ năng của vật",
+      "options": [
+        {
+          "key": "A",
+          "text": "biến thiên điều hòa theo thời gian với tần số góc $\\omega$."
+        },
+        {
+          "key": "B",
+          "text": "biến thiên tuần hoàn theo thời gian với tần số góc $2\\omega$."
+        },
+        {
+          "key": "C",
+          "text": "tỉ lệ thuận với biên độ dao động $A$."
+        },
+        {
+          "key": "D",
+          "text": "được bảo toàn và tỉ lệ thuận với bình phương biên độ dao động."
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Cơ năng của vật dao động điều hòa là $W = W_\\text{đ} + W_t = \\dfrac{1}{2}m\\omega^2 A^2 = \\text{hằng số}$, được bảo toàn và tỉ lệ thuận với $A^2$."
+    },
+    {
+      "id": "vl11-mcq-6",
+      "number": 6,
+      "prompt": "Đồ thị li độ – thời gian ($x - t$) của một vật dao động điều hòa được cho như hình vẽ. Chu kì dao động của vật là",
+      "imageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTAgMjY1IiB3aWR0aD0iNTEwIiBoZWlnaHQ9IjI2NSI+CiAgPHJlY3Qgd2lkdGg9IjUxMCIgaGVpZ2h0PSIyNjUiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIvPgogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMi41IiBmaWxsPSIjMGYxNzJhIj4KICAgIDwhLS0gRGFzaGVkIGdyaWQgLS0+CiAgICA8ZyBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCAzIj4KICAgICAgPGxpbmUgeDE9IjYwIiB5MT0iNDYiIHgyPSI0NzUiIHkyPSI0NiIvPgogICAgICA8bGluZSB4MT0iNjAiIHkxPSI4OCIgeDI9IjQ3NSIgeTI9Ijg4Ii8+CiAgICAgIDxsaW5lIHgxPSI2MCIgeTE9IjE3MiIgeDI9IjQ3NSIgeTI9IjE3MiIvPgogICAgICA8bGluZSB4MT0iNjAiIHkxPSIyMTQiIHgyPSI0NzUiIHkyPSIyMTQiLz4KICAgICAgPGxpbmUgeDE9IjEzNiIgeTE9IjI2IiB4Mj0iMTM2IiB5Mj0iMjQ0Ii8+CiAgICAgIDxsaW5lIHgxPSIyMTIiIHkxPSIyNiIgeDI9IjIxMiIgeTI9IjI0NCIvPgogICAgICA8bGluZSB4MT0iMjg4IiB5MT0iMjYiIHgyPSIyODgiIHkyPSIyNDQiLz4KICAgICAgPGxpbmUgeDE9IjM2NCIgeTE9IjI2IiB4Mj0iMzY0IiB5Mj0iMjQ0Ii8+CiAgICAgIDxsaW5lIHgxPSI0NDAiIHkxPSIyNiIgeDI9IjQ0MCIgeTI9IjI0NCIvPgogICAgPC9nPgogICAgPCEtLSBBeGVzIHdpdGggYXJyb3dzIC0tPgogICAgPGxpbmUgeDE9IjYwIiB5MT0iMjQ2IiB4Mj0iNjAiIHkyPSIyMCIgc3Ryb2tlPSIjMGYxNzJhIiBzdHJva2Utd2lkdGg9IjEuOCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSI2MCwxNCA1NSwyNCA2NSwyNCIgZmlsbD0iIzBmMTcyYSIvPgogICAgPGxpbmUgeDE9IjUwIiB5MT0iMTMwIiB4Mj0iNDgyIiB5Mj0iMTMwIiBzdHJva2U9IiMwZjE3MmEiIHN0cm9rZS13aWR0aD0iMS44Ii8+CiAgICA8cG9seWdvbiBwb2ludHM9IjQ4OCwxMzAgNDc4LDEyNSA0NzgsMTM1IiBmaWxsPSIjMGYxNzJhIi8+CiAgICA8IS0tIEF4aXMgbGFiZWxzIC0tPgogICAgPHRleHQgeD0iMTYiIHk9IjI0IiBmb250LXdlaWdodD0iYm9sZCI+eCAoY20pPC90ZXh0PgogICAgPHRleHQgeD0iNDY2IiB5PSIxNjQiIGZvbnQtd2VpZ2h0PSJib2xkIj50IChzKTwvdGV4dD4KICAgIDwhLS0gWSB0aWNrIGxhYmVscyAtLT4KICAgIDx0ZXh0IHg9IjUwIiB5PSI1MCIgdGV4dC1hbmNob3I9ImVuZCI+MjwvdGV4dD4KICAgIDx0ZXh0IHg9IjUwIiB5PSI5MiIgdGV4dC1hbmNob3I9ImVuZCI+MTwvdGV4dD4KICAgIDx0ZXh0IHg9IjUwIiB5PSIxMzUiIHRleHQtYW5jaG9yPSJlbmQiPjA8L3RleHQ+CiAgICA8dGV4dCB4PSI1MCIgeT0iMTc2IiB0ZXh0LWFuY2hvcj0iZW5kIj4tMTwvdGV4dD4KICAgIDx0ZXh0IHg9IjUwIiB5PSIyMTgiIHRleHQtYW5jaG9yPSJlbmQiPi0yPC90ZXh0PgogICAgPCEtLSBYIHRpY2sgbGFiZWxzIC0tPgogICAgPHRleHQgeD0iNjQiIHk9IjE0NiI+MDwvdGV4dD4KICAgIDx0ZXh0IHg9IjEzNiIgeT0iMTQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wLDE8L3RleHQ+CiAgICA8dGV4dCB4PSIyMTIiIHk9IjE0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MCwyPC90ZXh0PgogICAgPHRleHQgeD0iMjg4IiB5PSIxNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjAsMzwvdGV4dD4KICAgIDx0ZXh0IHg9IjM2NCIgeT0iMTQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wLDQ8L3RleHQ+CiAgICA8dGV4dCB4PSI0NDAiIHk9IjE0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MCw1PC90ZXh0PgogICAgPCEtLSBTaW5lIHdhdmUgLS0+CiAgICA8cG9seWxpbmUgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGYxNzJhIiBzdHJva2Utd2lkdGg9IjIuNCIgcG9pbnRzPSI2MC4wLDEzMC4wIDYzLjgsMTIzLjQgNjcuNiwxMTYuOSA3MS40LDExMC40IDc1LjIsMTA0LjAgNzkuMCw5Ny45IDgyLjgsOTEuOSA4Ni42LDg2LjEgOTAuNCw4MC42IDk0LjIsNzUuNCA5OC4wLDcwLjYgMTAxLjgsNjYuMSAxMDUuNiw2Mi4wIDEwOS40LDU4LjQgMTEzLjIsNTUuMiAxMTcuMCw1Mi40IDEyMC44LDUwLjEgMTI0LjYsNDguMyAxMjguNCw0Ny4wIDEzMi4yLDQ2LjMgMTM2LjAsNDYuMCAxMzkuOCw0Ni4zIDE0My42LDQ3LjAgMTQ3LjQsNDguMyAxNTEuMiw1MC4xIDE1NS4wLDUyLjQgMTU4LjgsNTUuMiAxNjIuNiw1OC40IDE2Ni40LDYyLjAgMTcwLjIsNjYuMSAxNzQuMCw3MC42IDE3Ny44LDc1LjQgMTgxLjYsODAuNiAxODUuNCw4Ni4xIDE4OS4yLDkxLjkgMTkzLjAsOTcuOSAxOTYuOCwxMDQuMCAyMDAuNiwxMTAuNCAyMDQuNCwxMTYuOSAyMDguMiwxMjMuNCAyMTIuMCwxMzAuMCAyMTUuOCwxMzYuNiAyMTkuNiwxNDMuMSAyMjMuNCwxNDkuNiAyMjcuMiwxNTYuMCAyMzEuMCwxNjIuMSAyMzQuOCwxNjguMSAyMzguNiwxNzMuOSAyNDIuNCwxNzkuNCAyNDYuMiwxODQuNiAyNTAuMCwxODkuNCAyNTMuOCwxOTMuOSAyNTcuNiwxOTguMCAyNjEuNCwyMDEuNiAyNjUuMiwyMDQuOCAyNjkuMCwyMDcuNiAyNzIuOCwyMDkuOSAyNzYuNiwyMTEuNyAyODAuNCwyMTMuMCAyODQuMiwyMTMuNyAyODguMCwyMTQuMCAyOTEuOCwyMTMuNyAyOTUuNiwyMTMuMCAyOTkuNCwyMTEuNyAzMDMuMiwyMDkuOSAzMDcuMCwyMDcuNiAzMTAuOCwyMDQuOCAzMTQuNiwyMDEuNiAzMTguNCwxOTguMCAzMjIuMiwxOTMuOSAzMjYuMCwxODkuNCAzMjkuOCwxODQuNiAzMzMuNiwxNzkuNCAzMzcuNCwxNzMuOSAzNDEuMiwxNjguMSAzNDUuMCwxNjIuMSAzNDguOCwxNTYuMCAzNTIuNiwxNDkuNiAzNTYuNCwxNDMuMSAzNjAuMiwxMzYuNiAzNjQuMCwxMzAuMCAzNjcuOCwxMjMuNCAzNzEuNiwxMTYuOSAzNzUuNCwxMTAuNCAzNzkuMiwxMDQuMCAzODMuMCw5Ny45IDM4Ni44LDkxLjkgMzkwLjYsODYuMSAzOTQuNCw4MC42IDM5OC4yLDc1LjQgNDAyLjAsNzAuNiA0MDUuOCw2Ni4xIDQwOS42LDYyLjAgNDEzLjQsNTguNCA0MTcuMiw1NS4yIDQyMS4wLDUyLjQgNDI0LjgsNTAuMSA0MjguNiw0OC4zIDQzMi40LDQ3LjAgNDM2LjIsNDYuMyA0NDAuMCw0Ni4wIDQ0My44LDQ2LjMgNDQ3LjYsNDcuMCA0NTEuNCw0OC4zIDQ1NS4yLDUwLjEgNDU5LjAsNTIuNCA0NjIuOCw1NS4yIDQ2Ni42LDU4LjQgNDcwLjQsNjIuMCIvPgogIDwvZz4KPC9zdmc+",
+      "imageCaption": "Đồ thị li độ - thời gian (x - t) của vật dao động điều hòa",
+      "options": [
+        {
+          "key": "A",
+          "text": "0,2 s."
+        },
+        {
+          "key": "B",
+          "text": "0,4 s."
+        },
+        {
+          "key": "C",
+          "text": "0,8 s."
+        },
+        {
+          "key": "D",
+          "text": "0,1 s."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Từ đồ thị: tại $t = 0$, vật qua $x = 0$ theo chiều dương và đến $t = 0,4\\text{ s}$ vật trở lại trạng thái ban đầu (qua $x = 0$ theo chiều dương). Vậy chu kì dao động là $T = 0,4\\text{ s}$."
+    },
+    {
+      "id": "vl11-mcq-7",
+      "number": 7,
+      "prompt": "Trong thí nghiệm Young về giao thoa ánh sáng đơn sắc có bước sóng $\\lambda$, khoảng cách giữa hai khe hẹp là $a$, khoảng cách từ mặt phẳng chứa hai khe đến màn quan sát là $D$. Khoảng vân $i$ trên màn được xác định bởi công thức",
+      "options": [
+        {
+          "key": "A",
+          "text": "$i = \\dfrac{\\lambda a}{D}$."
+        },
+        {
+          "key": "B",
+          "text": "$i = \\dfrac{aD}{\\lambda}$."
+        },
+        {
+          "key": "C",
+          "text": "$i = \\dfrac{\\lambda D}{a}$."
+        },
+        {
+          "key": "D",
+          "text": "$i = \\dfrac{\\lambda}{aD}$."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Khoảng vân (khoảng cách giữa hai vân sáng hoặc hai vân tối liên tiếp) trong thí nghiệm Young là $i = \\dfrac{\\lambda D}{a}$."
+    },
+    {
+      "id": "vl11-mcq-8",
+      "number": 8,
+      "prompt": "Trên mặt nước có hai nguồn sóng kết hợp dao động cùng pha theo phương thẳng đứng, phát ra sóng có bước sóng $\\lambda$. Trong vùng giao thoa, những điểm dao động với biên độ cực tiểu có hiệu đường đi từ hai nguồn truyền tới điểm đó bằng",
+      "options": [
+        {
+          "key": "A",
+          "text": "một số nguyên lần bước sóng."
+        },
+        {
+          "key": "B",
+          "text": "một số bán nguyên lần bước sóng."
+        },
+        {
+          "key": "C",
+          "text": "một số nguyên lần nửa bước sóng."
+        },
+        {
+          "key": "D",
+          "text": "một số chẵn lần một phần tư bước sóng."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Với hai nguồn cùng pha, cực tiểu giao thoa thỏa mãn $d_2 - d_1 = \\left(k + \\dfrac{1}{2}\\right)\\lambda$ (với $k \\in \\mathbb{Z}$), tức một số bán nguyên lần bước sóng."
+    },
+    {
+      "id": "vl11-mcq-9",
+      "number": 9,
+      "prompt": "Sóng dọc là sóng cơ học trong đó các phần tử của môi trường dao động theo phương",
+      "options": [
+        {
+          "key": "A",
+          "text": "vuông góc với phương truyền sóng."
+        },
+        {
+          "key": "B",
+          "text": "thẳng đứng."
+        },
+        {
+          "key": "C",
+          "text": "nằm ngang."
+        },
+        {
+          "key": "D",
+          "text": "trùng với phương truyền sóng."
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Sóng dọc có phương dao động của các phần tử môi trường trùng với phương truyền sóng (còn sóng ngang có phương dao động vuông góc phương truyền sóng)."
+    },
+    {
+      "id": "vl11-mcq-10",
+      "number": 10,
+      "prompt": "Đại lượng nào sau đây của sóng cơ học **không** thay đổi khi sóng truyền từ môi trường này sang môi trường khác?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tốc độ truyền sóng."
+        },
+        {
+          "key": "B",
+          "text": "Bước sóng."
+        },
+        {
+          "key": "C",
+          "text": "Tần số sóng."
+        },
+        {
+          "key": "D",
+          "text": "Biên độ sóng."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Tần số (và chu kì) của sóng chỉ phụ thuộc vào nguồn phát sóng nên không đổi khi sóng truyền qua các môi trường khác nhau; còn tốc độ $v$ và bước sóng $\\lambda$ thay đổi."
+    },
+    {
+      "id": "vl11-mcq-11",
+      "number": 11,
+      "prompt": "Trong thang sóng điện từ, bức xạ nào sau đây có bước sóng ngắn nhất?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tia hồng ngoại."
+        },
+        {
+          "key": "B",
+          "text": "Ánh sáng nhìn thấy."
+        },
+        {
+          "key": "C",
+          "text": "Tia tử ngoại."
+        },
+        {
+          "key": "D",
+          "text": "Tia gamma."
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Thứ tự bước sóng giảm dần trong thang sóng điện từ: Sóng vô tuyến > Tia hồng ngoại > Ánh sáng nhìn thấy > Tia tử ngoại > Tia X > Tia gamma. Do đó tia gamma có bước sóng ngắn nhất (tần số lớn nhất)."
+    },
+    {
+      "id": "vl11-mcq-12",
+      "number": 12,
+      "prompt": "Bức xạ điện từ nào sau đây có tác dụng nhiệt mạnh, được ứng dụng phổ biến trong các máy sấy nông sản, đèn sưởi và thiết bị quan sát ban đêm?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tia tử ngoại."
+        },
+        {
+          "key": "B",
+          "text": "Tia hồng ngoại."
+        },
+        {
+          "key": "C",
+          "text": "Tia X."
+        },
+        {
+          "key": "D",
+          "text": "Sóng vô tuyến."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Tác dụng nổi bật nhất của tia hồng ngoại là tác dụng nhiệt mạnh, được dùng rộng rãi để sấy khô, sưởi ấm, điều khiển từ xa và camera/ống nhòm hồng ngoại ban đêm."
+    },
+    {
+      "id": "vl11-mcq-13",
+      "number": 13,
+      "prompt": "Trong dao động điều hòa, số dao động toàn phần mà vật thực hiện được trong một giây được gọi là",
+      "options": [
+        {
+          "key": "A",
+          "text": "tần số góc của dao động."
+        },
+        {
+          "key": "B",
+          "text": "chu kì dao động của vật."
+        },
+        {
+          "key": "C",
+          "text": "tần số dao động của vật."
+        },
+        {
+          "key": "D",
+          "text": "pha ban đầu của dao động."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Tần số dao động $f$ (đơn vị Hz) là số dao động toàn phần vật thực hiện được trong 1 giây ($f = 1/T$)."
+    },
+    {
+      "id": "vl11-mcq-14",
+      "number": 14,
+      "prompt": "Một chất điểm dao động điều hòa dọc theo trục $Ox$ với phương trình $x = A\\cos(\\omega t + \\varphi)$ (trong đó $A, \\omega$ là các hằng số dương). Đại lượng $\\varphi$ được gọi là",
+      "options": [
+        {
+          "key": "A",
+          "text": "tần số góc của dao động."
+        },
+        {
+          "key": "B",
+          "text": "biên độ dao động của vật."
+        },
+        {
+          "key": "C",
+          "text": "pha dao động tại thời điểm $t$."
+        },
+        {
+          "key": "D",
+          "text": "pha ban đầu của dao động."
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "$\\varphi$ là pha ban đầu của dao động (tức giá trị của pha dao động tại thời điểm $t = 0$), giúp xác định trạng thái ban đầu của vật."
+    },
+    {
+      "id": "vl11-mcq-15",
+      "number": 15,
+      "prompt": "Trong dao động điều hòa, gia tốc tức thời của vật luôn biến thiên điều hòa",
+      "options": [
+        {
+          "key": "A",
+          "text": "cùng pha với li độ."
+        },
+        {
+          "key": "B",
+          "text": "ngược pha với li độ."
+        },
+        {
+          "key": "C",
+          "text": "sớm pha $\\pi/2$ so với li độ."
+        },
+        {
+          "key": "D",
+          "text": "trễ pha $\\pi/2$ so với li độ."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Vì $a = -\\omega^2 x = \\omega^2 A\\cos(\\omega t + \\varphi + \\pi)$ nên gia tốc luôn ngược pha (lệch pha $\\pi$) so với li độ $x$."
+    },
+    {
+      "id": "vl11-mcq-16",
+      "number": 16,
+      "prompt": "Một con lắc lò xo gồm vật nhỏ khối lượng $m$ gắn vào lò xo nhẹ có độ cứng $k$ đang dao động điều hòa dọc theo trục $Ox$ (gốc $O$ tại vị trí cân bằng). Khi vật ở li độ $x$ thì thế năng đàn hồi của con lắc được xác định bởi công thức",
+      "options": [
+        {
+          "key": "A",
+          "text": "$W_t = kx^2$."
+        },
+        {
+          "key": "B",
+          "text": "$W_t = 0,5kx$."
+        },
+        {
+          "key": "C",
+          "text": "$W_t = 0,5kx^2$."
+        },
+        {
+          "key": "D",
+          "text": "$W_t = 0,5k^2x$."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Thế năng đàn hồi của con lắc lò xo (chọn mốc thế năng tại vị trí cân bằng) là $W_t = \\dfrac{1}{2}kx^2 = 0,5kx^2$."
+    },
+    {
+      "id": "vl11-mcq-17",
+      "number": 17,
+      "prompt": "Khi một chiếc xe buýt dừng tại bến nhưng động cơ vẫn hoạt động, hành khách ngồi trên xe có thể cảm thấy thân xe rung lên rất mạnh ở một tốc độ quay nhất định của động cơ. Hiện tượng vật lí xảy ra trong trường hợp này là",
+      "options": [
+        {
+          "key": "A",
+          "text": "dao động tắt dần."
+        },
+        {
+          "key": "B",
+          "text": "hiện tượng cộng hưởng cơ."
+        },
+        {
+          "key": "C",
+          "text": "dao động duy trì."
+        },
+        {
+          "key": "D",
+          "text": "dao động tự do."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Khi tần số dao động của động cơ (ngoại lực cưỡng bức) bằng tần số dao động riêng của khung xe thì xảy ra hiện tượng cộng hưởng cơ, làm biên độ rung đạt cực đại."
+    },
+    {
+      "id": "vl11-mcq-18",
+      "number": 18,
+      "prompt": "Một sóng cơ hình sin lan truyền trên mặt nước, khoảng cách giữa hai đỉnh sóng liên tiếp trên cùng một phương truyền sóng bằng 15 cm. Bước sóng $\\lambda$ của sóng này là",
+      "options": [
+        {
+          "key": "A",
+          "text": "30 cm."
+        },
+        {
+          "key": "B",
+          "text": "7,5 cm."
+        },
+        {
+          "key": "C",
+          "text": "15 cm."
+        },
+        {
+          "key": "D",
+          "text": "60 cm."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Khoảng cách giữa hai đỉnh sóng (ngọn sóng) liên tiếp trên cùng một phương truyền sóng chính bằng một bước sóng: $\\lambda = 15\\text{ cm}$."
+    },
+    {
+      "id": "vl11-mcq-19",
+      "number": 19,
+      "prompt": "Khi nói về sóng ngang và sóng dọc trong môi trường vật chất, phát biểu nào sau đây là **sai**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sóng dọc truyền được trong chất rắn, chất lỏng và chất khí."
+        },
+        {
+          "key": "B",
+          "text": "Sóng ngang truyền được trong chất rắn và trên bề mặt chất lỏng."
+        },
+        {
+          "key": "C",
+          "text": "Trong sóng ngang, các phần tử môi trường dao động vuông góc với phương truyền sóng."
+        },
+        {
+          "key": "D",
+          "text": "Trong sóng dọc, các phần tử môi trường dao động theo phương thẳng đứng."
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Phát biểu D sai vì trong sóng dọc, các phần tử môi trường dao động theo phương TRÙNG với phương truyền sóng (không nhất thiết là phương thẳng đứng)."
+    },
+    {
+      "id": "vl11-mcq-20",
+      "number": 20,
+      "prompt": "Trong thang sóng điện từ, sắp xếp nào sau đây đúng theo thứ tự **tăng dần** của tần số bức xạ?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tia X, tia tử ngoại, ánh sáng nhìn thấy, tia hồng ngoại."
+        },
+        {
+          "key": "B",
+          "text": "Sóng vô tuyến, tia hồng ngoại, ánh sáng nhìn thấy, tia tử ngoại."
+        },
+        {
+          "key": "C",
+          "text": "Tia gamma, tia X, tia hồng ngoại, sóng vô tuyến."
+        },
+        {
+          "key": "D",
+          "text": "Ánh sáng nhìn thấy, tia hồng ngoại, vi sóng, tia gamma."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Thứ tự tăng dần của tần số (tương ứng giảm dần của bước sóng): Sóng vô tuyến < Tia hồng ngoại < Ánh sáng nhìn thấy < Tia tử ngoại < Tia X < Tia gamma."
+    },
+    {
+      "id": "vl11-mcq-21",
+      "number": 21,
+      "prompt": "Một vật dao động điều hòa với biên độ $A = 6\\text{ cm}$. Trong khoảng thời gian bằng một nửa chu kì dao động ($\\Delta t = T/2$), quãng đường vật đi được luôn bằng",
+      "options": [
+        {
+          "key": "A",
+          "text": "6 cm."
+        },
+        {
+          "key": "B",
+          "text": "24 cm."
+        },
+        {
+          "key": "C",
+          "text": "12 cm."
+        },
+        {
+          "key": "D",
+          "text": "3 cm."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Trong mỗi nửa chu kì ($\\Delta t = T/2$), bất kể xuất phát từ vị trí nào, vật dao động điều hòa luôn đi được quãng đường $S = 2A = 2 \\times 6 = 12\\text{ cm}$."
+    },
+    {
+      "id": "vl11-mcq-22",
+      "number": 22,
+      "prompt": "Bức xạ điện từ nào sau đây có khả năng đâm xuyên mạnh qua mô mềm, được ứng dụng trong y tế để chụp chiếu chẩn đoán gãy xương và kiểm tra hành lí tại sân bay?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tia hồng ngoại."
+        },
+        {
+          "key": "B",
+          "text": "Tia tử ngoại."
+        },
+        {
+          "key": "C",
+          "text": "Tia X (tia Rơn-ghen)."
+        },
+        {
+          "key": "D",
+          "text": "Sóng vô tuyến."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Tia X (tia Rơn-ghen) có bước sóng rất ngắn nên khả năng đâm xuyên mạnh qua mô mềm và bị cản bởi xương/kim loại, dùng chụp X-quang y tế và soi chiếu hành lí."
+    },
+    {
+      "id": "vl11-mcq-23",
+      "number": 23,
+      "prompt": "Trong hiện tượng giao thoa sóng cơ trên mặt nước với hai nguồn kết hợp cùng pha, khoảng cách ngắn nhất giữa một điểm dao động với biên độ cực đại và một điểm dao động với biên độ cực tiểu nằm trên đoạn thẳng nối hai nguồn bằng",
+      "options": [
+        {
+          "key": "A",
+          "text": "một bước sóng."
+        },
+        {
+          "key": "B",
+          "text": "một nửa bước sóng."
+        },
+        {
+          "key": "C",
+          "text": "một phần tư bước sóng."
+        },
+        {
+          "key": "D",
+          "text": "hai lần bước sóng."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Trên đoạn nối hai nguồn kết hợp cùng pha, hai cực đại liên tiếp cách nhau $\\lambda/2$, còn một cực đại và một cực tiểu kề nhau cách nhau $\\lambda/4$ (một phần tư bước sóng)."
+    },
+    {
+      "id": "vl11-mcq-24",
+      "number": 24,
+      "prompt": "Trong thí nghiệm Young về giao thoa ánh sáng đơn sắc có khoảng vân $i$, khoảng cách từ vân sáng trung tâm đến vân tối thứ 4 trên màn quan sát bằng",
+      "options": [
+        {
+          "key": "A",
+          "text": "$4,0i$."
+        },
+        {
+          "key": "B",
+          "text": "$3,5i$."
+        },
+        {
+          "key": "C",
+          "text": "$4,5i$."
+        },
+        {
+          "key": "D",
+          "text": "$3,0i$."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Vị trí vân tối thứ $k$ ($k = 1, 2, 3, ...$) kể từ vân sáng trung tâm là $x = (k - 0,5)i$. Với vân tối thứ 4 ($k = 4$): $x = (4 - 0,5)i = 3,5i$."
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "vl11-tf-1",
+      "number": 1,
+      "prompt": "Một vật nhỏ dao động điều hòa dọc theo trục $Ox$ với phương trình $x = 10\\cos(4\\pi t - \\pi/3)\\text{ (cm)}$, trong đó $t$ tính bằng giây (s).",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Biên độ dao động của vật là 10 cm và chu kì dao động bằng 0,5 s.",
+          "isTrue": true,
+          "explanation": "Đúng. Từ phương trình có $A = 10\\text{ cm}$ và $\\omega = 4\\pi\\text{ rad/s} \\Rightarrow T = \\dfrac{2\\pi}{\\omega} = \\dfrac{2\\pi}{4\\pi} = 0,5\\text{ s}$."
+        },
+        {
+          "key": "b",
+          "text": "Tần số góc của dao động bằng $4\\pi\\text{ rad/s}$.",
+          "isTrue": true,
+          "explanation": "Đúng. Hệ số của $t$ trong hàm cosin là $\\omega = 4\\pi\\text{ rad/s}$."
+        },
+        {
+          "key": "c",
+          "text": "Tại thời điểm ban đầu ($t = 0$), vật có li độ $x_0 = 5\\text{ cm}$ và đang chuyển động theo chiều dương của trục $Ox$.",
+          "isTrue": true,
+          "explanation": "Đúng. Tại $t = 0$: $x_0 = 10\\cos(-\\pi/3) = 5\\text{ cm}$ và $v_0 = -40\\pi\\sin(-\\pi/3) = +20\\pi\\sqrt{3} > 0$, nên vật đang đi theo chiều dương trục $Ox$."
+        },
+        {
+          "key": "d",
+          "text": "Tốc độ cực đại của vật trong quá trình dao động là $40\\pi\\text{ cm/s}$.",
+          "isTrue": true,
+          "explanation": "Đúng. Tốc độ cực đại $v_{\\max} = \\omega A = 4\\pi \\times 10 = 40\\pi\\text{ cm/s}$."
+        }
+      ]
+    },
+    {
+      "id": "vl11-tf-2",
+      "number": 2,
+      "prompt": "Trong thí nghiệm giao thoa sóng trên mặt nước, hai nguồn kết hợp $S_1$ và $S_2$ đặt cách nhau 18 cm dao động cùng pha theo phương thẳng đứng với tần số $f = 25\\text{ Hz}$. Tốc độ truyền sóng trên mặt nước là $v = 75\\text{ cm/s}$, coi biên độ sóng không đổi khi truyền đi.",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Bước sóng của sóng truyền trên mặt nước bằng 3 cm.",
+          "isTrue": true,
+          "explanation": "Đúng. $\\lambda = \\dfrac{v}{f} = \\dfrac{75}{25} = 3\\text{ cm}$."
+        },
+        {
+          "key": "b",
+          "text": "Trên đoạn thẳng nối hai nguồn $S_1S_2$, trung điểm $O$ của $S_1S_2$ là một điểm dao động với biên độ cực tiểu.",
+          "isTrue": false,
+          "explanation": "Sai. Vì hai nguồn dao động CÙNG PHA nên trung điểm $O$ (có $d_1 - d_2 = 0$) dao động với biên độ CỰC ĐẠI."
+        },
+        {
+          "key": "c",
+          "text": "Điểm $N$ trên mặt nước cách nguồn $S_1$ một khoảng 11,5 cm và cách nguồn $S_2$ một khoảng 16,0 cm dao động với biên độ cực tiểu.",
+          "isTrue": true,
+          "explanation": "Đúng. Hiệu đường đi $\\Delta d = d_2 - d_1 = 16,0 - 11,5 = 4,5\\text{ cm} = 1,5\\lambda$ (số bán nguyên lần bước sóng) nên $N$ dao động với biên độ cực tiểu."
+        },
+        {
+          "key": "d",
+          "text": "Nếu tăng tần số dao động của cả hai nguồn lên thành 50 Hz (giữ nguyên các điều kiện khác) thì khoảng cách giữa hai điểm dao động với biên độ cực đại liên tiếp trên đoạn $S_1S_2$ giảm đi một nửa.",
+          "isTrue": true,
+          "explanation": "Đúng. Tốc độ $v$ không đổi, khi $f$ tăng gấp đôi (25 Hz → 50 Hz) thì $\\lambda = v/f$ giảm một nửa, do đó khoảng cách giữa hai cực đại liên tiếp ($\\lambda/2$) cũng giảm đi một nửa."
+        }
+      ]
+    },
+    {
+      "id": "vl11-tf-3",
+      "number": 3,
+      "prompt": "Một vật nhỏ dao động điều hòa dọc theo trục $Ox$ với phương trình $x = 8\\cos(2\\pi t + \\pi/6)\\text{ (cm)}$, trong đó $t$ tính bằng giây (s).",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Biên độ dao động của vật là 8 cm.",
+          "isTrue": true,
+          "explanation": "Đúng. Từ phương trình suy ra ngay $A = 8\\text{ cm}$."
+        },
+        {
+          "key": "b",
+          "text": "Tần số dao động của vật bằng 2 Hz.",
+          "isTrue": false,
+          "explanation": "Sai. Ta có $\\omega = 2\\pi\\text{ rad/s} \\Rightarrow f = \\dfrac{\\omega}{2\\pi} = \\dfrac{2\\pi}{2\\pi} = 1\\text{ Hz}$ (không phải 2 Hz)."
+        },
+        {
+          "key": "c",
+          "text": "Tại thời điểm ban đầu ($t = 0$), vật đang chuyển động theo chiều âm của trục $Ox$.",
+          "isTrue": true,
+          "explanation": "Đúng. Pha ban đầu $\\varphi = +\\pi/6 > 0 \\Rightarrow v_0 = -\\omega A\\sin(\\pi/6) < 0$, nên tại $t = 0$ vật đang chuyển động theo chiều âm trục $Ox$."
+        },
+        {
+          "key": "d",
+          "text": "Gia tốc tức thời của vật biến thiên điều hòa ngược pha (sớm pha $\\pi$) so với li độ.",
+          "isTrue": true,
+          "explanation": "Đúng. Luôn có $a = -\\omega^2 x$, nghĩa là gia tốc luôn ngược pha (sớm pha $\\pi$) so với li độ."
+        }
+      ]
+    },
+    {
+      "id": "vl11-tf-4",
+      "number": 4,
+      "prompt": "Trong chân không, mọi sóng điện từ đều lan truyền với tốc độ $c = 3\\cdot 10^8\\text{ m/s}$. Một đài phát thanh phát sóng vô tuyến có tần số $f = 100\\text{ MHz}$.",
+      "passage": "",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Sóng điện từ là sóng dọc vì vectơ cường độ điện trường và vectơ cảm ứng từ dao động theo phương trùng với phương truyền sóng.",
+          "isTrue": false,
+          "explanation": "Sai. Sóng điện từ là sóng NGANG vì vectơ $\\vec{E}$ và vectơ $\\vec{B}$ luôn vuông góc với nhau và vuông góc với phương truyền sóng."
+        },
+        {
+          "key": "b",
+          "text": "Bước sóng của sóng vô tuyến do đài này phát ra bằng 3 m.",
+          "isTrue": true,
+          "explanation": "Đúng. $\\lambda = \\dfrac{c}{f} = \\dfrac{3\\cdot 10^8}{100\\cdot 10^6} = 3\\text{ m}$."
+        },
+        {
+          "key": "c",
+          "text": "Sóng điện từ mang năng lượng và truyền được trong chân không.",
+          "isTrue": true,
+          "explanation": "Đúng. Đây là tính chất cơ bản của sóng điện từ (khác với sóng cơ không truyền được trong chân không)."
+        },
+        {
+          "key": "d",
+          "text": "Khi truyền từ chân không vào nước thì tốc độ lan truyền của sóng điện từ này tăng lên.",
+          "isTrue": false,
+          "explanation": "Sai. Trong môi trường vật chất có chiết suất $n > 1$ (như nước), tốc độ sóng điện từ là $v = \\dfrac{c}{n} < c$, tức là GIẢM đi."
+        }
+      ]
+    }
+  ],
+  "shortAnswer": [
+    {
+      "id": "vl11-sa-1",
+      "number": 1,
+      "prompt": "Một chất điểm dao động điều hòa dọc theo trục $Ox$ với phương trình $x = 6\\cos(5\\pi t + \\pi/2)\\text{ (cm)}$. Tần số dao động của chất điểm bằng bao nhiêu Hz?",
+      "acceptedAnswers": [
+        "2,5",
+        "2.5",
+        "2,5 Hz",
+        "2.5 Hz"
+      ],
+      "hint": "Từ $\\omega = 5\\pi\\text{ rad/s}$, dùng công thức $f = \\dfrac{\\omega}{2\\pi}$.",
+      "explanation": "Ta có $\\omega = 5\\pi\\text{ rad/s} \\Rightarrow f = \\dfrac{\\omega}{2\\pi} = \\dfrac{5\\pi}{2\\pi} = 2,5\\text{ Hz}$."
+    },
+    {
+      "id": "vl11-sa-2",
+      "number": 2,
+      "prompt": "Một vật nhỏ dao động điều hòa có tốc độ cực đại bằng 20 cm/s và độ lớn gia tốc cực đại bằng $80\\text{ cm/s}^2$. Biên độ dao động của vật bằng bao nhiêu cm?",
+      "acceptedAnswers": [
+        "5",
+        "5 cm",
+        "5cm"
+      ],
+      "hint": "Từ $v_{\\max} = \\omega A$ và $a_{\\max} = \\omega^2 A$, suy ra $\\omega = \\dfrac{a_{\\max}}{v_{\\max}}$ và $A = \\dfrac{v_{\\max}^2}{a_{\\max}}$.",
+      "explanation": "$\\omega = \\dfrac{a_{\\max}}{v_{\\max}} = \\dfrac{80}{20} = 4\\text{ rad/s} \\Rightarrow A = \\dfrac{v_{\\max}}{\\omega} = \\dfrac{20}{4} = 5\\text{ cm}$."
+    },
+    {
+      "id": "vl11-sa-3",
+      "number": 3,
+      "prompt": "Một bộ phát sóng Wi-Fi dân dụng phát ra sóng điện từ có tần số 2,4 GHz truyền trong không khí với tốc độ $c = 3\\cdot 10^8\\text{ m/s}$. Bước sóng của sóng điện từ này trong không khí bằng bao nhiêu cm?",
+      "acceptedAnswers": [
+        "12,5",
+        "12.5",
+        "12,5 cm",
+        "12.5 cm"
+      ],
+      "hint": "Đổi $2,4\\text{ GHz} = 2,4\\cdot 10^9\\text{ Hz}$, tính $\\lambda = \\dfrac{c}{f}$ (mét) rồi đổi ra cm.",
+      "explanation": "$\\lambda = \\dfrac{c}{f} = \\dfrac{3\\cdot 10^8}{2,4\\cdot 10^9} = 0,125\\text{ m} = 12,5\\text{ cm}$."
+    },
+    {
+      "id": "vl11-sa-4",
+      "number": 4,
+      "prompt": "Trong thí nghiệm Young về giao thoa ánh sáng đơn sắc có bước sóng $\\lambda = 0,55\\ \\mu\\text{m}$, khoảng cách giữa hai khe hẹp là $a = 1,1\\text{ mm}$, khoảng cách từ mặt phẳng chứa hai khe đến màn quan sát là $D = 2,0\\text{ m}$. Khoảng cách từ vân sáng trung tâm đến vân sáng bậc 4 trên màn quan sát bằng bao nhiêu mm?",
+      "acceptedAnswers": [
+        "4",
+        "4,0",
+        "4.0",
+        "4 mm",
+        "4mm"
+      ],
+      "hint": "Tính khoảng vân $i = \\dfrac{\\lambda D}{a}$ rồi tính $x_{s4} = 4i$.",
+      "explanation": "Khoảng vân $i = \\dfrac{\\lambda D}{a} = \\dfrac{0,55 \\times 2,0}{1,1} = 1,0\\text{ mm}$. Khoảng cách từ vân sáng trung tâm đến vân sáng bậc 4 là $x_{s4} = 4i = 4,0\\text{ mm}$."
+    },
+    {
+      "id": "vl11-sa-5",
+      "number": 5,
+      "prompt": "Một chất điểm dao động điều hòa với chu kì $T = 0,5\\text{ s}$. Tần số dao động của chất điểm bằng bao nhiêu Hz?",
+      "acceptedAnswers": [
+        "2",
+        "2 Hz",
+        "2Hz"
+      ],
+      "hint": "Dùng công thức $f = \\dfrac{1}{T}$.",
+      "explanation": "Tần số dao động là $f = \\dfrac{1}{T} = \\dfrac{1}{0,5} = 2\\text{ Hz}$."
+    },
+    {
+      "id": "vl11-sa-6",
+      "number": 6,
+      "prompt": "Một vật nhỏ dao động điều hòa với tần số góc $\\omega = 5\\text{ rad/s}$ và biên độ $A = 4\\text{ cm}$. Độ lớn gia tốc cực đại của vật trong quá trình dao động bằng bao nhiêu $\\text{cm/s}^2$?",
+      "acceptedAnswers": [
+        "100",
+        "100 cm/s2",
+        "100 cm/s^2"
+      ],
+      "hint": "Dùng công thức $a_{\\max} = \\omega^2 A$.",
+      "explanation": "Độ lớn gia tốc cực đại là $a_{\\max} = \\omega^2 A = 5^2 \\times 4 = 100\\text{ cm/s}^2$."
+    },
+    {
+      "id": "vl11-sa-7",
+      "number": 7,
+      "prompt": "Một sóng cơ hình sin lan truyền trên một sợi dây dài với tần số $f = 25\\text{ Hz}$ và bước sóng $\\lambda = 8\\text{ cm}$. Tốc độ truyền sóng trên dây bằng bao nhiêu cm/s?",
+      "acceptedAnswers": [
+        "200",
+        "200 cm/s",
+        "200cm/s"
+      ],
+      "hint": "Dùng công thức $v = \\lambda f$.",
+      "explanation": "Tốc độ truyền sóng trên dây là $v = \\lambda f = 8 \\times 25 = 200\\text{ cm/s}$."
+    },
+    {
+      "id": "vl11-sa-8",
+      "number": 8,
+      "prompt": "Trong thí nghiệm Young về giao thoa ánh sáng đơn sắc có bước sóng $\\lambda = 0,5\\ \\mu\\text{m}$, khoảng cách giữa hai khe hẹp là $a = 1,0\\text{ mm}$, khoảng cách từ mặt phẳng chứa hai khe đến màn quan sát là $D = 2,0\\text{ m}$. Khoảng cách từ vân sáng trung tâm đến vân tối thứ 3 trên màn quan sát bằng bao nhiêu mm?",
+      "acceptedAnswers": [
+        "2,5",
+        "2.5",
+        "2,5 mm",
+        "2.5 mm"
+      ],
+      "hint": "Tính $i = \\dfrac{\\lambda D}{a}$, rồi tính vân tối thứ 3: $x_{t3} = (3 - 0,5)i = 2,5i$.",
+      "explanation": "Khoảng vân $i = \\dfrac{\\lambda D}{a} = \\dfrac{0,5 \\times 2,0}{1,0} = 1,0\\text{ mm}$. Vị trí vân tối thứ 3 là $x_{t3} = (3 - 0,5)i = 2,5 \\times 1,0 = 2,5\\text{ mm}$."
+    }
+  ],
+  "essay": [],
+  "flashcards": [
+    {
+      "id": "vl11-fc-1",
+      "front": "Công thức vận tốc cực đại $v_{\\max}$ và gia tốc cực đại $a_{\\max}$ trong dao động điều hòa?",
+      "back": "$v_{\\max} = \\omega A$; $a_{\\max} = \\omega^2 A$. Từ đó $\\omega = \\dfrac{a_{\\max}}{v_{\\max}}$ và $A = \\dfrac{v_{\\max}^2}{a_{\\max}}$.",
+      "tag": "Dao động điều hòa"
+    },
+    {
+      "id": "vl11-fc-2",
+      "front": "Thứ tự tăng dần tần số (giảm dần bước sóng) trong thang sóng điện từ?",
+      "back": "Sóng vô tuyến < Tia hồng ngoại < Ánh sáng nhìn thấy < Tia tử ngoại < Tia X < Tia gamma.",
+      "tag": "Sóng điện từ"
+    },
+    {
+      "id": "vl11-fc-3",
+      "front": "Công thức khoảng vân $i$, vị trí vân sáng bậc $k$ và vân tối thứ $k$ trong thí nghiệm Young?",
+      "back": "$i = \\dfrac{\\lambda D}{a}$; Vân sáng bậc $k$: $x_s = k\\cdot i$; Vân tối thứ $k$ ($k=1,2,3...$): $x_t = (k - 0,5)i$.",
+      "tag": "Giao thoa ánh sáng"
+    },
+    {
+      "id": "vl11-fc-4",
+      "front": "Điều kiện cực đại và cực tiểu giao thoa sóng cơ với hai nguồn cùng pha?",
+      "back": "Cực đại: $d_2 - d_1 = k\\lambda$; Cực tiểu: $d_2 - d_1 = (k + 0,5)\\lambda$. Khoảng cách cực đại – cực tiểu kề nhau trên $S_1S_2$ là $\\lambda/4$.",
+      "tag": "Giao thoa sóng cơ"
+    }
+  ],
+  "summaryNotes": "Đề cương ôn tập Vật lí 11 (Năm học 2026 – 2027). Bao gồm đầy đủ Phần I (24 câu Trắc nghiệm), Phần II (4 câu Đúng/Sai = 16 ý) và Phần III (8 câu Trả lời ngắn), đã điền đáp án chuẩn, lời giải chi tiết công thức KaTeX và nhúng đồ thị x–t dạng SVG ở Câu 6 Phần I (không gồm Phần IV Tự luận)."
+}
