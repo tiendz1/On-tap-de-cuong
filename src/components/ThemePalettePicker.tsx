@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Moon, Palette, Sun } from 'lucide-react';
 import type { AccentPresetId } from '../types';
+import { sfx } from '../utils/sfx';
 import { ACCENT_PALETTES } from '../utils/themePalettes';
 
 interface ThemePalettePickerProps {
@@ -35,20 +36,24 @@ export function ThemePalettePicker({
     <div className="relative" ref={ref}>
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
-        className="btn-secondary flex h-9 items-center gap-1.5 px-2.5 text-sm"
+        onClick={() => {
+          sfx.click();
+          setOpen((o) => !o);
+        }}
+        className="btn-secondary flex h-9 items-center gap-2 px-3 text-sm"
         title="Giao diện Sáng/Tối & Màu chủ đạo"
         aria-label="Giao diện Sáng/Tối và Màu chủ đạo"
         aria-expanded={open}
       >
         <span
-          className="h-4 w-4 shrink-0 rounded-full border"
+          className="h-3.5 w-3.5 shrink-0 rounded-full border"
           style={{
             backgroundColor: 'var(--accent)',
             borderColor: 'var(--border-strong)',
           }}
         />
-        <Palette className="hidden h-4 w-4 sm:block" style={{ color: 'var(--text-secondary)' }} />
+        <Palette className="h-4 w-4 shrink-0" style={{ color: 'var(--text-secondary)' }} />
+        <span>Màu sắc</span>
       </button>
 
       {open && (
@@ -65,7 +70,12 @@ export function ThemePalettePicker({
             >
               <button
                 type="button"
-                onClick={() => theme !== 'light' && onToggleTheme()}
+                onClick={() => {
+                  if (theme !== 'light') {
+                    sfx.select();
+                    onToggleTheme();
+                  }
+                }}
                 className="tf-toggle-btn flex items-center gap-1 rounded-md px-2.5 py-1"
                 style={{
                   backgroundColor: theme === 'light' ? 'var(--bg-surface)' : 'transparent',
@@ -78,7 +88,12 @@ export function ThemePalettePicker({
               </button>
               <button
                 type="button"
-                onClick={() => theme !== 'dark' && onToggleTheme()}
+                onClick={() => {
+                  if (theme !== 'dark') {
+                    sfx.select();
+                    onToggleTheme();
+                  }
+                }}
                 className="tf-toggle-btn flex items-center gap-1 rounded-md px-2.5 py-1"
                 style={{
                   backgroundColor: theme === 'dark' ? 'var(--bg-surface)' : 'transparent',
@@ -104,7 +119,10 @@ export function ThemePalettePicker({
                 <button
                   key={pal.id}
                   type="button"
-                  onClick={() => onChange(pal.id)}
+                  onClick={() => {
+                    sfx.select();
+                    onChange(pal.id);
+                  }}
                   className="btn-secondary flex items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-semibold"
                   style={{
                     borderColor: selected ? 'var(--accent)' : 'var(--border)',

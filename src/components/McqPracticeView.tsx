@@ -7,6 +7,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { DeckProgress, McqQuestion, OptionKey } from '../types';
+import { sfx } from '../utils/sfx';
 import { shuffleMcqQuestions } from '../utils/shuffle';
 import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
@@ -34,12 +35,16 @@ export function McqPracticeView({
   const [selectedMap, setSelectedMap] = useState<Record<string, OptionKey>>({});
   const [filterFlagged, setFilterFlagged] = useState(false);
   const [burstKey, setBurstKey] = useState(0);
+  const [burstTarget, setBurstTarget] = useState<{ qId: string; key: OptionKey } | null>(null);
+  const [correctStreak, setCorrectStreak] = useState(0);
 
   useEffect(() => {
     setWorkingQuestions(questions);
     setIsShuffled(false);
     setIndex(0);
     setSelectedMap({});
+    setBurstTarget(null);
+    setCorrectStreak(0);
   }, [questions]);
 
   const orderedQuestions = useMemo(() => {
@@ -57,21 +62,37 @@ export function McqPracticeView({
     if (selectedMap[q.id]) return;
     setSelectedMap((prev) => ({ ...prev, [q.id]: key }));
     const ok = key === q.correctKey;
-    if (ok) setBurstKey((k) => k + 1);
+    if (ok) {
+      const nextStreak = correctStreak + 1;
+      setCorrectStreak(nextStreak);
+      setBurstTarget({ qId: q.id, key });
+      setBurstKey((k) => k + 1);
+      sfx.correct(nextStreak);
+    } else {
+      setCorrectStreak(0);
+      setBurstTarget(null);
+      sfx.wrong();
+    }
     onRecordAttempt(q.id, ok, ok ? 1 : 0);
   }
 
   function handleShuffle() {
+    sfx.flip();
     setWorkingQuestions(shuffleMcqQuestions(questions));
     setIsShuffled(true);
     setShuffleTick((t) => t + 1);
     setIndex(0);
     setSelectedMap({});
+    setBurstTarget(null);
+    setCorrectStreak(0);
   }
 
   function handleResetSession() {
+    sfx.click();
     setSelectedMap({});
     setIndex(0);
+    setBurstTarget(null);
+    setCorrectStreak(0);
   }
 
   // Keyboard shortcuts for single question mode
@@ -142,7 +163,10 @@ export function McqPracticeView({
           </div>
           <button
             type="button"
-            onClick={() => onToggleFlag(q.id)}
+            onClick={() => {
+              sfx.select();
+              onToggleFlag(q.id);
+            }}
             className="btn-secondary flex items-center gap-1.5 px-2.5 py-1 text-sm"
             style={
               isFlagged
@@ -180,17 +204,26 @@ export function McqPracticeView({
               }
             }
 
+            const showBurstHere =
+              Boolean(chosen) &&
+              isChosen &&
+              isAnswer &&
+              burstTarget?.qId === q.id &&
+              burstTarget?.key === opt.key;
+
             return (
               <button
                 key={opt.key}
                 type="button"
                 disabled={Boolean(chosen)}
                 onClick={() => handleSelect(q, opt.key)}
-                className={`option-btn flex w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-left text-base ${
+                className={`option-btn flex w-full items-start gap-3 rounded-xl border-[1.5px] px-4 py-3.5 text-left text-base ${
                   chosen && isChosen && isAnswer
-                    ? 'animate-answer-pop'
+                    ? 'animate-correct-burst'
                     : chosen && isChosen && !isAnswer
-                    ? 'animate-gentle-shake'
+                    ? 'animate-wrong-thud'
+                    : chosen && !isChosen && isAnswer
+                    ? 'animate-correct-hint'
                     : ''
                 }`}
                 style={{
@@ -205,7 +238,15 @@ export function McqPracticeView({
                   <RichText text={opt.text} />
                 </span>
                 {chosen && isAnswer && (
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" style={{ color: 'var(--ok)' }} />
+                  <span className="relative mt-0.5 flex shrink-0 items-center">
+                    <CheckCircle2 className="h-5 w-5" style={{ color: 'var(--ok)' }} />
+                    {showBurstHere && (
+                      <CelebrationBurst
+                        triggerKey={burstKey}
+                        label={correctStreak >= 3 ? `+1 · Chuỗi ${correctStreak}` : '+1'}
+                      />
+                    )}
+                  </span>
                 )}
                 {chosen && isChosen && !isAnswer && (
                   <XCircle className="mt-0.5 h-5 w-5 shrink-0" style={{ color: 'var(--err)' }} />
@@ -227,7 +268,6 @@ export function McqPracticeView({
               {chosen === q.correctKey
                 ? `Chính xác! Đáp án đúng là ${q.correctKey}.`
                 : `Chưa chính xác. Đáp án đúng là ${q.correctKey}.`}
-              {chosen === q.correctKey && <CelebrationBurst triggerKey={burstKey} />}
             </div>
             {q.explanation && (
               <p className="mt-1 text-base" style={{ color: 'var(--text-secondary)' }}>
@@ -242,8 +282,8 @@ export function McqPracticeView({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col justify-between gap-3 border-b pb-4 sm:flex-row sm:items-center" style={{ borderColor: 'var(--border)' }}>
-        <div>
+      <div className="flex flex-col justify-between gap-3 border-b pb-4 xl:flex-row xl:items-center" style={{ borderColor: 'var(--border)' }}>
+        <div className="min-w-0">
           <h1 className="text-2xl font-bold">Trắc nghiệm nhiều lựa chọn</h1>
           <p className="mt-0.5 text-sm tabular-nums" style={{ color: 'var(--text-secondary)' }}>
             Phiên này: đã làm {sessionDone}/{questions.length} câu, đúng {sessionCorrect} câu
@@ -252,12 +292,15 @@ export function McqPracticeView({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <div className="flex rounded-lg border p-0.5 text-sm" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-surface)' }}>
             <button
               type="button"
-              onClick={() => setViewMode('single')}
-              className="rounded-md px-3 py-1.5 font-medium"
+              onClick={() => {
+                sfx.select();
+                setViewMode('single');
+              }}
+              className="tf-toggle-btn rounded-md px-3 py-1.5 font-medium"
               style={{
                 backgroundColor: viewMode === 'single' ? 'var(--accent-soft)' : 'transparent',
                 color: viewMode === 'single' ? 'var(--accent)' : 'var(--text-secondary)',
@@ -267,8 +310,11 @@ export function McqPracticeView({
             </button>
             <button
               type="button"
-              onClick={() => setViewMode('list')}
-              className="rounded-md px-3 py-1.5 font-medium"
+              onClick={() => {
+                sfx.select();
+                setViewMode('list');
+              }}
+              className="tf-toggle-btn rounded-md px-3 py-1.5 font-medium"
               style={{
                 backgroundColor: viewMode === 'list' ? 'var(--accent-soft)' : 'transparent',
                 color: viewMode === 'list' ? 'var(--accent)' : 'var(--text-secondary)',
@@ -281,6 +327,7 @@ export function McqPracticeView({
           <button
             type="button"
             onClick={() => {
+              sfx.select();
               setFilterFlagged((f) => !f);
               setIndex(0);
             }}

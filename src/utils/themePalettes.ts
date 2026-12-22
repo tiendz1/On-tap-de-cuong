@@ -91,7 +91,7 @@ function pickContrastText(hex: string): string {
     return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
   });
   const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return lum > 0.42 ? '#0b0e14' : '#ffffff';
+  return lum > 0.24 ? '#0b0e14' : '#ffffff';
 }
 
 export function applyThemePalette(
@@ -117,6 +117,12 @@ export function applyThemePalette(
       ? mixSolidHex(accent, '#ffffff', 0.16)
       : mixSolidHex(accent, '#000000', 0.14);
 
+  // Deep solid bevel shadow color for tactile 3D button press
+  const accentDeep =
+    theme === 'dark'
+      ? mixSolidHex(accent, '#000000', 0.36)
+      : mixSolidHex(accent, '#000000', 0.28);
+
   // Pure opaque solid tint (never translucent muddy glass!)
   const accentSoft =
     theme === 'dark'
@@ -125,6 +131,7 @@ export function applyThemePalette(
 
   root.style.setProperty('--accent', accent);
   root.style.setProperty('--accent-hover', accentHover);
+  root.style.setProperty('--accent-deep', accentDeep);
   root.style.setProperty('--accent-soft', accentSoft);
   root.style.setProperty(
     '--accent-ring',

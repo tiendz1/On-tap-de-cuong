@@ -11,6 +11,7 @@ import type {
   TrueFalseQuestion,
 } from '../types';
 import { evaluateEssayAnswer, evaluateShortAnswer, type EssayEvaluationResult } from '../utils/essayGrader';
+import { sfx } from '../utils/sfx';
 import {
   shuffleEssayQuestions,
   shuffleMcqQuestions,
@@ -76,6 +77,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
   });
 
   function handleStart() {
+    sfx.flip();
     const nextMcq = (shuffleExam ? shuffleMcqQuestions(deck.mcq) : deck.mcq).map((q, idx) => ({
       ...q,
       number: idx + 1,
@@ -162,6 +164,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
     onSaveExamRecord(record);
     setReport({ record, essayDetails });
     setStage('finished');
+    sfx.complete();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -265,10 +268,10 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
 
   return (
     <div className="space-y-6">
-      {/* Sticky Exam Status Bar */}
+      {/* Sticky Exam Status Bar — aligned cleanly to h-14 header */}
       <div
         className="surface-card sticky z-20 flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 shadow-sm"
-        style={{ top: 'calc(4rem + env(safe-area-inset-top, 0px))' }}
+        style={{ top: 'calc(3.65rem + env(safe-area-inset-top, 0px))' }}
       >
         <div className="flex items-center gap-3">
           <Clock className="h-5 w-5" style={{ color: secondsLeft < 300 ? 'var(--err)' : 'var(--accent)' }} />
@@ -359,8 +362,11 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
                           key={o.key}
                           type="button"
                           disabled={stage === 'finished'}
-                          onClick={() => setMcqAns((p) => ({ ...p, [q.id]: o.key }))}
-                          className="rounded-lg border px-3.5 py-2.5 text-left text-sm"
+                          onClick={() => {
+                            sfx.select();
+                            setMcqAns((p) => ({ ...p, [q.id]: o.key }));
+                          }}
+                          className="option-btn rounded-lg border-[1.5px] px-3.5 py-2.5 text-left text-sm"
                           style={{
                             borderColor: isRight
                               ? 'var(--ok)'
@@ -439,13 +445,14 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
                           <button
                             type="button"
                             disabled={stage === 'finished'}
-                            onClick={() =>
+                            onClick={() => {
+                              sfx.select();
                               setTfAns((p) => ({
                                 ...p,
                                 [q.id]: { ...(p[q.id] || {}), [s.key]: true },
-                              }))
-                            }
-                            className="rounded border px-3 py-1 text-sm font-semibold"
+                              }));
+                            }}
+                            className="tf-toggle-btn rounded border px-3 py-1 text-sm font-semibold"
                             style={{
                               borderColor: picked === true ? 'var(--accent)' : 'var(--border)',
                               backgroundColor: picked === true ? 'var(--accent)' : 'transparent',
@@ -457,13 +464,14 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
                           <button
                             type="button"
                             disabled={stage === 'finished'}
-                            onClick={() =>
+                            onClick={() => {
+                              sfx.select();
                               setTfAns((p) => ({
                                 ...p,
                                 [q.id]: { ...(p[q.id] || {}), [s.key]: false },
-                              }))
-                            }
-                            className="rounded border px-3 py-1 text-sm font-semibold"
+                              }));
+                            }}
+                            className="tf-toggle-btn rounded border px-3 py-1 text-sm font-semibold"
                             style={{
                               borderColor: picked === false ? 'var(--accent)' : 'var(--border)',
                               backgroundColor: picked === false ? 'var(--accent)' : 'transparent',

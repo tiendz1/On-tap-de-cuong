@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Plus, RotateCw, Shuffle } from 'lucide-react';
 import type { DeckProgress, FlashcardItem } from '../types';
+import { sfx } from '../utils/sfx';
 import { shuffleFlashcards } from '../utils/shuffle';
 import { isCardDue } from '../utils/srs';
 import { RichText } from './RichText';
@@ -37,6 +38,7 @@ export function FlashcardsView({
   }, [cards]);
 
   function handleShuffle() {
+    sfx.flip();
     setWorkingCards(shuffleFlashcards(cards));
     setIsShuffled(true);
     setShuffleTick((t) => t + 1);
@@ -55,6 +57,8 @@ export function FlashcardsView({
 
   function handleRate(quality: 1 | 3 | 4 | 5) {
     if (!currentCard) return;
+    if (quality >= 4) sfx.correct(1);
+    else sfx.select();
     onRateCard(currentCard.id, quality);
     setFlipped(false);
     if (!onlyDue) {
@@ -75,6 +79,7 @@ export function FlashcardsView({
       }
       if (e.code === 'Space') {
         e.preventDefault();
+        sfx.flip();
         setFlipped((f) => !f);
       } else if (flipped) {
         if (e.key === '1') handleRate(1);
@@ -245,11 +250,17 @@ export function FlashcardsView({
 
             <div
               className="flashcard-stage cursor-pointer"
-              onClick={() => setFlipped((f) => !f)}
+              onClick={() => {
+                sfx.flip();
+                setFlipped((f) => !f);
+              }}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
-                if (e.key === 'Enter') setFlipped((f) => !f);
+                if (e.key === 'Enter') {
+                  sfx.flip();
+                  setFlipped((f) => !f);
+                }
               }}
               aria-label="Lật thẻ ghi nhớ"
             >
@@ -325,7 +336,10 @@ export function FlashcardsView({
               <div className="flex justify-center">
                 <button
                   type="button"
-                  onClick={() => setFlipped(true)}
+                  onClick={() => {
+                    sfx.flip();
+                    setFlipped(true);
+                  }}
                   className="btn-primary px-6 py-2.5 text-sm"
                 >
                   Lật xem đáp án

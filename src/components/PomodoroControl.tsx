@@ -1,31 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw, Timer } from 'lucide-react';
+import { sfx } from '../utils/sfx';
 
 interface PomodoroControlProps {
   focusMinutes: number;
   breakMinutes: number;
   onMinuteCompleted: () => void;
-}
-
-function playGentleChime() {
-  try {
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(528, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(660, ctx.currentTime + 0.25);
-    gain.gain.setValueAtTime(0.08, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.7);
-  } catch {
-    // Audio playback blocked or unavailable
-  }
 }
 
 export function PomodoroControl({
@@ -58,7 +38,7 @@ export function PomodoroControl({
           }
         }
         if (prev <= 1) {
-          playGentleChime();
+          sfx.chime();
           const nextPhase = phase === 'focus' ? 'break' : 'focus';
           setPhase(nextPhase);
           setRunning(false);
@@ -87,14 +67,15 @@ export function PomodoroControl({
     <div className="relative" ref={popoverRef}>
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
-        className="btn-secondary flex h-9 items-center gap-1.5 px-2.5 text-sm tabular-nums sm:gap-2 sm:px-3"
+        onClick={() => {
+          sfx.click();
+          setOpen((o) => !o);
+        }}
+        className="btn-secondary flex h-9 items-center gap-1.5 px-3 text-sm tabular-nums"
         title="Đồng hồ Pomodoro tập trung học tập"
       >
-        <Timer className="h-4 w-4" style={{ color: running ? 'var(--accent)' : 'var(--text-secondary)' }} />
-        <span className={running ? 'inline' : 'hidden sm:inline'}>
-          {mins}:{secs}
-        </span>
+        <Timer className="h-4 w-4 shrink-0" style={{ color: running ? 'var(--accent)' : 'var(--text-secondary)' }} />
+        <span>Pomodoro {mins}:{secs}</span>
       </button>
 
       {open && (

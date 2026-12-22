@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { sfx } from '../utils/sfx';
 
 export interface QuestionNavItem {
   id: string;
@@ -48,7 +49,10 @@ export function QuestionNavBar({
         <button
           type="button"
           disabled={isFirst}
-          onClick={() => onSelectIndex(Math.max(0, currentIndex - 1))}
+          onClick={() => {
+            sfx.click();
+            onSelectIndex(Math.max(0, currentIndex - 1));
+          }}
           className="btn-secondary flex shrink-0 items-center gap-1 px-3 py-1.5 text-sm sm:order-1"
         >
           <ChevronLeft className="h-4 w-4" />
@@ -65,7 +69,10 @@ export function QuestionNavBar({
         <button
           type="button"
           disabled={isLast}
-          onClick={() => onSelectIndex(Math.min(total - 1, currentIndex + 1))}
+          onClick={() => {
+            sfx.click();
+            onSelectIndex(Math.min(total - 1, currentIndex + 1));
+          }}
           className="btn-primary flex shrink-0 items-center gap-1 px-3.5 py-1.5 text-sm sm:order-3"
         >
           <span>Câu tiếp</span>
@@ -112,7 +119,10 @@ export function QuestionNavBar({
               key={item.id}
               ref={isActive ? activeBtnRef : undefined}
               type="button"
-              onClick={() => onSelectIndex(idx)}
+              onClick={() => {
+                sfx.click();
+                onSelectIndex(idx);
+              }}
               className="jump-tile flex h-8 min-w-8 shrink-0 items-center justify-center rounded-lg border px-2 text-sm font-semibold tabular-nums"
               style={{
                 backgroundColor: bg,

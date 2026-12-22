@@ -1,0 +1,779 @@
+{
+  "id": "lich-su-11-de-cuong-chinh-thuc-hk1-lqdon",
+  "title": "Đề cương ôn tập kiểm tra HK1 - Lịch sử 11 (THPT Chuyên Lê Quý Đôn)",
+  "subject": "Lịch sử 11",
+  "institution": "Trường THPT Chuyên Lê Quý Đôn - Tổ Sử - Địa - KTPL (Năm học 2026 - 2027)",
+  "scope": "Bài 1: Một số vấn đề chung về cách mạng tư sản; Bài 2: Sự xác lập và phát triển của CNTB; Bài 3: Sự hình thành Liên bang CHXHCN Xô viết; Bài 4: Sự phát triển của CNXH từ sau CTTG II đến nay",
+  "createdAt": "2026-12-22T14:20:00.000Z",
+  "updatedAt": "2026-12-22T14:20:00.000Z",
+  "mcq": [
+    {
+      "id": "lslqd-mcq-1",
+      "number": 1,
+      "topic": "Bài 1: Cách mạng tư sản",
+      "prompt": "Một trong những nhiệm vụ của các cuộc cách mạng tư sản từ giữa thế kỉ XVI đến đầu thế kỉ XX là",
+      "options": [
+        { "key": "A", "text": "xóa bỏ chế độ phong kiến, xác lập nền dân chủ tư sản." },
+        { "key": "B", "text": "đưa giai cấp công nhân lên nắm chính quyền." },
+        { "key": "C", "text": "xóa bỏ triệt để những mâu thuẫn trong xã hội." },
+        { "key": "D", "text": "xác lập sự thống trị của chủ nghĩa thực dân." }
+      ],
+      "correctKey": "A",
+      "explanation": "Các cuộc cách mạng tư sản thời cận đại thực hiện hai nhiệm vụ cơ bản: nhiệm vụ dân tộc (giành độc lập, thống nhất đất nước) và nhiệm vụ dân chủ (xóa bỏ chế độ phong kiến chuyên chế, xác lập nền dân chủ tư sản)."
+    },
+    {
+      "id": "lslqd-mcq-2",
+      "number": 2,
+      "topic": "Bài 1: Cách mạng tư sản",
+      "prompt": "Một trong những mục tiêu của các cuộc cách mạng tư sản từ giữa thế kỉ XVI đến đầu thế kỉ XX là",
+      "options": [
+        { "key": "A", "text": "mở đường cho chủ nghĩa tư bản phát triển." },
+        { "key": "B", "text": "đưa giai cấp công nhân lên nắm chính quyền." },
+        { "key": "C", "text": "xóa bỏ triệt để những mâu thuẫn trong xã hội." },
+        { "key": "D", "text": "xác lập sự thống trị của chủ nghĩa thực dân." }
+      ],
+      "correctKey": "A",
+      "explanation": "Mục tiêu chung của các cuộc cách mạng tư sản là lật đổ các rào cản phong kiến hoặc thực dân để mở đường cho chủ nghĩa tư bản phát triển."
+    },
+    {
+      "id": "lslqd-mcq-3",
+      "number": 3,
+      "topic": "Bài 1: Cách mạng tư sản",
+      "prompt": "Lực lượng nào sau đây không phải là lãnh đạo của các cuộc cách mạng tư sản từ giữa thế kỉ XVI đến đầu thế kỉ XX?",
+      "options": [
+        { "key": "A", "text": "Giai cấp tư sản." },
+        { "key": "B", "text": "Quý tộc mới." },
+        { "key": "C", "text": "Quý tộc tư sản hóa." },
+        { "key": "D", "text": "Giai cấp công nhân." }
+      ],
+      "correctKey": "D",
+      "explanation": "Lãnh đạo các cuộc cách mạng tư sản là giai cấp tư sản và các đồng minh như quý tộc mới (Anh), chủ nô tư sản hóa (Mĩ), quý tộc tư sản hóa (Đức, Nhật...). Giai cấp công nhân chỉ tham gia với tư cách động lực (quần chúng nhân dân), không phải lực lượng lãnh đạo."
+    },
+    {
+      "id": "lslqd-mcq-4",
+      "number": 4,
+      "topic": "Bài 1: Cách mạng tư sản",
+      "prompt": "Trong các cuộc cách mạng tư sản từ giữa thế kỉ XVI đến đầu thế kỉ XX, động lực quyết định thắng lợi của cách mạng là",
+      "options": [
+        { "key": "A", "text": "mục tiêu của cách mạng." },
+        { "key": "B", "text": "kết quả cuối cùng." },
+        { "key": "C", "text": "quần chúng nhân dân." },
+        { "key": "D", "text": "phương pháp đấu tranh." }
+      ],
+      "correctKey": "C",
+      "explanation": "Quần chúng nhân dân (nông dân, công nhân, thị dân, nô lệ...) là lực lượng đông đảo trực tiếp chiến đấu và quyết định thắng lợi của các cuộc cách mạng tư sản."
+    },
+    {
+      "id": "lslqd-mcq-5",
+      "number": 5,
+      "topic": "Bài 2: Sự phát triển của CNTB",
+      "prompt": "Nước Anh được mệnh danh là “đế quốc mà Mặt Trời không bao giờ lặn” vì lí do nào sau đây?",
+      "options": [
+        { "key": "A", "text": "Nước Anh luôn phải đối mặt với nạn ngoại xâm." },
+        { "key": "B", "text": "Nước Anh có hệ thống thuộc địa rộng khắp thế giới." },
+        { "key": "C", "text": "Nguồn vốn đầu tư của nước Anh trải khắp toàn cầu." },
+        { "key": "D", "text": "Các nước đế quốc tranh nhau đầu tư vào nước Anh." }
+      ],
+      "correctKey": "B",
+      "explanation": "Đầu thế kỉ XX, đế quốc Anh chiếm hệ thống thuộc địa rộng lớn nhất thế giới (khoảng 33 triệu km²), trải khắp các châu lục và múi giờ nên lúc nào cũng có nơi thuộc địa của Anh có ánh nắng Mặt Trời."
+    },
+    {
+      "id": "lslqd-mcq-6",
+      "number": 6,
+      "topic": "Bài 2: Sự phát triển của CNTB",
+      "prompt": "Từ nửa sau thế kỉ XIX, Nhật Bản tránh được nguy cơ xâm lược của thực dân phương Tây là nhờ",
+      "options": [
+        { "key": "A", "text": "liên minh quân sự với các nước tư bản lớn." },
+        { "key": "B", "text": "tiến hành cải cách đất nước trên nhiều lĩnh vực." },
+        { "key": "C", "text": "tiến hành cuộc nội chiến lật đổ phong kiến." },
+        { "key": "D", "text": "sự giúp đỡ của các nước tư bản phương Tây." }
+      ],
+      "correctKey": "B",
+      "explanation": "Nhờ tiến hành cuộc Duy tân Minh Trị từ năm 1868 (cải cách toàn diện về chính trị, kinh tế, quân sự, văn hóa – giáo dục), Nhật Bản đã chuyển sang chủ nghĩa tư bản, giữ vững độc lập và tránh được nguy cơ trở thành thuộc địa."
+    },
+    {
+      "id": "lslqd-mcq-7",
+      "number": 7,
+      "topic": "Bài 2: Sự phát triển của CNTB",
+      "prompt": "“Chủ nghĩa tư bản hiện đại” là thuật ngữ để chỉ chủ nghĩa tư bản sau khi",
+      "options": [
+        { "key": "A", "text": "hoàn thành xâm lược các nước thuộc địa." },
+        { "key": "B", "text": "hoàn thành các cuộc cách mạng tư sản." },
+        { "key": "C", "text": "Chiến tranh thế giới thứ hai kết thúc." },
+        { "key": "D", "text": "xuất hiện các tổ chức độc quyền." }
+      ],
+      "correctKey": "C",
+      "explanation": "Chủ nghĩa tư bản hiện đại là thuật ngữ dùng để chỉ giai đoạn phát triển của chủ nghĩa tư bản từ sau khi Chiến tranh thế giới thứ hai kết thúc (1945) đến nay."
+    },
+    {
+      "id": "lslqd-mcq-8",
+      "number": 8,
+      "topic": "Bài 2: Sự phát triển của CNTB",
+      "prompt": "Một trong những đặc điểm của chủ nghĩa tư bản hiện đại là",
+      "options": [
+        { "key": "A", "text": "xuất hiện các tổ chức độc quyền." },
+        { "key": "B", "text": "xuất hiện độc quyền nhà nước." },
+        { "key": "C", "text": "tiến hành cách mạng công nghiệp." },
+        { "key": "D", "text": "sản xuất theo dây chuyền." }
+      ],
+      "correctKey": "B",
+      "explanation": "Chủ nghĩa tư bản hiện đại có đặc trưng tiêu biểu là sự xuất hiện và phát triển mạnh của độc quyền nhà nước (kết hợp sức mạnh tổ chức độc quyền tư nhân với sự điều tiết của nhà nước tư sản); còn tổ chức độc quyền đã xuất hiện từ cuối thế kỉ XIX (CNTB độc quyền)."
+    },
+    {
+      "id": "lslqd-mcq-9",
+      "number": 9,
+      "topic": "Bài 3: Liên bang Xô viết",
+      "prompt": "Sự kiện nào sau đây đánh dấu mốc hoàn thành quá trình thành lập Nhà nước Liên bang Cộng hòa xã hội chủ nghĩa Xô viết?",
+      "options": [
+        { "key": "A", "text": "Nước Nga thực hiện thành công Chính sách Kinh tế mới." },
+        { "key": "B", "text": "Thành lập Chính quyền Xô viết Nga." },
+        { "key": "C", "text": "Bản Hiến pháp đầu tiên của Liên Xô được thông qua (1924)." },
+        { "key": "D", "text": "Liên bang Cộng hòa xã hội chủ nghĩa Xô viết thành lập (1922)." }
+      ],
+      "correctKey": "C",
+      "explanation": "Tháng 12/1922 Liên bang CHXHCN Xô viết được tuyên bố thành lập; đến tháng 1/1924, bản Hiến pháp đầu tiên của Liên Xô được thông qua đã chính thức đánh dấu mốc hoàn thành quá trình thành lập Nhà nước Liên bang Xô viết."
+    },
+    {
+      "id": "lslqd-mcq-10",
+      "number": 10,
+      "topic": "Bài 4: CNXH từ 1945 đến nay",
+      "prompt": "Sự sụp đổ của chủ nghĩa xã hội ở Liên Xô và Đông Âu tác động như thế nào đến phong trào cách mạng thế giới?",
+      "options": [
+        { "key": "A", "text": "Là nhân tố thúc đẩy phong trào cách mạng thế giới phát triển." },
+        { "key": "B", "text": "Là tổn thất to lớn của phong trào cách mạng thế giới." },
+        { "key": "C", "text": "Là thành quả đấu tranh kiên cường, bền bỉ của phong trào cách mạng thế giới." },
+        { "key": "D", "text": "Không có tác động gì đến tình hình thế giới." }
+      ],
+      "correctKey": "B",
+      "explanation": "Sự tan rã của chế độ XHCN ở Đông Âu và Liên Xô (1989–1991) khiến hệ thống XHCN thế giới không còn tồn tại, gây nên tổn thất to lớn đối với phong trào cộng sản, công nhân quốc tế và phong trào cách mạng thế giới."
+    },
+    {
+      "id": "lslqd-mcq-11",
+      "number": 11,
+      "topic": "Bài 4: CNXH từ 1945 đến nay",
+      "prompt": "Nguyên nhân cơ bản dẫn đến sự khủng hoảng và sụp đổ của chế độ xã hội chủ nghĩa ở Liên Xô và Đông Âu là",
+      "options": [
+        { "key": "A", "text": "chậm sửa đổi trước những biến động của tình hình thế giới." },
+        { "key": "B", "text": "xây dựng mô hình chủ nghĩa xã hội chưa đúng đắn và chưa phù hợp." },
+        { "key": "C", "text": "sự tha hóa về phẩm chất chính trị và đạo đức của một số lãnh đạo." },
+        { "key": "D", "text": "hoạt động chống phá của các thế lực thù địch trong và ngoài nước." }
+      ],
+      "correctKey": "B",
+      "explanation": "Nguyên nhân cơ bản, sâu xa nhất dẫn tới sự khủng hoảng và sụp đổ ở Liên Xô và Đông Âu là do đường lối lãnh đạo chủ quan, duy ý chí, xây dựng mô hình CNXH tập trung quan liêu, bao cấp chưa đúng đắn và chưa phù hợp."
+    },
+    {
+      "id": "lslqd-mcq-12",
+      "number": 12,
+      "topic": "Bài 4: CNXH từ 1945 đến nay",
+      "prompt": "Bài học kinh nghiệm mà Việt Nam rút ra được từ sự sụp đổ của chủ nghĩa xã hội ở Liên Xô và Đông Âu là gì?",
+      "options": [
+        { "key": "A", "text": "Tiến hành cải cách nông nghiệp." },
+        { "key": "B", "text": "Cải cách kinh tế triệt để." },
+        { "key": "C", "text": "Xóa bỏ cơ chế tập trung quan liêu bao cấp." },
+        { "key": "D", "text": "Thực hiện chính sách nhà nước nắm toàn bộ nền kinh tế." }
+      ],
+      "correctKey": "C",
+      "explanation": "Một trong những bài học trực tiếp từ khủng hoảng ở Liên Xô và Đông Âu là phải xóa bỏ cơ chế kinh tế tập trung, quan liêu, bao cấp để chuyển sang nền kinh tế hàng hóa nhiều thành phần, vận hành theo cơ chế thị trường định hướng XHCN."
+    },
+    {
+      "id": "lslqd-mcq-13",
+      "number": 13,
+      "topic": "Bài 4: CNXH từ 1945 đến nay",
+      "prompt": "Sự sụp đổ của chủ nghĩa xã hội ở Liên Xô và Đông Âu là",
+      "options": [
+        { "key": "A", "text": "sự sụp đổ của mô hình nhà nước xã hội chủ nghĩa." },
+        { "key": "B", "text": "sự sụp đổ của mô hình nhà nước dân chủ nhân dân." },
+        { "key": "C", "text": "sự sụp đổ của hình thái kinh tế - xã hội xã hội chủ nghĩa." },
+        { "key": "D", "text": "sự sụp đổ của mô hình chủ nghĩa xã hội chưa đúng đắn, chưa phù hợp." }
+      ],
+      "correctKey": "D",
+      "explanation": "Sự sụp đổ ở Liên Xô và Đông Âu chỉ là sự sụp đổ của một mô hình CNXH cụ thể (tập trung quan liêu, bao cấp, chưa đúng đắn và chưa phù hợp), không phải sự cáo chung của lí tưởng hay hình thái kinh tế – xã hội XHCN."
+    },
+    {
+      "id": "lslqd-mcq-14",
+      "number": 14,
+      "topic": "Bài 3: Liên bang Xô viết",
+      "prompt": "Nội dung nào sau đây phản ánh không đúng ý nghĩa sự ra đời của Liên bang Cộng hòa xã hội chủ nghĩa Xô viết?",
+      "options": [
+        { "key": "A", "text": "Thể hiện sức mạnh đoàn kết, giúp đỡ nhau giữa các dân tộc Xô viết." },
+        { "key": "B", "text": "Phù hợp với lợi ích chung của các dân tộc trên đất nước Xô viết." },
+        { "key": "C", "text": "Tăng cường vị thế của Nhà nước Liên Xô trên trường quốc tế." },
+        { "key": "D", "text": "Đánh dấu chủ nghĩa xã hội được mở rộng về không gian, vùng địa lí." }
+      ],
+      "correctKey": "D",
+      "explanation": "Sự ra đời Liên bang Xô viết (1922) chỉ xác lập chế độ XHCN trên lãnh thổ Liên Xô; việc mở rộng không gian địa lí của CNXH sang Đông Âu, châu Á và Mĩ Latinh diễn ra từ sau Chiến tranh thế giới thứ hai (1945 trở đi)."
+    },
+    {
+      "id": "lslqd-mcq-15",
+      "number": 15,
+      "topic": "Bài 4: CNXH từ 1945 đến nay",
+      "prompt": "Điểm giống nhau cơ bản giữa công cuộc cải cách mở cửa ở Trung Quốc (1978) và công cuộc đổi mới ở Việt Nam (1986) là gì?",
+      "options": [
+        { "key": "A", "text": "Lấy cải tổ chính trị làm trọng tâm." },
+        { "key": "B", "text": "Lấy phát triển kinh tế làm trọng tâm." },
+        { "key": "C", "text": "Chỉ chú trọng phát triển văn hóa, giáo dục." },
+        { "key": "D", "text": "Tập trung cải cách triệt để về kinh tế." }
+      ],
+      "correctKey": "B",
+      "explanation": "Cả cải cách, mở cửa ở Trung Quốc (1978) và Đổi mới ở Việt Nam (1986) đều kiên định mục tiêu XHCN, giữ vững ổn định chính trị và lấy phát triển kinh tế làm trọng tâm."
+    },
+    {
+      "id": "lslqd-mcq-16",
+      "number": 16,
+      "topic": "Bài 3: Liên bang Xô viết",
+      "prompt": "Nội dung nào sau đây không phải là tư tưởng chỉ đạo của V.I. Lê-nin trong việc thành lập Liên bang Cộng hòa xã hội chủ nghĩa Xô viết?",
+      "options": [
+        { "key": "A", "text": "Sự bình đẳng về mọi mặt giữa các dân tộc." },
+        { "key": "B", "text": "Quyền dân tộc tự quyết của các dân tộc." },
+        { "key": "C", "text": "Xây dựng một cộng đồng anh em giữa các dân tộc." },
+        { "key": "D", "text": "Xây dựng nền chuyên chính dân chủ tư sản." }
+      ],
+      "correctKey": "D",
+      "explanation": "Tư tưởng chỉ đạo của V.I. Lê-nin là sự bình đẳng về mọi mặt, quyền dân tộc tự quyết và xây dựng cộng đồng anh em giữa các dân tộc dưới nhà nước chuyên chính vô sản, không phải chuyên chính dân chủ tư sản."
+    },
+    {
+      "id": "lslqd-mcq-17",
+      "number": 17,
+      "topic": "Bài 4: CNXH từ 1945 đến nay",
+      "prompt": "Việc các nước châu Á, đặc biệt là Trung Quốc, đi theo con đường xây dựng chủ nghĩa xã hội đã",
+      "options": [
+        { "key": "A", "text": "đánh dấu sự mở rộng, tăng cường sức mạnh của chủ nghĩa xã hội." },
+        { "key": "B", "text": "đánh dấu sự hình thành của hệ thống xã hội chủ nghĩa trên thế giới." },
+        { "key": "C", "text": "xác lập hoàn chỉnh cục diện hai phe: tư bản chủ nghĩa và xã hội chủ nghĩa." },
+        { "key": "D", "text": "khẳng định sự thắng thế hoàn toàn của chủ nghĩa xã hội ở khu vực châu Á." }
+      ],
+      "correctKey": "A",
+      "explanation": "Hệ thống XHCN đã hình thành từ thắng lợi của các nước Đông Âu (1945–1949); việc Trung Quốc và các nước châu Á đi lên CNXH đã mở rộng không gian địa lí và tăng cường mạnh mẽ lực lượng của CNXH."
+    },
+    {
+      "id": "lslqd-mcq-18",
+      "number": 18,
+      "topic": "Bài 4: CNXH từ 1945 đến nay",
+      "prompt": "Về chính trị, công cuộc cải cách mở cửa của Trung Quốc (1978) đạt được thành tựu nổi bật nào sau đây?",
+      "options": [
+        { "key": "A", "text": "Xây dựng được hệ thống lí luận chủ nghĩa xã hội đặc sắc Trung Quốc." },
+        { "key": "B", "text": "Duy trì được tốc độ tăng trưởng kinh tế cao liên tục trong nhiều năm." },
+        { "key": "C", "text": "Đời sống các tầng lớp nhân dân ngày càng được cải thiện và nâng cao." },
+        { "key": "D", "text": "Trở thành cường quốc về xuất khẩu vũ khí và trang thiết bị quân sự." }
+      ],
+      "correctKey": "A",
+      "explanation": "Đề hỏi thành tựu về CHÍNH TRỊ: đó là việc Đảng Cộng sản Trung Quốc xây dựng thành công hệ thống lí luận về chủ nghĩa xã hội đặc sắc Trung Quốc (B thuộc lĩnh vực kinh tế, C thuộc lĩnh vực xã hội)."
+    },
+    {
+      "id": "lslqd-mcq-19",
+      "number": 19,
+      "topic": "Bài 4: CNXH từ 1945 đến nay",
+      "prompt": "Một trong những biểu hiện chứng tỏ Liên Xô là thành trì của cách mạng thế giới từ năm 1950 đến nửa đầu những năm 70 của thế kỉ XX là gì?",
+      "options": [
+        { "key": "A", "text": "Tích cực giúp đỡ các nước xã hội chủ nghĩa." },
+        { "key": "B", "text": "Trực tiếp đối đầu quân sự với các cường quốc phương Tây." },
+        { "key": "C", "text": "Làm phá sản hoàn toàn chiến lược toàn cầu của Mĩ." },
+        { "key": "D", "text": "Thúc đẩy sự hình thành xu thế hợp tác toàn cầu." }
+      ],
+      "correctKey": "A",
+      "explanation": "Trong giai đoạn 1950 – nửa đầu thập niên 1970, Liên Xô là trụ cột của hệ thống XHCN, tích cực viện trợ kinh tế, kĩ thuật và quân sự giúp đỡ các nước XHCN (Đông Âu, Việt Nam, Cu-ba...) và phong trào giải phóng dân tộc."
+    },
+    {
+      "id": "lslqd-mcq-20",
+      "number": 20,
+      "topic": "Bài 3: Liên bang Xô viết",
+      "prompt": "Việc thành lập Liên bang Cộng hòa xã hội chủ nghĩa Xô viết có ý nghĩa như thế nào đối với sự phát triển của Nhà nước Xô viết?",
+      "options": [
+        { "key": "A", "text": "Tăng cường sức mạnh và củng cố khối đoàn kết giữa các dân tộc Xô viết." },
+        { "key": "B", "text": "Mở đầu thời kì quá độ đi lên chủ nghĩa xã hội ở các nước Đông Âu." },
+        { "key": "C", "text": "Xây dựng được liên minh quân sự chống chủ nghĩa phát xít trên toàn cầu." },
+        { "key": "D", "text": "Đánh dấu sự xác lập hoàn chỉnh hệ thống xã hội chủ nghĩa thế giới." }
+      ],
+      "correctKey": "A",
+      "explanation": "Đối với Nhà nước Xô viết (ý nghĩa trong nước), sự ra đời của Liên bang năm 1922 tạo nên sức mạnh tổng hợp, củng cố khối đoàn kết giúp đỡ nhau giữa các dân tộc để phát triển kinh tế – xã hội và bảo vệ đất nước."
+    },
+    {
+      "id": "lslqd-mcq-21",
+      "number": 21,
+      "topic": "Bài 4: CNXH từ 1945 đến nay",
+      "prompt": "Từ năm 1991 đến nay, nhân dân một số nước ở khu vực nào sau đây tiến hành cải cách, đổi mới, kiên định con đường xã hội chủ nghĩa?",
+      "options": [
+        { "key": "A", "text": "Châu Á." },
+        { "key": "B", "text": "Bắc Phi." },
+        { "key": "C", "text": "Tây Âu." },
+        { "key": "D", "text": "Nam Phi." }
+      ],
+      "correctKey": "A",
+      "explanation": "Từ năm 1991 đến nay, các nước kiên định con đường CNXH và đẩy mạnh cải cách, đổi mới tập trung ở châu Á (Trung Quốc, Việt Nam, Lào) và khu vực Mĩ Latinh (Cu-ba)."
+    },
+    {
+      "id": "lslqd-mcq-22",
+      "number": 22,
+      "topic": "Bài 4: CNXH từ 1945 đến nay",
+      "prompt": "Sau sự sụp đổ của chủ nghĩa xã hội ở các nước Đông Âu và Liên Xô, Trung Quốc đã",
+      "options": [
+        { "key": "A", "text": "bắt đầu tiến hành công cuộc cải cách, mở cửa." },
+        { "key": "B", "text": "tiếp tục công cuộc cải cách, mở cửa." },
+        { "key": "C", "text": "điều chỉnh mục tiêu đi lên chủ nghĩa xã hội." },
+        { "key": "D", "text": "bắt đầu điều chỉnh chính sách đối ngoại, trở thành đồng minh của Mĩ." }
+      ],
+      "correctKey": "B",
+      "explanation": "Trung Quốc đã bắt đầu cải cách, mở cửa từ tháng 12/1978 (nên A sai); sau biến cố Liên Xô và Đông Âu năm 1991, Trung Quốc kiên định mục tiêu CNXH và tiếp tục đẩy mạnh công cuộc cải cách, mở cửa."
+    },
+    {
+      "id": "lslqd-mcq-23",
+      "number": 23,
+      "topic": "Bài 2: Sự phát triển của CNTB",
+      "prompt": "Cuối thế kỉ XIX - đầu thế kỉ XX, chủ nghĩa tư bản chuyển sang giai đoạn độc quyền gắn liền với quá trình nào sau đây?",
+      "options": [
+        { "key": "A", "text": "Đẩy mạnh xâm lược và mở rộng hệ thống thuộc địa trên thế giới." },
+        { "key": "B", "text": "Xóa bỏ hoàn toàn sự chênh lệch phát triển giữa các nước tư bản." },
+        { "key": "C", "text": "Chấm dứt tình trạng cạnh tranh giữa các công ty, tập đoàn lớn." },
+        { "key": "D", "text": "Xác lập quyền lãnh đạo nhà nước của giai cấp công nhân châu Âu." }
+      ],
+      "correctKey": "A",
+      "explanation": "Cuối thế kỉ XIX – đầu thế kỉ XX, chủ nghĩa tư bản chuyển sang giai đoạn độc quyền (chủ nghĩa đế quốc), gắn liền với việc tăng cường xuất khẩu tư bản và đẩy mạnh xâm lược, phân chia thuộc địa ở châu Á, châu Phi và Mĩ Latinh."
+    },
+    {
+      "id": "lslqd-mcq-24",
+      "number": 24,
+      "topic": "Bài 2: Sự phát triển của CNTB",
+      "prompt": "Một trong những thách thức lớn mà chủ nghĩa tư bản hiện đại đang phải đối mặt hiện nay là",
+      "options": [
+        { "key": "A", "text": "khủng hoảng kinh tế, tài chính mang tính toàn cầu và biến đổi khí hậu." },
+        { "key": "B", "text": "thiếu hụt hoàn toàn nguồn vốn đầu tư và trình độ khoa học – kĩ thuật." },
+        { "key": "C", "text": "chưa áp dụng được các thành tựu của cuộc Cách mạng công nghiệp lần thứ tư." },
+        { "key": "D", "text": "sự sụp đổ của toàn bộ hệ thống các công ty xuyên quốc gia trên thế giới." }
+      ],
+      "correctKey": "A",
+      "explanation": "Chủ nghĩa tư bản hiện đại có tiềm lực mạnh nhưng đang đối mặt nhiều thách thức gay gắt: khủng hoảng kinh tế – tài chính mang tính toàn cầu, phân hóa giàu nghèo sâu sắc, biến đổi khí hậu, dịch bệnh, xung đột xã hội..."
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "lslqd-tf-1",
+      "number": 1,
+      "topic": "Bài 3: Liên bang Xô viết",
+      "prompt": "Đọc đoạn tư liệu sau đây:",
+      "passage": "“Sự ra đời của Liên bang Xô viết có ý nghĩa vô cùng quan trọng. Đây là thắng lợi của chính sách dân tộc theo chủ nghĩa Lênin, mở ra một con đường đúng đắn trong việc giải quyết vấn đề dân tộc, thủ tiêu những bất bình đẳng giữa các dân tộc, củng cố và tăng cường sức mạnh của nhà nước Xô viết. Việc thành lập Liên bang Cộng hòa XHCN Xô viết đã xác lập một quan hệ kiểu mới mà lịch sử tới lúc đó chưa hề biết tới giữa các dân tộc và quốc gia sau khi giai cấp vô sản lên nắm chính quyền”.",
+      "source": "Ngô Minh Oanh (Chủ biên), 100 năm Cách mạng tháng Mười Nga và chủ nghĩa xã hội: Từ hiện thực đến quy luật lịch sử, NXB Đại học Quốc gia TP. Hồ Chí Minh, 2017, tr. 43",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Sự thành lập Liên bang Xô viết đã củng cố và tăng cường sức mạnh của nhà nước Xô viết.",
+          "isTrue": true,
+          "explanation": "Đúng. Đoạn tư liệu nêu rõ sự ra đời của Liên bang Xô viết đã “củng cố và tăng cường sức mạnh của nhà nước Xô viết”."
+        },
+        {
+          "key": "b",
+          "text": "Bình đẳng, quyền dân tộc tự quyết là tư tưởng chủ đạo trong việc xây dựng Liên bang Xô viết.",
+          "isTrue": true,
+          "explanation": "Đúng. Đoạn tư liệu khẳng định đây là thắng lợi của chính sách dân tộc theo chủ nghĩa Lê-nin nhằm thủ tiêu bất bình đẳng, giải quyết đúng đắn vấn đề dân tộc dựa trên bình đẳng và quyền tự quyết."
+        },
+        {
+          "key": "c",
+          "text": "Liên bang Xô viết ra đời đã xác lập mô hình nhà nước kiểu mới đối lập với mô hình nhà nước tư bản chủ nghĩa.",
+          "isTrue": true,
+          "explanation": "Đúng. Nhà nước Liên bang CHXHCN Xô viết do giai cấp vô sản lãnh đạo xác lập kiểu quan hệ bình đẳng giữa các dân tộc, đối lập về bản chất với mô hình nhà nước tư bản chủ nghĩa."
+        },
+        {
+          "key": "d",
+          "text": "Sự ra đời của Liên bang Xô viết đánh dấu bước khởi đầu cho sự hình thành hệ thống xã hội chủ nghĩa trên phạm vi thế giới.",
+          "isTrue": false,
+          "explanation": "Sai. Sự ra đời của Liên bang Xô viết (1922) chỉ tạo tiền đề cho sự ra đời hệ thống XHCN; bước khởi đầu hình thành hệ thống XHCN thế giới là thắng lợi của các cuộc cách mạng dân chủ nhân dân ở Đông Âu (1945–1949)."
+        }
+      ]
+    },
+    {
+      "id": "lslqd-tf-2",
+      "number": 2,
+      "topic": "Bài 3: Liên bang Xô viết",
+      "prompt": "Đọc đoạn tư liệu sau đây:",
+      "passage": "“Liên Xô, nhà nước chuyên chính vô sản đầu tiên, đã tỏ ra có sức mạnh phi thường. Ngay từ khi mới thành lập, Liên Xô chẳng những đập tan được bọn phản cách mạng trong nước, mà còn đánh thắng cuộc can thiệp vũ trang của 14 nước đế quốc, chưa đầy 30 năm sau lại đánh thắng hoàn toàn bọn phát xít Đức - Ý - Nhật, chẳng những bảo vệ được Nhà nước Xô viết mình mà còn góp phần to lớn giải phóng nhiều nước khác, cứu cả loài người khỏi ách nô lệ của chủ nghĩa phát xít”.",
+      "source": "Hồ Chí Minh, Cách mạng tháng Mười vĩ đại mở ra con đường giải phóng cho các dân tộc, trích trong: Hồ Chí Minh, Toàn tập, Tập 15, NXB Chính trị Quốc gia Sự thật, Hà Nội, 2011, tr. 388 - 389",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Liên bang Cộng hòa xã hội chủ nghĩa Xô viết được thành lập năm 1917.",
+          "isTrue": false,
+          "explanation": "Sai. Năm 1917 là năm thắng lợi của Cách mạng tháng Mười Nga và thành lập Chính quyền Xô viết Nga; Liên bang CHXHCN Xô viết được thành lập ngày 30/12/1922."
+        },
+        {
+          "key": "b",
+          "text": "Tác giả nhận định Liên Xô là nhà nước chuyên chính vô sản đầu tiên trên thế giới.",
+          "isTrue": true,
+          "explanation": "Đúng. Câu mở đầu đoạn tư liệu khẳng định trực tiếp: “Liên Xô, nhà nước chuyên chính vô sản đầu tiên, đã tỏ ra có sức mạnh phi thường”."
+        },
+        {
+          "key": "c",
+          "text": "Đoạn tư liệu đề cập đến vai trò của Liên Xô chỉ trong chiến tranh thế giới thứ 2.",
+          "isTrue": false,
+          "explanation": "Sai. Ngoài vai trò đánh thắng phát xít Đức – Ý – Nhật trong CTTG II, đoạn tư liệu còn nhắc đến việc đánh tan phản cách mạng trong nước và cuộc can thiệp vũ trang của 14 nước đế quốc (1918–1920)."
+        },
+        {
+          "key": "d",
+          "text": "Tác giả đánh giá cao sức mạnh và vai trò lịch sử của Liên Xô.",
+          "isTrue": true,
+          "explanation": "Đúng. Chủ tịch Hồ Chí Minh ca ngợi “sức mạnh phi thường” và công lao to lớn của Liên Xô trong bảo vệ đất nước, giải phóng nhiều dân tộc và cứu loài người khỏi ách phát xít."
+        }
+      ]
+    },
+    {
+      "id": "lslqd-tf-3",
+      "number": 3,
+      "topic": "Bài 4: CNXH từ 1945 đến nay",
+      "prompt": "Đọc đoạn tư liệu sau đây:",
+      "passage": "“Sự sụp đổ của chế độ xã hội chủ nghĩa ở Liên Xô và các nước Đông Âu trong những năm 1989 -1991 đã gây nên những hậu quả hết sức nặng nề. Đó là một tổn thất chưa từng có trong lịch sử phong trào cộng sản, công nhân quốc tế và của chủ nghĩa xã hội trên thế giới, dẫn đến hệ thống thế giới của các nước xã hội chủ nghĩa không còn tồn tại nữa. Từ những đổ vỡ ấy, nhiều bài học kinh nghiệm đau xót được rút ra cho các nước xã hội chủ nghĩa ngày nay đang tiến hành công cuộc cải cách - đổi mới, nhằm xây dựng một chế độ xã hội chủ nghĩa đúng với bản chất nhân văn vì giải phóng và hạnh phúc con người, phù hợp với hoàn cảnh và truyền thống văn hóa của mỗi quốc gia dân tộc”.",
+      "source": "Nguyễn Anh Thái (Chủ biên), Lịch sử thế giới hiện đại, NXB Giáo dục, Hà Nội, 2006, tr. 466",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Với sự sụp đổ của chế độ xã hội chủ nghĩa ở Đông Âu và Liên Xô, chủ nghĩa xã hội không còn là một hệ thống thế giới.",
+          "isTrue": true,
+          "explanation": "Đúng. Đoạn tư liệu nêu rõ sự sụp đổ 1989–1991 đã “dẫn đến hệ thống thế giới của các nước xã hội chủ nghĩa không còn tồn tại nữa”."
+        },
+        {
+          "key": "b",
+          "text": "Khi chế độ xã hội chủ nghĩa ở Đông Âu và Liên Xô sụp đổ, các nước xã hội chủ nghĩa khác trên thế giới cũng không còn tồn tại nữa.",
+          "isTrue": false,
+          "explanation": "Sai. Sau năm 1991, các nước XHCN ở châu Á (Trung Quốc, Việt Nam, Lào) và Mĩ Latinh (Cu-ba) vẫn tiếp tục tồn tại, đẩy mạnh cải cách – đổi mới và đạt nhiều thành tựu."
+        },
+        {
+          "key": "c",
+          "text": "Sự sụp đổ của chế độ xã hội chủ nghĩa ở Đông Âu và Liên Xô vào cuối thập niên 80 - đầu thập niên 90 của thế kỉ XX đã gây tổn thất nặng nề đối với các nước tư bản phương Tây.",
+          "isTrue": false,
+          "explanation": "Sai. Sự sụp đổ này là tổn thất nặng nề đối với phong trào cộng sản, công nhân quốc tế và chủ nghĩa xã hội trên thế giới, không phải đối với các nước tư bản phương Tây."
+        },
+        {
+          "key": "d",
+          "text": "Một bài học rút ra từ sự sụp đổ của chế độ xã hội chủ nghĩa ở Đông Âu và Liên Xô là xây dựng một chế độ xã hội chủ nghĩa đúng với bản chất nhân văn.",
+          "isTrue": true,
+          "explanation": "Đúng. Đoạn tư liệu viết rõ bài học kinh nghiệm là “xây dựng một chế độ xã hội chủ nghĩa đúng với bản chất nhân văn vì giải phóng và hạnh phúc con người, phù hợp với hoàn cảnh và truyền thống văn hóa của mỗi quốc gia dân tộc”."
+        }
+      ]
+    },
+    {
+      "id": "lslqd-tf-4",
+      "number": 4,
+      "topic": "Bài 4: CNXH từ 1945 đến nay",
+      "prompt": "Đọc đoạn tư liệu sau đây:",
+      "passage": "“Chủ nghĩa xã hội đặc sắc Trung Quốc hướng đến mục tiêu xây dựng Trung Quốc trở thành cường quốc hiện đại hóa xã hội chủ nghĩa giàu mạnh, văn minh, hài hòa, tươi đẹp vào giữa thế kỉ này. Một trong những trụ cột để thực hiện mục tiêu trên là xây dựng hệ thống kinh tế hiện đại hóa”.",
+      "source": "Văn kiện Đại hội đại biểu toàn quốc lần thứ XIX Đảng Cộng sản Trung Quốc, năm 2017",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Đoạn tư liệu đề cập đến nguyên nhân chính đưa Trung Quốc đi lên xây dựng chủ nghĩa xã hội.",
+          "isTrue": false,
+          "explanation": "Sai. Đoạn tư liệu đề cập đến mục tiêu và một trong những trụ cột của chủ nghĩa xã hội đặc sắc Trung Quốc vào giữa thế kỉ XXI, không nói về nguyên nhân năm 1949."
+        },
+        {
+          "key": "b",
+          "text": "Một trong những mục tiêu của Trung Quốc vào giữa thế kỉ XXI là trở thành một cường quốc hiện đại, giàu mạnh.",
+          "isTrue": true,
+          "explanation": "Đúng. Văn kiện Đại hội XIX (2017) xác định mục tiêu đến giữa thế kỉ XXI xây dựng Trung Quốc thành “cường quốc hiện đại hóa xã hội chủ nghĩa giàu mạnh, văn minh, hài hòa, tươi đẹp”."
+        },
+        {
+          "key": "c",
+          "text": "Mục tiêu xây dựng chủ nghĩa xã hội đặc sắc Trung Quốc được đề ra ngay sau khi cách mạng Trung Quốc thành công năm 1949.",
+          "isTrue": false,
+          "explanation": "Sai. Đường lối xây dựng chủ nghĩa xã hội đặc sắc Trung Quốc được khởi xướng và hình thành từ công cuộc cải cách, mở cửa (12/1978) qua Đại hội XII (1982), XIII (1987)..., không phải ngay năm 1949."
+        },
+        {
+          "key": "d",
+          "text": "Xây dựng hệ thống kinh tế hiện đại hóa là một trong những trụ cột để xây dựng chủ nghĩa xã hội đặc sắc Trung Quốc.",
+          "isTrue": true,
+          "explanation": "Đúng. Câu cuối đoạn tư liệu nêu nguyên văn: “Một trong những trụ cột để thực hiện mục tiêu trên là xây dựng hệ thống kinh tế hiện đại hóa”."
+        }
+      ]
+    },
+    {
+      "id": "lslqd-tf-5",
+      "number": 5,
+      "topic": "Bài 3: Liên bang Xô viết",
+      "prompt": "Đọc đoạn tư liệu sau đây:",
+      "passage": "“Tới năm 1922, trên lãnh thổ của nước Nga trước đây đã tồn tại sáu nước Cộng hòa xã hội chủ nghĩa: Nga, U-crai-na, Bê-la-rút, A-déc-bai-gian, Ác-mê-ni-a và Gru-di-a. Đặc điểm nổi bật giữa các nước cộng hòa này là sự phát triển không đồng đều về kinh tế, văn hóa và chính trị. Lúc này, những vùng công nghiệp còn như ‘những hòn đảo nhỏ’ trong ‘đại dương’ nông nghiệp to lớn. Các nước cộng hòa vùng Trung Á, Bắc Cáp-ca-dơ, Xi-bi-ri… vẫn trong tình trạng hết sức lạc hậu về kinh tế và văn hóa, thậm chí có nơi còn tồn tại những tàn tích của quan hệ phong kiến - gia trưởng. Thắng lợi của Cách mạng tháng Mười đã mang lại sự bình đẳng về chính trị giữa các nước Cộng hòa Xô viết. Nhưng sự bình đẳng ấy chỉ thật sự vững chắc khi dựa trên cơ sở bình đẳng về kinh tế và văn hóa - tức là sự phát triển không ngừng về kinh tế và văn hóa của các dân tộc”.",
+      "source": "Nguyễn Anh Thái (Chủ biên), Lịch sử thế giới hiện đại, NXB Giáo dục, Hà Nội, 2006, tr. 45–46",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Nhà nước Xô viết Nga quyết định đổi tên là Liên bang Cộng hòa xã hội chủ nghĩa Xô viết năm 1917.",
+          "isTrue": false,
+          "explanation": "Sai. Liên bang CHXHCN Xô viết được thành lập ngày 30/12/1922 trên cơ sở tự nguyện liên minh giữa các nước cộng hòa Xô viết, không phải do Nga đổi tên năm 1917."
+        },
+        {
+          "key": "b",
+          "text": "Theo tác giả, đặc điểm nổi bật giữa các nước cộng hòa trên lãnh thổ của Liên Xô là sự phát triển đồng đều về kinh tế, văn hóa và chính trị.",
+          "isTrue": false,
+          "explanation": "Sai. Đoạn tư liệu nhấn mạnh đặc điểm nổi bật là “sự phát triển KHÔNG đồng đều về kinh tế, văn hóa và chính trị”."
+        },
+        {
+          "key": "c",
+          "text": "Theo tác giả, một trong những ý nghĩa của Cách mạng tháng Mười năm 1917 là đã mang lại sự bình đẳng về chính trị giữa các nước Cộng hòa Xô viết.",
+          "isTrue": true,
+          "explanation": "Đúng. Đoạn tư liệu viết trực tiếp: “Thắng lợi của Cách mạng tháng Mười đã mang lại sự bình đẳng về chính trị giữa các nước Cộng hòa Xô viết”."
+        },
+        {
+          "key": "d",
+          "text": "Theo tác giả, sự bình đẳng về chính trị giữa các nước cộng hòa Xô viết chỉ thực sự vững chắc trên cơ sở sự phát triển không ngừng về kinh tế và văn hóa của các dân tộc.",
+          "isTrue": true,
+          "explanation": "Đúng. Câu cuối đoạn tư liệu khẳng định: “sự bình đẳng ấy chỉ thật sự vững chắc khi dựa trên cơ sở bình đẳng về kinh tế và văn hóa - tức là sự phát triển không ngừng về kinh tế và văn hóa của các dân tộc”."
+        }
+      ]
+    },
+    {
+      "id": "lslqd-tf-6",
+      "number": 6,
+      "topic": "Bài 4: CNXH từ 1945 đến nay",
+      "prompt": "Đọc đoạn tư liệu sau đây:",
+      "passage": "[Chủ nghĩa xã hội] “đã hình thành một hệ thống xã hội chủ nghĩa thế giới, kéo liền từ Trung Âu đến Đông Nam Á và một tiền đồn xã hội chủ nghĩa đầu tiên ở Mĩ Latinh. Phe xã hội chủ nghĩa được thành lập và ngày càng lớn mạnh. Đó là nhân tố quyết định sự phát triển của cách mạng thế giới và tương lai tươi sáng của loài người”.",
+      "source": "Hồ Chí Minh, Cách mạng tháng Mười vĩ đại mở ra con đường giải phóng cho các dân tộc, trích trong: Hồ Chí Minh, Toàn tập, Tập 15, NXB Chính trị Quốc gia Sự thật, Hà Nội, 2011, tr. 388",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Chủ nghĩa xã hội đã chính thức trở thành hệ thống thế giới sau thắng lợi của cách mạng dân chủ nhân dân ở các nước Đông Âu.",
+          "isTrue": true,
+          "explanation": "Đúng. Với thắng lợi của cách mạng dân chủ nhân dân ở các nước Đông Âu (1945–1949), chủ nghĩa xã hội đã vượt ra khỏi phạm vi một nước và chính thức trở thành hệ thống thế giới."
+        },
+        {
+          "key": "b",
+          "text": "Chủ nghĩa xã hội chỉ trở thành hệ thống thế giới và mở rộng không gian địa lí sau khi Trung Quốc, Việt Nam, Cu-ba đi lên chủ nghĩa xã hội.",
+          "isTrue": false,
+          "explanation": "Sai. Chủ nghĩa xã hội đã trở thành hệ thống thế giới trước đó nhờ sự ra đời của các nước dân chủ nhân dân Đông Âu (1945–1949); Trung Quốc, Việt Nam, Cu-ba góp phần tiếp tục mở rộng hệ thống đó sang châu Á và Mĩ Latinh."
+        },
+        {
+          "key": "c",
+          "text": "Cách mạng Trung Quốc thành công năm 1949, sau đó đi lên chủ nghĩa xã hội, trở thành bước đột phá, làm tan rã hoàn toàn Trật tự hai cực I-an-ta.",
+          "isTrue": false,
+          "explanation": "Sai. Thắng lợi của Cách mạng Trung Quốc năm 1949 chỉ tạo ra bước đột phá làm xói mòn Trật tự hai cực I-an-ta; Trật tự hai cực I-an-ta chỉ thực sự tan rã hoàn toàn năm 1991 khi Liên Xô sụp đổ."
+        },
+        {
+          "key": "d",
+          "text": "Sự ra đời và không ngừng mở rộng ảnh hưởng của phe xã hội chủ nghĩa đã góp phần làm thay đổi sâu sắc bản đồ địa - chính trị thế giới.",
+          "isTrue": true,
+          "explanation": "Đúng. Hệ thống XHCN trải dài từ châu Âu sang châu Á và Mĩ Latinh, trở thành một cực đối trọng với phe tư bản chủ nghĩa và làm thay đổi sâu sắc bản đồ địa – chính trị toàn cầu sau năm 1945."
+        }
+      ]
+    },
+    {
+      "id": "lslqd-tf-7",
+      "number": 7,
+      "topic": "Bài 4: CNXH từ 1945 đến nay",
+      "prompt": "Đọc đoạn tư liệu sau đây:",
+      "passage": "“Tháng 12/1978, Hội nghị Ban Chấp hành Trung ương Đảng Cộng sản Trung Quốc họp, vạch ra đường lối mới, mở đầu cho công cuộc cải cách kinh tế - xã hội ở Trung Quốc. Qua Đại hội Đảng Cộng sản Trung Quốc lần thứ XII (9/1982) và đặc biệt là Đại hội lần thứ XIII (10/1987), đường lối này được nâng lên thành đường lối chung của Đảng và Nhà nước Trung Quốc, với những nội dung chủ yếu sau đây: Giai đoạn đầu xây dựng chủ nghĩa xã hội mang màu sắc Trung Quốc; lấy xây dựng kinh tế làm trung tâm; kiên trì ‘bốn nguyên tắc cơ bản’ (con đường xã hội chủ nghĩa, chuyên chính dân chủ nhân dân, sự lãnh đạo của Đảng Cộng sản Trung Quốc, chủ nghĩa Mác - Lênin - tư tưởng Mao Trạch Đông); thực hiện cải cách và mở cửa, phấn đấu xây dựng Trung Quốc thành một nước xã hội chủ nghĩa hiện đại hóa, giàu mạnh, dân chủ, văn minh”.",
+      "source": "Trần Thị Vinh (Chủ biên), Lịch sử thế giới hiện đại, Quyển 2, NXB Đại học Sư phạm, Hà Nội, 2016, tr. 240",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Với việc thực hiện đường lối cải cách, mở cửa (từ năm 1978), Trung Quốc đã không ngừng phát triển toàn diện, trở thành quốc gia xã hội chủ nghĩa hiện đại, có trình độ cao.",
+          "isTrue": true,
+          "explanation": "Đúng. Đường lối cải cách, mở cửa từ tháng 12/1978 đã giúp Trung Quốc đạt những thành tựu to lớn, toàn diện về kinh tế, khoa học – công nghệ, quốc phòng và nâng cao vị thế quốc tế (theo đáp án in đậm trong đề cương gốc)."
+        },
+        {
+          "key": "b",
+          "text": "Theo đoạn tư liệu, Đảng Cộng sản Trung Quốc xác định nhiệm vụ trọng tâm hàng đầu là củng cố đấu tranh giai cấp và tiến hành cải cách đóng cửa kinh tế với thế giới bên ngoài.",
+          "isTrue": false,
+          "explanation": "Sai. Đoạn tư liệu nêu rõ Trung Quốc lấy “xây dựng kinh tế làm trung tâm” và “thực hiện cải cách và mở cửa”, hoàn toàn trái ngược với đóng cửa kinh tế."
+        },
+        {
+          "key": "c",
+          "text": "Việc kiên trì “bốn nguyên tắc cơ bản” là kim chỉ nam bảo đảm giữ vững ổn định chính trị và định hướng xã hội chủ nghĩa trong suốt quá trình cải cách ở Trung Quốc (từ năm 1978).",
+          "isTrue": true,
+          "explanation": "Đúng. Bốn nguyên tắc cơ bản (con đường XHCN, chuyên chính dân chủ nhân dân, sự lãnh đạo của ĐCS Trung Quốc, chủ nghĩa Mác – Lê-nin – tư tưởng Mao Trạch Đông) bảo đảm giữ vững ổn định chính trị và định hướng XHCN khi cải cách."
+        },
+        {
+          "key": "d",
+          "text": "Thực tiễn công cuộc cải cách, mở cửa ở Trung Quốc (từ năm 1978) cho thấy sự đúng đắn của tư duy xuất phát từ điều kiện cụ thể của đất nước và xu thế phát triển chung của thế giới.",
+          "isTrue": true,
+          "explanation": "Đúng. Việc xây dựng chủ nghĩa xã hội mang màu sắc Trung Quốc kết hợp mở cửa hội nhập phản ánh tư duy linh hoạt, phù hợp đặc thù quốc gia và xu thế toàn cầu hóa."
+        }
+      ]
+    },
+    {
+      "id": "lslqd-tf-8",
+      "number": 8,
+      "topic": "Bài 4: CNXH từ 1945 đến nay",
+      "prompt": "Đọc đoạn tư liệu sau đây:",
+      "passage": "“Qua quá trình cải cách, thể chế kinh tế của Trung Quốc có nhiều thay đổi, mở đường cho sản xuất phát triển. Trung Quốc đã tạo ra một thể chế kinh tế nhiều thành phần, trong đó kinh tế công hữu đóng vai trò chủ thể, các thành phần kinh tế khác cùng tồn tại và phát triển. Nhiều cải cách trong lĩnh vực doanh nghiệp nhà nước, trong thể chế nông nghiệp và kinh tế nông thôn, trong lĩnh vực bảo hiểm xã hội và phân phối đã đạt được những kết quả đáng khích lệ, có tác dụng rõ rệt trong việc thúc đẩy sản xuất phát triển, tăng sức sống cho nền kinh tế quốc dân”.",
+      "source": "Trần Thị Vinh (Chủ biên), Lịch sử thế giới hiện đại, Quyển 2, NXB Đại học Sư phạm, Hà Nội, 2016, tr. 241",
+      "statements": [
+        {
+          "key": "a",
+          "text": "Đoạn tư liệu trên phản ánh thành tựu nổi bật của Trung Quốc trên lĩnh vực kinh tế trong công cuộc cải cách, mở cửa (từ năm 1978).",
+          "isTrue": true,
+          "explanation": "Đúng. Đoạn tư liệu trình bày rõ những chuyển biến và kết quả đáng khích lệ trong thể chế kinh tế nhiều thành phần, doanh nghiệp nhà nước, nông nghiệp và phân phối thúc đẩy sản xuất phát triển."
+        },
+        {
+          "key": "b",
+          "text": "Trong quá trình cải cách, mở cửa ở Trung Quốc (từ năm 1978), thành phần kinh tế nhà nước đóng vai trò chủ thể, chi phối và độc quyền toàn bộ nền kinh tế.",
+          "isTrue": false,
+          "explanation": "Sai. Đoạn tư liệu nêu rõ kinh tế công hữu đóng vai trò chủ thể nhưng “các thành phần kinh tế khác cùng tồn tại và phát triển”, không phải nhà nước độc quyền toàn bộ nền kinh tế."
+        },
+        {
+          "key": "c",
+          "text": "Việc cải cách đồng bộ, toàn diện trên lĩnh vực kinh tế ở Trung Quốc đã góp phần giải phóng sức sản xuất, giúp Trung Quốc trở thành cường quốc thế giới trên mọi lĩnh vực.",
+          "isTrue": false,
+          "explanation": "Sai. Cải cách kinh tế giúp giải phóng sức sản xuất và tăng sức sống nền kinh tế, nhưng nhận định “giúp Trung Quốc trở thành cường quốc thế giới trên mọi lĩnh vực” là quá tuyệt đối hóa và không có trong tư liệu."
+        },
+        {
+          "key": "d",
+          "text": "Thực tiễn cải cách kinh tế của Trung Quốc khẳng định sự linh hoạt, sáng tạo trong việc kết hợp định hướng xã hội chủ nghĩa với các quy luật vận hành của kinh tế thị trường.",
+          "isTrue": true,
+          "explanation": "Đúng. Xây dựng nền kinh tế thị trường xã hội chủ nghĩa nhiều thành phần với kinh tế công hữu làm chủ thể thể hiện sự kết hợp sáng tạo giữa định hướng XHCN và quy luật kinh tế thị trường."
+        }
+      ]
+    }
+  ],
+  "shortAnswer": [],
+  "essay": [
+    {
+      "id": "lslqd-essay-1",
+      "number": 1,
+      "topic": "Bài 4: CNXH từ 1945 đến nay",
+      "prompt": "Khái quát quá trình hình thành, mở rộng hệ thống xã hội chủ nghĩa sau Chiến tranh thế giới thứ hai. Phân tích vai trò, vị trí của hệ thống xã hội chủ nghĩa đối với thế giới.",
+      "maxPoints": 3,
+      "modelAnswer": "a) Khái quát quá trình hình thành, mở rộng hệ thống xã hội chủ nghĩa:\n- Với thắng lợi của các cuộc cách mạng dân chủ nhân dân ở các nước Đông Âu (1945–1949), chủ nghĩa xã hội đã vượt ra khỏi phạm vi một nước và trở thành hệ thống thế giới.\n- Thắng lợi của cách mạng Việt Nam (1945), cách mạng Triều Tiên (1948), cách mạng Trung Quốc (1949), cách mạng Lào (1975)… đã mở rộng không gian địa lí của chủ nghĩa xã hội từ châu Âu sang châu Á.\n- Cách mạng Cu-ba thành công (1959), nước Cộng hòa Cu-ba ra đời. Từ năm 1961, Cu-ba bước vào thời kì xây dựng chủ nghĩa xã hội, đánh dấu chủ nghĩa xã hội được mở rộng sang khu vực Mĩ Latinh.\n- Ngoài ra, một số nước ở châu Á, châu Phi và khu vực Mĩ Latinh sau khi giành được độc lập cũng tuyên bố định hướng phát triển xã hội chủ nghĩa.\n\nb) Vai trò, vị trí của hệ thống xã hội chủ nghĩa đối với thế giới:\n- Trong nhiều thập niên, hệ thống xã hội chủ nghĩa đã trở thành một lực lượng chính trị – quân sự, kinh tế hùng hậu, chiếm lĩnh nhiều đỉnh cao của khoa học – kĩ thuật thế giới, đặc biệt là khoa học chinh phục vũ trụ.\n- Liên Xô là một trong hai siêu cường của thế giới, là một cực trong Trật tự hai cực I-an-ta, đứng đầu hệ thống xã hội chủ nghĩa, tạo thế cân bằng về chiến lược và quân sự với Mĩ.\n- Có tầm ảnh hưởng quan trọng trong việc giải quyết các vấn đề quốc tế (phi thực dân hóa, bảo vệ hòa bình, giải trừ quân bị…).\n- Trở thành chỗ dựa vững chắc của phong trào cách mạng thế giới, phong trào giải phóng dân tộc, phong trào đấu tranh vì hòa bình, dân chủ và tiến bộ xã hội trên thế giới.",
+      "ideaPoints": [
+        {
+          "id": "lslqd-e1-1",
+          "section": "a) Hình thành ở Đông Âu",
+          "text": "Thắng lợi của cách mạng dân chủ nhân dân ở các nước Đông Âu (1945–1949) đưa CNXH vượt ra khỏi phạm vi một nước, trở thành hệ thống thế giới.",
+          "keywords": ["Đông Âu", "1945", "1949", "hệ thống thế giới"],
+          "weight": 0.14
+        },
+        {
+          "id": "lslqd-e1-2",
+          "section": "a) Mở rộng sang châu Á",
+          "text": "Thắng lợi của cách mạng Việt Nam (1945), Triều Tiên (1948), Trung Quốc (1949), Lào (1975) mở rộng không gian địa lí CNXH sang châu Á.",
+          "keywords": ["Việt Nam", "Triều Tiên", "Trung Quốc", "Lào", "châu Á"],
+          "weight": 0.14
+        },
+        {
+          "id": "lslqd-e1-3",
+          "section": "a) Mở rộng sang Mĩ Latinh",
+          "text": "Cách mạng Cu-ba thành công (1959), từ 1961 xây dựng CNXH, đánh dấu CNXH mở rộng sang Mĩ Latinh.",
+          "keywords": ["Cu-ba|Cuba", "1959", "1961", "Mĩ Latinh|Mỹ Latinh"],
+          "weight": 0.12
+        },
+        {
+          "id": "lslqd-e1-4",
+          "section": "a) Định hướng ở Á, Phi, Mĩ Latinh",
+          "text": "Một số nước ở châu Á, châu Phi và Mĩ Latinh sau khi độc lập cũng tuyên bố định hướng phát triển XHCN.",
+          "keywords": ["châu Phi", "độc lập", "định hướng"],
+          "weight": 0.08
+        },
+        {
+          "id": "lslqd-e1-5",
+          "section": "b) Lực lượng hùng hậu & KH–KT",
+          "text": "Trở thành lực lượng chính trị – quân sự, kinh tế hùng hậu, chiếm lĩnh nhiều đỉnh cao KH–KT, đặc biệt là chinh phục vũ trụ.",
+          "keywords": ["hùng hậu", "khoa học", "vũ trụ"],
+          "weight": 0.13
+        },
+        {
+          "id": "lslqd-e1-6",
+          "section": "b) Trật tự hai cực I-an-ta",
+          "text": "Liên Xô là một siêu cường, một cực trong Trật tự hai cực I-an-ta, tạo thế cân bằng chiến lược và quân sự với Mĩ.",
+          "keywords": ["Liên Xô", "siêu cường|hai cực", "I-an-ta|Ianta", "cân bằng"],
+          "weight": 0.13
+        },
+        {
+          "id": "lslqd-e1-7",
+          "section": "b) Giải quyết vấn đề quốc tế",
+          "text": "Có tầm ảnh hưởng quan trọng trong giải quyết các vấn đề quốc tế (phi thực dân hóa, bảo vệ hòa bình, giải trừ quân bị).",
+          "keywords": ["vấn đề quốc tế", "phi thực dân hóa", "hòa bình|giải trừ quân bị"],
+          "weight": 0.13
+        },
+        {
+          "id": "lslqd-e1-8",
+          "section": "b) Chỗ dựa phong trào cách mạng",
+          "text": "Trở thành chỗ dựa vững chắc của phong trào cách mạng thế giới, giải phóng dân tộc và đấu tranh vì hòa bình, dân chủ, tiến bộ xã hội.",
+          "keywords": ["chỗ dựa", "giải phóng dân tộc", "dân chủ|tiến bộ xã hội"],
+          "weight": 0.13
+        }
+      ]
+    },
+    {
+      "id": "lslqd-essay-2",
+      "number": 2,
+      "topic": "Bài 4: CNXH từ 1945 đến nay",
+      "prompt": "Theo em, Việt Nam có vai trò như thế nào đối với sự phát triển của hệ thống xã hội chủ nghĩa? Nêu những hành động cụ thể mà em có thể làm để đóng góp vào công cuộc xây dựng chủ nghĩa xã hội ở Việt Nam.",
+      "maxPoints": 2,
+      "modelAnswer": "a) Vai trò của Việt Nam đối với sự phát triển của hệ thống xã hội chủ nghĩa:\n- Góp phần mở rộng không gian địa lí và tăng cường sức mạnh của hệ thống xã hội chủ nghĩa ở khu vực Đông Nam Á và trên thế giới.\n- Thành công trong công cuộc đổi mới của Việt Nam từ năm 1986 đến nay đã minh chứng cho sức sống của chủ nghĩa xã hội trong một thế giới có nhiều biến động, đồng thời khẳng định con đường đi lên chủ nghĩa xã hội ở Việt Nam là phù hợp với thực tiễn đất nước và xu thế phát triển của thời đại.\n\nb) Những hành động cụ thể mà học sinh có thể làm để đóng góp vào công cuộc xây dựng chủ nghĩa xã hội ở Việt Nam:\n- Học tập & rèn luyện: Trau dồi đạo đức, tri thức, ngoại ngữ và công nghệ thông tin để làm nguồn nhân lực chất lượng cao.\n- Lao động & sáng tạo: Làm việc kỷ luật, trách nhiệm, nghiên cứu khoa học, tiết kiệm và bảo vệ môi trường.\n- Cộng đồng & pháp luật: Tích cực tình nguyện, giữ gìn bản sắc văn hóa dân tộc và chấp hành nghiêm pháp luật.\n- Ý thức công dân & quốc phòng: Tin theo Đảng, học tốt quốc phòng - an ninh, sẵn sàng bảo vệ Tổ quốc và đấu tranh chống tiêu cực.",
+      "ideaPoints": [
+        {
+          "id": "lslqd-e2-1",
+          "section": "a) Mở rộng & tăng sức mạnh",
+          "text": "Góp phần mở rộng không gian địa lí và tăng cường sức mạnh của hệ thống XHCN ở Đông Nam Á và thế giới.",
+          "keywords": ["mở rộng", "tăng cường sức mạnh", "Đông Nam Á"],
+          "weight": 0.25
+        },
+        {
+          "id": "lslqd-e2-2",
+          "section": "a) Thành công Đổi mới (1986)",
+          "text": "Thành công công cuộc Đổi mới từ 1986 chứng minh sức sống của CNXH và khẳng định con đường đi lên CNXH phù hợp thực tiễn, xu thế thời đại.",
+          "keywords": ["đổi mới", "1986", "sức sống", "xu thế"],
+          "weight": 0.25
+        },
+        {
+          "id": "lslqd-e2-3",
+          "section": "b) Học tập & Lao động sáng tạo",
+          "text": "Trau dồi đạo đức, tri thức, ngoại ngữ, CNTT; làm việc kỷ luật, sáng tạo, tiết kiệm và bảo vệ môi trường.",
+          "keywords": ["học tập|tri thức", "đạo đức", "ngoại ngữ|công nghệ", "bảo vệ môi trường|sáng tạo"],
+          "weight": 0.25
+        },
+        {
+          "id": "lslqd-e2-4",
+          "section": "b) Cộng đồng, Pháp luật & Quốc phòng",
+          "text": "Tình nguyện, giữ gìn bản sắc văn hóa, chấp hành pháp luật; học tốt quốc phòng - an ninh, sẵn sàng bảo vệ Tổ quốc, đấu tranh chống tiêu cực.",
+          "keywords": ["bản sắc văn hóa|tình nguyện", "pháp luật", "quốc phòng|bảo vệ Tổ quốc", "tiêu cực"],
+          "weight": 0.25
+        }
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "lslqd-fc-1",
+      "front": "Nhiệm vụ, mục tiêu, lãnh đạo và động lực của các cuộc cách mạng tư sản (giữa TK XVI – đầu TK XX)?",
+      "back": "• Nhiệm vụ: Dân tộc (độc lập, thống nhất) & Dân chủ (xóa phong kiến, lập nền dân chủ tư sản).\n• Mục tiêu: Mở đường cho CNTB phát triển.\n• Lãnh đạo: Giai cấp tư sản, quý tộc mới, quý tộc/chủ nô tư sản hóa.\n• Động lực quyết định: Quần chúng nhân dân.",
+      "tag": "Bài 1"
+    },
+    {
+      "id": "lslqd-fc-2",
+      "front": "Phân biệt Chủ nghĩa tư bản độc quyền (cuối TK XIX – đầu TK XX) và Chủ nghĩa tư bản hiện đại (từ 1945 – nay)?",
+      "back": "• CNTB độc quyền: Xuất hiện các tổ chức độc quyền, xuất khẩu tư bản, đẩy mạnh xâm lược và mở rộng thuộc địa.\n• CNTB hiện đại (sau CTTG II): Xuất hiện độc quyền nhà nước, tiềm lực kinh tế–KHCN cao, nhưng đối mặt khủng hoảng toàn cầu, phân hóa giàu nghèo, biến đổi khí hậu.",
+      "tag": "Bài 2"
+    },
+    {
+      "id": "lslqd-fc-3",
+      "front": "Các mốc quan trọng thành lập Liên bang CHXHCN Xô viết?",
+      "back": "• 10/1917: Cách mạng tháng Mười thắng lợi, lập Chính quyền Xô viết Nga.\n• 30/12/1922: Thành lập Liên bang CHXHCN Xô viết (4 nước đầu tiên: Nga, U-crai-na, Bê-lô-rút-xi-a, Ngoại Cáp-ca-dơ).\n• 1/1924: Thông qua Hiến pháp đầu tiên → hoàn thành quá trình thành lập Nhà nước Liên bang.",
+      "tag": "Bài 3"
+    },
+    {
+      "id": "lslqd-fc-4",
+      "front": "3 tư tưởng chỉ đạo của V.I. Lê-nin khi thành lập Liên bang Xô viết?",
+      "back": "1) Sự bình đẳng về mọi mặt giữa các dân tộc;\n2) Quyền dân tộc tự quyết của các dân tộc;\n3) Xây dựng một cộng đồng anh em giữa các dân tộc.",
+      "tag": "Bài 3"
+    },
+    {
+      "id": "lslqd-fc-5",
+      "front": "Quá trình hình thành và mở rộng hệ thống XHCN sau CTTG II?",
+      "back": "• Đông Âu (1945–1949): CNXH vượt phạm vi 1 nước, chính thức thành hệ thống thế giới.\n• Châu Á: Việt Nam (1945/1954/1975), Triều Tiên (1948), Trung Quốc (1949), Lào (1975).\n• Mĩ Latinh: Cu-ba (CM thành công 1959, xây dựng CNXH từ 1961).",
+      "tag": "Bài 4"
+    },
+    {
+      "id": "lslqd-fc-6",
+      "front": "Nguyên nhân cơ bản, bản chất và bài học từ sự sụp đổ CNXH ở Liên Xô & Đông Âu (1989–1991)?",
+      "back": "• Nguyên nhân cơ bản: Xây dựng mô hình CNXH tập trung quan liêu, bao cấp chưa đúng đắn và chưa phù hợp.\n• Bản chất: Sụp đổ của một mô hình chưa phù hợp, gây tổn thất to lớn, hệ thống XHCN thế giới không còn.\n• Bài học cho Việt Nam: Xóa bỏ cơ chế tập trung quan liêu bao cấp; xây dựng CNXH nhân văn, phù hợp thực tiễn dân tộc.",
+      "tag": "Bài 4"
+    },
+    {
+      "id": "lslqd-fc-7",
+      "front": "Nội dung trọng tâm đường lối Cải cách, mở cửa của Trung Quốc (12/1978)?",
+      "back": "Lấy xây dựng kinh tế làm trung tâm; kiên trì \"bốn nguyên tắc cơ bản\"; chuyển sang kinh tế thị trường XHCN nhiều thành phần (kinh tế công hữu làm chủ thể); xây dựng CNXH đặc sắc Trung Quốc giàu mạnh, dân chủ, văn minh.",
+      "tag": "Bài 4"
+    },
+    {
+      "id": "lslqd-fc-8",
+      "front": "Điểm giống nhau cơ bản giữa Cải cách mở cửa ở Trung Quốc (1978) và Đổi mới ở Việt Nam (1986)?",
+      "back": "Cùng lấy phát triển kinh tế làm trọng tâm, kiên định con đường XHCN, giữ vững ổn định chính trị và vai trò lãnh đạo của Đảng Cộng sản.",
+      "tag": "Bài 4"
+    }
+  ],
+  "summaryNotes": "Đề cương ôn tập kiểm tra Học kì I – Môn Lịch sử Khối 11 – Trường THPT Chuyên Lê Quý Đôn (Năm học 2026 - 2027). Phạm vi: Bài 1, Bài 2, Bài 3, Bài 4 – SGK Lịch sử 11.\n\nĐã bổ sung đầy đủ lời giải thích chi tiết cho toàn bộ 24 câu Trắc nghiệm, 8 câu Đúng/Sai (32 ý – bao gồm cả đáp án & giải thích cho Câu 8 vốn chưa in đậm trong bản gốc), 2 câu Tự luận kèm biểu điểm chấm ý tự động và 8 Flashcards tổng hợp."
+}

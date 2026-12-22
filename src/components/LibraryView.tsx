@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, BookOpen, Cloud, Database, Search } from 'lucide-react';
 import type { StudyDeck } from '../types';
+import { sfx } from '../utils/sfx';
 
 interface LibraryViewProps {
   decks: StudyDeck[];
@@ -46,7 +47,7 @@ export function LibraryView({
   return (
     <div className="space-y-5">
       <div
-        className="flex flex-col justify-between gap-3 border-b pb-4 sm:flex-row sm:items-center"
+        className="flex flex-col justify-between gap-2 border-b pb-4 sm:flex-row sm:items-end"
         style={{ borderColor: 'var(--border)' }}
       >
         <div>
@@ -61,18 +62,26 @@ export function LibraryView({
         </div>
 
         <div
-          className="flex items-center gap-2 self-start rounded-full px-3.5 py-1.5 text-sm font-semibold sm:self-auto"
-          style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+          className="flex items-center gap-1.5 text-sm font-medium"
+          style={{ color: 'var(--text-secondary)' }}
         >
-          {isCloudMode ? <Cloud className="h-4 w-4" /> : <Database className="h-4 w-4" />}
-          <span>{isCloudMode ? 'Trực tuyến (Firestore)' : 'Chế độ ngoại tuyến'}</span>
+          {isCloudMode ? (
+            <Cloud className="h-4 w-4" style={{ color: 'var(--accent)' }} />
+          ) : (
+            <Database className="h-4 w-4" style={{ color: 'var(--text-secondary)' }} />
+          )}
+          <span>{isCloudMode ? 'Trực tuyến (Firestore)' : 'Lưu cục bộ'}</span>
         </div>
       </div>
 
       {cloudError && (
         <div
           className="rounded-xl border p-4 text-sm"
-          style={{ borderColor: 'var(--err)', backgroundColor: 'var(--err-soft)', color: 'var(--err)' }}
+          style={{
+            borderColor: 'var(--err)',
+            backgroundColor: 'var(--err-soft)',
+            color: 'var(--err)',
+          }}
         >
           Lỗi đồng bộ thư viện: {cloudError}
         </div>
@@ -95,7 +104,10 @@ export function LibraryView({
 
         <select
           value={subjectFilter}
-          onChange={(e) => setSubjectFilter(e.target.value)}
+          onChange={(e) => {
+            sfx.select();
+            setSubjectFilter(e.target.value);
+          }}
           aria-label="Lọc theo môn học"
           className="input-field h-10.5 px-3 text-sm font-medium sm:w-56"
         >
@@ -112,9 +124,18 @@ export function LibraryView({
         <div className="grid gap-4 md:grid-cols-2">
           {[1, 2, 3, 4].map((k) => (
             <div key={k} className="surface-card h-44 animate-pulse p-5">
-              <div className="h-5 w-2/3 rounded-md" style={{ backgroundColor: 'var(--bg-subtle)' }} />
-              <div className="mt-3 h-4 w-full rounded-md" style={{ backgroundColor: 'var(--bg-subtle)' }} />
-              <div className="mt-8 h-9 w-28 rounded-lg" style={{ backgroundColor: 'var(--bg-subtle)' }} />
+              <div
+                className="h-5 w-2/3 rounded-md"
+                style={{ backgroundColor: 'var(--bg-subtle)' }}
+              />
+              <div
+                className="mt-3 h-4 w-full rounded-md"
+                style={{ backgroundColor: 'var(--bg-subtle)' }}
+              />
+              <div
+                className="mt-8 h-9 w-28 rounded-lg"
+                style={{ backgroundColor: 'var(--bg-subtle)' }}
+              />
             </div>
           ))}
         </div>
@@ -132,32 +153,41 @@ export function LibraryView({
             return (
               <div
                 key={d.id}
-                className="surface-card-interactive animate-stagger relative flex flex-col justify-between overflow-hidden p-5"
+                onClick={() => {
+                  sfx.click();
+                  onSelectDeck(d.id);
+                }}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    sfx.click();
+                    onSelectDeck(d.id);
+                  }
+                }}
+                className="surface-card-interactive group animate-stagger flex flex-col justify-between p-5 text-left"
                 style={{
-                  animationDelay: `${idx * 50}ms`,
+                  animationDelay: `${idx * 40}ms`,
                   borderColor: isActive ? 'var(--accent)' : 'var(--border)',
                   backgroundColor: isActive ? 'var(--accent-soft)' : 'var(--bg-surface)',
                 }}
               >
-                <div
-                  className="absolute inset-x-0 top-0 h-1"
-                  style={{
-                    background: isActive
-                      ? 'linear-gradient(90deg, var(--accent), var(--warm))'
-                      : 'var(--border)',
-                  }}
-                  aria-hidden="true"
-                />
-
-                <div className="pt-1">
-                  <div className="flex items-start justify-between gap-2">
+                <div>
+                  <div className="flex items-start justify-between gap-3">
                     <h2 className="text-lg font-bold leading-snug">{d.title}</h2>
-                    <span className="shrink-0 text-sm font-semibold" style={{ color: 'var(--accent)' }}>
+                    <span
+                      className="shrink-0 text-sm font-semibold"
+                      style={{ color: 'var(--accent)' }}
+                    >
                       {d.subject}
                     </span>
                   </div>
                   {d.scope && (
-                    <p className="mt-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                    <p
+                      className="mt-1.5 line-clamp-2 text-sm"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
                       {d.scope}
                     </p>
                   )}
@@ -172,19 +202,19 @@ export function LibraryView({
                     {d.essay.length} Tự luận
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onSelectDeck(d.id)}
+                  <span
                     className={
                       isActive
-                        ? 'btn-secondary flex items-center gap-1.5 px-3.5 py-2 text-sm'
-                        : 'btn-primary flex items-center gap-1.5 px-4 py-2 text-sm'
+                        ? 'btn-secondary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm'
+                        : 'btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm'
                     }
                   >
                     <BookOpen className="h-4 w-4" />
                     {isActive ? 'Đang học bộ này' : 'Vào ôn tập'}
-                    {!isActive && <ArrowRight className="h-3.5 w-3.5" />}
-                  </button>
+                    {!isActive && (
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-1" />
+                    )}
+                  </span>
                 </div>
               </div>
             );

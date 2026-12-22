@@ -1,21 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  /* Crisp Porcelain & Architectural Stone (Solid Light) */
-  --bg-page: #f6f7f9;
+  /* Tactile Study Studio — Crisp Architectural Light */
+  --bg-page: #f5f6f8;
   --bg-surface: #ffffff;
   --bg-surface-solid: #ffffff;
   --bg-surface-elevated: #ffffff;
-  --bg-subtle: #eff2f6;
-  --text-primary: #111827;
-  --text-secondary: #525c6e;
-  --text-muted: #7c8799;
-  --border: #e3e8ef;
-  --border-strong: #cbd3df;
+  --bg-subtle: #edeff3;
+  --text-primary: #101622;
+  --text-secondary: #4f596b;
+  --text-muted: #768195;
+  --border: #dfe4ec;
+  --border-strong: #c4ccd9;
+  --bevel: #cfd6e2;
 
-  /* Default Luxury Solid Accent: Royal Cobalt */
+  /* Default Solid Accent: Royal Cobalt */
   --accent: #1d4ed8;
   --accent-hover: #1e40af;
+  --accent-deep: #153698;
   --accent-soft: #eef4ff;
   --accent-ring: rgba(29, 78, 216, 0.22);
   --accent-text: #ffffff;
@@ -24,19 +26,19 @@
   --warm: #d97706;
   --warm-soft: #fef3e2;
   --ok: #15803d;
-  --ok-soft: #ecfdf3;
+  --ok-deep: #0f5f2d;
+  --ok-soft: #ebfbf1;
   --warn: #b45309;
   --warn-soft: #fffbeb;
   --err: #dc2626;
+  --err-deep: #9f1b1b;
   --err-soft: #fef2f2;
 
-  /* Gallery Solid Shadows */
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04),
-    0 6px 20px -10px rgba(15, 23, 42, 0.08);
-  --shadow-lift: 0 4px 10px -2px rgba(15, 23, 42, 0.06),
-    0 16px 32px -12px rgba(15, 23, 42, 0.14);
-  --shadow-popover: 0 12px 32px -6px rgba(15, 23, 42, 0.14),
+  /* Tactile Flat Shadows */
+  --shadow-sm: 0 1px 0 0 var(--bevel);
+  --shadow-card: 0 1px 0 0 var(--bevel), 0 4px 14px -10px rgba(15, 23, 42, 0.1);
+  --shadow-lift: 0 4px 0 0 var(--bevel), 0 14px 28px -14px rgba(15, 23, 42, 0.16);
+  --shadow-popover: 0 14px 34px -8px rgba(15, 23, 42, 0.16),
     0 2px 6px rgba(15, 23, 42, 0.06);
 
   --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -44,40 +46,42 @@
 }
 
 [data-theme='dark'] {
-  /* Obsidian Atelier & Deep Graphite (Solid Dark) */
-  --bg-page: #0b0e14;
-  --bg-surface: #131720;
-  --bg-surface-solid: #131720;
-  --bg-surface-elevated: #181d29;
-  --bg-subtle: #1b212e;
-  --text-primary: #f3f5f8;
-  --text-secondary: #9aa4b6;
-  --text-muted: #6e798d;
-  --border: #232a3a;
-  --border-strong: #354056;
+  /* Tactile Study Studio — Deep Graphite Dark */
+  --bg-page: #0c0f15;
+  --bg-surface: #141822;
+  --bg-surface-solid: #141822;
+  --bg-surface-elevated: #1a202d;
+  --bg-subtle: #1d2433;
+  --text-primary: #f2f5fa;
+  --text-secondary: #98a3b7;
+  --text-muted: #6e7a90;
+  --border: #252d3e;
+  --border-strong: #37435a;
+  --bevel: #080a0f;
 
   --accent: #60a5fa;
   --accent-hover: #93c5fd;
-  --accent-soft: #17253d;
+  --accent-deep: #2f6ab8;
+  --accent-soft: #17263f;
   --accent-ring: rgba(96, 165, 250, 0.28);
   --accent-text: #090d14;
 
   --warm: #fb923c;
   --warm-soft: #2b1d12;
   --ok: #4ade80;
+  --ok-deep: #1e7c44;
   --ok-soft: #11291d;
   --warn: #fbbf24;
   --warn-soft: #29210f;
   --err: #fb7185;
+  --err-deep: #9f2d42;
   --err-soft: #2d141c;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4),
-    0 8px 24px -12px rgba(0, 0, 0, 0.55);
-  --shadow-lift: 0 6px 14px -4px rgba(0, 0, 0, 0.48),
-    0 18px 34px -10px rgba(0, 0, 0, 0.68);
-  --shadow-popover: 0 16px 40px -8px rgba(0, 0, 0, 0.65),
-    0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 0 0 var(--bevel);
+  --shadow-card: 0 2px 0 0 var(--bevel), 0 8px 20px -12px rgba(0, 0, 0, 0.55);
+  --shadow-lift: 0 4px 0 0 var(--bevel), 0 18px 34px -12px rgba(0, 0, 0, 0.72);
+  --shadow-popover: 0 18px 42px -8px rgba(0, 0, 0, 0.7),
+    0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
 * {
@@ -95,7 +99,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  transition: background-color 220ms ease-out, color 180ms ease-out;
+  transition: background-color 200ms ease-out, color 180ms ease-out;
 }
 
 .tabular-nums {
@@ -110,46 +114,69 @@ body {
 .solid-bar,
 .glass-bar {
   background-color: var(--bg-surface);
-  box-shadow: 0 1px 0 0 var(--border), 0 4px 16px -12px rgba(15, 23, 42, 0.14);
-  transition: background-color 220ms ease-out, border-color 220ms ease-out;
+  box-shadow: 0 1px 0 0 var(--border);
+  transition: background-color 200ms ease-out, border-color 180ms ease-out;
 }
 
-/* Pure Solid Luxury Surfaces */
+/* Collapsible Utility Toolbar */
+.utility-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease-out;
+}
+
+.utility-collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.utility-collapse-inner {
+  overflow: hidden;
+}
+
+.utility-collapse.is-open.allow-overflow .utility-collapse-inner {
+  overflow: visible;
+}
+
+/* Crisp Tactile Surfaces */
 .surface-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 14px;
   box-shadow: var(--shadow-card);
-  transition: background-color 200ms ease-out, border-color 180ms ease-out;
+  transition: background-color 180ms ease-out, border-color 160ms ease-out;
 }
 
 .surface-popover {
   background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
   box-shadow: var(--shadow-popover);
 }
 
 .surface-card-interactive {
   background-color: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: var(--shadow-card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 0 var(--bevel);
   cursor: pointer;
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 180ms ease-out,
-    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 180ms ease-out;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease-out,
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease-out;
 }
 
 .surface-card-interactive:hover {
   transform: translateY(-2.5px);
   border-color: var(--accent);
-  box-shadow: var(--shadow-lift);
+  box-shadow: 0 5px 0 0 var(--bevel), 0 14px 26px -14px rgba(15, 23, 42, 0.18);
 }
 
 .surface-card-interactive:active {
-  transform: translateY(0) scale(0.99);
+  transform: translateY(1.5px);
+  box-shadow: 0 1px 0 0 var(--bevel);
 }
 
 .surface-subtle {
@@ -158,78 +185,83 @@ body {
   border-radius: 12px;
 }
 
-/* Solid Primary CTA Button */
+/* Tactile 3D Primary CTA Button */
 .btn-primary {
   background-color: var(--accent);
   color: var(--accent-text);
   font-weight: 600;
-  border-radius: 11px;
+  border-radius: 10px;
   border: 1px solid transparent;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12),
-    0 6px 16px -6px var(--accent-ring);
-  transition: background-color 160ms ease-out,
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 180ms ease-out,
-    opacity 160ms ease-out;
+  box-shadow: 0 3px 0 0 var(--accent-deep);
+  transition: background-color 140ms ease-out,
+    transform 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms ease-out;
 }
 
 .btn-primary:hover:not(:disabled) {
   background-color: var(--accent-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px -2px var(--accent-ring),
-    0 10px 20px -8px var(--accent-ring);
+  transform: translateY(-1.5px);
+  box-shadow: 0 4.5px 0 0 var(--accent-deep);
 }
 
 .btn-primary:active:not(:disabled) {
-  transform: translateY(0) scale(0.97);
+  transform: translateY(2px);
+  box-shadow: 0 0.5px 0 0 var(--accent-deep);
 }
 
 .btn-primary:disabled {
-  opacity: 0.45;
+  background-color: var(--bg-subtle);
+  color: var(--text-muted);
+  border-color: var(--border);
+  opacity: 0.85;
   cursor: not-allowed;
   box-shadow: none;
 }
 
-/* Solid Secondary Button */
+/* Tactile 3D Secondary Button */
 .btn-secondary {
   background-color: var(--bg-surface);
   color: var(--text-primary);
   font-weight: 500;
-  border-radius: 11px;
-  border: 1px solid var(--border);
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: background-color 150ms ease-out,
-    border-color 150ms ease-out,
-    color 150ms ease-out,
-    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 160ms ease-out;
+  box-shadow: 0 2px 0 0 var(--bevel);
+  transition: background-color 140ms ease-out,
+    border-color 140ms ease-out,
+    color 140ms ease-out,
+    transform 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 130ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .btn-secondary:hover:not(:disabled) {
   background-color: var(--bg-subtle);
   border-color: var(--border-strong);
-  transform: translateY(-1px);
+  transform: translateY(-1.5px);
+  box-shadow: 0 3.5px 0 0 var(--bevel);
 }
 
 .btn-secondary:active:not(:disabled) {
-  transform: translateY(0) scale(0.97);
+  transform: translateY(1.5px);
+  box-shadow: 0 0 0 0 var(--bevel);
 }
 
 .btn-secondary:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
-/* Horizontal Top Nav Tab */
+/* Top Navbar Item */
 .nav-tab-h {
   position: relative;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 150ms ease-out,
-    color 150ms ease-out,
-    transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 140ms ease-out,
+    color 140ms ease-out,
+    transform 130ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-tab-h:hover {
@@ -238,10 +270,24 @@ body {
 }
 
 .nav-tab-h:active {
-  transform: scale(0.97);
+  transform: translateY(1px) scale(0.98);
 }
 
-/* Sleek Horizontal Strip Scrollbar */
+/* Utility Rail Cell (connected button row without nested card cages) */
+.rail-cell {
+  cursor: pointer;
+  transition: background-color 150ms ease-out,
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rail-cell:hover {
+  background-color: var(--bg-subtle);
+}
+
+.rail-cell:active {
+  transform: scale(0.99);
+}
+
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -251,50 +297,50 @@ body {
   display: none;
 }
 
-/* Sidebar Nav Item */
-.nav-item {
-  position: relative;
-  cursor: pointer;
-  transition: background-color 160ms ease-out,
-    color 160ms ease-out,
-    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.nav-item:hover {
-  background-color: var(--bg-subtle);
-  transform: translateX(3px);
-}
-
-.nav-item:active {
-  transform: translateX(2px) scale(0.99);
-}
-
-/* Interactive Quiz Option */
+/* Tactile Quiz Option Button (Brilliant/Linear 3D Depth) */
 .option-btn {
-  transition: border-color 160ms ease-out,
-    background-color 160ms ease-out,
-    color 160ms ease-out,
-    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 180ms ease-out;
+  position: relative;
+  box-shadow: 0 3px 0 0 var(--bevel);
+  transition: border-color 140ms ease-out,
+    background-color 140ms ease-out,
+    color 140ms ease-out,
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .option-btn:hover:not(:disabled) {
   border-color: var(--accent) !important;
   background-color: var(--bg-subtle) !important;
-  transform: translateX(3px);
-  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 0 var(--bevel);
 }
 
 .option-btn:active:not(:disabled) {
-  transform: translateX(1px) scale(0.99);
+  transform: translateY(2px);
+  box-shadow: 0 0.5px 0 0 var(--bevel);
+}
+
+.option-btn:disabled {
+  box-shadow: 0 1px 0 0 var(--bevel);
+}
+
+/* Radial Shockwave Ring on Correct Selection */
+.option-btn.animate-correct-burst::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2.5px solid var(--ok);
+  pointer-events: none;
+  animation: shockwaveRing 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* True/False Segmented Pill */
 .tf-toggle-btn {
   cursor: pointer;
-  transition: background-color 150ms ease-out,
-    color 150ms ease-out,
-    transform 130ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 140ms ease-out,
+    color 140ms ease-out,
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tf-toggle-btn:hover:not(:disabled) {
@@ -302,30 +348,34 @@ body {
 }
 
 .tf-toggle-btn:active:not(:disabled) {
-  transform: scale(0.94);
+  transform: scale(0.93);
 }
 
 /* Quick Jump Number Tile */
 .jump-tile {
   cursor: pointer;
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 150ms ease-out,
-    background-color 150ms ease-out,
-    color 150ms ease-out;
+  box-shadow: 0 2px 0 0 var(--bevel);
+  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 140ms ease-out,
+    background-color 140ms ease-out,
+    color 140ms ease-out,
+    box-shadow 130ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .jump-tile:hover {
   transform: translateY(-1.5px);
   border-color: var(--accent) !important;
+  box-shadow: 0 3.5px 0 0 var(--bevel);
 }
 
 .jump-tile:active {
-  transform: scale(0.94);
+  transform: translateY(1.5px);
+  box-shadow: 0 0 0 0 var(--bevel);
 }
 
 /* Mobile Dock Tab */
 .dock-tab {
-  transition: color 160ms ease-out, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 150ms ease-out, transform 130ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dock-tab:active {
@@ -333,19 +383,19 @@ body {
 }
 
 .dock-pill {
-  transition: background-color 180ms ease-out,
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 160ms ease-out,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Solid Form Field */
+/* Crisp Form Field */
 .input-field {
   background-color: var(--bg-surface);
   color: var(--text-primary);
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  transition: border-color 160ms ease-out,
-    box-shadow 160ms ease-out,
-    background-color 160ms ease-out;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 150ms ease-out,
+    box-shadow 150ms ease-out,
+    background-color 150ms ease-out;
 }
 
 .input-field option {
@@ -384,11 +434,11 @@ body {
 }
 
 .progress-fill {
-  transition: width 580ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 540ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ring-progress {
-  transition: stroke-dashoffset 760ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: stroke-dashoffset 720ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .flashcard-stage {
@@ -474,7 +524,7 @@ body {
 @keyframes staggerUp {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -524,17 +574,6 @@ body {
   }
 }
 
-@keyframes indicatorIn {
-  from {
-    opacity: 0;
-    transform: scaleY(0.3);
-  }
-  to {
-    opacity: 1;
-    transform: scaleY(1);
-  }
-}
-
 @keyframes shuffleSpin {
   from {
     transform: rotate(0deg);
@@ -544,34 +583,84 @@ body {
   }
 }
 
-@keyframes answerPop {
+@keyframes correctBurst {
   0% {
-    transform: scale(0.985);
+    transform: scale(0.96);
   }
-  45% {
-    transform: scale(1.015);
+  42% {
+    transform: scale(1.028);
+  }
+  72% {
+    transform: scale(0.995);
   }
   100% {
     transform: scale(1);
   }
 }
 
-@keyframes gentleShake {
-  0%,
-  100% {
-    transform: translateX(0);
+@keyframes shockwaveRing {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.98);
   }
-  20% {
+  100% {
+    opacity: 0;
+    transform: scale(1.045, 1.24);
+  }
+}
+
+@keyframes wrongThud {
+  0% {
+    transform: translateX(0) scale(1);
+  }
+  16% {
+    transform: translateX(-8px) scale(0.985);
+  }
+  34% {
+    transform: translateX(7px) scale(0.99);
+  }
+  52% {
     transform: translateX(-5px);
   }
-  45% {
-    transform: translateX(5px);
-  }
   70% {
-    transform: translateX(-3px);
+    transform: translateX(4px);
   }
-  88% {
-    transform: translateX(2px);
+  86% {
+    transform: translateX(-2px);
+  }
+  100% {
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes correctHintPulse {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.018);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes floatScoreUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.7);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1.08);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -26px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -38px) scale(0.92);
   }
 }
 
@@ -589,7 +678,7 @@ body {
     transform: scaleX(0.08);
   }
   55% {
-    transform: scaleX(0.72);
+    transform: scaleX(0.76);
   }
   100% {
     transform: scaleX(1);
@@ -599,65 +688,70 @@ body {
 @keyframes confettiPop {
   0% {
     opacity: 1;
-    transform: translate(0, 0) scale(0.5) rotate(0deg);
+    transform: translate(0, 0) scale(0.45) rotate(0deg);
   }
-  70% {
+  65% {
     opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(var(--rot));
+    transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(var(--rot));
   }
 }
 
 .animate-view-enter {
-  animation: viewEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: viewEnter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-question-swap {
-  animation: questionSwap 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: questionSwap 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-reveal-down {
-  animation: revealDown 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: revealDown 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-stagger {
-  animation: staggerUp 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: staggerUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-modal-in {
-  animation: modalIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: modalIn 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-popover-in {
   transform-origin: top center;
-  animation: popoverIn 170ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: popoverIn 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-backdrop-fade {
-  animation: backdropFade 180ms ease-out both;
+  animation: backdropFade 170ms ease-out both;
 }
 
 .animate-sheet-up {
-  animation: sheetUp 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-indicator-in {
-  transform-origin: center;
-  animation: indicatorIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: sheetUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-shuffle-spin {
   animation: shuffleSpin 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.animate-correct-burst,
 .animate-answer-pop {
-  animation: answerPop 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: correctBurst 340ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.animate-wrong-thud,
 .animate-gentle-shake {
-  animation: gentleShake 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: wrongThud 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-correct-hint {
+  animation: correctHintPulse 420ms cubic-bezier(0.22, 1, 0.36, 1) 140ms;
+}
+
+.animate-float-score {
+  animation: floatScoreUp 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-logo-draw {
@@ -667,7 +761,7 @@ body {
 
 .animate-load-bar {
   transform-origin: left center;
-  animation: loadBarFill 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: loadBarFill 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .confetti-dot {
@@ -688,7 +782,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .btn-primary,
   .btn-secondary,
-  .nav-item,
+  .nav-tab-h,
+  .rail-cell,
   .option-btn,
   .tf-toggle-btn,
   .jump-tile,
@@ -700,6 +795,7 @@ body {
   .spoiler-hidden,
   .progress-fill,
   .ring-progress,
+  .utility-collapse,
   .loadscreen-overlay {
     transition: none;
   }
@@ -711,13 +807,17 @@ body {
   .animate-popover-in,
   .animate-backdrop-fade,
   .animate-sheet-up,
-  .animate-indicator-in,
   .animate-shuffle-spin,
+  .animate-correct-burst,
   .animate-answer-pop,
+  .animate-wrong-thud,
   .animate-gentle-shake,
+  .animate-correct-hint,
+  .animate-float-score,
   .animate-logo-draw,
   .animate-load-bar,
-  .confetti-dot {
+  .confetti-dot,
+  .option-btn.animate-correct-burst::after {
     animation: none;
   }
 }

@@ -151,6 +151,8 @@ export interface AppSettings {
   theme: 'light' | 'dark';
   accentPreset: AccentPresetId;
   customAccentHex: string;
+  soundEnabled: boolean;
+  soundVolume: number;
   geminiApiKey: string;
   geminiModel: string;
   pomodoroFocusMin: number;

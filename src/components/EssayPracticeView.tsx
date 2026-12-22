@@ -17,6 +17,7 @@ import {
   gradeEssayWithGemini,
   type EssayEvaluationResult,
 } from '../utils/essayGrader';
+import { sfx } from '../utils/sfx';
 import { shuffleEssayQuestions } from '../utils/shuffle';
 import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
@@ -74,6 +75,7 @@ export function EssayPracticeView({
   }, [questions]);
 
   function handleShuffle() {
+    sfx.flip();
     setWorkingQuestions(shuffleEssayQuestions(questions));
     setIsShuffled(true);
     setShuffleTick((t) => t + 1);
@@ -103,7 +105,14 @@ export function EssayPracticeView({
   function handleCheckLocal() {
     const res = evaluateEssayAnswer(currentQ, draft);
     setEvaluations((prev) => ({ ...prev, [currentQ.id]: res }));
-    if (res.completenessPct >= 80) setBurstKey((k) => k + 1);
+    if (res.completenessPct >= 80) {
+      setBurstKey((k) => k + 1);
+      sfx.complete();
+    } else if (res.overallScorePct >= 60) {
+      sfx.correct(1);
+    } else {
+      sfx.wrong();
+    }
     const ratio = res.overallScorePct / 100;
     onRecordAttempt(currentQ.id, ratio >= 0.7, ratio);
   }
@@ -124,6 +133,14 @@ export function EssayPracticeView({
       );
       setAiState((prev) => ({ ...prev, [currentQ.id]: { loading: false, data } }));
       const ratio = (data.completenessPct * 0.65 + data.accuracyPct * 0.35) / 100;
+      if (ratio >= 0.8) {
+        setBurstKey((k) => k + 1);
+        sfx.complete();
+      } else if (ratio >= 0.6) {
+        sfx.correct(1);
+      } else {
+        sfx.wrong();
+      }
       onRecordAttempt(currentQ.id, ratio >= 0.7, ratio);
     } catch (err) {
       setAiState((prev) => ({
@@ -299,7 +316,9 @@ export function EssayPracticeView({
           <div className="border-b p-5" style={{ borderColor: 'var(--border)' }}>
             <h2 className="text-xl font-bold">
               Kết quả phân tích bài làm
-              {evalResult.completenessPct >= 80 && <CelebrationBurst triggerKey={burstKey} />}
+              {evalResult.completenessPct >= 80 && (
+                <CelebrationBurst triggerKey={burstKey} label="Đạt chuẩn!" />
+              )}
             </h2>
             <p className="mt-1 text-base" style={{ color: 'var(--text-secondary)' }}>
               {evalResult.summaryFeedback}

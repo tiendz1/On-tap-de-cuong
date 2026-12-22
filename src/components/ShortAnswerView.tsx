@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import type { DeckProgress, ShortAnswerQuestion } from '../types';
 import { evaluateShortAnswer } from '../utils/essayGrader';
+import { sfx } from '../utils/sfx';
 import { shuffleShortAnswerQuestions } from '../utils/shuffle';
 import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
@@ -36,6 +37,7 @@ export function ShortAnswerView({
   const [showHint, setShowHint] = useState(false);
   const [result, setResult] = useState<{ checked: boolean; isCorrect: boolean } | null>(null);
   const [burstKey, setBurstKey] = useState(0);
+  const [streak, setStreak] = useState(0);
 
   useEffect(() => {
     setWorkingQuestions(questions);
@@ -44,9 +46,11 @@ export function ShortAnswerView({
     setInputVal('');
     setShowHint(false);
     setResult(null);
+    setStreak(0);
   }, [questions]);
 
   function handleShuffle() {
+    sfx.flip();
     setWorkingQuestions(shuffleShortAnswerQuestions(questions));
     setIsShuffled(true);
     setShuffleTick((t) => t + 1);
@@ -54,6 +58,7 @@ export function ShortAnswerView({
     setInputVal('');
     setShowHint(false);
     setResult(null);
+    setStreak(0);
   }
 
   if (workingQuestions.length === 0) {
@@ -83,12 +88,22 @@ export function ShortAnswerView({
     if (!inputVal.trim()) return;
     const evalRes = evaluateShortAnswer(currentQ.acceptedAnswers, inputVal);
     setResult({ checked: true, isCorrect: evalRes.isCorrect });
-    if (evalRes.isCorrect) setBurstKey((k) => k + 1);
+    if (evalRes.isCorrect) {
+      const nextStreak = streak + 1;
+      setStreak(nextStreak);
+      setBurstKey((k) => k + 1);
+      sfx.correct(nextStreak);
+    } else {
+      setStreak(0);
+      sfx.wrong();
+    }
     onRecordAttempt(currentQ.id, evalRes.isCorrect, evalRes.isCorrect ? 1 : 0);
   }
 
   function handleSelfConfirmCorrect() {
     setResult({ checked: true, isCorrect: true });
+    setBurstKey((k) => k + 1);
+    sfx.correct(1);
     onRecordAttempt(currentQ.id, true, 1);
   }
 
@@ -119,7 +134,10 @@ export function ShortAnswerView({
 
           <button
             type="button"
-            onClick={() => onToggleFlag(currentQ.id)}
+            onClick={() => {
+              sfx.select();
+              onToggleFlag(currentQ.id);
+            }}
             className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
             style={
               isFlagged
@@ -179,6 +197,7 @@ export function ShortAnswerView({
               <button
                 type="button"
                 onClick={() => {
+                  sfx.click();
                   setInputVal('');
                   setResult(null);
                 }}
@@ -194,7 +213,10 @@ export function ShortAnswerView({
             <div>
               <button
                 type="button"
-                onClick={() => setShowHint((h) => !h)}
+                onClick={() => {
+                  sfx.select();
+                  setShowHint((h) => !h);
+                }}
                 className="flex items-center gap-1.5 text-sm font-medium"
                 style={{ color: 'var(--accent)' }}
               >
@@ -212,8 +234,8 @@ export function ShortAnswerView({
 
         {result?.checked && (
           <div
-            className={`mt-5 rounded-xl border p-4 ${
-              result.isCorrect ? 'animate-answer-pop' : 'animate-gentle-shake'
+            className={`mt-5 rounded-xl border-[1.5px] p-4 ${
+              result.isCorrect ? 'animate-correct-burst' : 'animate-wrong-thud'
             }`}
             style={{
               borderColor: result.isCorrect ? 'var(--ok)' : 'var(--err)',
@@ -225,7 +247,7 @@ export function ShortAnswerView({
                 <>
                   <CheckCircle2 className="h-5 w-5" style={{ color: 'var(--ok)' }} />
                   Chính xác!
-                  <CelebrationBurst triggerKey={burstKey} />
+                  <CelebrationBurst triggerKey={burstKey} label="+1" />
                 </>
               ) : (
                 <>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2, Flag, RotateCcw, Shuffle, XCircle } from 'lucide-react';
 import type { DeckProgress, StatementKey, TrueFalseQuestion } from '../types';
+import { sfx } from '../utils/sfx';
 import { shuffleTrueFalseQuestions } from '../utils/shuffle';
 import { calculateThptTrueFalseScore } from '../utils/srs';
 import { CelebrationBurst } from './CelebrationBurst';
@@ -40,6 +41,7 @@ export function TrueFalsePracticeView({
   }, [questions]);
 
   function handleShuffle() {
+    sfx.flip();
     setWorkingQuestions(shuffleTrueFalseQuestions(questions));
     setIsShuffled(true);
     setShuffleTick((t) => t + 1);
@@ -69,6 +71,7 @@ export function TrueFalsePracticeView({
 
   function handleSelectStatement(stmtKey: StatementKey, value: boolean) {
     if (isChecked) return;
+    sfx.select();
     setAnswersMap((prev) => ({
       ...prev,
       [currentQ.id]: {
@@ -86,11 +89,17 @@ export function TrueFalsePracticeView({
     setCheckedMap((prev) => ({ ...prev, [currentQ.id]: true }));
     if (correctCount === currentQ.statements.length) {
       setBurstKey((k) => k + 1);
+      sfx.complete();
+    } else if (correctCount >= 2) {
+      sfx.correct(1);
+    } else {
+      sfx.wrong();
     }
     onRecordAttempt(currentQ.id, correctCount === currentQ.statements.length, thptScore);
   }
 
   function handleRetryQuestion() {
+    sfx.click();
     setAnswersMap((prev) => {
       const next = { ...prev };
       delete next[currentQ.id];
@@ -133,7 +142,10 @@ export function TrueFalsePracticeView({
           </button>
           <button
             type="button"
-            onClick={() => onToggleFlag(currentQ.id)}
+            onClick={() => {
+              sfx.select();
+              onToggleFlag(currentQ.id);
+            }}
             className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
             style={
               isFlagged
@@ -208,7 +220,9 @@ export function TrueFalsePracticeView({
             return (
               <div
                 key={stmt.key}
-                className="p-4"
+                className={`p-4 ${
+                  isRight ? 'animate-correct-burst' : isWrong ? 'animate-wrong-thud' : ''
+                }`}
                 style={{
                   borderColor: 'var(--border)',
                   backgroundColor: isRight
@@ -300,7 +314,9 @@ export function TrueFalsePracticeView({
             <div className="text-base font-semibold tabular-nums">
               Kết quả: đúng {correctCount}/{currentQ.statements.length} ý · Điểm chuẩn:{' '}
               <span style={{ color: 'var(--accent)' }}>{thptScore.toFixed(2)} / 1.00</span>
-              {correctCount === currentQ.statements.length && <CelebrationBurst triggerKey={burstKey} />}
+              {correctCount === currentQ.statements.length && (
+                <CelebrationBurst triggerKey={burstKey} label="+1.00đ" />
+              )}
             </div>
           )}
         </div>

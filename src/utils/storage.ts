@@ -9,6 +9,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'light',
   accentPreset: 'ocean',
   customAccentHex: '#2563eb',
+  soundEnabled: true,
+  soundVolume: 0.7,
   geminiApiKey: '',
   geminiModel: 'auto',
   pomodoroFocusMin: 25,

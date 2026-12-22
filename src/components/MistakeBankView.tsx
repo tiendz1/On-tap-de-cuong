@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2, Shuffle, Trash2 } from 'lucide-react';
 import type { DeckProgress, StudyDeck, StudyTab } from '../types';
+import { sfx } from '../utils/sfx';
 import {
   shuffleEssayQuestions,
   shuffleMcqQuestions,
@@ -51,6 +52,7 @@ export function MistakeBankView({
   const total = wrongMcq.length + wrongTf.length + wrongSa.length + wrongEssay.length;
 
   function handleShuffleMistakes() {
+    sfx.flip();
     setShuffledData({
       mcq: shuffleMcqQuestions(baseWrongMcq),
       tf: shuffleTrueFalseQuestions(baseWrongTf),

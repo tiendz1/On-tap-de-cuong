@@ -8,6 +8,8 @@ import {
   RefreshCw,
   RotateCcw,
   Smartphone,
+  Volume2,
+  VolumeX,
   X,
 } from 'lucide-react';
 import type { AppSettings, StudyDeck } from '../types';
@@ -22,6 +24,7 @@ import {
   promptPwaInstall,
   subscribePwaInstallChange,
 } from '../utils/pwa';
+import { configureSfx, sfx } from '../utils/sfx';
 
 interface SettingsModalProps {
   settings: AppSettings;
@@ -49,6 +52,8 @@ export function SettingsModal({
   const [model, setModel] = useState(settings.geminiModel || 'auto');
   const [focusMin, setFocusMin] = useState(settings.pomodoroFocusMin);
   const [breakMin, setBreakMin] = useState(settings.pomodoroBreakMin);
+  const [soundEnabled, setSoundEnabled] = useState(settings.soundEnabled ?? true);
+  const [soundVolume, setSoundVolume] = useState(settings.soundVolume ?? 0.7);
   const [pwaAvailable, setPwaAvailable] = useState(() => canPromptPwaInstall());
   const [standalone] = useState(() => isRunningStandalone());
 
@@ -98,8 +103,11 @@ export function SettingsModal({
   }
 
   function handleSave() {
+    sfx.click();
     onUpdateSettings({
       ...settings,
+      soundEnabled,
+      soundVolume,
       geminiApiKey: apiKey.trim(),
       geminiModel: model.trim() || 'auto',
       pomodoroFocusMin: Math.max(5, Math.min(90, Number(focusMin) || 25)),
@@ -146,13 +154,115 @@ export function SettingsModal({
         </div>
 
         <div className="space-y-5">
+          {/* SFX Sound Settings */}
+          <div className="space-y-3 border-b pb-5" style={{ borderColor: 'var(--border)' }}>
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-sm font-semibold">
+                {soundEnabled ? (
+                  <Volume2 className="h-4 w-4" style={{ color: 'var(--accent)' }} />
+                ) : (
+                  <VolumeX className="h-4 w-4" style={{ color: 'var(--text-secondary)' }} />
+                )}
+                <span>Âm thanh hiệu ứng (SFX)</span>
+              </div>
+
+              <div
+                className="flex rounded-lg border p-0.5 text-xs font-semibold"
+                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-subtle)' }}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSoundEnabled(true);
+                    configureSfx({ enabled: true, volume: soundVolume });
+                    sfx.toggle(true, true);
+                  }}
+                  className="tf-toggle-btn rounded-md px-2.5 py-1"
+                  style={{
+                    backgroundColor: soundEnabled ? 'var(--bg-surface)' : 'transparent',
+                    color: soundEnabled ? 'var(--accent)' : 'var(--text-secondary)',
+                  }}
+                >
+                  Bật
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSoundEnabled(false);
+                    configureSfx({ enabled: false });
+                  }}
+                  className="tf-toggle-btn rounded-md px-2.5 py-1"
+                  style={{
+                    backgroundColor: !soundEnabled ? 'var(--bg-surface)' : 'transparent',
+                    color: !soundEnabled ? 'var(--text-primary)' : 'var(--text-secondary)',
+                  }}
+                >
+                  Tắt
+                </button>
+              </div>
+            </div>
+
+            {soundEnabled && (
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-3">
+                  <span className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
+                    Âm lượng
+                  </span>
+                  <input
+                    type="range"
+                    min={0.1}
+                    max={1}
+                    step={0.05}
+                    value={soundVolume}
+                    onChange={(e) => {
+                      const v = Number(e.target.value);
+                      setSoundVolume(v);
+                      configureSfx({ enabled: true, volume: v });
+                    }}
+                    className="flex-1 cursor-pointer accent-[var(--accent)]"
+                    aria-label="Âm lượng hiệu ứng âm thanh"
+                  />
+                  <span className="w-10 text-right text-xs font-semibold tabular-nums">
+                    {Math.round(soundVolume * 100)}%
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      configureSfx({ enabled: true, volume: soundVolume });
+                      sfx.correct(1, true);
+                    }}
+                    className="btn-secondary px-2.5 py-1 text-xs"
+                  >
+                    Nghe thử: Trả lời đúng
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      configureSfx({ enabled: true, volume: soundVolume });
+                      sfx.wrong(true);
+                    }}
+                    className="btn-secondary px-2.5 py-1 text-xs"
+                  >
+                    Nghe thử: Trả lời sai
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
           {/* Export PDF & JSON quick bar */}
-          <div className="surface-subtle space-y-2.5 p-3.5">
+          <div className="space-y-2.5 border-b pb-5" style={{ borderColor: 'var(--border)' }}>
             <div className="text-sm font-semibold">Xuất bản in / PDF bộ đề đang học</div>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
-                onClick={() => exportDeckToPdf(activeDeck, 'exam')}
+                onClick={() => {
+                  sfx.click();
+                  exportDeckToPdf(activeDeck, 'exam');
+                }}
                 className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
               >
                 <FileText className="h-4 w-4" />
@@ -160,7 +270,10 @@ export function SettingsModal({
               </button>
               <button
                 type="button"
-                onClick={() => exportDeckToPdf(activeDeck, 'answer_key')}
+                onClick={() => {
+                  sfx.click();
+                  exportDeckToPdf(activeDeck, 'answer_key');
+                }}
                 className="btn-primary flex items-center gap-1.5 px-3 py-1.5 text-sm"
               >
                 <FileCheck2 className="h-4 w-4" />
@@ -168,7 +281,10 @@ export function SettingsModal({
               </button>
               <button
                 type="button"
-                onClick={handleExportDeck}
+                onClick={() => {
+                  sfx.click();
+                  handleExportDeck();
+                }}
                 className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
               >
                 <Download className="h-4 w-4" />
@@ -179,7 +295,7 @@ export function SettingsModal({
 
           {/* Install PWA app */}
           {!standalone && (
-            <div className="surface-subtle flex flex-col justify-between gap-2.5 p-3.5 sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-2.5 border-b pb-5 sm:flex-row sm:items-center" style={{ borderColor: 'var(--border)' }}>
               <div className="flex items-start gap-2.5">
                 <Smartphone className="mt-0.5 h-4.5 w-4.5 shrink-0" style={{ color: 'var(--accent)' }} />
                 <div>

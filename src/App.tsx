@@ -14,8 +14,11 @@ import {
   PenLine,
   Settings,
   ShieldCheck,
+  SlidersHorizontal,
   Target,
   Type,
+  Volume2,
+  VolumeX,
   X,
 } from 'lucide-react';
 import { SAMPLE_DECK_ID, SAMPLE_STUDY_DECK } from './data/sampleDeck';
@@ -54,6 +57,7 @@ import type {
   StudyDeck,
   StudyTab,
 } from './types';
+import { configureSfx, sfx } from './utils/sfx';
 import { reviewSrsCard } from './utils/srs';
 import { applyThemePalette } from './utils/themePalettes';
 import {
@@ -69,6 +73,17 @@ import {
 } from './utils/storage';
 
 const USER_NOTES_KEY = 'on_de_cuong_user_notes_v1';
+const TOOLBAR_OPEN_KEY = 'on_de_cuong_toolbar_open_v1';
+
+function loadToolbarOpen(): boolean {
+  try {
+    const raw = localStorage.getItem(TOOLBAR_OPEN_KEY);
+    if (raw !== null) return raw === '1';
+  } catch {
+    // Ignore
+  }
+  return typeof window !== 'undefined' ? window.innerWidth >= 1024 : true;
+}
 
 function loadUserNotesMap(): Record<string, string> {
   try {
@@ -106,6 +121,9 @@ export default function App() {
   const [adminModalOpen, setAdminModalOpen] = useState(false);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [deckMenuOpen, setDeckMenuOpen] = useState(false);
+  const [toolbarOpen, setToolbarOpen] = useState<boolean>(() => loadToolbarOpen());
+  const [toolbarOverflowReady, setToolbarOverflowReady] = useState<boolean>(() => loadToolbarOpen());
+  const [lastPracticeTab, setLastPracticeTab] = useState<StudyTab>('mcq');
 
   // Subscribe to Firebase Auth & verify Admin status against Firestore `admins`
   useEffect(() => {
@@ -166,8 +184,27 @@ export default function App() {
 
   useEffect(() => {
     applyThemePalette(settings.theme, settings.accentPreset, settings.customAccentHex);
+    configureSfx({
+      enabled: settings.soundEnabled ?? true,
+      volume: settings.soundVolume ?? 0.7,
+    });
     saveSettings(settings);
   }, [settings]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(TOOLBAR_OPEN_KEY, toolbarOpen ? '1' : '0');
+    } catch {
+      // Ignore
+    }
+    if (!toolbarOpen) {
+      setToolbarOverflowReady(false);
+      setDeckMenuOpen(false);
+      return;
+    }
+    const t = window.setTimeout(() => setToolbarOverflowReady(true), 230);
+    return () => window.clearTimeout(t);
+  }, [toolbarOpen]);
 
   useEffect(() => {
     if (!isFirebaseConfigured) {
@@ -418,6 +455,25 @@ export default function App() {
     },
   ];
 
+  const practiceSubTabs: Array<{
+    id: StudyTab;
+    label: string;
+    count?: number;
+    icon: typeof CheckCircle2;
+  }> = [
+    { id: 'mcq', label: 'Trắc nghiệm', count: activeDeck.mcq.length, icon: CheckCircle2 },
+    { id: 'true_false', label: 'Đúng / Sai', count: activeDeck.trueFalse.length, icon: Target },
+    { id: 'short_answer', label: 'Trả lời ngắn', count: activeDeck.shortAnswer.length, icon: Type },
+    { id: 'essay', label: 'Tự luận', count: activeDeck.essay.length, icon: PenLine },
+    { id: 'flashcards', label: 'Flashcards', count: activeDeck.flashcards.length, icon: Layers },
+    { id: 'outline', label: 'Đề cương', icon: BookOpen },
+    {
+      id: 'upload',
+      label: isFirebaseConfigured ? 'Quản trị đề' : 'Tải & Sửa đề',
+      icon: FileUp,
+    },
+  ];
+
   const practiceTabIds: StudyTab[] = [
     'mcq',
     'true_false',
@@ -430,50 +486,235 @@ export default function App() {
   const isPracticeTabActive = practiceTabIds.includes(activeTab);
 
   function selectTab(tab: StudyTab) {
+    sfx.click();
+    if (practiceTabIds.includes(tab)) {
+      setLastPracticeTab(tab);
+    }
     setActiveTab(tab);
     setMobileSheetOpen(false);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }
 
+  function handleToggleSound() {
+    const next = !(settings.soundEnabled ?? true);
+    configureSfx({ enabled: next, volume: settings.soundVolume ?? 0.7 });
+    if (next) sfx.toggle(true, true);
+    setSettings((s) => ({ ...s, soundEnabled: next }));
+  }
+
+  function handleToggleToolbar() {
+    const next = !toolbarOpen;
+    sfx.toggle(next);
+    setToolbarOpen(next);
+  }
+
+  const primaryDesktopNav: Array<{
+    id: 'dashboard' | 'library' | 'practice' | 'exam' | 'mistakes';
+    label: string;
+    icon: typeof LayoutDashboard;
+    count?: number;
+    active: boolean;
+    onClick: () => void;
+  }> = [
+    {
+      id: 'dashboard',
+      label: 'Tổng quan',
+      icon: LayoutDashboard,
+      active: activeTab === 'dashboard',
+      onClick: () => selectTab('dashboard'),
+    },
+    {
+      id: 'library',
+      label: 'Thư viện',
+      icon: Library,
+      count: decks.length,
+      active: activeTab === 'library',
+      onClick: () => selectTab('library'),
+    },
+    {
+      id: 'practice',
+      label: 'Luyện tập',
+      icon: Grid2x2,
+      active: isPracticeTabActive,
+      onClick: () => selectTab(lastPracticeTab),
+    },
+    {
+      id: 'exam',
+      label: 'Thi thử',
+      icon: ClipboardCheck,
+      active: activeTab === 'exam',
+      onClick: () => selectTab('exam'),
+    },
+    {
+      id: 'mistakes',
+      label: 'Câu sai',
+      icon: AlertCircle,
+      count: activeProgress.mistakeIds.length,
+      active: activeTab === 'mistakes',
+      onClick: () => selectTab('mistakes'),
+    },
+  ];
+
   return (
     <div className="relative min-h-screen" style={{ color: 'var(--text-primary)' }}>
-      {/* Animated Solid Brand Loadscreen */}
+      {/* Atmospheric Floating-Particle Loadscreen */}
       <LoadScreen ready={!cloudLoading} />
 
-      {/* Solid Crisp Single-Line Top Header with Safe-Area Top Inset */}
+      {/* Single-Row Crisp Primary Navigation Bar */}
       <header
         className="solid-bar safe-header sticky top-0 z-30 border-b"
         style={{ borderColor: 'var(--border)' }}
       >
-        <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-2 px-3.5 sm:h-15 sm:gap-3 sm:px-5">
-          <div className="flex min-w-0 items-center gap-2 sm:gap-3.5">
+        <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-2 px-3.5 sm:px-5">
+          {/* Brand Wordmark */}
+          <button
+            type="button"
+            onClick={() => selectTab('dashboard')}
+            className="group flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap border-0 bg-transparent p-0 text-left sm:gap-2.5"
+          >
+            <span className="transition-transform duration-150 group-hover:-translate-y-0.5 group-active:scale-95">
+              <BrandMark size={28} />
+            </span>
+            <span
+              className="text-lg font-extrabold tracking-tight sm:text-xl"
+              style={{ color: 'var(--text-primary)', letterSpacing: '-0.025em' }}
+            >
+              Ôn Đề Cương
+            </span>
+          </button>
+
+          {/* Primary 5-Item Desktop Navigation */}
+          <nav
+            className="hidden items-center gap-1 lg:flex"
+            aria-label="Điều hướng chính"
+          >
+            {primaryDesktopNav.map((item) => {
+              const Icon = item.icon;
+              const isMistakeAlert = item.id === 'mistakes' && (item.count ?? 0) > 0;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={item.onClick}
+                  className="nav-tab-h flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold"
+                  style={{
+                    backgroundColor: item.active ? 'var(--accent-soft)' : 'transparent',
+                    color: item.active ? 'var(--accent)' : 'var(--text-secondary)',
+                  }}
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span>{item.label}</span>
+                  {typeof item.count === 'number' && (item.id !== 'mistakes' || item.count > 0) && (
+                    <span
+                      className="rounded-md px-1.5 py-0.5 text-xs font-bold tabular-nums"
+                      style={{
+                        backgroundColor: isMistakeAlert
+                          ? 'var(--err)'
+                          : item.active
+                          ? 'var(--bg-surface)'
+                          : 'var(--bg-subtle)',
+                        color: isMistakeAlert
+                          ? '#ffffff'
+                          : item.active
+                          ? 'var(--accent)'
+                          : 'var(--text-secondary)',
+                      }}
+                    >
+                      {item.count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Always-Accessible Quick Actions: Sound Toggle + Collapsible Utility Bar Toggle */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
-              onClick={() => selectTab('dashboard')}
-              className="group flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap border-0 bg-transparent p-0 text-left sm:gap-2.5"
+              onClick={handleToggleSound}
+              className="btn-secondary flex h-9 items-center gap-1.5 px-2.5 text-sm sm:px-3"
+              style={
+                settings.soundEnabled
+                  ? {
+                      borderColor: 'var(--accent)',
+                      backgroundColor: 'var(--accent-soft)',
+                      color: 'var(--accent)',
+                    }
+                  : undefined
+              }
+              aria-pressed={settings.soundEnabled}
+              title={settings.soundEnabled ? 'Tắt âm thanh hiệu ứng' : 'Bật âm thanh hiệu ứng'}
             >
-              <span className="transition-transform duration-150 group-hover:scale-105 group-active:scale-95">
-                <BrandMark size={28} />
-              </span>
-              <span
-                className="text-base font-extrabold tracking-tight sm:text-xl"
-                style={{ color: 'var(--text-primary)' }}
-              >
-                Ôn Đề Cương
+              {settings.soundEnabled ? (
+                <Volume2 className="h-4 w-4 shrink-0" />
+              ) : (
+                <VolumeX className="h-4 w-4 shrink-0" />
+              )}
+              <span className="hidden sm:inline">
+                {settings.soundEnabled ? 'Âm thanh' : 'Đã tắt tiếng'}
               </span>
             </button>
 
-            <div className="hidden h-5 w-px md:block" style={{ backgroundColor: 'var(--border)' }} />
+            <button
+              type="button"
+              onClick={handleToggleToolbar}
+              className="btn-secondary flex h-9 items-center gap-1.5 px-2.5 text-sm sm:px-3"
+              style={
+                toolbarOpen
+                  ? {
+                      borderColor: 'var(--border-strong)',
+                      backgroundColor: 'var(--bg-subtle)',
+                    }
+                  : undefined
+              }
+              aria-expanded={toolbarOpen}
+              aria-controls="collapsible-utility-bar"
+              title={toolbarOpen ? 'Thu gọn thanh tiện ích' : 'Mở thanh tiện ích'}
+            >
+              <SlidersHorizontal className="h-4 w-4 shrink-0" />
+              <span>Tiện ích</span>
+              <ChevronDown
+                className="h-3.5 w-3.5 shrink-0"
+                style={{
+                  transform: toolbarOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 180ms cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
+              />
+            </button>
+          </div>
+        </div>
+      </header>
 
-            <div className="relative hidden md:block">
+      {/* Collapsible Utility Toolbar — Clear Labeled Controls, Hideable for Pure Focus */}
+      <div
+        id="collapsible-utility-bar"
+        className={`utility-collapse border-b ${toolbarOpen ? 'is-open' : ''} ${
+          toolbarOverflowReady ? 'allow-overflow' : ''
+        }`}
+        style={{
+          backgroundColor: 'var(--bg-surface)',
+          borderColor: toolbarOpen ? 'var(--border)' : 'transparent',
+        }}
+      >
+        <div className="utility-collapse-inner">
+          <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 sm:px-5">
+            {/* Deck Switcher */}
+            <div className="relative min-w-0 flex-1 sm:flex-none">
               <button
                 type="button"
-                onClick={() => setDeckMenuOpen((o) => !o)}
+                onClick={() => {
+                  sfx.click();
+                  setDeckMenuOpen((o) => !o);
+                }}
                 aria-label="Chọn bộ đề cương"
                 aria-expanded={deckMenuOpen}
-                className="btn-secondary flex h-9 w-[265px] items-center justify-between gap-2 px-3 text-left text-sm font-medium"
+                className="btn-secondary flex h-9 w-full items-center justify-between gap-2 px-3 text-left text-sm font-medium sm:w-[270px]"
               >
-                <span className="truncate">{activeDeck.title}</span>
+                <span className="flex min-w-0 items-center gap-2">
+                  <BookOpen className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
+                  <span className="truncate">{activeDeck.title}</span>
+                </span>
                 <ChevronDown
                   className="h-4 w-4 shrink-0"
                   style={{ color: 'var(--text-secondary)' }}
@@ -487,7 +728,7 @@ export default function App() {
                     aria-hidden="true"
                   />
                   <div
-                    className="surface-popover animate-popover-in absolute left-0 top-11 z-50 max-h-72 w-80 overflow-y-auto p-1.5"
+                    className="surface-popover animate-popover-in absolute left-0 top-11 z-50 max-h-72 w-full min-w-[280px] overflow-y-auto p-1.5 sm:w-80"
                     role="listbox"
                   >
                     {decks.map((d) => {
@@ -497,10 +738,11 @@ export default function App() {
                           key={d.id}
                           type="button"
                           onClick={() => {
+                            sfx.select();
                             setActiveDeckId(d.id);
                             setDeckMenuOpen(false);
                           }}
-                          className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm font-medium"
+                          className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium"
                           style={{
                             backgroundColor: selected ? 'var(--accent-soft)' : 'transparent',
                             color: selected ? 'var(--accent)' : 'var(--text-primary)',
@@ -520,141 +762,96 @@ export default function App() {
                 </>
               )}
             </div>
-          </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <button
-              type="button"
-              onClick={() => setAdminModalOpen(true)}
-              className="btn-secondary hidden h-9 items-center gap-1.5 px-3 text-sm sm:flex"
-              style={
-                isAdmin
-                  ? {
-                      borderColor: 'var(--accent)',
-                      backgroundColor: 'var(--accent-soft)',
-                      color: 'var(--accent)',
-                    }
-                  : undefined
-              }
-              title="Cổng đăng nhập Quản trị viên (Admin)"
-            >
-              <ShieldCheck className="h-4 w-4 shrink-0" />
-              <span>{isAdmin ? 'Admin' : 'Đăng nhập Admin'}</span>
-            </button>
+            {/* Clearly Labeled Utility Buttons */}
+            <div className="flex flex-wrap items-center gap-2">
+              <PomodoroControl
+                focusMinutes={settings.pomodoroFocusMin}
+                breakMinutes={settings.pomodoroBreakMin}
+                onMinuteCompleted={handlePomodoroMinute}
+              />
 
-            <PomodoroControl
-              focusMinutes={settings.pomodoroFocusMin}
-              breakMinutes={settings.pomodoroBreakMin}
-              onMinuteCompleted={handlePomodoroMinute}
-            />
+              <ThemePalettePicker
+                theme={settings.theme}
+                accentPreset={settings.accentPreset}
+                customAccentHex={settings.customAccentHex}
+                onToggleTheme={() =>
+                  setSettings((s) => ({ ...s, theme: s.theme === 'light' ? 'dark' : 'light' }))
+                }
+                onChange={(preset, customHex) =>
+                  setSettings((s) => ({
+                    ...s,
+                    accentPreset: preset,
+                    customAccentHex: customHex ?? s.customAccentHex,
+                  }))
+                }
+              />
 
-            <ThemePalettePicker
-              theme={settings.theme}
-              accentPreset={settings.accentPreset}
-              customAccentHex={settings.customAccentHex}
-              onToggleTheme={() =>
-                setSettings((s) => ({ ...s, theme: s.theme === 'light' ? 'dark' : 'light' }))
-              }
-              onChange={(preset, customHex) =>
-                setSettings((s) => ({
-                  ...s,
-                  accentPreset: preset,
-                  customAccentHex: customHex ?? s.customAccentHex,
-                }))
-              }
-            />
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.click();
+                  setSettingsOpen(true);
+                }}
+                className="btn-secondary flex h-9 items-center gap-1.5 px-3 text-sm"
+                title="Cài đặt âm thanh, AI, Pomodoro và xuất PDF"
+              >
+                <Settings className="h-4 w-4 shrink-0" />
+                <span>Cài đặt & PDF</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setSettingsOpen(true)}
-              className="btn-secondary flex h-9 w-9 items-center justify-center p-0"
-              aria-label="Cài đặt AI và sao lưu"
-              title="Cài đặt AI, Pomodoro & Xuất file"
-            >
-              <Settings className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-      </header>
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.click();
+                  if (canUpload) {
+                    selectTab('upload');
+                  } else {
+                    setAdminModalOpen(true);
+                  }
+                }}
+                className="btn-secondary flex h-9 items-center gap-1.5 px-3 text-sm"
+                style={
+                  isAdmin || activeTab === 'upload'
+                    ? {
+                        borderColor: 'var(--accent)',
+                        backgroundColor: 'var(--accent-soft)',
+                        color: 'var(--accent)',
+                      }
+                    : undefined
+                }
+                title="Quản trị kho đề & Đăng nhập Admin"
+              >
+                <ShieldCheck className="h-4 w-4 shrink-0" />
+                <span>{canUpload ? 'Quản trị đề' : 'Đăng nhập Admin'}</span>
+              </button>
 
-      {/* Horizontal Desktop Navigation Bar */}
-      <nav
-        className="hidden border-b lg:block"
-        style={{
-          backgroundColor: 'var(--bg-surface)',
-          borderColor: 'var(--border)',
-        }}
-        aria-label="Điều hướng chế độ học"
-      >
-        <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-4 px-5 py-2">
-          <div className="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto py-0.5">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeTab === item.id;
-              const shortDesktopLabels: Partial<Record<StudyTab, string>> = {
-                library: 'Thư viện',
-                outline: 'Đề cương',
-                essay: 'Tự luận',
-                flashcards: 'Flashcards',
-                exam: 'Thi thử',
-                mistakes: 'Câu sai',
-                upload: isFirebaseConfigured ? 'Quản trị' : 'Tải đề',
-              };
-              const label = shortDesktopLabels[item.id] || item.label;
-
-              return (
+              {isFirebaseConfigured && isAdmin && (
                 <button
-                  key={item.id}
                   type="button"
-                  onClick={() => selectTab(item.id)}
-                  className="nav-tab-h flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium"
-                  style={{
-                    backgroundColor: isActive ? 'var(--accent-soft)' : 'transparent',
-                    color: isActive ? 'var(--accent)' : 'var(--text-secondary)',
-                    fontWeight: isActive ? 600 : 500,
+                  onClick={() => {
+                    sfx.click();
+                    setAdminModalOpen(true);
                   }}
+                  className="btn-secondary flex h-9 items-center gap-1.5 px-2.5 text-sm"
+                  title="Tài khoản Quản trị viên"
                 >
-                  <Icon className="h-4 w-4 shrink-0" />
-                  <span>{label}</span>
-                  {typeof item.count === 'number' && (
-                    <span
-                      className="rounded-md px-1.5 py-0.5 text-xs tabular-nums"
-                      style={{
-                        backgroundColor:
-                          item.id === 'mistakes' && item.count > 0
-                            ? 'var(--err-soft)'
-                            : isActive
-                            ? 'var(--bg-surface)'
-                            : 'var(--bg-subtle)',
-                        color:
-                          item.id === 'mistakes' && item.count > 0
-                            ? 'var(--err)'
-                            : isActive
-                            ? 'var(--accent)'
-                            : 'var(--text-secondary)',
-                        fontWeight: item.id === 'mistakes' && item.count > 0 ? 700 : 600,
-                      }}
-                    >
-                      {item.count}
-                    </span>
-                  )}
+                  <span>Tài khoản</span>
                 </button>
-              );
-            })}
-          </div>
+              )}
+            </div>
 
-          {/* Compact Horizontal Progress Meter */}
-          <div
-            className="hidden shrink-0 items-center gap-2.5 border-l pl-4 xl:flex"
-            style={{ borderColor: 'var(--border)' }}
-            title={`Đã đạt chuẩn ${masteredDeckCount} / ${totalDeckQuestions} câu hỏi`}
-          >
-            <div className="text-right">
-              <div className="text-xs font-semibold tabular-nums" style={{ color: 'var(--accent)' }}>
-                {deckMasteryPct}% nắm vững
-              </div>
+            {/* Compact Mastery Indicator on Wide Screens */}
+            <div
+              className="hidden shrink-0 items-center gap-2.5 border-l pl-4 xl:flex"
+              style={{ borderColor: 'var(--border)' }}
+              title={`Đã nắm vững ${masteredDeckCount} / ${totalDeckQuestions} câu hỏi`}
+            >
+              <span className="text-xs font-bold tabular-nums" style={{ color: 'var(--accent)' }}>
+                {deckMasteryPct}%
+              </span>
               <div
-                className="mt-1 h-1.5 w-24 overflow-hidden rounded-full"
+                className="h-1.5 w-20 overflow-hidden rounded-full"
                 style={{ backgroundColor: 'var(--bg-subtle)' }}
               >
                 <div
@@ -668,10 +865,53 @@ export default function App() {
             </div>
           </div>
         </div>
-      </nav>
+      </div>
 
       {/* Main Centered Study Workspace */}
-      <div className="relative z-10 mx-auto max-w-[1140px] px-3.5 py-5 sm:px-5 sm:py-6">
+      <div className="relative z-10 mx-auto max-w-[1120px] px-3.5 py-5 sm:px-5 sm:py-6">
+        {/* Contextual Practice Mode Sub-Strip (Desktop — only when inside Luyện tập) */}
+        {isPracticeTabActive && (
+          <div
+            className="no-scrollbar mb-5 hidden items-center gap-1 overflow-x-auto rounded-xl border p-1 lg:flex"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: 'var(--border)',
+              boxShadow: 'var(--shadow-sm)',
+            }}
+            role="tablist"
+            aria-label="Chọn dạng bài luyện tập"
+          >
+            {practiceSubTabs.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => selectTab(item.id)}
+                  className="nav-tab-h flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold"
+                  style={{
+                    backgroundColor: isActive ? 'var(--accent)' : 'transparent',
+                    color: isActive ? 'var(--accent-text)' : 'var(--text-secondary)',
+                  }}
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span>{item.label}</span>
+                  {typeof item.count === 'number' && (
+                    <span
+                      className="text-xs tabular-nums"
+                      style={{ opacity: isActive ? 0.88 : 0.72 }}
+                    >
+                      ({item.count})
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
         <main className="mobile-main-pad min-w-0 lg:pb-12">
           <div key={`${activeDeck.id}-${activeTab}`} className="animate-view-enter">
             {activeTab === 'dashboard' && (

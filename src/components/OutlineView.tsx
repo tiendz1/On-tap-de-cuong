@@ -2,8 +2,77 @@ import { useMemo, useState } from 'react';
 import { Eye, EyeOff, FileCheck2, FileText, Search, StickyNote } from 'lucide-react';
 import type { StudyDeck } from '../types';
 import { exportDeckToPdf } from '../utils/pdfExporter';
+import { sfx } from '../utils/sfx';
 import { QuestionImage } from './QuestionImage';
 import { RichText } from './RichText';
+
+function renderInlineEmphasis(line: string) {
+  const tokens = line.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  return tokens.map((tok, i) => {
+    if (tok.startsWith('**') && tok.endsWith('**')) {
+      return (
+        <strong key={i} className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+          <RichText text={tok.slice(2, -2)} />
+        </strong>
+      );
+    }
+    if (tok.startsWith('*') && tok.endsWith('*') && tok.length > 2) {
+      return (
+        <em key={i}>
+          <RichText text={tok.slice(1, -1)} />
+        </em>
+      );
+    }
+    return <RichText key={i} text={tok} />;
+  });
+}
+
+function SummaryNotesRenderer({ notes }: { notes: string }) {
+  const lines = notes.split('\n');
+  return (
+    <div className="max-w-[68ch] space-y-2 text-base leading-relaxed">
+      {lines.map((raw, idx) => {
+        const line = raw.trimEnd();
+        if (!line.trim()) return <div key={idx} className="h-2" />;
+        const h3 = line.match(/^#{2,3}\s+(.+)$/);
+        if (h3) {
+          return (
+            <h3
+              key={idx}
+              className="mt-4 pt-2 text-lg font-bold first:mt-0 first:pt-0"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              {renderInlineEmphasis(h3[1])}
+            </h3>
+          );
+        }
+        const subBullet = line.match(/^\s{2,}[+-]\s+(.+)$/);
+        if (subBullet) {
+          return (
+            <div key={idx} className="flex items-start gap-2 pl-6 text-base" style={{ color: 'var(--text-secondary)' }}>
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: 'var(--text-muted)' }} />
+              <span>{renderInlineEmphasis(subBullet[1])}</span>
+            </div>
+          );
+        }
+        const bullet = line.match(/^[-+•]\s+(.+)$/);
+        if (bullet) {
+          return (
+            <div key={idx} className="flex items-start gap-2.5 pl-2 text-base">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: 'var(--accent)' }} />
+              <span>{renderInlineEmphasis(bullet[1])}</span>
+            </div>
+          );
+        }
+        return (
+          <p key={idx} className="m-0">
+            {renderInlineEmphasis(line)}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
 
 interface OutlineViewProps {
   deck: StudyDeck;
@@ -67,8 +136,11 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
           <div className="flex rounded-lg border p-0.5 text-sm" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-surface)' }}>
             <button
               type="button"
-              onClick={() => setActiveSection('questions')}
-              className="rounded-md px-3 py-1.5 font-medium"
+              onClick={() => {
+                sfx.select();
+                setActiveSection('questions');
+              }}
+              className="tf-toggle-btn rounded-md px-3 py-1.5 font-medium"
               style={{
                 backgroundColor: activeSection === 'questions' ? 'var(--accent-soft)' : 'transparent',
                 color: activeSection === 'questions' ? 'var(--accent)' : 'var(--text-secondary)',
@@ -78,8 +150,11 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
             </button>
             <button
               type="button"
-              onClick={() => setActiveSection('summary')}
-              className="rounded-md px-3 py-1.5 font-medium"
+              onClick={() => {
+                sfx.select();
+                setActiveSection('summary');
+              }}
+              className="tf-toggle-btn rounded-md px-3 py-1.5 font-medium"
               style={{
                 backgroundColor: activeSection === 'summary' ? 'var(--accent-soft)' : 'transparent',
                 color: activeSection === 'summary' ? 'var(--accent)' : 'var(--text-secondary)',
@@ -89,8 +164,11 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
             </button>
             <button
               type="button"
-              onClick={() => setActiveSection('notes')}
-              className="rounded-md px-3 py-1.5 font-medium"
+              onClick={() => {
+                sfx.select();
+                setActiveSection('notes');
+              }}
+              className="tf-toggle-btn rounded-md px-3 py-1.5 font-medium"
               style={{
                 backgroundColor: activeSection === 'notes' ? 'var(--accent-soft)' : 'transparent',
                 color: activeSection === 'notes' ? 'var(--accent)' : 'var(--text-secondary)',
@@ -121,7 +199,10 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
 
             <button
               type="button"
-              onClick={() => exportDeckToPdf(deck, 'exam')}
+              onClick={() => {
+                sfx.click();
+                exportDeckToPdf(deck, 'exam');
+              }}
               className="btn-secondary flex items-center justify-center gap-1.5 px-3 py-2 text-sm"
               title="In hoặc lưu file PDF đề trắng không lộ đáp án"
             >
@@ -131,7 +212,10 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
 
             <button
               type="button"
-              onClick={() => exportDeckToPdf(deck, 'answer_key')}
+              onClick={() => {
+                sfx.click();
+                exportDeckToPdf(deck, 'answer_key');
+              }}
               className="btn-primary flex items-center justify-center gap-1.5 px-3.5 py-2 text-sm"
               title="In hoặc lưu file PDF bảng đáp án & giải thích chi tiết"
             >
@@ -141,7 +225,10 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
 
             <button
               type="button"
-              onClick={() => setHideAnswers((h) => !h)}
+              onClick={() => {
+                sfx.toggle(!hideAnswers);
+                setHideAnswers((h) => !h);
+              }}
               className="btn-secondary flex items-center justify-center gap-1.5 px-3.5 py-2 text-sm"
               style={
                 hideAnswers
@@ -236,7 +323,7 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
                   <div key={q.id} className="py-3 first:pt-0 last:pb-0" style={{ borderColor: 'var(--border)' }}>
                     <div className="text-base font-medium">
                       <span className="font-bold">Câu {q.number}.</span>{' '}
-                      <RichText text={q.prompt} />
+                      <RichText text={q.prompt} preserveNewlines />
                     </div>
                     <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                     <div
@@ -279,9 +366,7 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
         <section className="surface-card p-6">
           <h2 className="mb-3 text-xl font-bold">Hệ thống hóa kiến thức trọng tâm</h2>
           {deck.summaryNotes ? (
-            <div className="max-w-3xl whitespace-pre-line text-base leading-relaxed">
-              {deck.summaryNotes}
-            </div>
+            <SummaryNotesRenderer notes={deck.summaryNotes} />
           ) : (
             <p className="text-base" style={{ color: 'var(--text-secondary)' }}>
               Bộ đề này chưa có trang tóm tắt riêng. Bạn có thể chuyển sang tab Ghi chú riêng để tự tổng hợp.
