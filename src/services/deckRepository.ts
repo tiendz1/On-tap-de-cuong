@@ -2,10 +2,13 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDocs,
+  getDocsFromServer,
   onSnapshot,
   orderBy,
   query,
   setDoc,
+  type QueryDocumentSnapshot,
 } from 'firebase/firestore';
 import type { User } from 'firebase/auth';
 import type { StudyDeck } from '../types';
@@ -62,12 +65,33 @@ function buildCloudPayload(deck: StudyDeck, adminUser: User, isUpdate: boolean):
   return stripUndefined(payload);
 }
 
+function mapFirestoreDeckDoc(d: QueryDocumentSnapshot): StudyDeck {
+  const raw = d.data() as Partial<StudyDeck>;
+  return {
+    id: d.id,
+    title: raw.title || 'Đề cương không tên',
+    subject: raw.subject || 'Tổng hợp',
+    institution: raw.institution,
+    scope: raw.scope,
+    createdAt: raw.createdAt || new Date().toISOString(),
+    updatedAt: raw.updatedAt || new Date().toISOString(),
+    createdByUid: raw.createdByUid,
+    createdByEmail: raw.createdByEmail,
+    mcq: Array.isArray(raw.mcq) ? raw.mcq : [],
+    trueFalse: Array.isArray(raw.trueFalse) ? raw.trueFalse : [],
+    shortAnswer: Array.isArray(raw.shortAnswer) ? raw.shortAnswer : [],
+    essay: Array.isArray(raw.essay) ? raw.essay : [],
+    flashcards: Array.isArray(raw.flashcards) ? raw.flashcards : [],
+    summaryNotes: raw.summaryNotes,
+  };
+}
+
 /**
  * Subscribes in realtime to the shared `decks` collection in Firestore.
  * Anyone (unauthenticated or signed in) receives updates immediately.
  */
 export function subscribeCloudDecks(
-  onData: (decks: StudyDeck[]) => void,
+  onData: (decks: StudyDeck[], meta: { fromCache: boolean }) => void,
   onError: (err: Error) => void
 ): () => void {
   if (!isFirebaseConfigured || !db) {
@@ -78,32 +102,31 @@ export function subscribeCloudDecks(
   return onSnapshot(
     q,
     (snapshot) => {
-      const decks: StudyDeck[] = snapshot.docs.map((d) => {
-        const raw = d.data() as Partial<StudyDeck>;
-        return {
-          id: d.id,
-          title: raw.title || 'Đề cương không tên',
-          subject: raw.subject || 'Tổng hợp',
-          institution: raw.institution,
-          scope: raw.scope,
-          createdAt: raw.createdAt || new Date().toISOString(),
-          updatedAt: raw.updatedAt || new Date().toISOString(),
-          createdByUid: raw.createdByUid,
-          createdByEmail: raw.createdByEmail,
-          mcq: Array.isArray(raw.mcq) ? raw.mcq : [],
-          trueFalse: Array.isArray(raw.trueFalse) ? raw.trueFalse : [],
-          shortAnswer: Array.isArray(raw.shortAnswer) ? raw.shortAnswer : [],
-          essay: Array.isArray(raw.essay) ? raw.essay : [],
-          flashcards: Array.isArray(raw.flashcards) ? raw.flashcards : [],
-          summaryNotes: raw.summaryNotes,
-        };
-      });
-      onData(decks);
+      const decks = snapshot.docs.map(mapFirestoreDeckDoc);
+      onData(decks, { fromCache: snapshot.metadata.fromCache });
     },
     (error) => {
       onError(error instanceof Error ? error : new Error('Không thể tải danh sách đề từ Firestore.'));
     }
   );
+}
+
+/**
+ * Explicitly fetches all decks from Firestore server (with cache fallback)
+ * so the user can refresh and save the entire library for offline study.
+ */
+export async function fetchAllCloudDecks(): Promise<StudyDeck[]> {
+  if (!isFirebaseConfigured || !db) {
+    return [];
+  }
+  const q = query(collection(db, DECKS_COLLECTION), orderBy('updatedAt', 'desc'));
+  try {
+    const snap = await getDocsFromServer(q);
+    return snap.docs.map(mapFirestoreDeckDoc);
+  } catch {
+    const snap = await getDocs(q);
+    return snap.docs.map(mapFirestoreDeckDoc);
+  }
 }
 
 export async function saveDeckToCloud(

@@ -42,7 +42,7 @@ export function SlidingSegmentedControl<T extends string>({
   return (
     <div
       ref={containerRef}
-      className={`relative inline-flex items-center rounded-lg border p-0.5 font-semibold ${
+      className={`relative inline-flex max-w-full items-center rounded-lg border p-0.5 font-semibold ${
         fullWidth ? 'w-full' : ''
       } ${className}`}
       style={{
@@ -76,8 +76,8 @@ export function SlidingSegmentedControl<T extends string>({
             disabled={isDisabled}
             data-slide-active={active ? 'true' : undefined}
             onClick={() => !isDisabled && onChange(opt.value)}
-            className={`tf-toggle-btn relative z-10 flex items-center justify-center gap-1.5 rounded-md ${padClass} ${
-              fullWidth ? 'flex-1' : ''
+            className={`tf-toggle-btn relative z-10 flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md ${padClass} ${
+              fullWidth ? 'min-w-0 flex-1' : ''
             }`}
             style={{
               color: active

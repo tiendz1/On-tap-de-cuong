@@ -234,7 +234,7 @@ export function TrueFalsePracticeView({
                 }}
               >
                 <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-                  <div className="flex-1 text-base leading-relaxed">
+                  <div className="min-w-0 flex-1 break-words text-base leading-relaxed">
                     <span className="mr-1.5 font-bold">{stmt.key})</span>
                     <RichText text={stmt.text} />
                   </div>

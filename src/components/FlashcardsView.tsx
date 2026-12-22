@@ -158,7 +158,7 @@ export function FlashcardsView({
       {adding && (
         <form onSubmit={handleCreateCard} className="surface-card space-y-3 p-5">
           <h2 className="text-lg font-bold">Tạo thẻ ghi nhớ mới</h2>
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             <div>
               <label className="mb-1 block text-sm font-medium">Mặt trước (Câu hỏi / Khái niệm)</label>
               <textarea
@@ -180,13 +180,13 @@ export function FlashcardsView({
               />
             </div>
           </div>
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <input
               type="text"
               value={newTag}
               onChange={(e) => setNewTag(e.target.value)}
               placeholder="Chủ đề (tùy chọn, ví dụ: Bài 3)"
-              className="input-field max-w-xs flex-1 px-3 py-2 text-sm"
+              className="input-field min-w-[180px] max-w-xs flex-1 px-3 py-2 text-sm"
             />
             <div className="flex gap-2">
               <button type="button" onClick={() => setAdding(false)} className="btn-secondary px-3.5 py-2 text-sm">

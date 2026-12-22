@@ -133,16 +133,17 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="no-scrollbar max-w-full overflow-x-auto pb-0.5">
           <SlidingSegmentedControl
             value={activeSection}
             onChange={(next) => {
               sfx.select();
               setActiveSection(next);
             }}
+            size="sm"
             options={[
-              { value: 'questions', label: 'Toàn bộ câu hỏi' },
-              { value: 'summary', label: 'Tóm tắt kiến thức' },
+              { value: 'questions', label: 'Câu hỏi' },
+              { value: 'summary', label: 'Tóm tắt' },
               { value: 'notes', label: 'Ghi chú riêng' },
             ]}
           />
@@ -223,9 +224,9 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
                         <RichText text={q.prompt} />
                       </div>
                       <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
-                      <div className="mt-1.5 grid gap-1 text-sm sm:grid-cols-2" style={{ color: 'var(--text-secondary)' }}>
+                      <div className="mt-1.5 grid grid-cols-1 gap-1 text-sm sm:grid-cols-2" style={{ color: 'var(--text-secondary)' }}>
                         {q.options.map((o) => (
-                          <div key={o.key}>
+                          <div key={o.key} className="min-w-0 break-words">
                             <span className="font-semibold">{o.key}.</span>{' '}
                             <RichText text={o.text} />
                           </div>

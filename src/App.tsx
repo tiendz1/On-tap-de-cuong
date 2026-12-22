@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import {
   AlertCircle,
@@ -43,6 +43,7 @@ import { TrueFalsePracticeView } from './components/TrueFalsePracticeView';
 import { UploadManageView } from './components/UploadManageView';
 import {
   deleteDeckFromCloud,
+  fetchAllCloudDecks,
   saveDeckToCloud,
   subscribeCloudDecks,
 } from './services/deckRepository';
@@ -60,6 +61,10 @@ import type {
   StudyTab,
 } from './types';
 import { configureSfx, sfx } from './utils/sfx';
+import {
+  loadCachedCloudDecks,
+  saveCachedCloudDecks,
+} from './utils/offlineDeckCache';
 import { reviewSrsCard } from './utils/srs';
 import { applyThemePalette } from './utils/themePalettes';
 import {
@@ -103,6 +108,13 @@ export default function App() {
   const [cloudDecks, setCloudDecks] = useState<StudyDeck[]>([]);
   const [cloudLoading, setCloudLoading] = useState<boolean>(isFirebaseConfigured);
   const [cloudError, setCloudError] = useState<string | null>(null);
+  const [offlineHydrated, setOfflineHydrated] = useState<boolean>(!isFirebaseConfigured);
+  const [offlineSyncedAt, setOfflineSyncedAt] = useState<string | null>(null);
+  const [syncingOffline, setSyncingOffline] = useState<boolean>(false);
+  const [isOnline, setIsOnline] = useState<boolean>(() =>
+    typeof navigator !== 'undefined' ? navigator.onLine : true
+  );
+  const cachedDecksCountRef = useRef<number>(0);
 
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [isAdmin, setIsAdmin] = useState<boolean>(false);
@@ -146,22 +158,115 @@ export default function App() {
     return unsub;
   }, []);
 
-  // Subscribe in realtime to Firestore shared `decks` collection
+  // Track browser online/offline status for seamless offline study UX
+  useEffect(() => {
+    function handleOnline() {
+      setIsOnline(true);
+    }
+    function handleOffline() {
+      setIsOnline(false);
+    }
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
+
+  // Hydrate cached cloud decks from IndexedDB immediately + subscribe in realtime to Firestore
   useEffect(() => {
     if (!isFirebaseConfigured) return;
+
+    let cancelled = false;
+    let receivedLiveSnapshot = false;
+    let hasSavedCache = false;
     setCloudLoading(true);
-    const unsub = subscribeCloudDecks(
-      (list) => {
-        setCloudDecks(list);
-        setCloudError(null);
+
+    // 1. Hydrate from local IndexedDB immediately so offline mode opens full library instantly
+    loadCachedCloudDecks()
+      .then((cached) => {
+        if (cancelled) return;
+        if (cached && cached.decks.length > 0 && !receivedLiveSnapshot) {
+          hasSavedCache = true;
+          cachedDecksCountRef.current = cached.decks.length;
+          setCloudDecks(cached.decks);
+          setOfflineSyncedAt(cached.syncedAt);
+          setCloudError(null);
+          setCloudLoading(false);
+        } else if (!navigator.onLine) {
+          setCloudLoading(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled && !navigator.onLine) {
+          setCloudLoading(false);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setOfflineHydrated(true);
+      });
+
+    // Safety guard so offline startup never stays stuck in skeleton loading
+    const offlineGuard = window.setTimeout(() => {
+      if (!cancelled && !navigator.onLine) {
         setCloudLoading(false);
+      }
+    }, 2000);
+
+    // 2. Subscribe to Firestore (and persist every live update back to IndexedDB)
+    const unsub = subscribeCloudDecks(
+      (list, meta) => {
+        if (cancelled) return;
+        if (list.length > 0) {
+          if (!meta.fromCache) {
+            receivedLiveSnapshot = true;
+          }
+          cachedDecksCountRef.current = list.length;
+          setCloudDecks(list);
+          setCloudError(null);
+          setCloudLoading(false);
+
+          // Persist to IndexedDB whenever we get fresh server data or if cache was empty
+          if (!meta.fromCache || !hasSavedCache) {
+            saveCachedCloudDecks(list)
+              .then((ts) => {
+                hasSavedCache = true;
+                if (!cancelled) setOfflineSyncedAt(ts);
+              })
+              .catch(() => {
+                // Ignore background cache write errors
+              });
+          }
+        } else if (!meta.fromCache && navigator.onLine) {
+          // Server genuinely has 0 decks
+          receivedLiveSnapshot = true;
+          cachedDecksCountRef.current = 0;
+          setCloudDecks([]);
+          setCloudError(null);
+          setCloudLoading(false);
+        } else {
+          // Offline / empty Firestore cache: preserve already-hydrated IndexedDB decks
+          setCloudLoading(false);
+        }
       },
       (err) => {
-        setCloudError(err.message);
+        if (cancelled) return;
+        // When offline or when cached decks are already available, suppress error noise
+        if (!navigator.onLine || cachedDecksCountRef.current > 0) {
+          setCloudError(null);
+        } else {
+          setCloudError(err.message);
+        }
         setCloudLoading(false);
       }
     );
-    return unsub;
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(offlineGuard);
+      unsub();
+    };
   }, []);
 
   const decks = useMemo(() => {
@@ -215,8 +320,9 @@ export default function App() {
   }, [localDecks]);
 
   useEffect(() => {
+    if (cloudLoading || !offlineHydrated) return;
     saveActiveDeckId(activeDeck.id);
-  }, [activeDeck.id]);
+  }, [activeDeck.id, cloudLoading, offlineHydrated]);
 
   useEffect(() => {
     saveAllProgress(allProgress);
@@ -325,6 +431,35 @@ export default function App() {
   const handlePomodoroMinute = useCallback(() => {
     setSettings((s) => ({ ...s, totalStudyMinutes: s.totalStudyMinutes + 1 }));
   }, []);
+
+  async function handleManualSyncOffline() {
+    if (!isFirebaseConfigured) return;
+    if (!navigator.onLine) {
+      sfx.wrong();
+      return;
+    }
+    setSyncingOffline(true);
+    try {
+      const fresh = await fetchAllCloudDecks();
+      if (fresh.length > 0) {
+        cachedDecksCountRef.current = fresh.length;
+        setCloudDecks(fresh);
+        const ts = await saveCachedCloudDecks(fresh);
+        setOfflineSyncedAt(ts);
+        setCloudError(null);
+        sfx.correct(1);
+      }
+    } catch (err) {
+      if (cachedDecksCountRef.current === 0) {
+        setCloudError(
+          err instanceof Error ? err.message : 'Không thể đồng bộ thư viện đề.'
+        );
+      }
+      sfx.wrong();
+    } finally {
+      setSyncingOffline(false);
+    }
+  }
 
   async function handlePublishNewDeck(deck: StudyDeck) {
     if (isFirebaseConfigured) {
@@ -939,7 +1074,7 @@ export default function App() {
       </div>
 
       {/* Main Wide Study Workspace */}
-      <div className="relative z-10 mx-auto max-w-[1380px] px-3.5 py-5 sm:px-5 sm:py-6">
+      <div className="relative z-10 mx-auto w-full min-w-0 max-w-[1380px] px-3.5 py-5 sm:px-5 sm:py-6">
         {/* Contextual Practice Mode Sub-Strip with Sliding Active Pill */}
         {isPracticeTabActive && (
           <div
@@ -995,8 +1130,8 @@ export default function App() {
             })}
           </div>
         )}
-        <main className="mobile-main-pad min-w-0 lg:pb-12">
-          <div key={`${activeDeck.id}-${activeTab}`} className="animate-view-enter">
+        <main className="mobile-main-pad w-full min-w-0 lg:pb-12">
+          <div key={`${activeDeck.id}-${activeTab}`} className="animate-view-enter min-w-0">
             {activeTab === 'dashboard' && (
               <DashboardView
                 deck={activeDeck}
@@ -1015,8 +1150,13 @@ export default function App() {
                 decks={decks}
                 activeDeckId={activeDeck.id}
                 isCloudMode={isFirebaseConfigured}
+                isOnline={isOnline}
+                offlineSyncedAt={offlineSyncedAt}
+                cachedDeckCount={cloudDecks.length}
+                syncingOffline={syncingOffline}
                 cloudLoading={cloudLoading}
                 cloudError={cloudError}
+                onSyncOffline={handleManualSyncOffline}
                 onSelectDeck={(id) => {
                   setActiveDeckId(id);
                   setActiveTab('dashboard');
@@ -1140,7 +1280,7 @@ export default function App() {
           aria-label="Chọn chế độ luyện tập"
         >
           <div
-            className="animate-sheet-up surface-popover w-full rounded-b-none rounded-t-2xl p-4 pb-6"
+            className="animate-sheet-up surface-popover max-h-[85dvh] w-full overflow-y-auto rounded-b-none rounded-t-2xl p-4 pb-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between gap-2">

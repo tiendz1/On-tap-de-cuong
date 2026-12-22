@@ -1,14 +1,30 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, BookOpen, Cloud, Database, Search } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Cloud,
+  Database,
+  HardDriveDownload,
+  RefreshCw,
+  Search,
+  WifiOff,
+} from 'lucide-react';
 import type { StudyDeck } from '../types';
+import { formatOfflineSyncTime } from '../utils/offlineDeckCache';
 import { sfx } from '../utils/sfx';
 
 interface LibraryViewProps {
   decks: StudyDeck[];
   activeDeckId: string;
   isCloudMode: boolean;
+  isOnline: boolean;
+  offlineSyncedAt: string | null;
+  cachedDeckCount: number;
+  syncingOffline: boolean;
   cloudLoading: boolean;
   cloudError: string | null;
+  onSyncOffline: () => void;
   onSelectDeck: (deckId: string) => void;
 }
 
@@ -16,8 +32,13 @@ export function LibraryView({
   decks,
   activeDeckId,
   isCloudMode,
+  isOnline,
+  offlineSyncedAt,
+  cachedDeckCount,
+  syncingOffline,
   cloudLoading,
   cloudError,
+  onSyncOffline,
   onSelectDeck,
 }: LibraryViewProps) {
   const [query, setQuery] = useState('');
@@ -55,26 +76,84 @@ export function LibraryView({
             Thư viện đề cương chung
           </h1>
           <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
-            {isCloudMode
-              ? 'Đồng bộ trực tuyến từ Firebase Database. Chọn bất kì bộ đề nào để bắt đầu ôn tập ngay.'
-              : 'Đang hiển thị kho đề lưu cục bộ trên trình duyệt.'}
+            {!isCloudMode
+              ? 'Đang hiển thị kho đề lưu cục bộ trên trình duyệt.'
+              : !isOnline
+              ? cachedDeckCount > 0
+                ? `Đang học ngoại tuyến (Offline) với ${cachedDeckCount} bộ đề đã lưu sẵn trên máy.`
+                : 'Đang ngoại tuyến. Mở trang khi có mạng một lần để tự động lưu toàn bộ đề về máy.'
+              : 'Đồng bộ từ Firebase & tự động lưu cục bộ trên máy để bạn học mượt cả khi mất mạng.'}
           </p>
         </div>
 
-        <div
-          className="flex items-center gap-1.5 text-sm font-medium"
-          style={{ color: 'var(--text-secondary)' }}
-        >
-          {isCloudMode ? (
-            <Cloud className="h-4 w-4" style={{ color: 'var(--accent)' }} />
-          ) : (
-            <Database className="h-4 w-4" style={{ color: 'var(--text-secondary)' }} />
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            className="flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold"
+            style={{
+              borderColor: !isOnline ? 'var(--warn)' : 'var(--border)',
+              backgroundColor: !isOnline ? 'var(--warn-soft)' : 'var(--bg-surface)',
+              color: !isOnline ? 'var(--warn)' : 'var(--text-secondary)',
+            }}
+          >
+            {!isCloudMode ? (
+              <Database className="h-3.5 w-3.5" />
+            ) : !isOnline ? (
+              <WifiOff className="h-3.5 w-3.5" />
+            ) : cachedDeckCount > 0 ? (
+              <CheckCircle2 className="h-3.5 w-3.5" style={{ color: 'var(--ok)' }} />
+            ) : (
+              <Cloud className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
+            )}
+            <span>
+              {!isCloudMode
+                ? 'Lưu cục bộ'
+                : !isOnline
+                ? `Offline · ${cachedDeckCount > 0 ? `${cachedDeckCount} đề trên máy` : 'Đề mẫu'}`
+                : cachedDeckCount > 0
+                ? `Đã lưu offline (${cachedDeckCount} đề${
+                    offlineSyncedAt ? ` · ${formatOfflineSyncTime(offlineSyncedAt)}` : ''
+                  })`
+                : 'Trực tuyến (Firestore)'}
+            </span>
+          </div>
+
+          {isCloudMode && isOnline && (
+            <button
+              type="button"
+              disabled={syncingOffline}
+              onClick={() => {
+                sfx.click();
+                onSyncOffline();
+              }}
+              className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
+              title="Tải mới và lưu toàn bộ đề về bộ nhớ máy để học offline"
+            >
+              {syncingOffline ? (
+                <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <HardDriveDownload className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
+              )}
+              <span>{syncingOffline ? 'Đang lưu...' : 'Lưu offline'}</span>
+            </button>
           )}
-          <span>{isCloudMode ? 'Trực tuyến (Firestore)' : 'Lưu cục bộ'}</span>
         </div>
       </div>
 
-      {cloudError && (
+      {isCloudMode && !isOnline && cachedDeckCount === 0 && (
+        <div
+          className="rounded-xl border p-4 text-sm"
+          style={{
+            borderColor: 'var(--warn)',
+            backgroundColor: 'var(--warn-soft)',
+            color: 'var(--warn)',
+          }}
+        >
+          Thiết bị đang mất mạng và chưa có bản sao thư viện đề trên máy. Hãy kết nối mạng một lần
+          để ứng dụng tự động lưu toàn bộ đề vào bộ nhớ cục bộ (IndexedDB) cho những lần học offline sau.
+        </div>
+      )}
+
+      {cloudError && isOnline && (
         <div
           className="rounded-xl border p-4 text-sm"
           style={{
@@ -147,7 +226,7 @@ export function LibraryView({
           </p>
         </div>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {filtered.map((d, idx) => {
             const isActive = d.id === activeDeckId;
             return (
@@ -166,16 +245,16 @@ export function LibraryView({
                     onSelectDeck(d.id);
                   }
                 }}
-                className="surface-card-interactive group animate-stagger flex flex-col justify-between p-5 text-left"
+                className="surface-card-interactive group animate-stagger flex min-w-0 flex-col justify-between p-5 text-left"
                 style={{
                   animationDelay: `${idx * 40}ms`,
                   borderColor: isActive ? 'var(--accent)' : 'var(--border)',
                   backgroundColor: isActive ? 'var(--accent-soft)' : 'var(--bg-surface)',
                 }}
               >
-                <div>
+                <div className="min-w-0">
                   <div className="flex items-start justify-between gap-3">
-                    <h2 className="text-lg font-bold leading-snug">{d.title}</h2>
+                    <h2 className="min-w-0 flex-1 break-words text-lg font-bold leading-snug">{d.title}</h2>
                     <span
                       className="shrink-0 text-sm font-semibold"
                       style={{ color: 'var(--accent)' }}

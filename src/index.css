@@ -179,6 +179,8 @@ body {
   border: 1px solid var(--border);
   border-radius: 14px;
   box-shadow: var(--shadow-card);
+  max-width: 100%;
+  min-width: 0;
   transition: background-color 180ms ease-out, border-color 160ms ease-out;
 }
 
@@ -194,6 +196,8 @@ body {
   border: 1.5px solid var(--border);
   border-radius: 14px;
   box-shadow: 0 3px 0 0 var(--bevel);
+  max-width: 100%;
+  min-width: 0;
   cursor: pointer;
   transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 160ms ease-out,
@@ -471,6 +475,7 @@ body {
 
 .katex-display {
   margin: 0.35rem 0 !important;
+  max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
 }

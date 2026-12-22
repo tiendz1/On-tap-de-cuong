@@ -234,8 +234,8 @@ export function McqPracticeView({
                   cursor: chosen ? 'default' : 'pointer',
                 }}
               >
-                <span className="mt-0.5 font-bold">{opt.key}.</span>
-                <span className="flex-1">
+                <span className="mt-0.5 shrink-0 font-bold">{opt.key}.</span>
+                <span className="min-w-0 flex-1 break-words">
                   <RichText text={opt.text} />
                 </span>
                 {chosen && isAnswer && (

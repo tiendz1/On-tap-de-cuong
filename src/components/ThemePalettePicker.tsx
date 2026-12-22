@@ -256,6 +256,7 @@ export function ThemePalettePicker({
               <div className="grid grid-cols-2 gap-1.5">
                 {BACKDROP_THEMES.map((item) => {
                   const selected = backdropPreset === item.id;
+                  const isNone = item.id === 'none';
                   return (
                     <button
                       key={item.id}
@@ -264,7 +265,9 @@ export function ThemePalettePicker({
                         sfx.select();
                         onChangeBackdrop(item.id);
                       }}
-                      className="btn-secondary flex items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-semibold"
+                      className={`btn-secondary flex items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-semibold ${
+                        isNone ? 'col-span-2 justify-center' : ''
+                      }`}
                       style={{
                         borderColor: selected ? 'var(--accent)' : 'var(--border)',
                         backgroundColor: selected ? 'var(--accent-soft)' : 'var(--bg-subtle)',
@@ -272,7 +275,13 @@ export function ThemePalettePicker({
                         boxShadow: 'none',
                       }}
                     >
-                      <span className="w-5 shrink-0 text-center text-sm leading-none">
+                      <span
+                        className={`shrink-0 text-center leading-none ${
+                          /^[A-Za-z0-9<>/_=+\-{}()]{2,}$/.test(item.preview)
+                            ? 'min-w-[1.6rem] font-mono text-[11px] font-extrabold'
+                            : 'w-5 text-sm'
+                        }`}
+                      >
                         {item.preview}
                       </span>
                       <span className="truncate">{item.name}</span>

@@ -495,7 +495,7 @@ export function EssayPracticeView({
 
           <p className="text-base">{currentAi.data.feedback}</p>
 
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="surface-subtle p-4">
               <div className="mb-1.5 text-sm font-semibold" style={{ color: 'var(--ok)' }}>
                 Điểm làm tốt (Đầy đủ: {currentAi.data.completenessPct}%)

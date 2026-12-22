@@ -353,7 +353,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
                     <RichText text={q.prompt} />
                   </p>
                   <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
-                  <div className="grid gap-2 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {q.options.map((o) => {
                       const isPicked = picked === o.key;
                       const isRight = stage === 'finished' && o.key === q.correctKey;
@@ -367,7 +367,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
                             sfx.select();
                             setMcqAns((p) => ({ ...p, [q.id]: o.key }));
                           }}
-                          className="option-btn rounded-lg border-[1.5px] px-3.5 py-2.5 text-left text-sm"
+                          className="option-btn min-w-0 break-words rounded-lg border-[1.5px] px-3.5 py-2.5 text-left text-sm"
                           style={{
                             borderColor: isRight
                               ? 'var(--ok)'

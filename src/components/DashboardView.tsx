@@ -207,21 +207,21 @@ export function DashboardView({
   ];
 
   return (
-    <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+    <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
       {/* LEFT PRIMARY STUDIO STAGE */}
-      <div className="min-w-0 space-y-6">
+      <div className="min-w-0 w-full space-y-6">
         {/* Tactile Study Studio Masthead */}
-        <section className="surface-card animate-stagger p-5 sm:p-7">
+        <section className="surface-card animate-stagger min-w-0 p-4 sm:p-7">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center md:gap-7">
             <div className="min-w-0 flex-1">
               <h1
-                className="text-2xl font-extrabold tracking-tight sm:text-[28px] sm:leading-tight"
+                className="break-words text-xl font-extrabold tracking-tight sm:text-[28px] sm:leading-tight"
                 style={{ letterSpacing: '-0.025em' }}
               >
                 {deck.title}
               </h1>
               <p
-                className="mt-1.5 line-clamp-2 max-w-[62ch] text-sm sm:text-base"
+                className="mt-1.5 line-clamp-2 max-w-[62ch] break-words text-sm sm:text-base"
                 style={{ color: 'var(--text-secondary)' }}
               >
                 {deck.scope ||
@@ -361,7 +361,7 @@ export function DashboardView({
                   key={card.tab}
                   type="button"
                   onClick={() => onNavigate(card.tab)}
-                  className="surface-card-interactive group animate-stagger flex flex-col justify-between p-4 text-left sm:p-5"
+                  className="surface-card-interactive group animate-stagger flex min-w-0 flex-col justify-between p-3.5 text-left sm:p-5"
                   style={{
                     animationDelay: `${40 + i * 40}ms`,
                     opacity: isEmpty ? 0.62 : 1,
@@ -432,7 +432,7 @@ export function DashboardView({
         <section className="space-y-3">
           <h2 className="text-xl font-bold tracking-tight">Công cụ ôn tập</h2>
           <div
-            className="surface-card grid divide-y overflow-hidden md:grid-cols-3 md:divide-x md:divide-y-0"
+            className="surface-card grid grid-cols-1 divide-y overflow-hidden md:grid-cols-3 md:divide-x md:divide-y-0"
             style={{ borderColor: 'var(--border)' }}
           >
             <button
@@ -554,7 +554,7 @@ export function DashboardView({
       </div>
 
       {/* RIGHT LIVE STUDY COMPANION RAIL — Eliminates Wide-Screen Dead Space With Real Interactive Tools */}
-      <aside className="space-y-5">
+      <aside className="min-w-0 w-full space-y-5">
         {/* 1. Interactive Quick Warm-Up Quiz right on the Dashboard */}
         {quickQ && (
           <section className="surface-card animate-stagger p-5" style={{ animationDelay: '70ms' }}>
@@ -625,8 +625,8 @@ export function DashboardView({
                         cursor: quickChosen ? 'default' : 'pointer',
                       }}
                     >
-                      <span className="font-bold">{opt.key}.</span>
-                      <span className="flex-1 leading-snug">
+                      <span className="shrink-0 font-bold">{opt.key}.</span>
+                      <span className="min-w-0 flex-1 break-words leading-snug">
                         <RichText text={opt.text} />
                       </span>
                       {quickChosen && isRight && (
@@ -771,13 +771,13 @@ export function DashboardView({
                         onSelectDeck(d.id);
                       }
                     }}
-                    className="rail-cell flex w-full items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left"
+                    className="rail-cell flex w-full min-w-0 items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left"
                     style={{
                       borderColor: isActive ? 'var(--accent)' : 'var(--border)',
                       backgroundColor: isActive ? 'var(--accent-soft)' : 'transparent',
                     }}
                   >
-                    <div className="min-w-0 flex-1">
+                    <div className="min-w-0 flex-1 overflow-hidden">
                       <div
                         className="truncate text-sm font-semibold"
                         style={{ color: isActive ? 'var(--accent)' : 'var(--text-primary)' }}

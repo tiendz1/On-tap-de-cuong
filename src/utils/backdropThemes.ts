@@ -4,10 +4,13 @@ export interface BackdropThemeConfig {
   id: BackdropPresetId;
   name: string;
   preview: string;
-  mode: 'emoji' | 'symbol' | 'mixed' | 'geometry' | 'none';
+  mode: 'emoji' | 'symbol' | 'mixed' | 'code' | 'hacker' | 'matrix' | 'geometry' | 'none';
   direction: 'down' | 'up';
   tokens: string[];
 }
+
+export const MATRIX_CODE_GLYPHS =
+  '0101011001{}<>/;=+-*$#@%λΩABCDEF0123456789ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿ';
 
 export const BACKDROP_THEMES: BackdropThemeConfig[] = [
   {
@@ -43,12 +46,28 @@ export const BACKDROP_THEMES: BackdropThemeConfig[] = [
     tokens: ['λ', 'ω', 'Ω', 'E=mc²', '⚡', '⚛️', '🧲', 'F=ma', 'Δt'],
   },
   {
-    id: 'love',
-    name: 'Tình yêu',
-    preview: '💖',
-    mode: 'emoji',
+    id: 'informatics',
+    name: 'Tin học',
+    preview: '</>',
+    mode: 'code',
     direction: 'up',
-    tokens: ['❤️', '💖', '💕', '🌸', '✨', '💌', '🦋'],
+    tokens: ['</>', '{}', '01', 'O(n)', 'if()', 'for', 'SQL', 'API', 'CPU', '💻', '⌨️', '⚙️'],
+  },
+  {
+    id: 'hacker',
+    name: 'Hacker',
+    preview: '>_',
+    mode: 'hacker',
+    direction: 'up',
+    tokens: ['>_', '0xFF', 'root@', 'sudo', 'SSH', '1010', 'SHA256', '404', 'ACK', '👾', '🔐', '🛡️'],
+  },
+  {
+    id: 'matrix',
+    name: 'Code rơi',
+    preview: '01',
+    mode: 'matrix',
+    direction: 'down',
+    tokens: ['0', '1', '{', '}', '<', '>', '/', ';', '=', 'λ'],
   },
   {
     id: 'starlight',
@@ -57,6 +76,14 @@ export const BACKDROP_THEMES: BackdropThemeConfig[] = [
     mode: 'emoji',
     direction: 'up',
     tokens: ['✨', '🌙', '⭐', '🪐', '☄️', '🌌'],
+  },
+  {
+    id: 'love',
+    name: 'Tình yêu',
+    preview: '💖',
+    mode: 'emoji',
+    direction: 'up',
+    tokens: ['❤️', '💖', '💕', '🌸', '✨', '💌', '🦋'],
   },
   {
     id: 'geometry',
@@ -68,7 +95,7 @@ export const BACKDROP_THEMES: BackdropThemeConfig[] = [
   },
   {
     id: 'none',
-    name: 'Tắt hạt',
+    name: 'Tắt hạt nền',
     preview: '○',
     mode: 'none',
     direction: 'up',
@@ -77,10 +104,10 @@ export const BACKDROP_THEMES: BackdropThemeConfig[] = [
 ];
 
 export const QUICK_IPHONE_EMOJIS = [
-  '❄️', '🎄', '⭐', '🎁', '❤️', '💖',
-  '🌸', '🦋', '✨', '🌙', '🔥', '⚡',
-  '🧪', '⚛️', '📚', '🎓', '🍀', '🎵',
-  '☕', '🐱', '🚀', '🏆', '💎', '🌈',
+  '❄️', '🎄', '⭐', '🎁', '❤️', '💖', '🌸', '🦋',
+  '✨', '🌙', '🔥', '⚡', '🧪', '⚛️', '💻', '⌨️',
+  '👾', '🔐', '📚', '🎓', '🍀', '🎵', '☕', '🐱',
+  '🚀', '🏆', '💎', '🌈', '🛡️', '⚙️', '🧠', '🎯',
 ];
 
 /**
