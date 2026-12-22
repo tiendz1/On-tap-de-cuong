@@ -8,6 +8,7 @@ import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
 import { QuestionNavBar } from './QuestionNavBar';
 import { RichText } from './RichText';
+import { SlidingSegmentedControl } from './SlidingSegmentedControl';
 
 interface TrueFalsePracticeViewProps {
   questions: TrueFalseQuestion[];
@@ -239,38 +240,17 @@ export function TrueFalsePracticeView({
                   </div>
 
                   <div className="flex shrink-0 items-center gap-1.5">
-                    <div
-                      className="flex rounded-lg border p-0.5 text-sm"
-                      style={{
-                        borderColor: 'var(--border)',
-                        backgroundColor: 'var(--bg-surface)',
-                      }}
-                    >
-                      <button
-                        type="button"
-                        disabled={isChecked}
-                        onClick={() => handleSelectStatement(stmt.key, true)}
-                        className="tf-toggle-btn rounded-md px-3 py-1 font-semibold"
-                        style={{
-                          backgroundColor: picked === true ? 'var(--accent)' : 'transparent',
-                          color: picked === true ? 'var(--accent-text)' : 'var(--text-secondary)',
-                        }}
-                      >
-                        Đúng
-                      </button>
-                      <button
-                        type="button"
-                        disabled={isChecked}
-                        onClick={() => handleSelectStatement(stmt.key, false)}
-                        className="tf-toggle-btn rounded-md px-3 py-1 font-semibold"
-                        style={{
-                          backgroundColor: picked === false ? 'var(--accent)' : 'transparent',
-                          color: picked === false ? 'var(--accent-text)' : 'var(--text-secondary)',
-                        }}
-                      >
-                        Sai
-                      </button>
-                    </div>
+                    <SlidingSegmentedControl
+                      value={typeof picked === 'boolean' ? (picked ? 'true' : 'false') : null}
+                      onChange={(v) => handleSelectStatement(stmt.key, v === 'true')}
+                      variant="accent"
+                      size="sm"
+                      disabled={isChecked}
+                      options={[
+                        { value: 'true', label: 'Đúng' },
+                        { value: 'false', label: 'Sai' },
+                      ]}
+                    />
 
                     {isChecked &&
                       (isRight ? (

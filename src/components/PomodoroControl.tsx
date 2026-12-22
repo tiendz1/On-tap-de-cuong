@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw, Timer } from 'lucide-react';
 import { sfx } from '../utils/sfx';
+import { SlidingSegmentedControl } from './SlidingSegmentedControl';
 
 interface PomodoroControlProps {
   focusMinutes: number;
@@ -80,7 +81,7 @@ export function PomodoroControl({
 
       {open && (
         <div
-          className="surface-popover animate-popover-in absolute right-0 top-11 z-40 w-64 p-4"
+          className="surface-popover animate-popover-in fixed left-3 right-3 top-28 z-50 mx-auto max-w-xs p-4 sm:absolute sm:left-auto sm:right-0 sm:top-11 sm:mx-0 sm:w-64"
           role="dialog"
           aria-label="Đồng hồ Pomodoro"
         >
@@ -88,38 +89,20 @@ export function PomodoroControl({
             <span className="text-sm font-semibold">
               {phase === 'focus' ? 'Phiên tập trung' : 'Nghỉ giải lao'}
             </span>
-            <div className="flex rounded-md border p-0.5 text-sm" style={{ borderColor: 'var(--border)' }}>
-              <button
-                type="button"
-                onClick={() => {
-                  setRunning(false);
-                  setPhase('focus');
-                  setSecondsLeft(focusMinutes * 60);
-                }}
-                className="rounded px-2 py-0.5 text-sm"
-                style={{
-                  backgroundColor: phase === 'focus' ? 'var(--accent-soft)' : 'transparent',
-                  color: phase === 'focus' ? 'var(--accent)' : 'var(--text-secondary)',
-                }}
-              >
-                Học
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setRunning(false);
-                  setPhase('break');
-                  setSecondsLeft(breakMinutes * 60);
-                }}
-                className="rounded px-2 py-0.5 text-sm"
-                style={{
-                  backgroundColor: phase === 'break' ? 'var(--accent-soft)' : 'transparent',
-                  color: phase === 'break' ? 'var(--accent)' : 'var(--text-secondary)',
-                }}
-              >
-                Nghỉ
-              </button>
-            </div>
+            <SlidingSegmentedControl
+              value={phase}
+              size="xs"
+              onChange={(next) => {
+                sfx.select();
+                setRunning(false);
+                setPhase(next);
+                setSecondsLeft((next === 'focus' ? focusMinutes : breakMinutes) * 60);
+              }}
+              options={[
+                { value: 'focus', label: 'Học' },
+                { value: 'break', label: 'Nghỉ' },
+              ]}
+            />
           </div>
 
           <div className="mb-4 text-center text-3xl font-bold tabular-nums tracking-tight">

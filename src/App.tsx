@@ -23,7 +23,9 @@ import {
 } from 'lucide-react';
 import { SAMPLE_DECK_ID, SAMPLE_STUDY_DECK } from './data/sampleDeck';
 import { AdminAuthModal } from './components/AdminAuthModal';
+import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { BrandMark } from './components/BrandMark';
+import { useSlidingIndicator } from './hooks/useSlidingIndicator';
 import { DashboardView } from './components/DashboardView';
 import { EssayPracticeView } from './components/EssayPracticeView';
 import { ExamSimulatorView } from './components/ExamSimulatorView';
@@ -555,17 +557,64 @@ export default function App() {
     },
   ];
 
+  const activePrimaryNavId =
+    activeTab === 'dashboard'
+      ? 'dashboard'
+      : activeTab === 'library'
+      ? 'library'
+      : activeTab === 'exam'
+      ? 'exam'
+      : activeTab === 'mistakes'
+      ? 'mistakes'
+      : 'practice';
+
+  const desktopNavSlider = useSlidingIndicator<HTMLElement>(activePrimaryNavId, [
+    decks.length,
+    activeProgress.mistakeIds.length,
+  ]);
+  const practiceSubSlider = useSlidingIndicator<HTMLDivElement>(
+    isPracticeTabActive ? activeTab : null,
+    [
+      isPracticeTabActive,
+      activeDeck.id,
+      activeDeck.mcq.length,
+      activeDeck.trueFalse.length,
+      activeDeck.shortAnswer.length,
+      activeDeck.essay.length,
+      activeDeck.flashcards.length,
+    ]
+  );
+  const activeMobileDockId =
+    mobileSheetOpen || isPracticeTabActive
+      ? 'practice_sheet'
+      : activeTab;
+  const mobileDockSlider = useSlidingIndicator<HTMLDivElement>(activeMobileDockId, [
+    activeProgress.mistakeIds.length,
+  ]);
+
   return (
     <div className="relative min-h-screen" style={{ color: 'var(--text-primary)' }}>
+      {/* Living Architectural Studio Backdrop (Dot-Grid + Themed Floating Particles) */}
+      <AmbientBackdrop
+        theme={settings.theme}
+        accentKey={`${settings.accentPreset}-${settings.customAccentHex}`}
+        backdropPreset={settings.backdropPreset ?? 'math'}
+        customBackdropIcons={settings.customBackdropIcons ?? '❄️ 🎄 ⭐ ✨'}
+      />
+
       {/* Atmospheric Floating-Particle Loadscreen */}
-      <LoadScreen ready={!cloudLoading} />
+      <LoadScreen
+        ready={!cloudLoading}
+        backdropPreset={settings.backdropPreset ?? 'math'}
+        customBackdropIcons={settings.customBackdropIcons ?? '❄️ 🎄 ⭐ ✨'}
+      />
 
       {/* Single-Row Crisp Primary Navigation Bar */}
       <header
         className="solid-bar safe-header sticky top-0 z-30 border-b"
         style={{ borderColor: 'var(--border)' }}
       >
-        <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-2 px-3.5 sm:px-5">
+        <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-2 px-3.5 sm:px-5">
           {/* Brand Wordmark */}
           <button
             type="button"
@@ -583,11 +632,22 @@ export default function App() {
             </span>
           </button>
 
-          {/* Primary 5-Item Desktop Navigation */}
+          {/* Primary 5-Item Desktop Navigation with Smooth Sliding Pill */}
           <nav
-            className="hidden items-center gap-1 lg:flex"
+            ref={desktopNavSlider.containerRef}
+            className="relative hidden items-center gap-1 lg:flex"
             aria-label="Điều hướng chính"
           >
+            <div
+              data-slide-pill="true"
+              aria-hidden="true"
+              className="sliding-pill rounded-lg"
+              style={{
+                ...desktopNavSlider.pillStyle,
+                backgroundColor: 'var(--accent-soft)',
+                boxShadow: 'inset 0 0 0 1px var(--accent-ring)',
+              }}
+            />
             {primaryDesktopNav.map((item) => {
               const Icon = item.icon;
               const isMistakeAlert = item.id === 'mistakes' && (item.count ?? 0) > 0;
@@ -595,10 +655,11 @@ export default function App() {
                 <button
                   key={item.id}
                   type="button"
+                  data-slide-active={item.active ? 'true' : undefined}
                   onClick={item.onClick}
-                  className="nav-tab-h flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold"
+                  className="nav-tab-h relative z-10 flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold"
                   style={{
-                    backgroundColor: item.active ? 'var(--accent-soft)' : 'transparent',
+                    backgroundColor: 'transparent',
                     color: item.active ? 'var(--accent)' : 'var(--text-secondary)',
                   }}
                 >
@@ -689,7 +750,7 @@ export default function App() {
       {/* Collapsible Utility Toolbar — Clear Labeled Controls, Hideable for Pure Focus */}
       <div
         id="collapsible-utility-bar"
-        className={`utility-collapse border-b ${toolbarOpen ? 'is-open' : ''} ${
+        className={`utility-collapse relative z-20 border-b ${toolbarOpen ? 'is-open' : ''} ${
           toolbarOverflowReady ? 'allow-overflow' : ''
         }`}
         style={{
@@ -698,9 +759,9 @@ export default function App() {
         }}
       >
         <div className="utility-collapse-inner">
-          <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 sm:px-5">
-            {/* Deck Switcher */}
-            <div className="relative min-w-0 flex-1 sm:flex-none">
+          <div className="mx-auto flex w-full max-w-[1380px] flex-col gap-2.5 px-3.5 py-2.5 sm:px-5 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
+            {/* Deck Switcher — 100% width row on mobile, fixed compact width on desktop */}
+            <div className="relative w-full min-w-0 lg:w-[270px] lg:flex-none">
               <button
                 type="button"
                 onClick={() => {
@@ -709,9 +770,9 @@ export default function App() {
                 }}
                 aria-label="Chọn bộ đề cương"
                 aria-expanded={deckMenuOpen}
-                className="btn-secondary flex h-9 w-full items-center justify-between gap-2 px-3 text-left text-sm font-medium sm:w-[270px]"
+                className="btn-secondary flex h-9 w-full min-w-0 items-center justify-between gap-2 px-3 text-left text-sm font-medium"
               >
-                <span className="flex min-w-0 items-center gap-2">
+                <span className="flex min-w-0 flex-1 items-center gap-2">
                   <BookOpen className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
                   <span className="truncate">{activeDeck.title}</span>
                 </span>
@@ -728,7 +789,7 @@ export default function App() {
                     aria-hidden="true"
                   />
                   <div
-                    className="surface-popover animate-popover-in absolute left-0 top-11 z-50 max-h-72 w-full min-w-[280px] overflow-y-auto p-1.5 sm:w-80"
+                    className="surface-popover animate-popover-in absolute left-0 top-11 z-50 max-h-72 w-full max-w-[calc(100vw-1.75rem)] overflow-y-auto p-1.5 sm:w-80"
                     role="listbox"
                   >
                     {decks.map((d) => {
@@ -764,7 +825,7 @@ export default function App() {
             </div>
 
             {/* Clearly Labeled Utility Buttons */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex w-full min-w-0 flex-wrap items-center gap-2 lg:w-auto">
               <PomodoroControl
                 focusMinutes={settings.pomodoroFocusMin}
                 breakMinutes={settings.pomodoroBreakMin}
@@ -775,6 +836,8 @@ export default function App() {
                 theme={settings.theme}
                 accentPreset={settings.accentPreset}
                 customAccentHex={settings.customAccentHex}
+                backdropPreset={settings.backdropPreset ?? 'math'}
+                customBackdropIcons={settings.customBackdropIcons ?? '❄️ 🎄 ⭐ ✨'}
                 onToggleTheme={() =>
                   setSettings((s) => ({ ...s, theme: s.theme === 'light' ? 'dark' : 'light' }))
                 }
@@ -783,6 +846,14 @@ export default function App() {
                     ...s,
                     accentPreset: preset,
                     customAccentHex: customHex ?? s.customAccentHex,
+                  }))
+                }
+                onChangeBackdrop={(preset, customIcons) =>
+                  setSettings((s) => ({
+                    ...s,
+                    backdropPreset: preset,
+                    customBackdropIcons:
+                      customIcons !== undefined ? customIcons : s.customBackdropIcons,
                   }))
                 }
               />
@@ -867,12 +938,13 @@ export default function App() {
         </div>
       </div>
 
-      {/* Main Centered Study Workspace */}
-      <div className="relative z-10 mx-auto max-w-[1120px] px-3.5 py-5 sm:px-5 sm:py-6">
-        {/* Contextual Practice Mode Sub-Strip (Desktop — only when inside Luyện tập) */}
+      {/* Main Wide Study Workspace */}
+      <div className="relative z-10 mx-auto max-w-[1380px] px-3.5 py-5 sm:px-5 sm:py-6">
+        {/* Contextual Practice Mode Sub-Strip with Sliding Active Pill */}
         {isPracticeTabActive && (
           <div
-            className="no-scrollbar mb-5 hidden items-center gap-1 overflow-x-auto rounded-xl border p-1 lg:flex"
+            ref={practiceSubSlider.containerRef}
+            className="no-scrollbar relative mb-5 hidden items-center gap-1 overflow-x-auto rounded-xl border p-1 lg:flex"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border)',
@@ -881,6 +953,16 @@ export default function App() {
             role="tablist"
             aria-label="Chọn dạng bài luyện tập"
           >
+            <div
+              data-slide-pill="true"
+              aria-hidden="true"
+              className="sliding-pill rounded-lg"
+              style={{
+                ...practiceSubSlider.pillStyle,
+                backgroundColor: 'var(--accent)',
+                boxShadow: '0 2px 0 0 var(--accent-deep)',
+              }}
+            />
             {practiceSubTabs.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -890,10 +972,11 @@ export default function App() {
                   type="button"
                   role="tab"
                   aria-selected={isActive}
+                  data-slide-active={isActive ? 'true' : undefined}
                   onClick={() => selectTab(item.id)}
-                  className="nav-tab-h flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold"
+                  className="nav-tab-h relative z-10 flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold"
                   style={{
-                    backgroundColor: isActive ? 'var(--accent)' : 'transparent',
+                    backgroundColor: 'transparent',
                     color: isActive ? 'var(--accent-text)' : 'var(--text-secondary)',
                   }}
                 >
@@ -917,10 +1000,13 @@ export default function App() {
             {activeTab === 'dashboard' && (
               <DashboardView
                 deck={activeDeck}
+                decks={decks}
                 progress={activeProgress}
                 settings={settings}
                 canUpload={canUpload}
                 onNavigate={selectTab}
+                onSelectDeck={(id) => setActiveDeckId(id)}
+                onQuickAnswerMcq={(id, ok) => recordAttempt('mcq', id, ok, ok ? 1 : 0)}
               />
             )}
 
@@ -1144,13 +1230,25 @@ export default function App() {
         </div>
       )}
 
-      {/* Solid Crisp Mobile Bottom Navigation Dock */}
+      {/* Solid Crisp Mobile Bottom Navigation Dock with Sliding Active Capsule */}
       <nav
         className="solid-bar mobile-dock fixed inset-x-0 bottom-0 z-30 border-t lg:hidden"
         style={{ borderColor: 'var(--border)' }}
         aria-label="Thanh điều hướng di động"
       >
-        <div className="mx-auto grid max-w-lg grid-cols-5 px-1 pt-1.5">
+        <div
+          ref={mobileDockSlider.containerRef}
+          className="relative mx-auto grid max-w-lg grid-cols-5 px-1 pt-1.5"
+        >
+          <div
+            data-slide-pill="true"
+            aria-hidden="true"
+            className="sliding-pill rounded-xl"
+            style={{
+              ...mobileDockSlider.pillStyle,
+              backgroundColor: 'var(--accent-soft)',
+            }}
+          />
           {[
             { id: 'dashboard' as StudyTab, label: 'Tổng quan', icon: LayoutDashboard },
             { id: 'library' as StudyTab, label: 'Thư viện', icon: Library },
@@ -1170,25 +1268,25 @@ export default function App() {
               <button
                 key={tab.id}
                 type="button"
-                onClick={() =>
-                  isSheet ? setMobileSheetOpen((o) => !o) : selectTab(tab.id)
-                }
-                className="dock-tab relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-xs font-medium"
+                data-slide-active={isActive ? 'true' : undefined}
+                onClick={() => {
+                  if (isSheet) {
+                    sfx.click();
+                    setMobileSheetOpen((o) => !o);
+                  } else {
+                    selectTab(tab.id);
+                  }
+                }}
+                className="dock-tab relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-xs font-medium"
                 style={{
                   color: isActive ? 'var(--accent)' : 'var(--text-secondary)',
                 }}
               >
-                <span
-                  className="dock-pill relative flex h-7 w-11 items-center justify-center rounded-full"
-                  style={{
-                    backgroundColor: isActive ? 'var(--accent-soft)' : 'transparent',
-                    transform: isActive ? 'scale(1.04)' : 'scale(1)',
-                  }}
-                >
+                <span className="relative flex h-6 w-11 items-center justify-center">
                   <Icon className="h-4.5 w-4.5" />
                   {mistakeCount > 0 && (
                     <span
-                      className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold text-white tabular-nums"
+                      className="absolute -right-0.5 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold text-white tabular-nums"
                       style={{ backgroundColor: 'var(--err)' }}
                     >
                       {mistakeCount}

@@ -147,10 +147,23 @@ export type AccentPresetId =
   | 'amber'
   | 'custom';
 
+export type BackdropPresetId =
+  | 'christmas'
+  | 'math'
+  | 'chemistry'
+  | 'physics'
+  | 'love'
+  | 'starlight'
+  | 'geometry'
+  | 'custom'
+  | 'none';
+
 export interface AppSettings {
   theme: 'light' | 'dark';
   accentPreset: AccentPresetId;
   customAccentHex: string;
+  backdropPreset: BackdropPresetId;
+  customBackdropIcons: string;
   soundEnabled: boolean;
   soundVolume: number;
   geminiApiKey: string;

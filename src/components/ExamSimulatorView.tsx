@@ -21,6 +21,7 @@ import {
 import { calculateThptTrueFalseScore } from '../utils/srs';
 import { QuestionImage } from './QuestionImage';
 import { RichText } from './RichText';
+import { SlidingSegmentedControl } from './SlidingSegmentedControl';
 
 interface ExamSimulatorViewProps {
   deck: StudyDeck;
@@ -441,45 +442,24 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
                             </span>
                           )}
                         </div>
-                        <div className="flex shrink-0 gap-1.5">
-                          <button
-                            type="button"
-                            disabled={stage === 'finished'}
-                            onClick={() => {
+                        <div className="flex shrink-0">
+                          <SlidingSegmentedControl
+                            value={typeof picked === 'boolean' ? (picked ? 'true' : 'false') : null}
+                            onChange={(v) => {
                               sfx.select();
                               setTfAns((p) => ({
                                 ...p,
-                                [q.id]: { ...(p[q.id] || {}), [s.key]: true },
+                                [q.id]: { ...(p[q.id] || {}), [s.key]: v === 'true' },
                               }));
                             }}
-                            className="tf-toggle-btn rounded border px-3 py-1 text-sm font-semibold"
-                            style={{
-                              borderColor: picked === true ? 'var(--accent)' : 'var(--border)',
-                              backgroundColor: picked === true ? 'var(--accent)' : 'transparent',
-                              color: picked === true ? 'var(--accent-text)' : 'var(--text-primary)',
-                            }}
-                          >
-                            Đúng
-                          </button>
-                          <button
-                            type="button"
+                            variant="accent"
+                            size="sm"
                             disabled={stage === 'finished'}
-                            onClick={() => {
-                              sfx.select();
-                              setTfAns((p) => ({
-                                ...p,
-                                [q.id]: { ...(p[q.id] || {}), [s.key]: false },
-                              }));
-                            }}
-                            className="tf-toggle-btn rounded border px-3 py-1 text-sm font-semibold"
-                            style={{
-                              borderColor: picked === false ? 'var(--accent)' : 'var(--border)',
-                              backgroundColor: picked === false ? 'var(--accent)' : 'transparent',
-                              color: picked === false ? 'var(--accent-text)' : 'var(--text-primary)',
-                            }}
-                          >
-                            Sai
-                          </button>
+                            options={[
+                              { value: 'true', label: 'Đúng' },
+                              { value: 'false', label: 'Sai' },
+                            ]}
+                          />
                         </div>
                       </div>
                     );

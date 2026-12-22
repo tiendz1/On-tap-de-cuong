@@ -1,17 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
+import type { BackdropPresetId } from '../types';
+import { resolveBackdropConfig } from '../utils/backdropThemes';
 import { BrandMark } from './BrandMark';
 
 interface LoadScreenProps {
   ready: boolean;
+  backdropPreset: BackdropPresetId;
+  customBackdropIcons: string;
 }
 
-interface Particle {
+interface SplashParticle {
   x: number;
   y: number;
   vx: number;
   vy: number;
   size: number;
   alpha: number;
+  token: string;
   shape: 'dot' | 'ring' | 'diamond';
   rot: number;
   rotSpeed: number;
@@ -19,7 +24,16 @@ interface Particle {
   useAccent: boolean;
 }
 
-export function LoadScreen({ ready }: LoadScreenProps) {
+const EMOJI_FONT =
+  '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Be Vietnam Pro", sans-serif';
+const SYMBOL_FONT =
+  '"Be Vietnam Pro", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+
+export function LoadScreen({
+  ready,
+  backdropPreset,
+  customBackdropIcons,
+}: LoadScreenProps) {
   const [minElapsed, setMinElapsed] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [unmounted, setUnmounted] = useState(false);
@@ -49,13 +63,14 @@ export function LoadScreen({ ready }: LoadScreenProps) {
     return () => window.clearTimeout(t);
   }, [leaving]);
 
-  // Lightweight floating geometric particles on the loadscreen canvas
   useEffect(() => {
     if (unmounted) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const config = resolveBackdropConfig(backdropPreset, customBackdropIcons);
+    if (config.mode === 'none') return;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -79,65 +94,90 @@ export function LoadScreen({ ready }: LoadScreenProps) {
 
     const style = getComputedStyle(document.documentElement);
     const accentColor = style.getPropertyValue('--accent').trim() || '#1d4ed8';
-    const mutedColor = style.getPropertyValue('--border-strong').trim() || '#94a3b8';
+    const mutedColor = style.getPropertyValue('--text-secondary').trim() || '#94a3b8';
 
-    const count = Math.min(42, Math.max(20, Math.floor((width * height) / 28000)));
-    const shapes: Particle['shape'][] = ['dot', 'ring', 'diamond'];
-    const particles: Particle[] = Array.from({ length: count }, (_, i) => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: -(0.35 + Math.random() * 0.55),
-      size: 2.5 + Math.random() * 4.5,
-      alpha: 0.16 + Math.random() * 0.34,
-      shape: shapes[i % shapes.length],
-      rot: Math.random() * Math.PI * 2,
-      rotSpeed: (Math.random() - 0.5) * 0.018,
-      phase: Math.random() * Math.PI * 2,
-      useAccent: i % 3 !== 0,
-    }));
+    const isGeo = config.mode === 'geometry';
+    const isDown = config.direction === 'down';
+    const count = Math.min(38, Math.max(18, Math.floor((width * height) / 26000)));
+    const shapes: SplashParticle['shape'][] = ['dot', 'ring', 'diamond'];
+
+    const particles: SplashParticle[] = Array.from({ length: count }, (_, i) => {
+      const speed = 0.45 + Math.random() * 0.65;
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: isDown ? speed : -speed,
+        size: isGeo ? 3.5 + Math.random() * 4.5 : 15 + Math.random() * 12,
+        alpha: 0.28 + Math.random() * 0.34,
+        token: config.tokens.length > 0 ? config.tokens[i % config.tokens.length] : '',
+        shape: shapes[i % shapes.length],
+        rot: (Math.random() - 0.5) * 0.6,
+        rotSpeed: (Math.random() - 0.5) * 0.015,
+        phase: Math.random() * Math.PI * 2,
+        useAccent: i % 3 !== 0,
+      };
+    });
 
     let rafId = 0;
     let tick = 0;
 
     function frame() {
       if (!ctx) return;
-      tick += 0.02;
+      tick += 0.022;
       ctx.clearRect(0, 0, width, height);
 
       for (const p of particles) {
-        p.x += p.vx + Math.sin(tick + p.phase) * 0.18;
+        p.x += p.vx + Math.sin(tick + p.phase) * 0.24;
         p.y += p.vy;
         p.rot += p.rotSpeed;
 
-        if (p.y < -20) {
-          p.y = height + 20;
+        if (isDown && p.y > height + 28) {
+          p.y = -28;
+          p.x = Math.random() * width;
+        } else if (!isDown && p.y < -28) {
+          p.y = height + 28;
           p.x = Math.random() * width;
         }
-        if (p.x < -20) p.x = width + 20;
-        if (p.x > width + 20) p.x = -20;
+        if (p.x < -28) p.x = width + 28;
+        if (p.x > width + 28) p.x = -28;
 
         ctx.save();
         ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
+        ctx.rotate(isGeo ? p.rot : Math.sin(tick + p.phase) * 0.22);
         ctx.globalAlpha = p.alpha;
-        const color = p.useAccent ? accentColor : mutedColor;
 
-        if (p.shape === 'dot') {
-          ctx.fillStyle = color;
-          ctx.beginPath();
-          ctx.arc(0, 0, p.size * 0.65, 0, Math.PI * 2);
-          ctx.fill();
-        } else if (p.shape === 'ring') {
-          ctx.strokeStyle = color;
-          ctx.lineWidth = 1.4;
-          ctx.beginPath();
-          ctx.arc(0, 0, p.size, 0, Math.PI * 2);
-          ctx.stroke();
+        if (isGeo) {
+          const color = p.useAccent ? accentColor : mutedColor;
+          if (p.shape === 'dot') {
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.65, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.shape === 'ring') {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = color;
+            const s = p.size * 0.9;
+            ctx.fillRect(-s / 2, -s / 2, s, s);
+          }
         } else {
-          ctx.fillStyle = color;
-          const s = p.size * 0.9;
-          ctx.fillRect(-s / 2, -s / 2, s, s);
+          const isFormula =
+            config.mode === 'symbol' ||
+            /^[A-Za-z0-9π∑∫√∞Δ±αθ≠≤λωΩ²³₀-₉=+\-*/.^()]+$/.test(p.token);
+          const fontSize =
+            isFormula && p.token.length >= 3 ? Math.round(p.size * 0.82) : Math.round(p.size);
+          ctx.font = `${isFormula ? '700 ' : ''}${fontSize}px ${
+            isFormula ? SYMBOL_FONT : EMOJI_FONT
+          }`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = p.useAccent ? accentColor : mutedColor;
+          ctx.fillText(p.token, 0, 0);
         }
         ctx.restore();
       }
@@ -151,7 +191,7 @@ export function LoadScreen({ ready }: LoadScreenProps) {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
     };
-  }, [unmounted]);
+  }, [unmounted, backdropPreset, customBackdropIcons]);
 
   if (unmounted) return null;
 

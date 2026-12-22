@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useSlidingIndicator } from '../hooks/useSlidingIndicator';
 import { sfx } from '../utils/sfx';
 
 export interface QuestionNavItem {
@@ -21,6 +22,12 @@ export function QuestionNavBar({
 }: QuestionNavBarProps) {
   const stripRef = useRef<HTMLDivElement>(null);
   const activeBtnRef = useRef<HTMLButtonElement>(null);
+  const activeId = items[currentIndex]?.id ?? currentIndex;
+
+  const { containerRef: innerTrackRef, pillStyle } = useSlidingIndicator<HTMLDivElement>(
+    activeId,
+    [currentIndex, items.length]
+  );
 
   useEffect(() => {
     if (activeBtnRef.current && stripRef.current) {
@@ -34,6 +41,7 @@ export function QuestionNavBar({
   const total = items.length;
   const isFirst = currentIndex <= 0;
   const isLast = currentIndex >= total - 1;
+  const currentStatus = items[currentIndex]?.status;
 
   function handleWheel(e: React.WheelEvent<HTMLDivElement>) {
     if (!stripRef.current) return;
@@ -80,61 +88,81 @@ export function QuestionNavBar({
         </button>
       </div>
 
-      {/* Horizontal scrollable quick-jump strip */}
+      {/* Horizontal scrollable quick-jump strip with smooth sliding active frame */}
       <div
         ref={stripRef}
         onWheel={handleWheel}
-        className="no-scrollbar flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto py-0.5 sm:order-2"
+        className="no-scrollbar flex min-w-0 flex-1 items-center overflow-x-auto py-1 sm:order-2"
         aria-label="Điều hướng nhanh câu hỏi"
       >
-        {items.map((item, idx) => {
-          const isActive = idx === currentIndex;
-          let bg = 'var(--bg-subtle)';
-          let color = 'var(--text-primary)';
-          let borderColor = 'var(--border)';
+        <div
+          ref={innerTrackRef}
+          className="relative flex items-center gap-1.5 px-0.5"
+        >
+          {/* Sliding active frame gliding smoothly between question tiles */}
+          <div
+            data-slide-pill="true"
+            aria-hidden="true"
+            className="sliding-pill z-20 rounded-lg"
+            style={{
+              ...pillStyle,
+              border: `2px solid ${
+                currentStatus === 'correct'
+                  ? 'var(--ok)'
+                  : currentStatus === 'wrong'
+                  ? 'var(--err)'
+                  : 'var(--accent)'
+              }`,
+              boxShadow: '0 0 0 2px var(--accent-ring)',
+            }}
+          />
 
-          if (item.status === 'correct') {
-            bg = 'var(--ok-soft)';
-            color = 'var(--ok)';
-            borderColor = isActive ? 'var(--ok)' : 'transparent';
-          } else if (item.status === 'wrong') {
-            bg = 'var(--err-soft)';
-            color = 'var(--err)';
-            borderColor = isActive ? 'var(--err)' : 'transparent';
-          } else if (item.status === 'done') {
-            bg = 'var(--accent-soft)';
-            color = 'var(--accent)';
-          }
+          {items.map((item, idx) => {
+            const isActive = idx === currentIndex;
+            let bg = 'var(--bg-subtle)';
+            let color = 'var(--text-primary)';
+            let borderColor = 'var(--border)';
 
-          if (isActive) {
-            borderColor = 'var(--accent)';
-            if (!item.status || item.status === 'idle') {
+            if (item.status === 'correct') {
+              bg = 'var(--ok-soft)';
+              color = 'var(--ok)';
+              borderColor = 'transparent';
+            } else if (item.status === 'wrong') {
+              bg = 'var(--err-soft)';
+              color = 'var(--err)';
+              borderColor = 'transparent';
+            } else if (item.status === 'done') {
               bg = 'var(--accent-soft)';
               color = 'var(--accent)';
             }
-          }
 
-          return (
-            <button
-              key={item.id}
-              ref={isActive ? activeBtnRef : undefined}
-              type="button"
-              onClick={() => {
-                sfx.click();
-                onSelectIndex(idx);
-              }}
-              className="jump-tile flex h-8 min-w-8 shrink-0 items-center justify-center rounded-lg border px-2 text-sm font-semibold tabular-nums"
-              style={{
-                backgroundColor: bg,
-                color,
-                borderColor,
-                boxShadow: isActive ? '0 0 0 2px var(--accent-ring)' : undefined,
-              }}
-            >
-              {item.label}
-            </button>
-          );
-        })}
+            if (isActive && (!item.status || item.status === 'idle')) {
+              bg = 'var(--accent-soft)';
+              color = 'var(--accent)';
+            }
+
+            return (
+              <button
+                key={item.id}
+                ref={isActive ? activeBtnRef : undefined}
+                type="button"
+                data-slide-active={isActive ? 'true' : undefined}
+                onClick={() => {
+                  sfx.click();
+                  onSelectIndex(idx);
+                }}
+                className="jump-tile relative z-10 flex h-8 min-w-8 shrink-0 items-center justify-center rounded-lg border px-2 text-sm font-semibold tabular-nums"
+                style={{
+                  backgroundColor: bg,
+                  color,
+                  borderColor: isActive ? 'transparent' : borderColor,
+                }}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Desktop compact counter */}

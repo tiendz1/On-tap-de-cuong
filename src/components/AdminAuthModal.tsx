@@ -88,12 +88,16 @@ export function AdminAuthModal({
 
   return (
     <div
-      className="animate-backdrop-fade fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      className="animate-backdrop-fade fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-4"
+      onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Đăng nhập quản trị viên"
     >
-      <div className="surface-popover animate-modal-in w-full max-w-md p-6">
+      <div
+        className="surface-popover animate-modal-in max-h-[calc(100dvh-2rem)] w-full min-w-0 max-w-[min(28rem,calc(100vw-1.5rem))] overflow-y-auto overflow-x-hidden p-4 sm:p-6"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div
           className="mb-4 flex items-center justify-between border-b pb-3"
           style={{ borderColor: 'var(--border)' }}

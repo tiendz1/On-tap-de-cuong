@@ -5,6 +5,7 @@ import { exportDeckToPdf } from '../utils/pdfExporter';
 import { sfx } from '../utils/sfx';
 import { QuestionImage } from './QuestionImage';
 import { RichText } from './RichText';
+import { SlidingSegmentedControl } from './SlidingSegmentedControl';
 
 function renderInlineEmphasis(line: string) {
   const tokens = line.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
@@ -133,50 +134,18 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-lg border p-0.5 text-sm" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-surface)' }}>
-            <button
-              type="button"
-              onClick={() => {
-                sfx.select();
-                setActiveSection('questions');
-              }}
-              className="tf-toggle-btn rounded-md px-3 py-1.5 font-medium"
-              style={{
-                backgroundColor: activeSection === 'questions' ? 'var(--accent-soft)' : 'transparent',
-                color: activeSection === 'questions' ? 'var(--accent)' : 'var(--text-secondary)',
-              }}
-            >
-              Toàn bộ câu hỏi
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                sfx.select();
-                setActiveSection('summary');
-              }}
-              className="tf-toggle-btn rounded-md px-3 py-1.5 font-medium"
-              style={{
-                backgroundColor: activeSection === 'summary' ? 'var(--accent-soft)' : 'transparent',
-                color: activeSection === 'summary' ? 'var(--accent)' : 'var(--text-secondary)',
-              }}
-            >
-              Tóm tắt kiến thức
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                sfx.select();
-                setActiveSection('notes');
-              }}
-              className="tf-toggle-btn rounded-md px-3 py-1.5 font-medium"
-              style={{
-                backgroundColor: activeSection === 'notes' ? 'var(--accent-soft)' : 'transparent',
-                color: activeSection === 'notes' ? 'var(--accent)' : 'var(--text-secondary)',
-              }}
-            >
-              Ghi chú riêng
-            </button>
-          </div>
+          <SlidingSegmentedControl
+            value={activeSection}
+            onChange={(next) => {
+              sfx.select();
+              setActiveSection(next);
+            }}
+            options={[
+              { value: 'questions', label: 'Toàn bộ câu hỏi' },
+              { value: 'summary', label: 'Tóm tắt kiến thức' },
+              { value: 'notes', label: 'Ghi chú riêng' },
+            ]}
+          />
         </div>
       </div>
 

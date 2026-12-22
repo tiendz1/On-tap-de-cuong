@@ -13,6 +13,7 @@ import { CelebrationBurst } from './CelebrationBurst';
 import { QuestionImage } from './QuestionImage';
 import { QuestionNavBar } from './QuestionNavBar';
 import { RichText } from './RichText';
+import { SlidingSegmentedControl } from './SlidingSegmentedControl';
 
 interface McqPracticeViewProps {
   questions: McqQuestion[];
@@ -293,36 +294,17 @@ export function McqPracticeView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <div className="flex rounded-lg border p-0.5 text-sm" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-surface)' }}>
-            <button
-              type="button"
-              onClick={() => {
-                sfx.select();
-                setViewMode('single');
-              }}
-              className="tf-toggle-btn rounded-md px-3 py-1.5 font-medium"
-              style={{
-                backgroundColor: viewMode === 'single' ? 'var(--accent-soft)' : 'transparent',
-                color: viewMode === 'single' ? 'var(--accent)' : 'var(--text-secondary)',
-              }}
-            >
-              Từng câu
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                sfx.select();
-                setViewMode('list');
-              }}
-              className="tf-toggle-btn rounded-md px-3 py-1.5 font-medium"
-              style={{
-                backgroundColor: viewMode === 'list' ? 'var(--accent-soft)' : 'transparent',
-                color: viewMode === 'list' ? 'var(--accent)' : 'var(--text-secondary)',
-              }}
-            >
-              Danh sách
-            </button>
-          </div>
+          <SlidingSegmentedControl
+            value={viewMode}
+            onChange={(next) => {
+              sfx.select();
+              setViewMode(next);
+            }}
+            options={[
+              { value: 'single', label: 'Từng câu' },
+              { value: 'list', label: 'Danh sách' },
+            ]}
+          />
 
           <button
             type="button"

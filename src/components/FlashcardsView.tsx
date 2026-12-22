@@ -5,6 +5,7 @@ import { sfx } from '../utils/sfx';
 import { shuffleFlashcards } from '../utils/shuffle';
 import { isCardDue } from '../utils/srs';
 import { RichText } from './RichText';
+import { SlidingSegmentedControl } from './SlidingSegmentedControl';
 
 interface FlashcardsViewProps {
   cards: FlashcardItem[];
@@ -113,38 +114,19 @@ export function FlashcardsView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-lg border p-0.5 text-sm" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-surface)' }}>
-            <button
-              type="button"
-              onClick={() => {
-                setOnlyDue(false);
-                setIndex(0);
-                setFlipped(false);
-              }}
-              className="rounded-md px-3 py-1.5 font-medium"
-              style={{
-                backgroundColor: !onlyDue ? 'var(--accent-soft)' : 'transparent',
-                color: !onlyDue ? 'var(--accent)' : 'var(--text-secondary)',
-              }}
-            >
-              Tất cả ({cards.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setOnlyDue(true);
-                setIndex(0);
-                setFlipped(false);
-              }}
-              className="rounded-md px-3 py-1.5 font-medium"
-              style={{
-                backgroundColor: onlyDue ? 'var(--accent-soft)' : 'transparent',
-                color: onlyDue ? 'var(--accent)' : 'var(--text-secondary)',
-              }}
-            >
-              Đến hạn ({dueCount})
-            </button>
-          </div>
+          <SlidingSegmentedControl
+            value={onlyDue ? 'due' : 'all'}
+            onChange={(next) => {
+              sfx.select();
+              setOnlyDue(next === 'due');
+              setIndex(0);
+              setFlipped(false);
+            }}
+            options={[
+              { value: 'all', label: `Tất cả (${cards.length})` },
+              { value: 'due', label: `Đến hạn (${dueCount})` },
+            ]}
+          />
 
           {cards.length > 1 && (
             <button

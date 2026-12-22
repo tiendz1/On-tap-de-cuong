@@ -25,6 +25,7 @@ import {
   subscribePwaInstallChange,
 } from '../utils/pwa';
 import { configureSfx, sfx } from '../utils/sfx';
+import { SlidingSegmentedControl } from './SlidingSegmentedControl';
 
 interface SettingsModalProps {
   settings: AppSettings;
@@ -132,17 +133,21 @@ export function SettingsModal({
 
   return (
     <div
-      className="animate-backdrop-fade fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      className="animate-backdrop-fade fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-4"
+      onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Cài đặt hệ thống"
     >
-      <div className="surface-popover animate-modal-in max-h-[90vh] w-full max-w-lg overflow-y-auto p-6">
+      <div
+        className="surface-popover animate-modal-in max-h-[calc(100dvh-2rem)] w-full min-w-0 max-w-[min(32rem,calc(100vw-1.5rem))] overflow-y-auto overflow-x-hidden p-4 sm:p-6"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div
-          className="mb-5 flex items-center justify-between border-b pb-3"
+          className="mb-5 flex items-center justify-between gap-2 border-b pb-3"
           style={{ borderColor: 'var(--border)' }}
         >
-          <h2 className="text-xl font-bold">Cài đặt, Xuất PDF & Ứng dụng</h2>
+          <h2 className="min-w-0 truncate text-lg font-bold sm:text-xl">Cài đặt, Xuất PDF & Ứng dụng</h2>
           <button
             type="button"
             onClick={onClose}
@@ -166,40 +171,20 @@ export function SettingsModal({
                 <span>Âm thanh hiệu ứng (SFX)</span>
               </div>
 
-              <div
-                className="flex rounded-lg border p-0.5 text-xs font-semibold"
-                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-subtle)' }}
-              >
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSoundEnabled(true);
-                    configureSfx({ enabled: true, volume: soundVolume });
-                    sfx.toggle(true, true);
-                  }}
-                  className="tf-toggle-btn rounded-md px-2.5 py-1"
-                  style={{
-                    backgroundColor: soundEnabled ? 'var(--bg-surface)' : 'transparent',
-                    color: soundEnabled ? 'var(--accent)' : 'var(--text-secondary)',
-                  }}
-                >
-                  Bật
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSoundEnabled(false);
-                    configureSfx({ enabled: false });
-                  }}
-                  className="tf-toggle-btn rounded-md px-2.5 py-1"
-                  style={{
-                    backgroundColor: !soundEnabled ? 'var(--bg-surface)' : 'transparent',
-                    color: !soundEnabled ? 'var(--text-primary)' : 'var(--text-secondary)',
-                  }}
-                >
-                  Tắt
-                </button>
-              </div>
+              <SlidingSegmentedControl
+                value={soundEnabled ? 'on' : 'off'}
+                size="xs"
+                onChange={(next) => {
+                  const enabled = next === 'on';
+                  setSoundEnabled(enabled);
+                  configureSfx({ enabled, volume: soundVolume });
+                  if (enabled) sfx.toggle(true, true);
+                }}
+                options={[
+                  { value: 'on', label: 'Bật' },
+                  { value: 'off', label: 'Tắt' },
+                ]}
+              />
             </div>
 
             {soundEnabled && (
@@ -357,7 +342,7 @@ export function SettingsModal({
             <select
               value={model}
               onChange={(e) => setModel(e.target.value)}
-              className="input-field w-full px-3 py-2 text-sm"
+              className="input-field w-full min-w-0 max-w-full px-3 py-2 text-sm"
             >
               {modelOptions.map((opt) => (
                 <option key={opt.id} value={opt.id}>
