@@ -37,7 +37,7 @@ export function SlidingSegmentedControl<T extends string>({
     options.length,
   ]);
 
-  const padClass = size === 'xs' ? 'px-2.5 py-1 text-xs' : 'px-3 py-1.5 text-sm';
+  const padClass = size === 'xs' ? 'px-2 py-1 text-xs sm:px-2.5' : 'px-3 py-1.5 text-sm';
 
   return (
     <div

@@ -38,6 +38,7 @@ import { McqPracticeView } from './components/McqPracticeView';
 import { MistakeBankView } from './components/MistakeBankView';
 import { OutlineView } from './components/OutlineView';
 import { PomodoroControl } from './components/PomodoroControl';
+import { PwaInstallGuideModal } from './components/PwaInstallGuideModal';
 import { SettingsModal } from './components/SettingsModal';
 import { ShortAnswerView } from './components/ShortAnswerView';
 import { ThemePalettePicker } from './components/ThemePalettePicker';
@@ -77,6 +78,11 @@ import {
   loadCachedCloudDecks,
   saveCachedCloudDecks,
 } from './utils/offlineDeckCache';
+import {
+  markPwaGuideDismissedForever,
+  markPwaGuideSnoozed,
+  shouldAutoShowPwaGuide,
+} from './utils/pwa';
 import { reviewSrsCard } from './utils/srs';
 import { applyThemePalette } from './utils/themePalettes';
 import {
@@ -192,6 +198,8 @@ export default function App() {
   const shareToastTimerRef = useRef<number | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [adminModalOpen, setAdminModalOpen] = useState(false);
+  const [pwaGuideOpen, setPwaGuideOpen] = useState(false);
+  const [pwaGuideAuto, setPwaGuideAuto] = useState(false);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [deckMenuOpen, setDeckMenuOpen] = useState(false);
   const [toolbarOpen, setToolbarOpen] = useState<boolean>(() => loadToolbarOpen());
@@ -441,6 +449,18 @@ export default function App() {
         window.clearTimeout(shareToastTimerRef.current);
       }
     };
+  }, []);
+
+  // Auto-open mobile PWA install guide popup right after initial LoadScreen finishes
+  useEffect(() => {
+    if (!shouldAutoShowPwaGuide()) return;
+    const t = window.setTimeout(() => {
+      if (shouldAutoShowPwaGuide()) {
+        setPwaGuideAuto(true);
+        setPwaGuideOpen(true);
+      }
+    }, 1150);
+    return () => window.clearTimeout(t);
   }, []);
 
   useEffect(() => {
@@ -1754,7 +1774,26 @@ export default function App() {
           activeDeck={activeDeck}
           onUpdateSettings={setSettings}
           onResetSampleDeck={handleResetSampleDeck}
+          onOpenPwaGuide={() => {
+            setSettingsOpen(false);
+            setPwaGuideAuto(false);
+            setPwaGuideOpen(true);
+          }}
           onClose={() => setSettingsOpen(false)}
+        />
+      )}
+
+      {pwaGuideOpen && (
+        <PwaInstallGuideModal
+          isAutoPrompt={pwaGuideAuto}
+          onClose={() => {
+            if (pwaGuideAuto) markPwaGuideSnoozed();
+            setPwaGuideOpen(false);
+          }}
+          onDismissForever={() => {
+            markPwaGuideDismissedForever();
+            setPwaGuideOpen(false);
+          }}
         />
       )}
 

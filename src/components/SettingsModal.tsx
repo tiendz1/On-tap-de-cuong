@@ -5,6 +5,7 @@ import {
   FileText,
   KeyRound,
   Loader2,
+  PlayCircle,
   RefreshCw,
   RotateCcw,
   Smartphone,
@@ -32,6 +33,7 @@ interface SettingsModalProps {
   activeDeck: StudyDeck;
   onUpdateSettings: (next: AppSettings) => void;
   onResetSampleDeck: () => void;
+  onOpenPwaGuide?: () => void;
   onClose: () => void;
 }
 
@@ -47,6 +49,7 @@ export function SettingsModal({
   activeDeck,
   onUpdateSettings,
   onResetSampleDeck,
+  onOpenPwaGuide,
   onClose,
 }: SettingsModalProps) {
   const [apiKey, setApiKey] = useState(settings.geminiApiKey);
@@ -280,27 +283,40 @@ export function SettingsModal({
 
           {/* Install PWA app */}
           {!standalone && (
-            <div className="flex flex-col justify-between gap-2.5 border-b pb-5 sm:flex-row sm:items-center" style={{ borderColor: 'var(--border)' }}>
+            <div className="space-y-2.5 border-b pb-5" style={{ borderColor: 'var(--border)' }}>
               <div className="flex items-start gap-2.5">
                 <Smartphone className="mt-0.5 h-4.5 w-4.5 shrink-0" style={{ color: 'var(--accent)' }} />
                 <div>
                   <div className="text-sm font-semibold">Cài như ứng dụng trên điện thoại (PWA)</div>
                   <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                    {pwaAvailable
-                      ? 'Cài đặt để mở toàn màn hình và ôn bài cả khi mất mạng.'
-                      : 'Trên iPhone (Safari): bấm nút Chia sẻ → "Thêm vào MH chính". Trên Chrome Android: bấm dấu ⋮ → "Cài đặt ứng dụng".'}
+                    Mở toàn màn hình và học mượt cả khi mất mạng trên iPhone, Android hoặc máy tính.
                   </div>
                 </div>
               </div>
-              {pwaAvailable && (
-                <button
-                  type="button"
-                  onClick={() => promptPwaInstall()}
-                  className="btn-primary shrink-0 px-3.5 py-1.5 text-xs"
-                >
-                  Cài ngay
-                </button>
-              )}
+              <div className="flex flex-wrap gap-2">
+                {pwaAvailable && (
+                  <button
+                    type="button"
+                    onClick={() => promptPwaInstall()}
+                    className="btn-primary px-3.5 py-1.5 text-xs font-semibold"
+                  >
+                    Cài đặt ngay
+                  </button>
+                )}
+                {onOpenPwaGuide && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sfx.click();
+                      onOpenPwaGuide();
+                    }}
+                    className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
+                  >
+                    <PlayCircle className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
+                    Xem hướng dẫn & Video cài đặt
+                  </button>
+                )}
+              </div>
             </div>
           )}
 
