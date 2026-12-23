@@ -281,10 +281,20 @@ function buildPrintableHtml(deck: StudyDeck, mode: PdfExportMode): string {
     ? `ĐÁP ÁN & HƯỚNG DẪN GIẢI — ${deck.title}`
     : `ĐỀ ÔN TẬP — ${deck.title}`;
 
+  const baseHref =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}${
+          import.meta.env.BASE_URL && import.meta.env.BASE_URL !== './'
+            ? import.meta.env.BASE_URL
+            : '/'
+        }`
+      : '/';
+
   return `<!doctype html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8" />
+<base href="${esc(baseHref)}" />
 <title>${esc(docTitle)}</title>
 <style>
   @page { size: A4; margin: 14mm 14mm 15mm 14mm; }

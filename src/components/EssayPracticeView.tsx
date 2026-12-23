@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -28,6 +28,8 @@ interface EssayPracticeViewProps {
   questions: EssayQuestion[];
   progress: DeckProgress;
   settings: AppSettings;
+  initialQuestionNumber?: number;
+  onActiveQuestionChange?: (questionNumber: number) => void;
   onRecordAttempt: (questionId: string, isCorrect: boolean, score: number) => void;
   onToggleFlag: (questionId: string) => void;
   onOpenSettings: () => void;
@@ -51,6 +53,8 @@ export function EssayPracticeView({
   questions,
   progress,
   settings,
+  initialQuestionNumber,
+  onActiveQuestionChange,
   onRecordAttempt,
   onToggleFlag,
   onOpenSettings,
@@ -58,21 +62,59 @@ export function EssayPracticeView({
   const [workingQuestions, setWorkingQuestions] = useState<EssayQuestion[]>(() => questions);
   const [isShuffled, setIsShuffled] = useState(false);
   const [shuffleTick, setShuffleTick] = useState(0);
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() => {
+    if (!initialQuestionNumber || questions.length === 0) return 0;
+    const byNum = questions.findIndex((q) => q.number === initialQuestionNumber);
+    if (byNum >= 0) return byNum;
+    return Math.min(Math.max(0, initialQuestionNumber - 1), questions.length - 1);
+  });
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [evaluations, setEvaluations] = useState<Record<string, EssayEvaluationResult>>({});
   const [showOutlineHints, setShowOutlineHints] = useState(false);
   const [showModelAnswer, setShowModelAnswer] = useState(false);
   const [aiState, setAiState] = useState<Record<string, AiGradingState>>({});
   const [burstKey, setBurstKey] = useState(0);
+  const lastReportedNumRef = useRef<number | undefined>(initialQuestionNumber);
 
   useEffect(() => {
     setWorkingQuestions(questions);
     setIsShuffled(false);
-    setIndex(0);
+    if (initialQuestionNumber && questions.length > 0) {
+      const byNum = questions.findIndex((q) => q.number === initialQuestionNumber);
+      setIndex(
+        byNum >= 0
+          ? byNum
+          : Math.min(Math.max(0, initialQuestionNumber - 1), questions.length - 1)
+      );
+    } else {
+      setIndex(0);
+    }
     setShowOutlineHints(false);
     setShowModelAnswer(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questions]);
+
+  useEffect(() => {
+    if (!initialQuestionNumber || initialQuestionNumber === lastReportedNumRef.current) return;
+    if (workingQuestions.length === 0) return;
+    const byNum = workingQuestions.findIndex((q) => q.number === initialQuestionNumber);
+    const targetIdx =
+      byNum >= 0
+        ? byNum
+        : Math.min(Math.max(0, initialQuestionNumber - 1), workingQuestions.length - 1);
+    lastReportedNumRef.current = initialQuestionNumber;
+    setIndex(targetIdx);
+  }, [initialQuestionNumber, workingQuestions]);
+
+  useEffect(() => {
+    if (!onActiveQuestionChange || workingQuestions.length === 0) return;
+    const idx = Math.min(index, workingQuestions.length - 1);
+    const qNum = workingQuestions[idx]?.number || idx + 1;
+    if (lastReportedNumRef.current !== qNum) {
+      lastReportedNumRef.current = qNum;
+      onActiveQuestionChange(qNum);
+    }
+  }, [index, workingQuestions, onActiveQuestionChange]);
 
   function handleShuffle() {
     sfx.flip();

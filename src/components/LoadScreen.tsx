@@ -312,7 +312,7 @@ export function LoadScreen({
 
       <div className="relative z-10 flex flex-col items-center text-center">
         <div className="mb-4">
-          <BrandMark size={56} animated />
+          <BrandMark size={64} animated />
         </div>
 
         <div

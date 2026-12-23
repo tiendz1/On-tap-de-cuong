@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import type { AppSettings, OptionKey, QuestionKind, StudyDeck } from '../types';
+import type { AdminSubTab } from '../utils/router';
 import { PdfImageCropper } from './PdfImageCropper';
 import {
   autoFillMissingAnswersWithGemini,
@@ -54,6 +55,8 @@ interface UploadManageViewProps {
   activeDeck: StudyDeck;
   settings: AppSettings;
   isCloudMode: boolean;
+  initialSubTab?: AdminSubTab;
+  onSubTabChange?: (subTab: AdminSubTab) => void;
   currentUser: User | null;
   isAdmin: boolean;
   checkingAdmin: boolean;
@@ -72,6 +75,8 @@ export function UploadManageView({
   activeDeck,
   settings,
   isCloudMode,
+  initialSubTab = 'upload',
+  onSubTabChange,
   currentUser,
   isAdmin,
   checkingAdmin,
@@ -97,7 +102,16 @@ export function UploadManageView({
 
   const [pasteTitle, setPasteTitle] = useState('');
   const [pasteText, setPasteText] = useState('');
-  const [subTab, setSubTab] = useState<'upload' | 'paste' | 'edit'>('upload');
+  const [subTab, setSubTab] = useState<AdminSubTab>(initialSubTab);
+
+  useEffect(() => {
+    setSubTab(initialSubTab);
+  }, [initialSubTab]);
+
+  function handleChangeSubTab(next: AdminSubTab) {
+    setSubTab(next);
+    onSubTabChange?.(next);
+  }
 
   // Quick Add Question states inside 'edit' subTab
   const [addKind, setAddKind] = useState<'mcq' | 'short_answer' | 'essay'>('mcq');
@@ -760,7 +774,7 @@ export function UploadManageView({
         >
           <button
             type="button"
-            onClick={() => setSubTab('upload')}
+            onClick={() => handleChangeSubTab('upload')}
             className="whitespace-nowrap rounded-md px-3 py-1.5 font-medium"
             style={{
               backgroundColor: subTab === 'upload' ? 'var(--accent-soft)' : 'transparent',
@@ -771,7 +785,7 @@ export function UploadManageView({
           </button>
           <button
             type="button"
-            onClick={() => setSubTab('paste')}
+            onClick={() => handleChangeSubTab('paste')}
             className="whitespace-nowrap rounded-md px-3 py-1.5 font-medium"
             style={{
               backgroundColor: subTab === 'paste' ? 'var(--accent-soft)' : 'transparent',
@@ -782,7 +796,7 @@ export function UploadManageView({
           </button>
           <button
             type="button"
-            onClick={() => setSubTab('edit')}
+            onClick={() => handleChangeSubTab('edit')}
             className="whitespace-nowrap rounded-md px-3 py-1.5 font-medium"
             style={{
               backgroundColor: subTab === 'edit' ? 'var(--accent-soft)' : 'transparent',

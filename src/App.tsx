@@ -3,6 +3,7 @@ import type { User } from 'firebase/auth';
 import {
   AlertCircle,
   BookOpen,
+  Check,
   CheckCircle2,
   ChevronDown,
   ClipboardCheck,
@@ -13,6 +14,7 @@ import {
   Library,
   PenLine,
   Settings,
+  Share2,
   ShieldCheck,
   SlidersHorizontal,
   Target,
@@ -62,6 +64,16 @@ import type {
 } from './types';
 import { configureSfx, sfx } from './utils/sfx';
 import {
+  buildPageTitle,
+  buildRoutePath,
+  buildShareUrl,
+  navigateRoute,
+  parseCurrentRoute,
+  type AdminSubTab,
+  type AppRoute,
+  type OutlineSection,
+} from './utils/router';
+import {
   loadCachedCloudDecks,
   saveCachedCloudDecks,
 } from './utils/offlineDeckCache';
@@ -101,7 +113,43 @@ function loadUserNotesMap(): Record<string, string> {
   }
 }
 
+const PRACTICE_TAB_IDS: StudyTab[] = [
+  'mcq',
+  'true_false',
+  'short_answer',
+  'essay',
+  'flashcards',
+  'outline',
+  'upload',
+];
+
+async function copyTextToClipboard(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fall through to legacy textarea copy
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 export default function App() {
+  const initialRoute = useMemo(() => parseCurrentRoute(), []);
   const [localDecks, setLocalDecks] = useState<StudyDeck[]>(() =>
     loadDecks(SAMPLE_STUDY_DECK)
   );
@@ -120,8 +168,8 @@ export default function App() {
   const [isAdmin, setIsAdmin] = useState<boolean>(false);
   const [checkingAdmin, setCheckingAdmin] = useState<boolean>(false);
 
-  const [activeDeckId, setActiveDeckId] = useState<string>(() =>
-    loadActiveDeckId(SAMPLE_DECK_ID)
+  const [activeDeckId, setActiveDeckId] = useState<string>(
+    () => initialRoute.deckId || loadActiveDeckId(SAMPLE_DECK_ID)
   );
   const [allProgress, setAllProgress] = useState<Record<string, DeckProgress>>(() =>
     loadAllProgress()
@@ -130,14 +178,27 @@ export default function App() {
     loadUserNotesMap()
   );
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
-  const [activeTab, setActiveTab] = useState<StudyTab>('dashboard');
+  const [activeTab, setActiveTab] = useState<StudyTab>(() => initialRoute.tab);
+  const [routeQuestionNumber, setRouteQuestionNumber] = useState<number | undefined>(
+    () => initialRoute.questionNumber
+  );
+  const [outlineSection, setOutlineSection] = useState<OutlineSection>(
+    () => initialRoute.outlineSection || 'questions'
+  );
+  const [adminSubTab, setAdminSubTab] = useState<AdminSubTab>(
+    () => initialRoute.adminSubTab || 'upload'
+  );
+  const [shareToast, setShareToast] = useState<{ label: string; path: string } | null>(null);
+  const shareToastTimerRef = useRef<number | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [adminModalOpen, setAdminModalOpen] = useState(false);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [deckMenuOpen, setDeckMenuOpen] = useState(false);
   const [toolbarOpen, setToolbarOpen] = useState<boolean>(() => loadToolbarOpen());
   const [toolbarOverflowReady, setToolbarOverflowReady] = useState<boolean>(() => loadToolbarOpen());
-  const [lastPracticeTab, setLastPracticeTab] = useState<StudyTab>('mcq');
+  const [lastPracticeTab, setLastPracticeTab] = useState<StudyTab>(() =>
+    PRACTICE_TAB_IDS.includes(initialRoute.tab) ? initialRoute.tab : 'mcq'
+  );
 
   // Subscribe to Firebase Auth & verify Admin status against Firestore `admins`
   useEffect(() => {
@@ -323,6 +384,64 @@ export default function App() {
     if (cloudLoading || !offlineHydrated) return;
     saveActiveDeckId(activeDeck.id);
   }, [activeDeck.id, cloudLoading, offlineHydrated]);
+
+  // Listen to browser Back / Forward navigation (popstate)
+  useEffect(() => {
+    function handlePopState() {
+      const next = parseCurrentRoute();
+      setActiveTab(next.tab);
+      if (next.deckId) {
+        setActiveDeckId(next.deckId);
+      }
+      setRouteQuestionNumber(next.questionNumber);
+      if (next.outlineSection) {
+        setOutlineSection(next.outlineSection);
+      } else if (next.tab === 'outline') {
+        setOutlineSection('questions');
+      }
+      if (next.adminSubTab) {
+        setAdminSubTab(next.adminSubTab);
+      }
+      if (PRACTICE_TAB_IDS.includes(next.tab)) {
+        setLastPracticeTab(next.tab);
+      }
+      setMobileSheetOpen(false);
+      setDeckMenuOpen(false);
+    }
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Keep browser address bar canonical once decks are hydrated (without clobbering deep links during load)
+  useEffect(() => {
+    if (cloudLoading || !offlineHydrated) return;
+    const canonicalRoute: AppRoute = {
+      tab: activeTab,
+      deckId: activeTab === 'library' || activeTab === 'upload' ? undefined : activeDeck.id,
+      questionNumber: routeQuestionNumber,
+      outlineSection: activeTab === 'outline' ? outlineSection : undefined,
+      adminSubTab: activeTab === 'upload' ? adminSubTab : undefined,
+    };
+    navigateRoute(canonicalRoute, { replace: true });
+    document.title = buildPageTitle(canonicalRoute, activeDeck.title);
+  }, [
+    cloudLoading,
+    offlineHydrated,
+    activeTab,
+    activeDeck.id,
+    activeDeck.title,
+    routeQuestionNumber,
+    outlineSection,
+    adminSubTab,
+  ]);
+
+  useEffect(() => {
+    return () => {
+      if (shareToastTimerRef.current !== null) {
+        window.clearTimeout(shareToastTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     saveAllProgress(allProgress);
@@ -611,25 +730,163 @@ export default function App() {
     },
   ];
 
-  const practiceTabIds: StudyTab[] = [
-    'mcq',
-    'true_false',
-    'short_answer',
-    'essay',
-    'flashcards',
-    'outline',
-    'upload',
-  ];
+  const practiceTabIds = PRACTICE_TAB_IDS;
   const isPracticeTabActive = practiceTabIds.includes(activeTab);
+
+  const navigateTo = useCallback(
+    (
+      next: Partial<AppRoute>,
+      options?: { replace?: boolean; scrollTop?: boolean }
+    ) => {
+      const targetTab = next.tab ?? activeTab;
+      const targetDeckId =
+        targetTab === 'library' || targetTab === 'upload'
+          ? undefined
+          : next.deckId ?? activeDeck.id;
+      const targetQuestion =
+        'questionNumber' in next ? next.questionNumber : undefined;
+      const targetOutline =
+        targetTab === 'outline'
+          ? next.outlineSection ?? outlineSection
+          : undefined;
+      const targetAdminSub =
+        targetTab === 'upload'
+          ? next.adminSubTab ?? adminSubTab
+          : undefined;
+
+      if (PRACTICE_TAB_IDS.includes(targetTab)) {
+        setLastPracticeTab(targetTab);
+      }
+      setActiveTab(targetTab);
+      if (targetDeckId) {
+        setActiveDeckId(targetDeckId);
+      }
+      setRouteQuestionNumber(targetQuestion);
+      if (targetOutline) {
+        setOutlineSection(targetOutline);
+      }
+      if (targetAdminSub) {
+        setAdminSubTab(targetAdminSub);
+      }
+      setMobileSheetOpen(false);
+      setDeckMenuOpen(false);
+
+      navigateRoute(
+        {
+          tab: targetTab,
+          deckId: targetDeckId,
+          questionNumber: targetQuestion,
+          outlineSection: targetOutline,
+          adminSubTab: targetAdminSub,
+        },
+        { replace: options?.replace }
+      );
+
+      if (options?.scrollTop !== false) {
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      }
+    },
+    [activeTab, activeDeck.id, outlineSection, adminSubTab]
+  );
 
   function selectTab(tab: StudyTab) {
     sfx.click();
-    if (practiceTabIds.includes(tab)) {
-      setLastPracticeTab(tab);
+    navigateTo({
+      tab,
+      deckId: tab === 'library' || tab === 'upload' ? undefined : activeDeck.id,
+      questionNumber: undefined,
+      outlineSection: tab === 'outline' ? 'questions' : undefined,
+    });
+  }
+
+  function selectDeck(deckId: string, targetTab?: StudyTab) {
+    const nextTab =
+      targetTab ?? (activeTab === 'library' || activeTab === 'upload' ? 'dashboard' : activeTab);
+    navigateTo({
+      tab: nextTab,
+      deckId,
+      questionNumber: undefined,
+      outlineSection: nextTab === 'outline' ? 'questions' : undefined,
+    });
+  }
+
+  const handleActiveQuestionChange = useCallback(
+    (qNum: number) => {
+      setRouteQuestionNumber(qNum);
+      navigateRoute(
+        {
+          tab: activeTab,
+          deckId: activeDeck.id,
+          questionNumber: qNum,
+        },
+        { replace: true }
+      );
+    },
+    [activeTab, activeDeck.id]
+  );
+
+  const handleOutlineSectionChange = useCallback(
+    (sec: OutlineSection) => {
+      setOutlineSection(sec);
+      navigateRoute(
+        {
+          tab: 'outline',
+          deckId: activeDeck.id,
+          outlineSection: sec,
+        },
+        { replace: true }
+      );
+    },
+    [activeDeck.id]
+  );
+
+  const handleAdminSubTabChange = useCallback((sub: AdminSubTab) => {
+    setAdminSubTab(sub);
+    navigateRoute({
+      tab: 'upload',
+      adminSubTab: sub,
+    });
+  }, []);
+
+  async function shareRoute(route: AppRoute, label?: string) {
+    const fullUrl = buildShareUrl(route);
+    const shortPath = buildRoutePath(route);
+    const copied = await copyTextToClipboard(fullUrl);
+    if (copied) {
+      sfx.correct(1);
+    } else {
+      sfx.click();
     }
-    setActiveTab(tab);
-    setMobileSheetOpen(false);
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    setShareToast({
+      label: copied ? label || 'Đã sao chép link chia sẻ!' : 'Đường dẫn hiện tại:',
+      path: shortPath,
+    });
+    if (shareToastTimerRef.current !== null) {
+      window.clearTimeout(shareToastTimerRef.current);
+    }
+    shareToastTimerRef.current = window.setTimeout(() => {
+      setShareToast(null);
+    }, 2600);
+  }
+
+  function handleShareCurrentPage() {
+    void shareRoute(
+      {
+        tab: activeTab,
+        deckId: activeTab === 'library' || activeTab === 'upload' ? undefined : activeDeck.id,
+        questionNumber: routeQuestionNumber,
+        outlineSection: activeTab === 'outline' ? outlineSection : undefined,
+        adminSubTab: activeTab === 'upload' ? adminSubTab : undefined,
+      },
+      'Đã sao chép link trang hiện tại!'
+    );
+  }
+
+  function handleShareSpecificDeck(deck: StudyDeck) {
+    void shareRoute(
+      { tab: 'dashboard', deckId: deck.id },
+      `Đã sao chép link "${deck.title}"`
+    );
   }
 
   function handleToggleSound() {
@@ -935,7 +1192,7 @@ export default function App() {
                           type="button"
                           onClick={() => {
                             sfx.select();
-                            setActiveDeckId(d.id);
+                            selectDeck(d.id);
                             setDeckMenuOpen(false);
                           }}
                           className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium"
@@ -992,6 +1249,29 @@ export default function App() {
                   }))
                 }
               />
+
+              <button
+                type="button"
+                onClick={handleShareCurrentPage}
+                className="btn-secondary flex h-9 items-center gap-1.5 px-3 text-sm"
+                style={
+                  shareToast
+                    ? {
+                        borderColor: 'var(--ok)',
+                        backgroundColor: 'var(--ok-soft)',
+                        color: 'var(--ok)',
+                      }
+                    : undefined
+                }
+                title="Sao chép đường dẫn chia sẻ trang / câu hỏi đang xem"
+              >
+                {shareToast ? (
+                  <Check className="h-4 w-4 shrink-0" />
+                ) : (
+                  <Share2 className="h-4 w-4 shrink-0" />
+                )}
+                <span>{shareToast ? 'Đã chép' : 'Chia sẻ'}</span>
+              </button>
 
               <button
                 type="button"
@@ -1140,7 +1420,8 @@ export default function App() {
                 settings={settings}
                 canUpload={canUpload}
                 onNavigate={selectTab}
-                onSelectDeck={(id) => setActiveDeckId(id)}
+                onSelectDeck={(id) => selectDeck(id, 'dashboard')}
+                onShareDeck={() => handleShareSpecificDeck(activeDeck)}
                 onQuickAnswerMcq={(id, ok) => recordAttempt('mcq', id, ok, ok ? 1 : 0)}
               />
             )}
@@ -1157,10 +1438,8 @@ export default function App() {
                 cloudLoading={cloudLoading}
                 cloudError={cloudError}
                 onSyncOffline={handleManualSyncOffline}
-                onSelectDeck={(id) => {
-                  setActiveDeckId(id);
-                  setActiveTab('dashboard');
-                }}
+                onShareDeck={handleShareSpecificDeck}
+                onSelectDeck={(id) => selectDeck(id, 'dashboard')}
               />
             )}
 
@@ -1170,13 +1449,12 @@ export default function App() {
                 activeDeck={activeDeck}
                 settings={settings}
                 isCloudMode={isFirebaseConfigured}
+                initialSubTab={adminSubTab}
+                onSubTabChange={handleAdminSubTabChange}
                 currentUser={currentUser}
                 isAdmin={isAdmin}
                 checkingAdmin={checkingAdmin}
-                onSelectDeck={(id) => {
-                  setActiveDeckId(id);
-                  setActiveTab('dashboard');
-                }}
+                onSelectDeck={(id) => selectDeck(id, 'dashboard')}
                 onPublishNewDeck={handlePublishNewDeck}
                 onSaveDeckChanges={handleSaveDeckChanges}
                 onDeleteDeck={handleDeleteDeck}
@@ -1190,6 +1468,8 @@ export default function App() {
             {activeTab === 'outline' && (
               <OutlineView
                 deck={activeDeck}
+                initialSection={outlineSection}
+                onSectionChange={handleOutlineSectionChange}
                 onUpdateUserNotes={(notes) =>
                   setUserNotesMap((prev) => ({
                     ...prev,
@@ -1203,6 +1483,8 @@ export default function App() {
               <McqPracticeView
                 questions={activeDeck.mcq}
                 progress={activeProgress}
+                initialQuestionNumber={routeQuestionNumber}
+                onActiveQuestionChange={handleActiveQuestionChange}
                 onRecordAttempt={(id, ok, sc) => recordAttempt('mcq', id, ok, sc)}
                 onToggleFlag={(id) => toggleFlag('mcq', id)}
               />
@@ -1212,6 +1494,8 @@ export default function App() {
               <TrueFalsePracticeView
                 questions={activeDeck.trueFalse}
                 progress={activeProgress}
+                initialQuestionNumber={routeQuestionNumber}
+                onActiveQuestionChange={handleActiveQuestionChange}
                 onRecordAttempt={(id, ok, sc) => recordAttempt('true_false', id, ok, sc)}
                 onToggleFlag={(id) => toggleFlag('true_false', id)}
               />
@@ -1221,6 +1505,8 @@ export default function App() {
               <ShortAnswerView
                 questions={activeDeck.shortAnswer}
                 progress={activeProgress}
+                initialQuestionNumber={routeQuestionNumber}
+                onActiveQuestionChange={handleActiveQuestionChange}
                 onRecordAttempt={(id, ok, sc) => recordAttempt('short_answer', id, ok, sc)}
                 onToggleFlag={(id) => toggleFlag('short_answer', id)}
               />
@@ -1231,6 +1517,8 @@ export default function App() {
                 questions={activeDeck.essay}
                 progress={activeProgress}
                 settings={settings}
+                initialQuestionNumber={routeQuestionNumber}
+                onActiveQuestionChange={handleActiveQuestionChange}
                 onRecordAttempt={(id, ok, sc) => recordAttempt('essay', id, ok, sc)}
                 onToggleFlag={(id) => toggleFlag('essay', id)}
                 onOpenSettings={() => setSettingsOpen(true)}
@@ -1318,7 +1606,7 @@ export default function App() {
               </label>
               <select
                 value={activeDeck.id}
-                onChange={(e) => setActiveDeckId(e.target.value)}
+                onChange={(e) => selectDeck(e.target.value)}
                 className="input-field w-full px-3 py-2 text-sm"
               >
                 {decks.map((d) => (
@@ -1439,6 +1727,26 @@ export default function App() {
           })}
         </div>
       </nav>
+
+      {shareToast && (
+        <div
+          className="surface-popover animate-reveal-down fixed bottom-20 left-1/2 z-50 flex max-w-[calc(100vw-1.75rem)] -translate-x-1/2 items-center gap-2.5 px-4 py-2.5 text-sm lg:bottom-6"
+          style={{ borderColor: 'var(--ok)' }}
+          role="status"
+          aria-live="polite"
+        >
+          <Check className="h-4 w-4 shrink-0" style={{ color: 'var(--ok)' }} />
+          <div className="min-w-0">
+            <div className="truncate font-semibold">{shareToast.label}</div>
+            <div
+              className="truncate font-mono text-xs"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              {shareToast.path}
+            </div>
+          </div>
+        </div>
+      )}
 
       {settingsOpen && (
         <SettingsModal

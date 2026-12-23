@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   CheckCircle2,
   Flag,
@@ -18,6 +18,8 @@ import { SlidingSegmentedControl } from './SlidingSegmentedControl';
 interface McqPracticeViewProps {
   questions: McqQuestion[];
   progress: DeckProgress;
+  initialQuestionNumber?: number;
+  onActiveQuestionChange?: (questionNumber: number) => void;
   onRecordAttempt: (questionId: string, isCorrect: boolean, score: number) => void;
   onToggleFlag: (questionId: string) => void;
 }
@@ -25,6 +27,8 @@ interface McqPracticeViewProps {
 export function McqPracticeView({
   questions,
   progress,
+  initialQuestionNumber,
+  onActiveQuestionChange,
   onRecordAttempt,
   onToggleFlag,
 }: McqPracticeViewProps) {
@@ -32,21 +36,49 @@ export function McqPracticeView({
   const [workingQuestions, setWorkingQuestions] = useState<McqQuestion[]>(() => questions);
   const [isShuffled, setIsShuffled] = useState(false);
   const [shuffleTick, setShuffleTick] = useState(0);
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() => {
+    if (!initialQuestionNumber || questions.length === 0) return 0;
+    const byNum = questions.findIndex((q) => q.number === initialQuestionNumber);
+    if (byNum >= 0) return byNum;
+    return Math.min(Math.max(0, initialQuestionNumber - 1), questions.length - 1);
+  });
   const [selectedMap, setSelectedMap] = useState<Record<string, OptionKey>>({});
   const [filterFlagged, setFilterFlagged] = useState(false);
   const [burstKey, setBurstKey] = useState(0);
   const [burstTarget, setBurstTarget] = useState<{ qId: string; key: OptionKey } | null>(null);
   const [correctStreak, setCorrectStreak] = useState(0);
+  const lastReportedNumRef = useRef<number | undefined>(initialQuestionNumber);
 
   useEffect(() => {
     setWorkingQuestions(questions);
     setIsShuffled(false);
-    setIndex(0);
+    if (initialQuestionNumber && questions.length > 0) {
+      const byNum = questions.findIndex((q) => q.number === initialQuestionNumber);
+      setIndex(
+        byNum >= 0
+          ? byNum
+          : Math.min(Math.max(0, initialQuestionNumber - 1), questions.length - 1)
+      );
+    } else {
+      setIndex(0);
+    }
     setSelectedMap({});
     setBurstTarget(null);
     setCorrectStreak(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questions]);
+
+  useEffect(() => {
+    if (!initialQuestionNumber || initialQuestionNumber === lastReportedNumRef.current) return;
+    if (workingQuestions.length === 0) return;
+    const byNum = workingQuestions.findIndex((q) => q.number === initialQuestionNumber);
+    const targetIdx =
+      byNum >= 0
+        ? byNum
+        : Math.min(Math.max(0, initialQuestionNumber - 1), workingQuestions.length - 1);
+    lastReportedNumRef.current = initialQuestionNumber;
+    setIndex(targetIdx);
+  }, [initialQuestionNumber, workingQuestions]);
 
   const orderedQuestions = useMemo(() => {
     let list = workingQuestions;
@@ -58,6 +90,15 @@ export function McqPracticeView({
 
   const safeIndex = Math.min(index, Math.max(0, orderedQuestions.length - 1));
   const currentQ = orderedQuestions[safeIndex];
+
+  useEffect(() => {
+    if (viewMode !== 'single' || !currentQ || !onActiveQuestionChange) return;
+    const qNum = currentQ.number || safeIndex + 1;
+    if (lastReportedNumRef.current !== qNum) {
+      lastReportedNumRef.current = qNum;
+      onActiveQuestionChange(qNum);
+    }
+  }, [viewMode, currentQ, safeIndex, onActiveQuestionChange]);
 
   function handleSelect(q: McqQuestion, key: OptionKey) {
     if (selectedMap[q.id]) return;

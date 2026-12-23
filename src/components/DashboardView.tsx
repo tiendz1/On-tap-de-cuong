@@ -13,6 +13,7 @@ import {
   PenLine,
   Play,
   RefreshCw,
+  Share2,
   Target,
   Type,
   XCircle,
@@ -39,6 +40,7 @@ interface DashboardViewProps {
   canUpload: boolean;
   onNavigate: (tab: StudyTab) => void;
   onSelectDeck: (deckId: string) => void;
+  onShareDeck?: () => void;
   onQuickAnswerMcq: (questionId: string, isCorrect: boolean) => void;
 }
 
@@ -50,6 +52,7 @@ export function DashboardView({
   canUpload,
   onNavigate,
   onSelectDeck,
+  onShareDeck,
   onQuickAnswerMcq,
 }: DashboardViewProps) {
   const totalQuestions =
@@ -256,6 +259,18 @@ export function DashboardView({
                     </>
                   )}
                 </button>
+
+                {onShareDeck && (
+                  <button
+                    type="button"
+                    onClick={onShareDeck}
+                    className="btn-secondary flex items-center gap-1.5 px-3.5 py-2.5 text-sm"
+                    title="Sao chép link chia sẻ bộ đề này"
+                  >
+                    <Share2 className="h-4 w-4" />
+                    Chia sẻ
+                  </button>
+                )}
 
                 <div
                   className="flex items-center gap-4 text-sm tabular-nums sm:border-l sm:pl-4"

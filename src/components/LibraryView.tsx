@@ -2,12 +2,14 @@ import { useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
+  Check,
   CheckCircle2,
   Cloud,
   Database,
   HardDriveDownload,
   RefreshCw,
   Search,
+  Share2,
   WifiOff,
 } from 'lucide-react';
 import type { StudyDeck } from '../types';
@@ -25,6 +27,7 @@ interface LibraryViewProps {
   cloudLoading: boolean;
   cloudError: string | null;
   onSyncOffline: () => void;
+  onShareDeck?: (deck: StudyDeck) => void;
   onSelectDeck: (deckId: string) => void;
 }
 
@@ -39,10 +42,12 @@ export function LibraryView({
   cloudLoading,
   cloudError,
   onSyncOffline,
+  onShareDeck,
   onSelectDeck,
 }: LibraryViewProps) {
   const [query, setQuery] = useState('');
   const [subjectFilter, setSubjectFilter] = useState('ALL');
+  const [copiedDeckId, setCopiedDeckId] = useState<string | null>(null);
 
   const subjects = useMemo(() => {
     const set = new Set<string>();
@@ -281,19 +286,56 @@ export function LibraryView({
                     {d.essay.length} Tự luận
                   </div>
 
-                  <span
-                    className={
-                      isActive
-                        ? 'btn-secondary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm'
-                        : 'btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm'
-                    }
-                  >
-                    <BookOpen className="h-4 w-4" />
-                    {isActive ? 'Đang học bộ này' : 'Vào ôn tập'}
-                    {!isActive && (
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-1" />
+                  <div className="flex items-center gap-2">
+                    {onShareDeck && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onShareDeck(d);
+                          setCopiedDeckId(d.id);
+                          window.setTimeout(() => {
+                            setCopiedDeckId((curr) => (curr === d.id ? null : curr));
+                          }, 1800);
+                        }}
+                        className="btn-secondary flex h-9 items-center gap-1 px-2.5 text-xs font-semibold"
+                        style={
+                          copiedDeckId === d.id
+                            ? {
+                                borderColor: 'var(--ok)',
+                                backgroundColor: 'var(--ok-soft)',
+                                color: 'var(--ok)',
+                              }
+                            : undefined
+                        }
+                        title="Sao chép đường dẫn chia sẻ bộ đề này"
+                        aria-label={`Chia sẻ đường dẫn bộ đề ${d.title}`}
+                      >
+                        {copiedDeckId === d.id ? (
+                          <Check className="h-3.5 w-3.5" />
+                        ) : (
+                          <Share2 className="h-3.5 w-3.5" />
+                        )}
+                        <span className="hidden sm:inline">
+                          {copiedDeckId === d.id ? 'Đã chép' : 'Chia sẻ'}
+                        </span>
+                      </button>
                     )}
-                  </span>
+
+                    <span
+                      className={
+                        isActive
+                          ? 'btn-secondary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm'
+                          : 'btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm'
+                      }
+                    >
+                      <BookOpen className="h-4 w-4" />
+                      {isActive ? 'Đang học bộ này' : 'Vào ôn tập'}
+                      {!isActive && (
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-1" />
+                      )}
+                    </span>
+                  </div>
                 </div>
               </div>
             );

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X, ZoomIn } from 'lucide-react';
+import { resolveAssetUrl } from '../utils/router';
 
 interface QuestionImageProps {
   src?: string;
@@ -11,6 +12,7 @@ export function QuestionImage({ src, caption, alt = 'Hình minh họa câu hỏi
   const [zoomed, setZoomed] = useState(false);
 
   if (!src) return null;
+  const resolvedSrc = resolveAssetUrl(src);
 
   return (
     <>
@@ -30,7 +32,7 @@ export function QuestionImage({ src, caption, alt = 'Hình minh họa câu hỏi
           title="Bấm để phóng to hình ảnh"
         >
           <img
-            src={src}
+            src={resolvedSrc}
             alt={alt}
             loading="lazy"
             className="block max-h-[340px] max-w-full object-contain p-1.5"
@@ -71,7 +73,7 @@ export function QuestionImage({ src, caption, alt = 'Hình minh họa câu hỏi
               <X className="h-4 w-4" />
             </button>
             <img
-              src={src}
+              src={resolvedSrc}
               alt={alt}
               className="block max-h-[84vh] max-w-full object-contain"
             />

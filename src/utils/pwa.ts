@@ -22,12 +22,18 @@ export function initPwaListeners(): void {
     notify();
   });
 
-  // Register Service Worker safely for GitHub Pages subpath & root
+  // Register Service Worker at the app root scope even when user enters via a deep shared route
   if ('serviceWorker' in navigator && import.meta.env.PROD) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {
-        // Ignore registration errors in restricted contexts
-      });
+      const base =
+        import.meta.env.BASE_URL && import.meta.env.BASE_URL !== './'
+          ? import.meta.env.BASE_URL
+          : '/';
+      navigator.serviceWorker
+        .register(`${base}sw.js`, { scope: base })
+        .catch(() => {
+          // Ignore registration errors in restricted contexts
+        });
     });
   }
 }

@@ -8,19 +8,35 @@
       name="description"
       content="Trang web ôn tập đề cương toàn diện hỗ trợ Trắc nghiệm, Đúng/Sai, Trả lời ngắn, Tự luận chấm ý, Flashcards SM-2 và công thức Toán-Lí-Hóa."
     />
-    <meta name="theme-color" content="#f6f7f9" />
+    <meta name="theme-color" content="#f5f6f8" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Ôn Đề Cương" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
-    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="64x64" href="%BASE_URL%icons/favicon-64.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%icons/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%icons/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
       rel="stylesheet"
     />
+    <!-- Restore clean SPA route redirected from GitHub Pages 404.html before React boots -->
+    <script>
+      (function () {
+        var l = window.location;
+        if (!l.search) return;
+        var params = new URLSearchParams(l.search);
+        var p = params.get('__p');
+        if (!p) return;
+        var q = params.get('__q');
+        var base = l.pathname.replace(/\/+$/, '');
+        var cleanPath = base + (p.charAt(0) === '/' ? p : '/' + p);
+        var nextUrl = cleanPath + (q ? '?' + q : '') + l.hash;
+        window.history.replaceState(null, '', nextUrl);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

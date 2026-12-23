@@ -1,23 +1,36 @@
-const CACHE_NAME = 'on-de-cuong-pwa-v3';
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg'];
+const CACHE_NAME = 'on-de-cuong-pwa-v4';
+
+function scopeUrl(relPath) {
+  return new URL(relPath, self.registration.scope).href;
+}
+
+const APP_SHELL_PATHS = [
+  '',
+  'index.html',
+  'manifest.webmanifest',
+  'icons/favicon-64.png',
+  'icons/brand-128.png',
+  'icons/icon-192.png',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
       .then(async (cache) => {
-        await cache.addAll(APP_SHELL);
+        const shellUrls = APP_SHELL_PATHS.map((p) => scopeUrl(p));
+        await Promise.allSettled(shellUrls.map((u) => cache.add(u)));
         // Precache Vite-hashed JS/CSS bundles referenced in index.html so offline works on the very first visit
         try {
-          const indexRes = await cache.match('./index.html');
+          const indexRes = await cache.match(scopeUrl('index.html'));
           if (indexRes) {
             const html = await indexRes.text();
-            const assetUrls = Array.from(
-              html.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g),
-              (m) => m[1]
+            const assetMatches = Array.from(
+              html.matchAll(/(?:src|href)="([^"]*\/assets\/[^"]+)"/g),
+              (m) => new URL(m[1], self.registration.scope).href
             );
-            if (assetUrls.length > 0) {
-              await Promise.allSettled(assetUrls.map((u) => cache.add(u)));
+            if (assetMatches.length > 0) {
+              await Promise.allSettled(assetMatches.map((u) => cache.add(u)));
             }
           }
         } catch {
@@ -61,25 +74,30 @@ self.addEventListener('fetch', (event) => {
     url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (!isSameOrigin && !isFont) return;
 
-  // Navigation requests: network-first with offline cache fallback
+  // Navigation requests (including deep SPA routes like /On-tap-de-cuong/de/<id>/trac-nghiem):
+  // network-first, always falling back to cached root index.html so deep routes work offline!
   if (req.mode === 'navigate') {
+    const indexUrl = scopeUrl('index.html');
+    const rootUrl = scopeUrl('');
     event.respondWith(
       fetch(req)
         .then((res) => {
           if (res.ok) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => {
-              cache.put('./index.html', copy.clone());
-              cache.put(req, copy);
+              cache.put(indexUrl, copy);
             });
+            return res;
           }
-          return res;
+          // If server returns 404 for a deep SPA route, fall back to cached app shell when available
+          return caches
+            .match(indexUrl)
+            .then((cached) => cached || res);
         })
         .catch(() =>
           caches
-            .match(req)
-            .then((matched) => matched || caches.match('./index.html'))
-            .then((matched) => matched || caches.match('./'))
+            .match(indexUrl)
+            .then((matched) => matched || caches.match(rootUrl))
         )
     );
     return;

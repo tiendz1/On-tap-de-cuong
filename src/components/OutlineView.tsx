@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Eye, EyeOff, FileCheck2, FileText, Search, StickyNote } from 'lucide-react';
 import type { StudyDeck } from '../types';
 import { exportDeckToPdf } from '../utils/pdfExporter';
+import type { OutlineSection } from '../utils/router';
 import { sfx } from '../utils/sfx';
 import { QuestionImage } from './QuestionImage';
 import { RichText } from './RichText';
@@ -77,13 +78,24 @@ function SummaryNotesRenderer({ notes }: { notes: string }) {
 
 interface OutlineViewProps {
   deck: StudyDeck;
+  initialSection?: OutlineSection;
+  onSectionChange?: (section: OutlineSection) => void;
   onUpdateUserNotes: (notes: string) => void;
 }
 
-export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
+export function OutlineView({
+  deck,
+  initialSection = 'questions',
+  onSectionChange,
+  onUpdateUserNotes,
+}: OutlineViewProps) {
   const [hideAnswers, setHideAnswers] = useState(false);
   const [query, setQuery] = useState('');
-  const [activeSection, setActiveSection] = useState<'summary' | 'questions' | 'notes'>('questions');
+  const [activeSection, setActiveSection] = useState<OutlineSection>(initialSection);
+
+  useEffect(() => {
+    setActiveSection(initialSection);
+  }, [initialSection]);
 
   const qLower = query.trim().toLowerCase();
 
@@ -139,6 +151,7 @@ export function OutlineView({ deck, onUpdateUserNotes }: OutlineViewProps) {
             onChange={(next) => {
               sfx.select();
               setActiveSection(next);
+              onSectionChange?.(next);
             }}
             size="sm"
             options={[

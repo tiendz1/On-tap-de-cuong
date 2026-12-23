@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ôn Đề Cương</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var isGithubIo = /\.github\.io$/i.test(l.hostname);
+        var segments = l.pathname.split('/').filter(Boolean);
+        var base = isGithubIo && segments.length > 0 ? '/' + segments[0] : '';
+        var routePath = isGithubIo ? '/' + segments.slice(1).join('/') : l.pathname;
+        var target =
+          l.protocol +
+          '//' +
+          l.host +
+          base +
+          '/?__p=' +
+          encodeURIComponent(routePath || '/') +
+          (l.search ? '&__q=' + encodeURIComponent(l.search.slice(1)) : '') +
+          l.hash;
+        l.replace(target);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
