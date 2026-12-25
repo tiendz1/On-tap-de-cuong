@@ -118,14 +118,15 @@ export function FlashcardsView({
         </div>
 
         <div className="flex w-full flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setAdding((a) => !a)}
-              className="btn-secondary flex h-[34px] items-center gap-1.5 px-3 text-sm"
+              className="btn-secondary flex h-[34px] shrink-0 items-center gap-1 whitespace-nowrap px-2.5 text-xs sm:gap-1.5 sm:px-3 sm:text-sm"
             >
-              <Plus className="h-4 w-4" />
-              <span>Thêm thẻ</span>
+              <Plus className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+              <span className="hidden sm:inline">Thêm thẻ</span>
+              <span className="sm:hidden">Thêm</span>
             </button>
 
             {cards.length > 1 && (

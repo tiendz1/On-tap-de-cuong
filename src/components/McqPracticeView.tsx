@@ -213,15 +213,15 @@ export function McqPracticeView({
               sfx.select();
               onToggleFlag(q.id);
             }}
-            className="btn-secondary flex items-center gap-1.5 px-2.5 py-1 text-sm"
+            className="btn-secondary flex shrink-0 items-center gap-1.5 whitespace-nowrap px-2.5 py-1 text-xs sm:text-sm"
             style={
               isFlagged
                 ? { borderColor: 'var(--warn)', color: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }
                 : undefined
             }
           >
-            <Flag className="h-3.5 w-3.5" />
-            {isFlagged ? 'Đã đánh dấu' : 'Đánh dấu'}
+            <Flag className="h-3.5 w-3.5 shrink-0" />
+            <span>{isFlagged ? 'Đã đánh dấu' : 'Đánh dấu'}</span>
           </button>
         </div>
 
@@ -344,7 +344,7 @@ export function McqPracticeView({
         </div>
 
         <div className="flex w-full flex-wrap items-center justify-between gap-2 shrink-0">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => {
@@ -352,15 +352,17 @@ export function McqPracticeView({
                 setFilterFlagged((f) => !f);
                 setIndex(0);
               }}
-              className="btn-secondary flex h-[34px] items-center gap-1.5 px-3 text-sm"
+              aria-label="Chỉ câu đánh dấu"
+              className="btn-secondary flex h-[34px] shrink-0 items-center gap-1.5 whitespace-nowrap px-2.5 text-xs sm:px-3 sm:text-sm"
               style={
                 filterFlagged
                   ? { borderColor: 'var(--warn)', color: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }
                   : undefined
               }
             >
-              <Flag className="h-4 w-4" />
-              <span>Chỉ câu đánh dấu</span>
+              <Flag className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+              <span className="hidden sm:inline">Chỉ câu đánh dấu</span>
+              <span className="sm:hidden">Đánh dấu</span>
             </button>
 
             <IconTooltipButton
