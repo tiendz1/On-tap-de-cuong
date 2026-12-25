@@ -181,15 +181,15 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
     return (
       <div className="space-y-5">
         <div className="border-b pb-4" style={{ borderColor: 'var(--border)' }}>
-          <h1 className="text-2xl font-bold">Thi thử tổng hợp có bấm giờ</h1>
-          <p className="mt-0.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-            Mô phỏng bài kiểm tra học kì đầy đủ các phần, chấm tự động Trắc nghiệm (0.25đ/câu), Đúng/Sai (thang THPT 0.1-0.25-0.5-1.0), Trả lời ngắn và Tự luận.
+          <h1 className="text-2xl font-bold">Thi thử bấm giờ</h1>
+          <p className="mt-0.5 text-sm tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+            TN 0.25đ · Đ/S 0.1–1.0đ · TLN · Tự luận
           </p>
         </div>
 
         <div className="surface-card max-w-2xl space-y-5 p-6">
           <div>
-            <label className="mb-1.5 block text-sm font-semibold">Thời gian làm bài (phút)</label>
+            <label className="mb-1.5 block text-sm font-semibold">Thời gian (phút)</label>
             <input
               type="number"
               min={5}
@@ -201,7 +201,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
           </div>
 
           <div className="space-y-2.5">
-            <div className="text-sm font-semibold">Chọn các phần đưa vào bài thi</div>
+            <div className="text-sm font-semibold">Phần thi</div>
             <label className="flex items-center gap-2.5 text-base">
               <input
                 type="checkbox"
@@ -209,7 +209,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
                 disabled={deck.mcq.length === 0}
                 onChange={(e) => setIncludeMcq(e.target.checked)}
               />
-              Phần I. Trắc nghiệm ({deck.mcq.length} câu · {(deck.mcq.length * 0.25).toFixed(2)}đ)
+              Phần I. Trắc nghiệm ({deck.mcq.length} · {(deck.mcq.length * 0.25).toFixed(2)}đ)
             </label>
             <label className="flex items-center gap-2.5 text-base">
               <input
@@ -218,7 +218,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
                 disabled={deck.trueFalse.length === 0}
                 onChange={(e) => setIncludeTf(e.target.checked)}
               />
-              Phần II. Đúng / Sai ({deck.trueFalse.length} câu · {deck.trueFalse.length.toFixed(2)}đ)
+              Phần II. Đúng / Sai ({deck.trueFalse.length} · {deck.trueFalse.length.toFixed(2)}đ)
             </label>
             <label className="flex items-center gap-2.5 text-base">
               <input
@@ -227,7 +227,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
                 disabled={deck.shortAnswer.length === 0}
                 onChange={(e) => setIncludeSa(e.target.checked)}
               />
-              Phần III. Trả lời ngắn ({deck.shortAnswer.length} câu · {(deck.shortAnswer.length * 0.25).toFixed(2)}đ)
+              Phần III. Trả lời ngắn ({deck.shortAnswer.length} · {(deck.shortAnswer.length * 0.25).toFixed(2)}đ)
             </label>
             <label className="flex items-center gap-2.5 text-base">
               <input
@@ -236,7 +236,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
                 disabled={deck.essay.length === 0}
                 onChange={(e) => setIncludeEssay(e.target.checked)}
               />
-              Phần IV. Tự luận ({deck.essay.length} câu ·{' '}
+              Phần IV. Tự luận ({deck.essay.length} ·{' '}
               {deck.essay.reduce((acc, q) => acc + q.maxPoints, 0).toFixed(2)}đ)
             </label>
           </div>
@@ -249,7 +249,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
                 onChange={(e) => setShuffleExam(e.target.checked)}
               />
               <Shuffle className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
-              <span>Trộn thứ tự câu hỏi và đảo vị trí đáp án / ý con (tất cả các phần)</span>
+              <span>Trộn câu và đáp án</span>
             </label>
           </div>
 
@@ -288,7 +288,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
             className="btn-primary flex items-center gap-1.5 px-4 py-2 text-sm"
           >
             <Send className="h-4 w-4" />
-            Nộp bài & Chấm điểm
+            Nộp bài
           </button>
         ) : (
           <button

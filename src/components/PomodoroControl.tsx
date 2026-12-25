@@ -72,7 +72,7 @@ export function PomodoroControl({
           sfx.click();
           setOpen((o) => !o);
         }}
-        className="btn-secondary flex h-9 items-center gap-1.5 px-3 text-sm tabular-nums"
+        className="btn-secondary flex h-9 w-full items-center gap-2 px-3 text-sm tabular-nums"
         title="Đồng hồ Pomodoro tập trung học tập"
       >
         <Timer className="h-4 w-4 shrink-0" style={{ color: running ? 'var(--accent)' : 'var(--text-secondary)' }} />
@@ -81,7 +81,7 @@ export function PomodoroControl({
 
       {open && (
         <div
-          className="surface-popover animate-popover-in fixed left-3 right-3 top-28 z-50 mx-auto max-w-xs p-4 sm:absolute sm:left-auto sm:right-0 sm:top-11 sm:mx-0 sm:w-64"
+          className="surface-popover animate-popover-in fixed left-3 right-3 top-28 z-50 mx-auto max-w-xs p-4 sm:absolute sm:bottom-0 sm:left-full sm:right-auto sm:top-auto sm:ml-2 sm:mx-0 sm:w-64"
           role="dialog"
           aria-label="Đồng hồ Pomodoro"
         >

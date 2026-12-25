@@ -1,22 +1,29 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { T3_CARD_SPRING, T3_EASE, T3_PAGE_MOTION, T3_PILL_SPRING } from './utils/motion';
 import {
   AlertCircle,
   BookOpen,
   Check,
   CheckCircle2,
-  ChevronDown,
   ClipboardCheck,
   FileUp,
   Grid2x2,
-  LayoutDashboard,
+  Inbox,
+  KeyRound,
   Layers,
+  LayoutDashboard,
   Library,
+  ListChecks,
+  Moon,
   PenLine,
+  Search,
   Settings,
   Share2,
   ShieldCheck,
-  SlidersHorizontal,
+  Star,
+  Sun,
   Target,
   Type,
   Volume2,
@@ -25,10 +32,11 @@ import {
 } from 'lucide-react';
 import { SAMPLE_DECK_ID, SAMPLE_STUDY_DECK } from './data/sampleDeck';
 import { AdminAuthModal } from './components/AdminAuthModal';
+import { AllPracticeView } from './components/AllPracticeView';
 import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { BrandMark } from './components/BrandMark';
-import { useSlidingIndicator } from './hooks/useSlidingIndicator';
 import { DashboardView } from './components/DashboardView';
+import { DeckProgressPie } from './components/DeckProgressPie';
 import { EssayPracticeView } from './components/EssayPracticeView';
 import { ExamSimulatorView } from './components/ExamSimulatorView';
 import { FlashcardsView } from './components/FlashcardsView';
@@ -39,6 +47,7 @@ import { MistakeBankView } from './components/MistakeBankView';
 import { OutlineView } from './components/OutlineView';
 import { PomodoroControl } from './components/PomodoroControl';
 import { PwaInstallGuideModal } from './components/PwaInstallGuideModal';
+import { QuickSearchModal } from './components/QuickSearchModal';
 import { SettingsModal } from './components/SettingsModal';
 import { ShortAnswerView } from './components/ShortAnswerView';
 import { ThemePalettePicker } from './components/ThemePalettePicker';
@@ -98,17 +107,6 @@ import {
 } from './utils/storage';
 
 const USER_NOTES_KEY = 'on_de_cuong_user_notes_v1';
-const TOOLBAR_OPEN_KEY = 'on_de_cuong_toolbar_open_v1';
-
-function loadToolbarOpen(): boolean {
-  try {
-    const raw = localStorage.getItem(TOOLBAR_OPEN_KEY);
-    if (raw !== null) return raw === '1';
-  } catch {
-    // Ignore
-  }
-  return typeof window !== 'undefined' ? window.innerWidth >= 1024 : true;
-}
 
 function loadUserNotesMap(): Record<string, string> {
   try {
@@ -120,6 +118,7 @@ function loadUserNotesMap(): Record<string, string> {
 }
 
 const PRACTICE_TAB_IDS: StudyTab[] = [
+  'practice_all',
   'mcq',
   'true_false',
   'short_answer',
@@ -201,12 +200,43 @@ export default function App() {
   const [pwaGuideOpen, setPwaGuideOpen] = useState(false);
   const [pwaGuideAuto, setPwaGuideAuto] = useState(false);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
-  const [deckMenuOpen, setDeckMenuOpen] = useState(false);
-  const [toolbarOpen, setToolbarOpen] = useState<boolean>(() => loadToolbarOpen());
-  const [toolbarOverflowReady, setToolbarOverflowReady] = useState<boolean>(() => loadToolbarOpen());
+  const [quickSearchOpen, setQuickSearchOpen] = useState(false);
+  const [utilitiesOpen, setUtilitiesOpen] = useState(false);
   const [lastPracticeTab, setLastPracticeTab] = useState<StudyTab>(() =>
-    PRACTICE_TAB_IDS.includes(initialRoute.tab) ? initialRoute.tab : 'mcq'
+    PRACTICE_TAB_IDS.includes(initialRoute.tab) ? initialRoute.tab : 'practice_all'
   );
+
+  const pendingScrollTopRef = useRef(false);
+
+  // Reveal viewport scrollbar thumb only while scrolling
+  useEffect(() => {
+    let hideTimer: number | null = null;
+    const onScroll = () => {
+      document.documentElement.classList.add('is-scrolling');
+      if (hideTimer !== null) window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => {
+        document.documentElement.classList.remove('is-scrolling');
+      }, 850);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (hideTimer !== null) window.clearTimeout(hideTimer);
+      document.documentElement.classList.remove('is-scrolling');
+    };
+  }, []);
+
+  // Global Cmd/Ctrl+K shortcut for instant deck search
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setQuickSearchOpen((o) => !o);
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   // Subscribe to Firebase Auth & verify Admin status against Firestore `admins`
   useEffect(() => {
@@ -368,21 +398,6 @@ export default function App() {
   }, [settings]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(TOOLBAR_OPEN_KEY, toolbarOpen ? '1' : '0');
-    } catch {
-      // Ignore
-    }
-    if (!toolbarOpen) {
-      setToolbarOverflowReady(false);
-      setDeckMenuOpen(false);
-      return;
-    }
-    const t = window.setTimeout(() => setToolbarOverflowReady(true), 230);
-    return () => window.clearTimeout(t);
-  }, [toolbarOpen]);
-
-  useEffect(() => {
     if (!isFirebaseConfigured) {
       saveDecks(localDecks);
     }
@@ -414,7 +429,6 @@ export default function App() {
         setLastPracticeTab(next.tab);
       }
       setMobileSheetOpen(false);
-      setDeckMenuOpen(false);
     }
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -711,22 +725,23 @@ export default function App() {
   }> = [
     { id: 'dashboard', label: 'Tổng quan', icon: LayoutDashboard },
     { id: 'library', label: 'Thư viện đề chung', count: decks.length, icon: Library },
-    { id: 'outline', label: 'Đề cương & Ghi chú', icon: BookOpen },
+    { id: 'outline', label: 'Đề cương', icon: BookOpen },
+    { id: 'practice_all', label: 'Làm cả đề', count: totalDeckQuestions, icon: ListChecks },
     { id: 'mcq', label: 'Trắc nghiệm', count: activeDeck.mcq.length, icon: CheckCircle2 },
     { id: 'true_false', label: 'Đúng / Sai', count: activeDeck.trueFalse.length, icon: Target },
     { id: 'short_answer', label: 'Trả lời ngắn', count: activeDeck.shortAnswer.length, icon: Type },
-    { id: 'essay', label: 'Tự luận (Chấm ý)', count: activeDeck.essay.length, icon: PenLine },
-    { id: 'flashcards', label: 'Flashcards SRS', count: activeDeck.flashcards.length, icon: Layers },
+    { id: 'essay', label: 'Tự luận', count: activeDeck.essay.length, icon: PenLine },
+    { id: 'flashcards', label: 'Flashcards', count: activeDeck.flashcards.length, icon: Layers },
     { id: 'exam', label: 'Thi thử tổng hợp', icon: ClipboardCheck },
     {
       id: 'mistakes',
-      label: 'Sổ tay câu sai',
+      label: 'Câu làm sai',
       count: activeProgress.mistakeIds.length,
       icon: AlertCircle,
     },
     {
       id: 'upload',
-      label: isFirebaseConfigured ? 'Quản trị đề (Admin)' : 'Tải file & Quản lý đề',
+      label: isFirebaseConfigured ? 'Quản trị đề' : 'Quản lý đề',
       icon: FileUp,
     },
   ];
@@ -737,6 +752,7 @@ export default function App() {
     count?: number;
     icon: typeof CheckCircle2;
   }> = [
+    { id: 'practice_all', label: 'Làm cả đề', count: totalDeckQuestions, icon: ListChecks },
     { id: 'mcq', label: 'Trắc nghiệm', count: activeDeck.mcq.length, icon: CheckCircle2 },
     { id: 'true_false', label: 'Đúng / Sai', count: activeDeck.trueFalse.length, icon: Target },
     { id: 'short_answer', label: 'Trả lời ngắn', count: activeDeck.shortAnswer.length, icon: Type },
@@ -745,7 +761,7 @@ export default function App() {
     { id: 'outline', label: 'Đề cương', icon: BookOpen },
     {
       id: 'upload',
-      label: isFirebaseConfigured ? 'Quản trị đề' : 'Tải & Sửa đề',
+      label: isFirebaseConfigured ? 'Quản trị đề' : 'Quản lý đề',
       icon: FileUp,
     },
   ];
@@ -789,7 +805,6 @@ export default function App() {
         setAdminSubTab(targetAdminSub);
       }
       setMobileSheetOpen(false);
-      setDeckMenuOpen(false);
 
       navigateRoute(
         {
@@ -803,7 +818,7 @@ export default function App() {
       );
 
       if (options?.scrollTop !== false) {
-        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        pendingScrollTopRef.current = true;
       }
     },
     [activeTab, activeDeck.id, outlineSection, adminSubTab]
@@ -916,857 +931,1030 @@ export default function App() {
     setSettings((s) => ({ ...s, soundEnabled: next }));
   }
 
-  function handleToggleToolbar() {
-    const next = !toolbarOpen;
-    sfx.toggle(next);
-    setToolbarOpen(next);
-  }
+  const activeTodayCount = useMemo(() => {
+    let n = 0;
+    const hasUnfinished =
+      activeDeck.mcq.some((q) => !activeProgress.attempts[q.id]) ||
+      activeDeck.trueFalse.some((q) => !activeProgress.attempts[q.id]) ||
+      activeDeck.shortAnswer.some((q) => !activeProgress.attempts[q.id]) ||
+      activeDeck.essay.some((q) => !activeProgress.attempts[q.id]);
+    if (hasUnfinished) n += 1;
+    if (activeProgress.mistakeIds.length > 0) n += 1;
+    if (Object.values(activeProgress.attempts).some((a) => a.flagged)) n += 1;
+    return n;
+  }, [activeDeck, activeProgress]);
 
-  const primaryDesktopNav: Array<{
-    id: 'dashboard' | 'library' | 'practice' | 'exam' | 'mistakes';
-    label: string;
-    icon: typeof LayoutDashboard;
-    count?: number;
-    active: boolean;
-    onClick: () => void;
-  }> = [
-    {
-      id: 'dashboard',
-      label: 'Tổng quan',
-      icon: LayoutDashboard,
-      active: activeTab === 'dashboard',
-      onClick: () => selectTab('dashboard'),
-    },
-    {
-      id: 'library',
-      label: 'Thư viện',
-      icon: Library,
-      count: decks.length,
-      active: activeTab === 'library',
-      onClick: () => selectTab('library'),
-    },
-    {
-      id: 'practice',
-      label: 'Luyện tập',
-      icon: Grid2x2,
-      active: isPracticeTabActive,
-      onClick: () => selectTab(lastPracticeTab),
-    },
-    {
-      id: 'exam',
-      label: 'Thi thử',
-      icon: ClipboardCheck,
-      active: activeTab === 'exam',
-      onClick: () => selectTab('exam'),
-    },
-    {
-      id: 'mistakes',
-      label: 'Câu sai',
-      icon: AlertCircle,
-      count: activeProgress.mistakeIds.length,
-      active: activeTab === 'mistakes',
-      onClick: () => selectTab('mistakes'),
-    },
-  ];
+  const deckProgressPctMap = useMemo(() => {
+    const map: Record<string, { pct: number; remaining: number }> = {};
+    for (const d of decks) {
+      const p = d.id === activeDeck.id ? activeProgress : allProgress[d.id];
+      const total =
+        d.mcq.length + d.trueFalse.length + d.shortAnswer.length + d.essay.length;
+      const attempts = p?.attempts ?? {};
+      const attempted = Object.keys(attempts).length;
+      const mastered = Object.values(attempts).filter((a) => a.lastScore >= 0.75).length;
+      map[d.id] = {
+        pct: total > 0 ? Math.round((mastered / total) * 100) : 0,
+        remaining: Math.max(0, total - attempted),
+      };
+    }
+    return map;
+  }, [decks, activeDeck.id, activeProgress, allProgress]);
 
-  const activePrimaryNavId =
-    activeTab === 'dashboard'
-      ? 'dashboard'
-      : activeTab === 'library'
-      ? 'library'
-      : activeTab === 'exam'
-      ? 'exam'
-      : activeTab === 'mistakes'
-      ? 'mistakes'
-      : 'practice';
-
-  const desktopNavSlider = useSlidingIndicator<HTMLElement>(activePrimaryNavId, [
-    decks.length,
-    activeProgress.mistakeIds.length,
-  ]);
-  const practiceSubSlider = useSlidingIndicator<HTMLDivElement>(
-    isPracticeTabActive ? activeTab : null,
-    [
-      isPracticeTabActive,
-      activeDeck.id,
-      activeDeck.mcq.length,
-      activeDeck.trueFalse.length,
-      activeDeck.shortAnswer.length,
-      activeDeck.essay.length,
-      activeDeck.flashcards.length,
-    ]
-  );
-  const activeMobileDockId =
-    mobileSheetOpen || isPracticeTabActive
-      ? 'practice_sheet'
-      : activeTab;
-  const mobileDockSlider = useSlidingIndicator<HTMLDivElement>(activeMobileDockId, [
-    activeProgress.mistakeIds.length,
-  ]);
+  const isWideView = activeTab === 'exam' || activeTab === 'upload';
 
   return (
-    <div className="relative min-h-screen" style={{ color: 'var(--text-primary)' }}>
-      {/* Living Architectural Studio Backdrop (Dot-Grid + Themed Floating Particles) */}
+    <MotionConfig reducedMotion="user">
+    <div
+      className="relative flex min-h-screen w-full"
+      style={{ backgroundColor: 'var(--bg-page)', color: 'var(--text-primary)' }}
+    >
+      {/* Optional ambient backdrop (defaults to 'none' for pure Things 3 calm canvas) */}
       <AmbientBackdrop
         theme={settings.theme}
         accentKey={`${settings.accentPreset}-${settings.customAccentHex}`}
-        backdropPreset={settings.backdropPreset ?? 'math'}
+        backdropPreset={settings.backdropPreset ?? 'none'}
         customBackdropIcons={settings.customBackdropIcons ?? '❄️ 🎄 ⭐ ✨'}
       />
 
-      {/* Atmospheric Floating-Particle Loadscreen */}
+      {/* Loadscreen */}
       <LoadScreen
         ready={!cloudLoading}
-        backdropPreset={settings.backdropPreset ?? 'math'}
+        backdropPreset={settings.backdropPreset ?? 'none'}
         customBackdropIcons={settings.customBackdropIcons ?? '❄️ 🎄 ⭐ ✨'}
       />
 
-      {/* Single-Row Crisp Primary Navigation Bar */}
-      <header
-        className="solid-bar safe-header sticky top-0 z-30 border-b"
-        style={{ borderColor: 'var(--border)' }}
+      {/* DESKTOP LEFT SIDEBAR — Pure Things 3 Architecture */}
+      <aside
+        className="t3-sidebar z-20 hidden w-[256px] shrink-0 flex-col justify-between border-r p-3.5 lg:fixed lg:inset-y-0 lg:left-0 lg:flex"
+        aria-label="Điều hướng chính"
       >
-        <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-2 px-3.5 sm:px-5">
-          {/* Brand Wordmark */}
-          <button
-            type="button"
-            onClick={() => selectTab('dashboard')}
-            className="group flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap border-0 bg-transparent p-0 text-left sm:gap-2.5"
-          >
-            <span className="transition-transform duration-150 group-hover:-translate-y-0.5 group-active:scale-95">
-              <BrandMark size={28} />
-            </span>
-            <span
-              className="text-lg font-extrabold tracking-tight sm:text-xl"
-              style={{ color: 'var(--text-primary)', letterSpacing: '-0.025em' }}
-            >
-              Ôn Đề Cương
-            </span>
-          </button>
-
-          {/* Primary 5-Item Desktop Navigation with Smooth Sliding Pill */}
-          <nav
-            ref={desktopNavSlider.containerRef}
-            className="relative hidden items-center gap-1 lg:flex"
-            aria-label="Điều hướng chính"
-          >
-            <div
-              data-slide-pill="true"
-              aria-hidden="true"
-              className="sliding-pill rounded-lg"
-              style={{
-                ...desktopNavSlider.pillStyle,
-                backgroundColor: 'var(--accent-soft)',
-                boxShadow: 'inset 0 0 0 1px var(--accent-ring)',
+        <div className="no-scrollbar flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto">
+          {/* Brand + Search Trigger */}
+          <div className="space-y-2.5">
+            <button
+              type="button"
+              onClick={() => {
+                sfx.click();
+                setAdminModalOpen(true);
               }}
-            />
-            {primaryDesktopNav.map((item) => {
-              const Icon = item.icon;
-              const isMistakeAlert = item.id === 'mistakes' && (item.count ?? 0) > 0;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  data-slide-active={item.active ? 'true' : undefined}
-                  onClick={item.onClick}
-                  className="nav-tab-h relative z-10 flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold"
-                  style={{
-                    backgroundColor: 'transparent',
-                    color: item.active ? 'var(--accent)' : 'var(--text-secondary)',
-                  }}
-                >
-                  <Icon className="h-4 w-4 shrink-0" />
+              className="group flex w-full cursor-pointer items-center gap-2.5 rounded-lg border-0 bg-transparent px-1.5 py-1 text-left transition-colors hover:bg-[var(--bg-subtle)]"
+              title={isAdmin ? 'Đã đăng nhập quản trị' : 'Đăng nhập quản trị'}
+              aria-label={isAdmin ? 'Quản trị viên (đã đăng nhập)' : 'Đăng nhập quản trị viên'}
+            >
+              <BrandMark size={24} />
+              <span
+                className="flex-1 truncate text-[15px] font-bold tracking-tight"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                Ôn Đề Cương
+              </span>
+              {isAdmin ? (
+                <ShieldCheck
+                  className="h-3.5 w-3.5 shrink-0"
+                  style={{ color: 'var(--accent)' }}
+                  aria-hidden="true"
+                />
+              ) : (
+                <KeyRound
+                  className="h-3.5 w-3.5 shrink-0 opacity-40 transition-opacity group-hover:opacity-85"
+                  style={{ color: 'var(--text-muted)' }}
+                  aria-hidden="true"
+                />
+              )}
+            </button>
+
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.985 }}
+              onClick={() => {
+                sfx.click();
+                setQuickSearchOpen(true);
+              }}
+              className="flex w-full cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 text-left text-[13px] transition"
+              style={{
+                borderColor: 'var(--border)',
+                backgroundColor: 'var(--bg-surface)',
+                color: 'var(--text-muted)',
+              }}
+              title="Tìm nhanh đề cương hoặc chế độ"
+            >
+              <Search className="h-3.5 w-3.5 shrink-0" />
+              <span className="flex-1 truncate">Tìm đề cương…</span>
+              <span className="font-mono text-[11px] tabular-nums">⌘K</span>
+            </motion.button>
+          </div>
+
+          {/* Primary Smart Lists */}
+          <nav className="space-y-0.5" aria-label="Danh mục ôn tập">
+            {(
+              [
+                {
+                  id: 'dashboard',
+                  active: activeTab === 'dashboard',
+                  onClick: () => selectTab('dashboard'),
+                  label: 'Hôm nay',
+                  icon: (
+                    <Star
+                      className="h-4 w-4 shrink-0 fill-current"
+                      style={{ color: 'var(--today-star)' }}
+                    />
+                  ),
+                  badge: activeTodayCount > 0 ? activeTodayCount : undefined,
+                  badgeColor: 'var(--text-muted)',
+                },
+                {
+                  id: 'library',
+                  active: activeTab === 'library',
+                  onClick: () => selectTab('library'),
+                  label: 'Bộ đề đang học',
+                  icon: <Inbox className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />,
+                },
+                {
+                  id: 'practice',
+                  active: ['practice_all', 'mcq', 'true_false', 'short_answer', 'essay', 'flashcards'].includes(activeTab),
+                  onClick: () =>
+                    selectTab(
+                      lastPracticeTab === 'outline' || lastPracticeTab === 'upload'
+                        ? 'practice_all'
+                        : lastPracticeTab
+                    ),
+                  label: 'Luyện tập',
+                  icon: <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: 'var(--ok)' }} />,
+                },
+                {
+                  id: 'outline',
+                  active: activeTab === 'outline',
+                  onClick: () => selectTab('outline'),
+                  label: 'Đề cương',
+                  icon: <BookOpen className="h-4 w-4 shrink-0" style={{ color: 'var(--text-secondary)' }} />,
+                },
+                {
+                  id: 'exam',
+                  active: activeTab === 'exam',
+                  onClick: () => selectTab('exam'),
+                  label: 'Thi thử bấm giờ',
+                  icon: <ClipboardCheck className="h-4 w-4 shrink-0" style={{ color: 'var(--text-secondary)' }} />,
+                },
+                {
+                  id: 'mistakes',
+                  active: activeTab === 'mistakes',
+                  onClick: () => selectTab('mistakes'),
+                  label: 'Câu làm sai',
+                  icon: <AlertCircle className="h-4 w-4 shrink-0" style={{ color: 'var(--err)' }} />,
+                  badge: activeProgress.mistakeIds.length > 0 ? activeProgress.mistakeIds.length : undefined,
+                  badgeColor: 'var(--err)',
+                  badgeBold: true,
+                },
+                ...(canUpload
+                  ? [
+                      {
+                        id: 'upload',
+                        active: activeTab === 'upload',
+                        onClick: () => selectTab('upload'),
+                        label: isFirebaseConfigured ? 'Quản trị đề' : 'Quản lý đề',
+                        icon: <FileUp className="h-4 w-4 shrink-0" style={{ color: 'var(--text-secondary)' }} />,
+                      },
+                    ]
+                  : []),
+              ] as Array<{
+                id: string;
+                active: boolean;
+                onClick: () => void;
+                label: string;
+                icon: React.ReactNode;
+                badge?: number;
+                badgeColor?: string;
+                badgeBold?: boolean;
+              }>
+            ).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={item.onClick}
+                className={`t3-nav-item ${item.active ? 'is-active' : ''}`}
+              >
+                {item.active && (
+                  <motion.span
+                    layoutId="t3-sidebar-nav-pill"
+                    className="t3-nav-pill"
+                    transition={T3_PILL_SPRING}
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10 flex items-center gap-2.5">
+                  {item.icon}
                   <span>{item.label}</span>
-                  {typeof item.count === 'number' && (item.id !== 'mistakes' || item.count > 0) && (
-                    <span
-                      className="rounded-md px-1.5 py-0.5 text-xs font-bold tabular-nums"
-                      style={{
-                        backgroundColor: isMistakeAlert
-                          ? 'var(--err)'
-                          : item.active
-                          ? 'var(--bg-surface)'
-                          : 'var(--bg-subtle)',
-                        color: isMistakeAlert
-                          ? '#ffffff'
-                          : item.active
-                          ? 'var(--accent)'
-                          : 'var(--text-secondary)',
-                      }}
-                    >
-                      {item.count}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
+                </span>
+                {item.badge !== undefined && (
+                  <span
+                    className={`relative z-10 text-xs tabular-nums ${item.badgeBold ? 'font-semibold' : 'font-medium'}`}
+                    style={{ color: item.badgeColor }}
+                  >
+                    {item.badge}
+                  </span>
+                )}
+              </button>
+            ))}
           </nav>
 
-          {/* Always-Accessible Quick Actions: Sound Toggle + Collapsible Utility Bar Toggle */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <button
-              type="button"
-              onClick={handleToggleSound}
-              className="btn-secondary flex h-9 items-center gap-1.5 px-2.5 text-sm sm:px-3"
-              style={
-                settings.soundEnabled
-                  ? {
-                      borderColor: 'var(--accent)',
-                      backgroundColor: 'var(--accent-soft)',
-                      color: 'var(--accent)',
-                    }
-                  : undefined
-              }
-              aria-pressed={settings.soundEnabled}
-              title={settings.soundEnabled ? 'Tắt âm thanh hiệu ứng' : 'Bật âm thanh hiệu ứng'}
+          {/* All Decks Visible Immediately (Things 3 Projects List) */}
+          <div className="pt-1">
+            <div
+              className="mb-1.5 flex items-center justify-between px-2.5 text-[11px] font-semibold uppercase tracking-wide"
+              style={{ color: 'var(--text-muted)' }}
             >
-              {settings.soundEnabled ? (
-                <Volume2 className="h-4 w-4 shrink-0" />
-              ) : (
-                <VolumeX className="h-4 w-4 shrink-0" />
-              )}
-              <span className="hidden sm:inline">
-                {settings.soundEnabled ? 'Âm thanh' : 'Đã tắt tiếng'}
+              <span>Kho đề cương ({decks.length})</span>
+              <span
+                className="tabular-nums"
+                title={`Đang học: ${deckMasteryPct}% (${masteredDeckCount}/${totalDeckQuestions})`}
+              >
+                {deckMasteryPct}%
               </span>
-            </button>
+            </div>
 
-            <button
-              type="button"
-              onClick={handleToggleToolbar}
-              className="btn-secondary flex h-9 items-center gap-1.5 px-2.5 text-sm sm:px-3"
-              style={
-                toolbarOpen
-                  ? {
-                      borderColor: 'var(--border-strong)',
-                      backgroundColor: 'var(--bg-subtle)',
-                    }
-                  : undefined
-              }
-              aria-expanded={toolbarOpen}
-              aria-controls="collapsible-utility-bar"
-              title={toolbarOpen ? 'Thu gọn thanh tiện ích' : 'Mở thanh tiện ích'}
-            >
-              <SlidersHorizontal className="h-4 w-4 shrink-0" />
-              <span>Tiện ích</span>
-              <ChevronDown
-                className="h-3.5 w-3.5 shrink-0"
-                style={{
-                  transform: toolbarOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                  transition: 'transform 180ms cubic-bezier(0.22, 1, 0.36, 1)',
-                }}
-              />
-            </button>
+            <div className="space-y-0.5">
+              {decks.map((d) => {
+                const isActive = d.id === activeDeck.id;
+                const info = deckProgressPctMap[d.id] || { pct: 0, remaining: 0 };
+                return (
+                  <button
+                    key={d.id}
+                    type="button"
+                    onClick={() => {
+                      sfx.select();
+                      selectDeck(d.id, activeTab === 'dashboard' ? 'library' : activeTab);
+                    }}
+                    className={`t3-nav-item ${isActive ? 'is-active' : ''}`}
+                    title={d.title}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="t3-sidebar-deck-pill"
+                        className="t3-nav-pill"
+                        transition={T3_PILL_SPRING}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10 flex min-w-0 items-center gap-2.5">
+                      <DeckProgressPie percent={info.pct} size={14} />
+                      <span className="truncate">{d.title}</span>
+                    </span>
+                    {info.remaining > 0 && (
+                      <span
+                        className="relative z-10 shrink-0 text-[11.5px] font-medium tabular-nums"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
+                        {info.remaining}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
-      </header>
 
-      {/* Collapsible Utility Toolbar — Clear Labeled Controls, Hideable for Pure Focus */}
-      <div
-        id="collapsible-utility-bar"
-        className={`utility-collapse relative z-20 border-b ${toolbarOpen ? 'is-open' : ''} ${
-          toolbarOverflowReady ? 'allow-overflow' : ''
-        }`}
-        style={{
-          backgroundColor: 'var(--bg-surface)',
-          borderColor: toolbarOpen ? 'var(--border)' : 'transparent',
-        }}
-      >
-        <div className="utility-collapse-inner">
-          <div className="mx-auto flex w-full max-w-[1380px] flex-col gap-2.5 px-3.5 py-2.5 sm:px-5 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
-            {/* Deck Switcher — 100% width row on mobile, fixed compact width on desktop */}
-            <div className="relative w-full min-w-0 lg:w-[270px] lg:flex-none">
+        {/* Quiet Bottom Footer with Utilities Popover */}
+        <div
+          className="relative mt-3 border-t pt-2.5"
+          style={{ borderColor: 'var(--border)' }}
+        >
+          <div className="flex items-center justify-between gap-1 px-1">
+            <span
+              className="flex min-w-0 items-center gap-1.5 truncate text-xs"
+              style={{ color: 'var(--text-muted)' }}
+              title={isOnline ? 'Trạng thái đồng bộ sẵn sàng' : 'Đang học ngoại tuyến'}
+            >
+              <span
+                className="h-2 w-2 shrink-0 rounded-full"
+                style={{ backgroundColor: isOnline ? 'var(--ok)' : 'var(--warn)' }}
+              />
+              <span className="truncate">
+                {!isFirebaseConfigured ? 'Lưu máy' : isOnline ? 'Offline sẵn' : 'Ngoại tuyến'}
+              </span>
+            </span>
+
+            <div className="flex shrink-0 items-center gap-0.5">
+              <button
+                type="button"
+                onClick={handleToggleSound}
+                className="cursor-pointer rounded-md border-0 bg-transparent p-1.5 hover:opacity-80"
+                style={{ color: settings.soundEnabled ? 'var(--accent)' : 'var(--text-muted)' }}
+                title={settings.soundEnabled ? 'Tắt âm thanh' : 'Bật âm thanh'}
+                aria-label="Bật tắt âm thanh"
+              >
+                {settings.soundEnabled ? (
+                  <Volume2 className="h-4 w-4" />
+                ) : (
+                  <VolumeX className="h-4 w-4" />
+                )}
+              </button>
+
               <button
                 type="button"
                 onClick={() => {
                   sfx.click();
-                  setDeckMenuOpen((o) => !o);
+                  setSettings((s) => ({
+                    ...s,
+                    theme: s.theme === 'light' ? 'dark' : 'light',
+                  }));
                 }}
-                aria-label="Chọn bộ đề cương"
-                aria-expanded={deckMenuOpen}
-                className="btn-secondary flex h-9 w-full min-w-0 items-center justify-between gap-2 px-3 text-left text-sm font-medium"
+                className="cursor-pointer rounded-md border-0 bg-transparent p-1.5 hover:opacity-80"
+                style={{ color: 'var(--text-secondary)' }}
+                title={settings.theme === 'light' ? 'Chuyển sang giao diện tối' : 'Chuyển sang giao diện sáng'}
+                aria-label="Đổi giao diện Sáng Tối"
               >
-                <span className="flex min-w-0 flex-1 items-center gap-2">
-                  <BookOpen className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
-                  <span className="truncate">{activeDeck.title}</span>
-                </span>
-                <ChevronDown
-                  className="h-4 w-4 shrink-0"
-                  style={{ color: 'var(--text-secondary)' }}
-                />
+                {settings.theme === 'light' ? (
+                  <Moon className="h-4 w-4" />
+                ) : (
+                  <Sun className="h-4 w-4" />
+                )}
               </button>
-              {deckMenuOpen && (
-                <>
-                  <div
-                    className="fixed inset-0 z-40"
-                    onClick={() => setDeckMenuOpen(false)}
-                    aria-hidden="true"
-                  />
-                  <div
-                    className="surface-popover animate-popover-in absolute left-0 top-11 z-50 max-h-72 w-full max-w-[calc(100vw-1.75rem)] overflow-y-auto p-1.5 sm:w-80"
-                    role="listbox"
-                  >
-                    {decks.map((d) => {
-                      const selected = d.id === activeDeck.id;
-                      return (
-                        <button
-                          key={d.id}
-                          type="button"
-                          onClick={() => {
-                            sfx.select();
-                            selectDeck(d.id);
-                            setDeckMenuOpen(false);
-                          }}
-                          className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium"
-                          style={{
-                            backgroundColor: selected ? 'var(--accent-soft)' : 'transparent',
-                            color: selected ? 'var(--accent)' : 'var(--text-primary)',
-                          }}
-                        >
-                          <span className="truncate">{d.title}</span>
-                          <span
-                            className="shrink-0 text-xs"
-                            style={{ color: 'var(--text-secondary)' }}
-                          >
-                            {d.subject}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </>
-              )}
-            </div>
-
-            {/* Clearly Labeled Utility Buttons */}
-            <div className="flex w-full min-w-0 flex-wrap items-center gap-2 lg:w-auto">
-              <PomodoroControl
-                focusMinutes={settings.pomodoroFocusMin}
-                breakMinutes={settings.pomodoroBreakMin}
-                onMinuteCompleted={handlePomodoroMinute}
-              />
-
-              <ThemePalettePicker
-                theme={settings.theme}
-                accentPreset={settings.accentPreset}
-                customAccentHex={settings.customAccentHex}
-                backdropPreset={settings.backdropPreset ?? 'math'}
-                customBackdropIcons={settings.customBackdropIcons ?? '❄️ 🎄 ⭐ ✨'}
-                onToggleTheme={() =>
-                  setSettings((s) => ({ ...s, theme: s.theme === 'light' ? 'dark' : 'light' }))
-                }
-                onChange={(preset, customHex) =>
-                  setSettings((s) => ({
-                    ...s,
-                    accentPreset: preset,
-                    customAccentHex: customHex ?? s.customAccentHex,
-                  }))
-                }
-                onChangeBackdrop={(preset, customIcons) =>
-                  setSettings((s) => ({
-                    ...s,
-                    backdropPreset: preset,
-                    customBackdropIcons:
-                      customIcons !== undefined ? customIcons : s.customBackdropIcons,
-                  }))
-                }
-              />
 
               <button
                 type="button"
-                onClick={handleShareCurrentPage}
-                className="btn-secondary flex h-9 items-center gap-1.5 px-3 text-sm"
-                style={
-                  shareToast
-                    ? {
-                        borderColor: 'var(--ok)',
-                        backgroundColor: 'var(--ok-soft)',
-                        color: 'var(--ok)',
-                      }
-                    : undefined
-                }
-                title="Sao chép đường dẫn chia sẻ trang / câu hỏi đang xem"
+                onClick={() => {
+                  sfx.click();
+                  setUtilitiesOpen((o) => !o);
+                }}
+                className="cursor-pointer rounded-md border-0 bg-transparent px-2 py-1 text-xs font-medium hover:opacity-80"
+                style={{ color: 'var(--text-secondary)' }}
+                title="Pomodoro, màu sắc, chia sẻ, cài đặt"
               >
-                {shareToast ? (
-                  <Check className="h-4 w-4 shrink-0" />
-                ) : (
-                  <Share2 className="h-4 w-4 shrink-0" />
-                )}
-                <span>{shareToast ? 'Đã chép' : 'Chia sẻ'}</span>
+                Tiện ích
               </button>
+            </div>
+          </div>
 
+          <AnimatePresence>
+            {utilitiesOpen && (
+              <>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.14 }}
+                  className="fixed inset-0 z-40"
+                  onClick={() => setUtilitiesOpen(false)}
+                  aria-hidden="true"
+                />
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.94, y: 8 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95, y: 6 }}
+                  transition={T3_CARD_SPRING}
+                  style={{ transformOrigin: 'bottom left' }}
+                  className="surface-popover absolute bottom-12 left-0 z-50 w-72 space-y-2 p-3"
+                  role="dialog"
+                  aria-label="Tiện ích học tập"
+                >
+                <div className="flex items-center justify-between border-b pb-2" style={{ borderColor: 'var(--border)' }}>
+                  <span className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
+                    Tiện ích học tập
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setUtilitiesOpen(false)}
+                    className="cursor-pointer rounded border-0 bg-transparent p-0.5"
+                    style={{ color: 'var(--text-muted)' }}
+                    aria-label="Đóng tiện ích"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <PomodoroControl
+                    focusMinutes={settings.pomodoroFocusMin}
+                    breakMinutes={settings.pomodoroBreakMin}
+                    onMinuteCompleted={handlePomodoroMinute}
+                  />
+
+                  <ThemePalettePicker
+                    theme={settings.theme}
+                    accentPreset={settings.accentPreset}
+                    customAccentHex={settings.customAccentHex}
+                    backdropPreset={settings.backdropPreset ?? 'none'}
+                    customBackdropIcons={settings.customBackdropIcons ?? '❄️ 🎄 ⭐ ✨'}
+                    onToggleTheme={() =>
+                      setSettings((s) => ({ ...s, theme: s.theme === 'light' ? 'dark' : 'light' }))
+                    }
+                    onChange={(preset, customHex) =>
+                      setSettings((s) => ({
+                        ...s,
+                        accentPreset: preset,
+                        customAccentHex: customHex ?? s.customAccentHex,
+                      }))
+                    }
+                    onChangeBackdrop={(preset, customIcons) =>
+                      setSettings((s) => ({
+                        ...s,
+                        backdropPreset: preset,
+                        customBackdropIcons:
+                          customIcons !== undefined ? customIcons : s.customBackdropIcons,
+                      }))
+                    }
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setUtilitiesOpen(false);
+                      handleShareCurrentPage();
+                    }}
+                    className="btn-secondary flex h-9 items-center gap-2 px-3 text-sm"
+                  >
+                    <Share2 className="h-4 w-4 shrink-0" style={{ color: 'var(--text-secondary)' }} />
+                    <span>Chia sẻ trang đang xem</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setUtilitiesOpen(false);
+                      sfx.click();
+                      setSettingsOpen(true);
+                    }}
+                    className="btn-secondary flex h-9 items-center gap-2 px-3 text-sm"
+                  >
+                    <Settings className="h-4 w-4 shrink-0" style={{ color: 'var(--text-secondary)' }} />
+                    <span>Cài đặt</span>
+                  </button>
+                </div>
+                </motion.div>
+              </>
+            )}
+          </AnimatePresence>
+        </div>
+      </aside>
+
+      {/* MAIN CONTENT STAGE */}
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col lg:pl-[256px]">
+        {/* Mobile Slim Header (only on < lg) */}
+        <header
+          className="solid-bar safe-header sticky top-0 z-30 border-b lg:hidden"
+          style={{ borderColor: 'var(--border)' }}
+        >
+          <div className="flex h-12 items-center justify-between gap-2 px-4">
+            <button
+              type="button"
+              onClick={() => {
+                sfx.click();
+                setAdminModalOpen(true);
+              }}
+              className="flex min-w-0 cursor-pointer items-center gap-2 rounded-lg border-0 bg-transparent px-1 py-0.5 text-left"
+              title={isAdmin ? 'Đã đăng nhập quản trị' : 'Đăng nhập quản trị'}
+              aria-label={isAdmin ? 'Quản trị viên (đã đăng nhập)' : 'Đăng nhập quản trị viên'}
+            >
+              <BrandMark size={22} />
+              <span className="truncate text-[15px] font-bold tracking-tight">
+                Ôn Đề Cương
+              </span>
+              {isAdmin ? (
+                <ShieldCheck
+                  className="h-3.5 w-3.5 shrink-0"
+                  style={{ color: 'var(--accent)' }}
+                  aria-hidden="true"
+                />
+              ) : (
+                <KeyRound
+                  className="h-3.5 w-3.5 shrink-0 opacity-45"
+                  style={{ color: 'var(--text-muted)' }}
+                  aria-hidden="true"
+                />
+              )}
+            </button>
+
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.click();
+                  setQuickSearchOpen(true);
+                }}
+                className="btn-secondary flex h-8 items-center gap-1.5 px-2.5 text-xs"
+                aria-label="Tìm đề cương"
+              >
+                <Search className="h-3.5 w-3.5" />
+                <span>Tìm đề</span>
+              </button>
               <button
                 type="button"
                 onClick={() => {
                   sfx.click();
                   setSettingsOpen(true);
                 }}
-                className="btn-secondary flex h-9 items-center gap-1.5 px-3 text-sm"
-                title="Cài đặt âm thanh, AI, Pomodoro và xuất PDF"
+                className="btn-secondary flex h-8 w-8 items-center justify-center p-0"
+                aria-label="Cài đặt"
               >
-                <Settings className="h-4 w-4 shrink-0" />
-                <span>Cài đặt & PDF</span>
+                <Settings className="h-4 w-4" />
               </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  sfx.click();
-                  if (canUpload) {
-                    selectTab('upload');
-                  } else {
-                    setAdminModalOpen(true);
-                  }
-                }}
-                className="btn-secondary flex h-9 items-center gap-1.5 px-3 text-sm"
-                style={
-                  isAdmin || activeTab === 'upload'
-                    ? {
-                        borderColor: 'var(--accent)',
-                        backgroundColor: 'var(--accent-soft)',
-                        color: 'var(--accent)',
-                      }
-                    : undefined
-                }
-                title="Quản trị kho đề & Đăng nhập Admin"
-              >
-                <ShieldCheck className="h-4 w-4 shrink-0" />
-                <span>{canUpload ? 'Quản trị đề' : 'Đăng nhập Admin'}</span>
-              </button>
-
-              {isFirebaseConfigured && isAdmin && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    sfx.click();
-                    setAdminModalOpen(true);
-                  }}
-                  className="btn-secondary flex h-9 items-center gap-1.5 px-2.5 text-sm"
-                  title="Tài khoản Quản trị viên"
-                >
-                  <span>Tài khoản</span>
-                </button>
-              )}
-            </div>
-
-            {/* Compact Mastery Indicator on Wide Screens */}
-            <div
-              className="hidden shrink-0 items-center gap-2.5 border-l pl-4 xl:flex"
-              style={{ borderColor: 'var(--border)' }}
-              title={`Đã nắm vững ${masteredDeckCount} / ${totalDeckQuestions} câu hỏi`}
-            >
-              <span className="text-xs font-bold tabular-nums" style={{ color: 'var(--accent)' }}>
-                {deckMasteryPct}%
-              </span>
-              <div
-                className="h-1.5 w-20 overflow-hidden rounded-full"
-                style={{ backgroundColor: 'var(--bg-subtle)' }}
-              >
-                <div
-                  className="progress-fill h-full rounded-full"
-                  style={{
-                    width: `${deckMasteryPct}%`,
-                    backgroundColor: 'var(--accent)',
-                  }}
-                />
-              </div>
             </div>
           </div>
-        </div>
-      </div>
+        </header>
 
-      {/* Main Wide Study Workspace */}
-      <div className="relative z-10 mx-auto w-full min-w-0 max-w-[1380px] px-3.5 py-5 sm:px-5 sm:py-6">
-        {/* Contextual Practice Mode Sub-Strip with Sliding Active Pill */}
-        {isPracticeTabActive && (
+        {/* Scrollable Content Column */}
+        <main className="mobile-main-pad mx-auto w-full min-w-0 flex-1 px-4 pt-7 sm:px-8 lg:pt-12 lg:pb-14">
           <div
-            ref={practiceSubSlider.containerRef}
-            className="no-scrollbar relative mb-5 hidden items-center gap-1 overflow-x-auto rounded-xl border p-1 lg:flex"
-            style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--border)',
-              boxShadow: 'var(--shadow-sm)',
-            }}
-            role="tablist"
-            aria-label="Chọn dạng bài luyện tập"
+            className={`mx-auto w-full min-w-0 ${
+              isWideView
+                ? 'max-w-[980px]'
+                : isPracticeTabActive && activeTab !== 'outline'
+                ? 'max-w-[920px]'
+                : 'max-w-[800px]'
+            }`}
           >
-            <div
-              data-slide-pill="true"
-              aria-hidden="true"
-              className="sliding-pill rounded-lg"
-              style={{
-                ...practiceSubSlider.pillStyle,
-                backgroundColor: 'var(--accent)',
-                boxShadow: '0 2px 0 0 var(--accent-deep)',
+            {/* Practice Mode Navigation — Pill-strip without any horizontal scroll */}
+            {isPracticeTabActive && activeTab !== 'outline' && activeTab !== 'upload' && (
+              <div
+                className="mb-6 grid grid-cols-2 gap-1 rounded-xl border p-1 sm:grid-cols-3 xl:flex xl:flex-nowrap"
+                style={{
+                  backgroundColor: 'var(--bg-surface)',
+                  borderColor: 'var(--border)',
+                }}
+                role="tablist"
+                aria-label="Chọn dạng bài luyện tập"
+              >
+                {practiceSubTabs
+                  .filter((item) => item.id !== 'outline' && item.id !== 'upload')
+                  .map((item) => {
+                    const Icon = item.icon;
+                    const isActive = activeTab === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => selectTab(item.id)}
+                        className="relative flex min-w-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border-0 bg-transparent px-2 py-2 text-[12.5px] font-semibold transition-colors xl:flex-auto xl:px-3 xl:text-[13px]"
+                        style={{
+                          color: isActive ? 'var(--accent-text)' : 'var(--text-secondary)',
+                        }}
+                      >
+                        {isActive && (
+                          <motion.span
+                            layoutId="t3-practice-tab-pill"
+                            className="absolute inset-0 rounded-lg"
+                            style={{ backgroundColor: 'var(--accent)' }}
+                            transition={T3_PILL_SPRING}
+                            aria-hidden="true"
+                          />
+                        )}
+                        <Icon className="relative z-10 h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                        <span className="relative z-10 truncate xl:overflow-visible xl:text-clip">{item.label}</span>
+                        {typeof item.count === 'number' && (
+                          <span
+                            className="relative z-10 shrink-0 text-[11.5px] tabular-nums xl:text-xs"
+                            style={{ opacity: isActive ? 0.9 : 0.72 }}
+                          >
+                            ({item.count})
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+              </div>
+            )}
+
+            <AnimatePresence
+              mode="wait"
+              initial={false}
+              onExitComplete={() => {
+                if (pendingScrollTopRef.current) {
+                  pendingScrollTopRef.current = false;
+                  window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+                }
               }}
-            />
-            {practiceSubTabs.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  data-slide-active={isActive ? 'true' : undefined}
-                  onClick={() => selectTab(item.id)}
-                  className="nav-tab-h relative z-10 flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold"
-                  style={{
-                    backgroundColor: 'transparent',
-                    color: isActive ? 'var(--accent-text)' : 'var(--text-secondary)',
-                  }}
-                >
-                  <Icon className="h-4 w-4 shrink-0" />
-                  <span>{item.label}</span>
-                  {typeof item.count === 'number' && (
-                    <span
-                      className="text-xs tabular-nums"
-                      style={{ opacity: isActive ? 0.88 : 0.72 }}
-                    >
-                      ({item.count})
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        )}
-        <main className="mobile-main-pad w-full min-w-0 lg:pb-12">
-          <div key={`${activeDeck.id}-${activeTab}`} className="animate-view-enter min-w-0">
-            {activeTab === 'dashboard' && (
-              <DashboardView
-                deck={activeDeck}
-                decks={decks}
-                progress={activeProgress}
-                settings={settings}
-                canUpload={canUpload}
-                onNavigate={selectTab}
-                onSelectDeck={(id) => selectDeck(id, 'dashboard')}
-                onShareDeck={() => handleShareSpecificDeck(activeDeck)}
-                onQuickAnswerMcq={(id, ok) => recordAttempt('mcq', id, ok, ok ? 1 : 0)}
-              />
-            )}
+            >
+              <motion.div
+                key={`${activeDeck.id}-${activeTab}`}
+                initial={T3_PAGE_MOTION.initial}
+                animate={T3_PAGE_MOTION.animate}
+                exit={T3_PAGE_MOTION.exit}
+                style={{ transformOrigin: 'top center', willChange: 'transform, opacity' }}
+                className="min-w-0"
+              >
+              {activeTab === 'dashboard' && (
+                <DashboardView
+                  deck={activeDeck}
+                  decks={decks}
+                  progress={activeProgress}
+                  allProgress={allProgress}
+                  settings={settings}
+                  canUpload={canUpload}
+                  onNavigate={selectTab}
+                  onSelectDeck={(id, target) => selectDeck(id, target ?? 'library')}
+                  onOpenSearch={() => setQuickSearchOpen(true)}
+                  onShareDeck={() => handleShareSpecificDeck(activeDeck)}
+                  onQuickAnswerMcq={(id, ok) => recordAttempt('mcq', id, ok, ok ? 1 : 0)}
+                />
+              )}
 
-            {activeTab === 'library' && (
-              <LibraryView
-                decks={decks}
-                activeDeckId={activeDeck.id}
-                isCloudMode={isFirebaseConfigured}
-                isOnline={isOnline}
-                offlineSyncedAt={offlineSyncedAt}
-                cachedDeckCount={cloudDecks.length}
-                syncingOffline={syncingOffline}
-                cloudLoading={cloudLoading}
-                cloudError={cloudError}
-                onSyncOffline={handleManualSyncOffline}
-                onShareDeck={handleShareSpecificDeck}
-                onSelectDeck={(id) => selectDeck(id, 'dashboard')}
-              />
-            )}
+              {activeTab === 'library' && (
+                <LibraryView
+                  decks={decks}
+                  activeDeckId={activeDeck.id}
+                  activeProgress={activeProgress}
+                  allProgress={allProgress}
+                  isCloudMode={isFirebaseConfigured}
+                  isOnline={isOnline}
+                  offlineSyncedAt={offlineSyncedAt}
+                  cachedDeckCount={cloudDecks.length}
+                  syncingOffline={syncingOffline}
+                  cloudLoading={cloudLoading}
+                  cloudError={cloudError}
+                  onSyncOffline={handleManualSyncOffline}
+                  onShareDeck={handleShareSpecificDeck}
+                  onSelectDeck={(id) => selectDeck(id, 'library')}
+                  onNavigate={selectTab}
+                />
+              )}
 
-            {activeTab === 'upload' && (
-              <UploadManageView
-                decks={decks}
-                activeDeck={activeDeck}
-                settings={settings}
-                isCloudMode={isFirebaseConfigured}
-                initialSubTab={adminSubTab}
-                onSubTabChange={handleAdminSubTabChange}
-                currentUser={currentUser}
-                isAdmin={isAdmin}
-                checkingAdmin={checkingAdmin}
-                onSelectDeck={(id) => selectDeck(id, 'dashboard')}
-                onPublishNewDeck={handlePublishNewDeck}
-                onSaveDeckChanges={handleSaveDeckChanges}
-                onDeleteDeck={handleDeleteDeck}
-                onSeedSampleDeck={handleSeedSampleDeck}
-                onOpenSettings={() => setSettingsOpen(true)}
-                onOpenAdminLogin={() => setAdminModalOpen(true)}
-                onGoToLibrary={() => selectTab('library')}
-              />
-            )}
+              {activeTab === 'upload' && (
+                <UploadManageView
+                  decks={decks}
+                  activeDeck={activeDeck}
+                  settings={settings}
+                  isCloudMode={isFirebaseConfigured}
+                  initialSubTab={adminSubTab}
+                  onSubTabChange={handleAdminSubTabChange}
+                  currentUser={currentUser}
+                  isAdmin={isAdmin}
+                  checkingAdmin={checkingAdmin}
+                  onSelectDeck={(id) => selectDeck(id, 'library')}
+                  onPublishNewDeck={handlePublishNewDeck}
+                  onSaveDeckChanges={handleSaveDeckChanges}
+                  onDeleteDeck={handleDeleteDeck}
+                  onSeedSampleDeck={handleSeedSampleDeck}
+                  onOpenSettings={() => setSettingsOpen(true)}
+                  onOpenAdminLogin={() => setAdminModalOpen(true)}
+                  onGoToLibrary={() => selectTab('library')}
+                />
+              )}
 
-            {activeTab === 'outline' && (
-              <OutlineView
-                deck={activeDeck}
-                initialSection={outlineSection}
-                onSectionChange={handleOutlineSectionChange}
-                onUpdateUserNotes={(notes) =>
-                  setUserNotesMap((prev) => ({
-                    ...prev,
-                    [activeDeck.id]: notes,
-                  }))
-                }
-              />
-            )}
+              {activeTab === 'outline' && (
+                <OutlineView
+                  deck={activeDeck}
+                  initialSection={outlineSection}
+                  onSectionChange={handleOutlineSectionChange}
+                  onUpdateUserNotes={(notes) =>
+                    setUserNotesMap((prev) => ({
+                      ...prev,
+                      [activeDeck.id]: notes,
+                    }))
+                  }
+                />
+              )}
 
-            {activeTab === 'mcq' && (
-              <McqPracticeView
-                questions={activeDeck.mcq}
-                progress={activeProgress}
-                initialQuestionNumber={routeQuestionNumber}
-                onActiveQuestionChange={handleActiveQuestionChange}
-                onRecordAttempt={(id, ok, sc) => recordAttempt('mcq', id, ok, sc)}
-                onToggleFlag={(id) => toggleFlag('mcq', id)}
-              />
-            )}
+              {activeTab === 'practice_all' && (
+                <AllPracticeView
+                  deck={activeDeck}
+                  progress={activeProgress}
+                  initialQuestionNumber={routeQuestionNumber}
+                  onActiveQuestionChange={handleActiveQuestionChange}
+                  onRecordAttempt={(kind, id, ok, sc) => recordAttempt(kind, id, ok, sc)}
+                  onToggleFlag={(kind, id) => toggleFlag(kind, id)}
+                />
+              )}
 
-            {activeTab === 'true_false' && (
-              <TrueFalsePracticeView
-                questions={activeDeck.trueFalse}
-                progress={activeProgress}
-                initialQuestionNumber={routeQuestionNumber}
-                onActiveQuestionChange={handleActiveQuestionChange}
-                onRecordAttempt={(id, ok, sc) => recordAttempt('true_false', id, ok, sc)}
-                onToggleFlag={(id) => toggleFlag('true_false', id)}
-              />
-            )}
+              {activeTab === 'mcq' && (
+                <McqPracticeView
+                  questions={activeDeck.mcq}
+                  progress={activeProgress}
+                  initialQuestionNumber={routeQuestionNumber}
+                  onActiveQuestionChange={handleActiveQuestionChange}
+                  onRecordAttempt={(id, ok, sc) => recordAttempt('mcq', id, ok, sc)}
+                  onToggleFlag={(id) => toggleFlag('mcq', id)}
+                />
+              )}
 
-            {activeTab === 'short_answer' && (
-              <ShortAnswerView
-                questions={activeDeck.shortAnswer}
-                progress={activeProgress}
-                initialQuestionNumber={routeQuestionNumber}
-                onActiveQuestionChange={handleActiveQuestionChange}
-                onRecordAttempt={(id, ok, sc) => recordAttempt('short_answer', id, ok, sc)}
-                onToggleFlag={(id) => toggleFlag('short_answer', id)}
-              />
-            )}
+              {activeTab === 'true_false' && (
+                <TrueFalsePracticeView
+                  questions={activeDeck.trueFalse}
+                  progress={activeProgress}
+                  initialQuestionNumber={routeQuestionNumber}
+                  onActiveQuestionChange={handleActiveQuestionChange}
+                  onRecordAttempt={(id, ok, sc) => recordAttempt('true_false', id, ok, sc)}
+                  onToggleFlag={(id) => toggleFlag('true_false', id)}
+                />
+              )}
 
-            {activeTab === 'essay' && (
-              <EssayPracticeView
-                questions={activeDeck.essay}
-                progress={activeProgress}
-                settings={settings}
-                initialQuestionNumber={routeQuestionNumber}
-                onActiveQuestionChange={handleActiveQuestionChange}
-                onRecordAttempt={(id, ok, sc) => recordAttempt('essay', id, ok, sc)}
-                onToggleFlag={(id) => toggleFlag('essay', id)}
-                onOpenSettings={() => setSettingsOpen(true)}
-              />
-            )}
+              {activeTab === 'short_answer' && (
+                <ShortAnswerView
+                  questions={activeDeck.shortAnswer}
+                  progress={activeProgress}
+                  initialQuestionNumber={routeQuestionNumber}
+                  onActiveQuestionChange={handleActiveQuestionChange}
+                  onRecordAttempt={(id, ok, sc) => recordAttempt('short_answer', id, ok, sc)}
+                  onToggleFlag={(id) => toggleFlag('short_answer', id)}
+                />
+              )}
 
-            {activeTab === 'flashcards' && (
-              <FlashcardsView
-                cards={activeDeck.flashcards}
-                progress={activeProgress}
-                onRateCard={handleRateFlashcard}
-                onAddCard={handleAddFlashcard}
-              />
-            )}
+              {activeTab === 'essay' && (
+                <EssayPracticeView
+                  questions={activeDeck.essay}
+                  progress={activeProgress}
+                  settings={settings}
+                  initialQuestionNumber={routeQuestionNumber}
+                  onActiveQuestionChange={handleActiveQuestionChange}
+                  onRecordAttempt={(id, ok, sc) => recordAttempt('essay', id, ok, sc)}
+                  onToggleFlag={(id) => toggleFlag('essay', id)}
+                  onOpenSettings={() => setSettingsOpen(true)}
+                />
+              )}
 
-            {activeTab === 'exam' && (
-              <ExamSimulatorView deck={activeDeck} onSaveExamRecord={handleSaveExam} />
-            )}
+              {activeTab === 'flashcards' && (
+                <FlashcardsView
+                  cards={activeDeck.flashcards}
+                  progress={activeProgress}
+                  onRateCard={handleRateFlashcard}
+                  onAddCard={handleAddFlashcard}
+                />
+              )}
 
-            {activeTab === 'mistakes' && (
-              <MistakeBankView
-                deck={activeDeck}
-                progress={activeProgress}
-                onRemoveMistake={(id) =>
-                  updateDeckProgress((prev) => ({
-                    ...prev,
-                    mistakeIds: prev.mistakeIds.filter((m) => m !== id),
-                  }))
-                }
-                onClearAll={() =>
-                  updateDeckProgress((prev) => ({ ...prev, mistakeIds: [] }))
-                }
-                onNavigate={selectTab}
-              />
-            )}
+              {activeTab === 'exam' && (
+                <ExamSimulatorView deck={activeDeck} onSaveExamRecord={handleSaveExam} />
+              )}
+
+              {activeTab === 'mistakes' && (
+                <MistakeBankView
+                  deck={activeDeck}
+                  progress={activeProgress}
+                  onRemoveMistake={(id) =>
+                    updateDeckProgress((prev) => ({
+                      ...prev,
+                      mistakeIds: prev.mistakeIds.filter((m) => m !== id),
+                    }))
+                  }
+                  onClearAll={() =>
+                    updateDeckProgress((prev) => ({ ...prev, mistakeIds: [] }))
+                  }
+                  onNavigate={selectTab}
+                />
+              )}
+              </motion.div>
+            </AnimatePresence>
           </div>
         </main>
       </div>
 
-      {/* Mobile Bottom Sheet for Practice Modes & Deck Switcher */}
-      {mobileSheetOpen && (
-        <div
-          className="animate-backdrop-fade fixed inset-0 z-40 flex items-end bg-black/50 lg:hidden"
-          onClick={() => setMobileSheetOpen(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Chọn chế độ luyện tập"
-        >
-          <div
-            className="animate-sheet-up surface-popover max-h-[85dvh] w-full overflow-y-auto rounded-b-none rounded-t-2xl p-4 pb-6"
-            onClick={(e) => e.stopPropagation()}
+      {/* Mobile Bottom Sheet for More Study Modes & Utilities */}
+      <AnimatePresence>
+        {mobileSheetOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16, ease: T3_EASE }}
+            className="fixed inset-0 z-40 flex items-end bg-black/40 backdrop-blur-[2px] lg:hidden"
+            onClick={() => setMobileSheetOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Chọn chế độ luyện tập"
           >
+            <motion.div
+              initial={{ y: '100%' }}
+              animate={{ y: 0 }}
+              exit={{ y: '100%' }}
+              transition={T3_CARD_SPRING}
+              className="surface-popover max-h-[85dvh] w-full overflow-y-auto rounded-b-none rounded-t-2xl p-4 pb-6"
+              onClick={(e) => e.stopPropagation()}
+            >
             <div className="mb-3 flex items-center justify-between gap-2">
-              <span className="text-base font-bold">Chế độ học & Tiện ích</span>
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileSheetOpen(false);
-                    setAdminModalOpen(true);
-                  }}
-                  className="btn-secondary flex items-center gap-1 px-2.5 py-1 text-xs font-semibold"
-                  style={isAdmin ? { color: 'var(--accent)', borderColor: 'var(--accent)' } : undefined}
-                >
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  {isAdmin ? 'Admin' : 'Đăng nhập Admin'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMobileSheetOpen(false)}
-                  className="btn-secondary p-1.5"
-                  aria-label="Đóng"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
+              <span className="text-base font-bold">Chế độ học</span>
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen(false)}
+                className="btn-secondary p-1.5"
+                aria-label="Đóng"
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
 
-            <div className="mb-3">
-              <label
-                className="mb-1 block text-xs font-medium"
-                style={{ color: 'var(--text-secondary)' }}
-              >
-                Bộ đề đang chọn
-              </label>
-              <select
-                value={activeDeck.id}
-                onChange={(e) => selectDeck(e.target.value)}
-                className="input-field w-full px-3 py-2 text-sm"
-              >
-                {decks.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {d.title}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
+            <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
               {navItems
-                .filter((i) => !['dashboard', 'library', 'exam', 'mistakes'].includes(i.id))
+                .filter((i) => !['dashboard', 'library'].includes(i.id))
                 .map((item) => {
                   const Icon = item.icon;
                   const isActive = activeTab === item.id;
-                  const shortLabels: Partial<Record<StudyTab, string>> = {
-                    outline: 'Đề cương',
-                    essay: 'Tự luận',
-                    flashcards: 'Flashcards',
-                    upload: isFirebaseConfigured ? 'Quản trị đề' : 'Tải & Sửa đề',
-                  };
                   return (
-                    <button
+                    <motion.button
                       key={item.id}
                       type="button"
+                      whileTap={{ scale: 0.99 }}
                       onClick={() => selectTab(item.id)}
-                      className="flex items-center justify-between rounded-xl border px-3 py-3 text-left text-sm font-medium"
+                      className="t3-row w-full px-2 py-2.5"
                       style={{
-                        borderColor: isActive ? 'var(--accent)' : 'var(--border)',
-                        backgroundColor: isActive ? 'var(--accent-soft)' : 'var(--bg-surface)',
-                        color: isActive ? 'var(--accent)' : 'var(--text-primary)',
+                        borderColor: 'var(--border)',
+                        backgroundColor: isActive ? 'var(--accent-soft)' : undefined,
                       }}
                     >
-                      <span className="flex min-w-0 items-center gap-2">
-                        <Icon className="h-4 w-4 shrink-0" />
-                        <span className="truncate">{shortLabels[item.id] || item.label}</span>
+                      <span className="flex items-center gap-3 text-sm font-medium">
+                        <Icon
+                          className="h-4 w-4 shrink-0"
+                          style={{ color: isActive ? 'var(--accent)' : 'var(--text-muted)' }}
+                        />
+                        <span>{item.label}</span>
                       </span>
                       {typeof item.count === 'number' && (
-                        <span className="ml-1 shrink-0 text-xs font-semibold tabular-nums">
+                        <span className="text-xs font-medium tabular-nums" style={{ color: 'var(--text-muted)' }}>
                           {item.count}
                         </span>
                       )}
-                    </button>
+                    </motion.button>
                   );
                 })}
             </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      {/* Solid Crisp Mobile Bottom Navigation Dock with Sliding Active Capsule */}
+      {/* Clean Mobile Bottom Bar (Things 3 style — 4 clear destinations + More) */}
       <nav
         className="solid-bar mobile-dock fixed inset-x-0 bottom-0 z-30 border-t lg:hidden"
         style={{ borderColor: 'var(--border)' }}
         aria-label="Thanh điều hướng di động"
       >
-        <div
-          ref={mobileDockSlider.containerRef}
-          className="relative mx-auto grid max-w-lg grid-cols-5 px-1 pt-1.5"
-        >
-          <div
-            data-slide-pill="true"
-            aria-hidden="true"
-            className="sliding-pill rounded-xl"
-            style={{
-              ...mobileDockSlider.pillStyle,
-              backgroundColor: 'var(--accent-soft)',
-            }}
-          />
+        <div className="mx-auto grid max-w-lg grid-cols-5 px-1 pt-1.5">
           {[
-            { id: 'dashboard' as StudyTab, label: 'Tổng quan', icon: LayoutDashboard },
-            { id: 'library' as StudyTab, label: 'Thư viện', icon: Library },
-            { id: 'practice_sheet' as const, label: 'Luyện bài', icon: Grid2x2 },
-            { id: 'exam' as StudyTab, label: 'Thi thử', icon: ClipboardCheck },
-            { id: 'mistakes' as StudyTab, label: 'Câu sai', icon: AlertCircle },
+            { id: 'dashboard' as StudyTab, label: 'Hôm nay', icon: Star },
+            { id: 'library' as StudyTab, label: 'Bộ đề', icon: Inbox },
+            { id: 'practice_all' as StudyTab, label: 'Luyện tập', icon: CheckCircle2 },
+            { id: 'outline' as StudyTab, label: 'Đề cương', icon: BookOpen },
+            { id: 'more' as const, label: 'Thêm', icon: Grid2x2 },
           ].map((tab) => {
             const Icon = tab.icon;
-            const isSheet = tab.id === 'practice_sheet';
-            const isActive = isSheet
-              ? mobileSheetOpen || isPracticeTabActive
+            const isMore = tab.id === 'more';
+            const isActive = isMore
+              ? mobileSheetOpen || ['exam', 'mistakes', 'upload'].includes(activeTab)
+              : tab.id === 'practice_all'
+              ? ['practice_all', 'mcq', 'true_false', 'short_answer', 'essay', 'flashcards'].includes(activeTab)
               : activeTab === tab.id;
-            const mistakeCount =
-              tab.id === 'mistakes' ? activeProgress.mistakeIds.length : 0;
+            const mistakeBadge = isMore ? activeProgress.mistakeIds.length : 0;
 
             return (
-              <button
+              <motion.button
                 key={tab.id}
                 type="button"
-                data-slide-active={isActive ? 'true' : undefined}
+                whileTap={{ scale: 0.94 }}
                 onClick={() => {
-                  if (isSheet) {
+                  if (isMore) {
                     sfx.click();
                     setMobileSheetOpen((o) => !o);
                   } else {
                     selectTab(tab.id);
                   }
                 }}
-                className="dock-tab relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-xs font-medium"
+                className="dock-tab relative flex flex-col items-center justify-center gap-0.5 border-0 bg-transparent py-1.5 text-[11px] font-medium"
                 style={{
-                  color: isActive ? 'var(--accent)' : 'var(--text-secondary)',
+                  color: isActive ? 'var(--accent)' : 'var(--text-muted)',
                 }}
               >
-                <span className="relative flex h-6 w-11 items-center justify-center">
+                {isActive && (
+                  <motion.span
+                    layoutId="t3-mobile-dock-bar"
+                    className="absolute top-0 h-[2px] w-7 rounded-full"
+                    style={{ backgroundColor: 'var(--accent)' }}
+                    transition={T3_PILL_SPRING}
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative flex h-5 w-8 items-center justify-center">
                   <Icon className="h-4.5 w-4.5" />
-                  {mistakeCount > 0 && (
+                  {mistakeBadge > 0 && (
                     <span
-                      className="absolute -right-0.5 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold text-white tabular-nums"
+                      className="absolute -right-0.5 -top-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full px-1 text-[9px] font-bold text-white tabular-nums"
                       style={{ backgroundColor: 'var(--err)' }}
                     >
-                      {mistakeCount}
+                      {mistakeBadge}
                     </span>
                   )}
                 </span>
                 <span>{tab.label}</span>
-              </button>
+              </motion.button>
             );
           })}
         </div>
       </nav>
 
-      {shareToast && (
-        <div
-          className="surface-popover animate-reveal-down fixed bottom-20 left-1/2 z-50 flex max-w-[calc(100vw-1.75rem)] -translate-x-1/2 items-center gap-2.5 px-4 py-2.5 text-sm lg:bottom-6"
-          style={{ borderColor: 'var(--ok)' }}
-          role="status"
-          aria-live="polite"
-        >
-          <Check className="h-4 w-4 shrink-0" style={{ color: 'var(--ok)' }} />
-          <div className="min-w-0">
-            <div className="truncate font-semibold">{shareToast.label}</div>
-            <div
-              className="truncate font-mono text-xs"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              {shareToast.path}
+      {/* Subtle bottom-right keyboard shortcut hint (desktop only) */}
+      <AnimatePresence initial={false}>
+        {(activeTab === 'practice_all' || activeTab === 'mcq' || activeTab === 'flashcards') && (
+          <motion.div
+            key={`kbd-${activeTab}`}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 6 }}
+            transition={{ duration: 0.18, ease: T3_EASE }}
+            className="pointer-events-none fixed bottom-4 right-5 z-20 hidden items-center gap-3 rounded-lg border px-3 py-1.5 text-[11.5px] lg:flex"
+            style={{
+              backgroundColor: 'color-mix(in srgb, var(--bg-surface) 92%, transparent)',
+              borderColor: 'var(--border)',
+              color: 'var(--text-muted)',
+              backdropFilter: 'blur(8px)',
+            }}
+            aria-hidden="true"
+          >
+            {activeTab === 'flashcards' ? (
+              <>
+                <span className="flex items-center gap-1">
+                  <kbd
+                    className="rounded border px-1.5 py-0.5 font-mono text-[10.5px] font-medium"
+                    style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
+                  >
+                    Space
+                  </kbd>
+                  <span>Lật thẻ</span>
+                </span>
+                <span className="flex items-center gap-1">
+                  <kbd
+                    className="rounded border px-1.5 py-0.5 font-mono text-[10.5px] font-medium"
+                    style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
+                  >
+                    1–4
+                  </kbd>
+                  <span>Đánh giá</span>
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="flex items-center gap-1">
+                  <kbd
+                    className="rounded border px-1.5 py-0.5 font-mono text-[10.5px] font-medium"
+                    style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
+                  >
+                    1–4
+                  </kbd>
+                  <span>{activeTab === 'practice_all' ? 'Chọn TN' : 'Chọn đáp án'}</span>
+                </span>
+                <span className="flex items-center gap-1">
+                  <kbd
+                    className="rounded border px-1.5 py-0.5 font-mono text-[10.5px] font-medium"
+                    style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
+                  >
+                    Enter
+                  </kbd>
+                  <span>Câu tiếp</span>
+                </span>
+                <span className="flex items-center gap-1">
+                  <kbd
+                    className="rounded border px-1.5 py-0.5 font-mono text-[10.5px] font-medium"
+                    style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
+                  >
+                    ← →
+                  </kbd>
+                  <span>Chuyển</span>
+                </span>
+              </>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {shareToast && (
+          <motion.div
+            initial={{ opacity: 0, y: 14, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.97 }}
+            transition={T3_CARD_SPRING}
+            className="surface-popover fixed bottom-20 left-1/2 z-50 flex max-w-[calc(100vw-1.75rem)] -translate-x-1/2 items-center gap-2.5 px-4 py-2.5 text-sm lg:bottom-6"
+            style={{ borderColor: 'var(--ok)' }}
+            role="status"
+            aria-live="polite"
+          >
+            <Check className="h-4 w-4 shrink-0" style={{ color: 'var(--ok)' }} />
+            <div className="min-w-0">
+              <div className="truncate font-semibold">{shareToast.label}</div>
+              <div
+                className="truncate font-mono text-xs"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                {shareToast.path}
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {quickSearchOpen && (
+          <QuickSearchModal
+            decks={decks}
+            activeDeckId={activeDeck.id}
+            allProgress={allProgress}
+            canUpload={canUpload}
+            onSelectDeck={(id, target) => selectDeck(id, target ?? 'library')}
+            onNavigate={selectTab}
+            onOpenSettings={() => setSettingsOpen(true)}
+            onClose={() => setQuickSearchOpen(false)}
+          />
+        )}
+      </AnimatePresence>
 
       {settingsOpen && (
         <SettingsModal
@@ -1806,5 +1994,6 @@ export default function App() {
         />
       )}
     </div>
+    </MotionConfig>
   );
 }

@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { T3_QUESTION_MOTION, T3_REVEAL_MOTION } from '../utils/motion';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -20,6 +22,7 @@ import {
 import { sfx } from '../utils/sfx';
 import { shuffleEssayQuestions } from '../utils/shuffle';
 import { CelebrationBurst } from './CelebrationBurst';
+import { IconTooltipButton } from './IconTooltipButton';
 import { QuestionImage } from './QuestionImage';
 import { QuestionNavBar } from './QuestionNavBar';
 import { RichText } from './RichText';
@@ -130,7 +133,7 @@ export function EssayPracticeView({
       <div className="surface-card p-8 text-center">
         <h2 className="text-xl font-bold">Chưa có câu hỏi Tự luận</h2>
         <p className="mt-2 text-base" style={{ color: 'var(--text-secondary)' }}>
-          Tải file đề cương có phần Tự luận hoặc thêm đề tự luận kèm hướng dẫn chấm ở mục Tải file & Quản lý đề.
+          Tải file đề cương có phần Tự luận hoặc thêm đề tự luận kèm hướng dẫn chấm ở mục Quản lý đề.
         </p>
       </div>
     );
@@ -197,35 +200,28 @@ export function EssayPracticeView({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col justify-between gap-3 border-b pb-4 sm:flex-row sm:items-center" style={{ borderColor: 'var(--border)' }}>
+      <div className="flex flex-col gap-3 border-b pb-4" style={{ borderColor: 'var(--border)' }}>
         <div>
-          <h1 className="text-2xl font-bold">Luyện Tự luận (Chấm độ chính xác & đủ ý)</h1>
-          <p className="mt-0.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-            Phân tích bài viết theo từng ý chính trong biểu điểm: chỉ rõ ý đạt, ý thiếu chi tiết và cảnh báo mốc năm sai.
+          <h1 className="text-2xl font-bold">Tự luận</h1>
+          <p
+            className="mt-0.5 text-sm tabular-nums"
+            style={{ color: 'var(--text-secondary)' }}
+            title="Đối chiếu theo từng ý chính trong biểu điểm và cảnh báo mốc năm sai"
+          >
+            {
+              workingQuestions.filter((q) =>
+                Boolean(evaluations[q.id] || aiState[q.id]?.data || progress.attempts[q.id])
+              ).length
+            }
+            /{workingQuestions.length}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {workingQuestions.length > 1 && (
-            <button
-              type="button"
-              onClick={handleShuffle}
-              className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
-              style={
-                isShuffled
-                  ? { borderColor: 'var(--accent)', color: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }
-                  : undefined
-              }
-            >
-              <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
-              Trộn câu
-            </button>
-          )}
-
           <button
             type="button"
             onClick={() => onToggleFlag(currentQ.id)}
-            className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
+            className="btn-secondary flex h-[34px] items-center gap-1.5 px-3 text-sm"
             style={
               isFlagged
                 ? { borderColor: 'var(--warn)', color: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }
@@ -233,26 +229,36 @@ export function EssayPracticeView({
             }
           >
             <Flag className="h-4 w-4" />
-            {isFlagged ? 'Đã đánh dấu' : 'Đánh dấu'}
+            <span>{isFlagged ? 'Đã đánh dấu' : 'Đánh dấu'}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setShowOutlineHints((v) => !v)}
-            className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
+            className="btn-secondary flex h-[34px] items-center gap-1.5 px-3 text-sm"
           >
             <Lightbulb className="h-4 w-4" />
-            {showOutlineHints ? 'Ẩn gợi ý từ khóa' : 'Gợi ý dàn ý'}
+            <span>{showOutlineHints ? 'Ẩn gợi ý' : 'Gợi ý'}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setShowModelAnswer((v) => !v)}
-            className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
+            className="btn-secondary flex h-[34px] items-center gap-1.5 px-3 text-sm"
           >
             {showModelAnswer ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-            {showModelAnswer ? 'Ẩn đáp án mẫu' : 'Xem đáp án mẫu'}
+            <span>{showModelAnswer ? 'Ẩn đáp án' : 'Đáp án mẫu'}</span>
           </button>
+
+          {workingQuestions.length > 1 && (
+            <IconTooltipButton
+              tooltip="Trộn câu"
+              active={isShuffled}
+              onClick={handleShuffle}
+            >
+              <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
+            </IconTooltipButton>
+          )}
         </div>
       </div>
 
@@ -276,7 +282,11 @@ export function EssayPracticeView({
       )}
 
       {/* Prompt & Writing studio */}
-      <div key={`${currentQ.id}-${shuffleTick}`} className="surface-card animate-question-swap p-5 sm:p-6">
+      <motion.div
+        key={`${currentQ.id}-${shuffleTick}`}
+        {...T3_QUESTION_MOTION}
+        className="surface-card p-5 sm:p-6"
+      >
         <div className="mb-2 flex items-center justify-between text-sm font-semibold">
           <span style={{ color: 'var(--accent)' }}>
             Câu {currentQ.number || safeIndex + 1} · Thang điểm {currentQ.maxPoints} điểm ·{' '}
@@ -332,7 +342,7 @@ export function EssayPracticeView({
               disabled={wordCount < 2}
               className="btn-primary px-5 py-2.5 text-sm"
             >
-              Chấm độ chính xác & đầy đủ ý
+              Chấm bài
             </button>
 
             <button
@@ -350,11 +360,15 @@ export function EssayPracticeView({
             </button>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Local Semantic Evaluation Result */}
-      {evalResult && (
-        <section className="surface-card animate-stagger overflow-hidden">
+      <AnimatePresence initial={false}>
+        {evalResult && (
+          <motion.section
+            {...T3_REVEAL_MOTION}
+            className="surface-card overflow-hidden"
+          >
           <div className="border-b p-5" style={{ borderColor: 'var(--border)' }}>
             <h2 className="text-xl font-bold">
               Kết quả phân tích bài làm
@@ -400,7 +414,7 @@ export function EssayPracticeView({
                   />
                 </div>
                 <div className="mt-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                  Đối chiếu thuật ngữ & mốc thời gian
+                  Thuật ngữ, mốc thời gian
                 </div>
               </div>
 
@@ -510,8 +524,9 @@ export function EssayPracticeView({
               );
             })}
           </div>
-        </section>
-      )}
+          </motion.section>
+        )}
+      </AnimatePresence>
 
       {/* Optional Gemini AI Deep Feedback */}
       {currentAi?.error && (

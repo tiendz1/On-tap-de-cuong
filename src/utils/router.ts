@@ -13,6 +13,7 @@ export interface AppRoute {
 
 const TAB_TO_SLUG: Partial<Record<StudyTab, string>> = {
   outline: 'de-cuong',
+  practice_all: 'lam-ca-de',
   mcq: 'trac-nghiem',
   true_false: 'dung-sai',
   short_answer: 'tra-loi-ngan',
@@ -25,6 +26,9 @@ const TAB_TO_SLUG: Partial<Record<StudyTab, string>> = {
 const SLUG_TO_TAB: Record<string, StudyTab> = {
   'de-cuong': 'outline',
   outline: 'outline',
+  'lam-ca-de': 'practice_all',
+  'tat-ca': 'practice_all',
+  'practice-all': 'practice_all',
   'trac-nghiem': 'mcq',
   mcq: 'mcq',
   'dung-sai': 'true_false',
@@ -171,7 +175,11 @@ export function parseCurrentRoute(
         tab,
         deckId,
         questionNumber:
-          tab === 'mcq' || tab === 'true_false' || tab === 'short_answer' || tab === 'essay'
+          tab === 'practice_all' ||
+          tab === 'mcq' ||
+          tab === 'true_false' ||
+          tab === 'short_answer' ||
+          tab === 'essay'
             ? questionNumber
             : undefined,
         outlineSection: tab === 'outline' ? outlineSection : undefined,
@@ -221,7 +229,8 @@ export function buildRoutePath(route: AppRoute): string {
     if (
       route.questionNumber &&
       route.questionNumber >= 2 &&
-      (route.tab === 'mcq' ||
+      (route.tab === 'practice_all' ||
+        route.tab === 'mcq' ||
         route.tab === 'true_false' ||
         route.tab === 'short_answer' ||
         route.tab === 'essay')
@@ -274,7 +283,8 @@ export function navigateRoute(
 const TAB_TITLES: Record<StudyTab, string> = {
   dashboard: 'Tổng quan',
   library: 'Thư viện đề cương',
-  outline: 'Đề cương & Ghi chú',
+  outline: 'Đề cương',
+  practice_all: 'Làm cả đề',
   mcq: 'Trắc nghiệm',
   true_false: 'Đúng / Sai',
   short_answer: 'Trả lời ngắn',

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { CheckCircle2, Shuffle, Trash2 } from 'lucide-react';
 import type { DeckProgress, StudyDeck, StudyTab } from '../types';
+import { T3_CARD_SPRING } from '../utils/motion';
 import { sfx } from '../utils/sfx';
 import {
   shuffleEssayQuestions,
@@ -8,6 +10,7 @@ import {
   shuffleShortAnswerQuestions,
   shuffleTrueFalseQuestions,
 } from '../utils/shuffle';
+import { IconTooltipButton } from './IconTooltipButton';
 import { RichText } from './RichText';
 
 interface MistakeBankViewProps {
@@ -64,49 +67,50 @@ export function MistakeBankView({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col justify-between gap-3 border-b pb-4 sm:flex-row sm:items-center" style={{ borderColor: 'var(--border)' }}>
+      <div className="flex flex-col gap-3 border-b pb-4" style={{ borderColor: 'var(--border)' }}>
         <div>
-          <h1 className="text-2xl font-bold">Sổ tay câu sai & điểm yếu</h1>
-          <p className="mt-0.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-            Tự động ghi lại những câu làm sai hoặc bài tự luận dưới 70% để tập trung ôn dứt điểm.
-          </p>
+          <h1 className="text-2xl font-bold">Câu làm sai</h1>
+          {total > 0 && (
+            <p className="mt-0.5 text-sm tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+              {total} câu cần ôn lại
+            </p>
+          )}
         </div>
 
         {total > 0 && (
           <div className="flex flex-wrap items-center gap-2 self-start">
             <button
               type="button"
-              onClick={handleShuffleMistakes}
-              className="btn-secondary flex items-center gap-1.5 px-3.5 py-2 text-sm"
-              style={
-                shuffledData
-                  ? { borderColor: 'var(--accent)', color: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }
-                  : undefined
-              }
-            >
-              <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
-              Trộn câu sai
-            </button>
-            <button
-              type="button"
               onClick={onClearAll}
-              className="btn-secondary flex items-center gap-1.5 px-3.5 py-2 text-sm"
+              className="btn-secondary flex h-[34px] items-center gap-1.5 px-3 text-sm"
             >
               <Trash2 className="h-4 w-4" />
-              Xóa toàn bộ sổ sai
+              <span>Xóa tất cả</span>
             </button>
+            <IconTooltipButton
+              tooltip="Trộn câu sai"
+              active={Boolean(shuffledData)}
+              onClick={handleShuffleMistakes}
+            >
+              <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
+            </IconTooltipButton>
           </div>
         )}
       </div>
 
       {total === 0 ? (
-        <div className="surface-card p-10 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 10, scale: 0.99 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={T3_CARD_SPRING}
+          className="surface-card p-10 text-center"
+        >
           <CheckCircle2 className="mx-auto mb-3 h-10 w-10" style={{ color: 'var(--ok)' }} />
-          <h2 className="text-xl font-bold">Sổ tay câu sai đang trống</h2>
-          <p className="mt-1 text-base" style={{ color: 'var(--text-secondary)' }}>
-            Mỗi khi bạn trả lời sai ở Trắc nghiệm, Đúng/Sai, Trả lời ngắn hoặc Tự luận, câu hỏi sẽ tự động xuất hiện ở đây.
+          <h2 className="text-xl font-bold">Chưa có câu làm sai</h2>
+          <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
+            Câu trả lời sai sẽ tự lưu tại đây.
           </p>
-        </div>
+        </motion.div>
       ) : (
         <div className="space-y-4">
           {wrongMcq.length > 0 && (

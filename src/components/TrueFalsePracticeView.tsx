@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Flag, RotateCcw, Shuffle, XCircle } from 'lucide-react';
 import type { DeckProgress, StatementKey, TrueFalseQuestion } from '../types';
+import { T3_QUESTION_MOTION, T3_REVEAL_MOTION } from '../utils/motion';
 import { sfx } from '../utils/sfx';
 import { shuffleTrueFalseQuestions } from '../utils/shuffle';
 import { calculateThptTrueFalseScore } from '../utils/srs';
 import { CelebrationBurst } from './CelebrationBurst';
+import { IconTooltipButton } from './IconTooltipButton';
 import { QuestionImage } from './QuestionImage';
 import { QuestionNavBar } from './QuestionNavBar';
 import { RichText } from './RichText';
@@ -98,7 +101,7 @@ export function TrueFalsePracticeView({
       <div className="surface-card p-8 text-center">
         <h2 className="text-xl font-bold">Chưa có câu hỏi Đúng / Sai</h2>
         <p className="mt-2 text-base" style={{ color: 'var(--text-secondary)' }}>
-          Tải file đề cương có phần Đúng/Sai hoặc thêm câu mới tại mục Tải file & Quản lý đề.
+          Tải file đề cương có phần Đúng/Sai hoặc thêm câu mới tại mục Quản lý đề.
         </p>
       </div>
     );
@@ -162,34 +165,25 @@ export function TrueFalsePracticeView({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col justify-between gap-3 border-b pb-4 sm:flex-row sm:items-center" style={{ borderColor: 'var(--border)' }}>
+      <div className="flex flex-col gap-3 border-b pb-4" style={{ borderColor: 'var(--border)' }}>
         <div>
-          <h1 className="text-2xl font-bold">Trắc nghiệm Đúng / Sai</h1>
-          <p className="mt-0.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-            Thang điểm chuẩn THPT: đúng 1 ý = 0.1đ, 2 ý = 0.25đ, 3 ý = 0.5đ, 4 ý = 1.0đ.
+          <h1 className="text-2xl font-bold">Đúng / Sai</h1>
+          <p
+            className="mt-0.5 text-sm tabular-nums"
+            style={{ color: 'var(--text-secondary)' }}
+            title="Thang điểm chuẩn THPT: 1 ý 0.1đ · 2 ý 0.25đ · 3 ý 0.5đ · 4 ý 1.0đ"
+          >
+            {workingQuestions.filter((q) => Boolean(checkedMap[q.id])).length}/{workingQuestions.length}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={handleShuffle}
-            className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
-            style={
-              isShuffled
-                ? { borderColor: 'var(--accent)', color: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }
-                : undefined
-            }
-          >
-            <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
-            Trộn câu & ý
-          </button>
           <button
             type="button"
             onClick={() => {
               sfx.select();
               onToggleFlag(currentQ.id);
             }}
-            className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
+            className="btn-secondary flex h-[34px] items-center gap-1.5 px-3 text-sm"
             style={
               isFlagged
                 ? { borderColor: 'var(--warn)', color: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }
@@ -197,16 +191,23 @@ export function TrueFalsePracticeView({
             }
           >
             <Flag className="h-4 w-4" />
-            {isFlagged ? 'Đã đánh dấu' : 'Đánh dấu'}
+            <span>{isFlagged ? 'Đã đánh dấu' : 'Đánh dấu'}</span>
           </button>
-          <button
-            type="button"
+
+          <IconTooltipButton
+            tooltip="Trộn câu, ý"
+            active={isShuffled}
+            onClick={handleShuffle}
+          >
+            <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
+          </IconTooltipButton>
+
+          <IconTooltipButton
+            tooltip="Làm lại câu này"
             onClick={handleRetryQuestion}
-            className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
           >
             <RotateCcw className="h-4 w-4" />
-            Làm lại câu này
-          </button>
+          </IconTooltipButton>
         </div>
       </div>
 
@@ -225,7 +226,12 @@ export function TrueFalsePracticeView({
         onSelectIndex={setIndex}
       />
 
-      <div key={`${currentQ.id}-${shuffleTick}`} className="surface-card animate-question-swap p-5 sm:p-6">
+      <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={`${currentQ.id}-${shuffleTick}`}
+        {...T3_QUESTION_MOTION}
+        className="surface-card p-5 sm:p-6"
+      >
         <div className="mb-2 text-sm font-semibold tabular-nums" style={{ color: 'var(--accent)' }}>
           Câu {currentQ.number || safeIndex + 1} / {workingQuestions.length}
           {currentQ.topic ? ` · ${currentQ.topic}` : ''}
@@ -303,20 +309,26 @@ export function TrueFalsePracticeView({
                   </div>
                 </div>
 
-                {isChecked && (
-                  <div className="animate-reveal-down mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                    <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
-                      Đáp án: {stmt.isTrue ? 'Đúng' : 'Sai'}.
-                    </span>{' '}
-                    <RichText
-                      text={
-                        stmt.explanation
-                          ? stmt.explanation.replace(/^(Đúng|Sai)\.\s*/i, '')
-                          : ''
-                      }
-                    />
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {isChecked && (
+                    <motion.div
+                      {...T3_REVEAL_MOTION}
+                      className="mt-2 text-sm"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
+                      <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                        Đáp án: {stmt.isTrue ? 'Đúng' : 'Sai'}.
+                      </span>{' '}
+                      <RichText
+                        text={
+                          stmt.explanation
+                            ? stmt.explanation.replace(/^(Đúng|Sai)\.\s*/i, '')
+                            : ''
+                        }
+                      />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}
@@ -324,25 +336,30 @@ export function TrueFalsePracticeView({
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           {!isChecked ? (
-            <button
+            <motion.button
               type="button"
+              whileTap={!allSelected ? undefined : { scale: 0.975 }}
               disabled={!allSelected}
               onClick={handleCheck}
               className="btn-primary px-5 py-2.5 text-sm"
             >
               Chấm câu này
-            </button>
+            </motion.button>
           ) : (
-            <div className="text-base font-semibold tabular-nums">
+            <motion.div
+              {...T3_REVEAL_MOTION}
+              className="text-base font-semibold tabular-nums"
+            >
               Kết quả: đúng {correctCount}/{currentQ.statements.length} ý · Điểm chuẩn:{' '}
               <span style={{ color: 'var(--accent)' }}>{thptScore.toFixed(2)} / 1.00</span>
               {correctCount === currentQ.statements.length && (
                 <CelebrationBurst triggerKey={burstKey} label="+1.00đ" />
               )}
-            </div>
+            </motion.div>
           )}
         </div>
-      </div>
+      </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

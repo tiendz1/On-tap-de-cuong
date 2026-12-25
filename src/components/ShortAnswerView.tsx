@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   CheckCircle2,
   Flag,
@@ -9,9 +10,11 @@ import {
 } from 'lucide-react';
 import type { DeckProgress, ShortAnswerQuestion } from '../types';
 import { evaluateShortAnswer } from '../utils/essayGrader';
+import { T3_QUESTION_MOTION, T3_REVEAL_MOTION } from '../utils/motion';
 import { sfx } from '../utils/sfx';
 import { shuffleShortAnswerQuestions } from '../utils/shuffle';
 import { CelebrationBurst } from './CelebrationBurst';
+import { IconTooltipButton } from './IconTooltipButton';
 import { QuestionImage } from './QuestionImage';
 import { QuestionNavBar } from './QuestionNavBar';
 import { RichText } from './RichText';
@@ -108,7 +111,7 @@ export function ShortAnswerView({
       <div className="surface-card p-8 text-center">
         <h2 className="text-xl font-bold">Chưa có câu hỏi Trả lời ngắn</h2>
         <p className="mt-2 text-base" style={{ color: 'var(--text-secondary)' }}>
-          Bạn có thể tải file có phần Trả lời ngắn hoặc thêm câu hỏi nhanh tại mục Tải file & Quản lý đề.
+          Bạn có thể tải file có phần Trả lời ngắn hoặc thêm câu hỏi nhanh tại mục Quản lý đề.
         </p>
       </div>
     );
@@ -151,36 +154,26 @@ export function ShortAnswerView({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col justify-between gap-3 border-b pb-4 sm:flex-row sm:items-center" style={{ borderColor: 'var(--border)' }}>
+      <div className="flex flex-col gap-3 border-b pb-4" style={{ borderColor: 'var(--border)' }}>
         <div>
-          <h1 className="text-2xl font-bold">Luyện tập Trả lời ngắn</h1>
-          <p className="mt-0.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-            Hỗ trợ đối chiếu không phân biệt hoa thường, bỏ dấu tiếng Việt và các biến thể tương đương.
+          <h1 className="text-2xl font-bold">Trả lời ngắn</h1>
+          <p
+            className="mt-0.5 text-sm tabular-nums"
+            style={{ color: 'var(--text-secondary)' }}
+            title="Không phân biệt hoa thường, dấu tiếng Việt và hỗ trợ biến thể tương đương"
+          >
+            {workingQuestions.filter((q) => Boolean(progress.attempts[q.id])).length}/{workingQuestions.length}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={handleShuffle}
-            className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
-            style={
-              isShuffled
-                ? { borderColor: 'var(--accent)', color: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }
-                : undefined
-            }
-          >
-            <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
-            Trộn câu & ý
-          </button>
-
-          <button
-            type="button"
             onClick={() => {
               sfx.select();
               onToggleFlag(currentQ.id);
             }}
-            className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
+            className="btn-secondary flex h-[34px] items-center gap-1.5 px-3 text-sm"
             style={
               isFlagged
                 ? { borderColor: 'var(--warn)', color: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }
@@ -188,8 +181,16 @@ export function ShortAnswerView({
             }
           >
             <Flag className="h-4 w-4" />
-            {isFlagged ? 'Đã đánh dấu' : 'Đánh dấu'}
+            <span>{isFlagged ? 'Đã đánh dấu' : 'Đánh dấu'}</span>
           </button>
+
+          <IconTooltipButton
+            tooltip="Trộn câu, ý"
+            active={isShuffled}
+            onClick={handleShuffle}
+          >
+            <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
+          </IconTooltipButton>
         </div>
       </div>
 
@@ -206,7 +207,12 @@ export function ShortAnswerView({
         onSelectIndex={goTo}
       />
 
-      <div key={`${currentQ.id}-${shuffleTick}`} className="surface-card animate-question-swap p-5 sm:p-6">
+      <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={`${currentQ.id}-${shuffleTick}`}
+        {...T3_QUESTION_MOTION}
+        className="surface-card p-5 sm:p-6"
+      >
         <div className="mb-2 text-sm font-semibold tabular-nums" style={{ color: 'var(--accent)' }}>
           Câu {currentQ.number || safeIndex + 1} / {workingQuestions.length}
           {currentQ.topic ? ` · ${currentQ.topic}` : ''}
@@ -228,16 +234,18 @@ export function ShortAnswerView({
               disabled={Boolean(result?.checked)}
             />
             {!result?.checked ? (
-              <button
+              <motion.button
                 type="submit"
+                whileTap={!inputVal.trim() ? undefined : { scale: 0.975 }}
                 disabled={!inputVal.trim()}
                 className="btn-primary px-5 py-2.5 text-sm"
               >
                 Kiểm tra
-              </button>
+              </motion.button>
             ) : (
-              <button
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.975 }}
                 onClick={() => {
                   sfx.click();
                   setInputVal('');
@@ -247,7 +255,7 @@ export function ShortAnswerView({
               >
                 <RotateCcw className="h-4 w-4" />
                 Thử lại
-              </button>
+              </motion.button>
             )}
           </div>
 
@@ -265,63 +273,73 @@ export function ShortAnswerView({
                 <Lightbulb className="h-4 w-4" />
                 {showHint ? 'Ẩn gợi ý' : 'Xem gợi ý'}
               </button>
-              {showHint && (
-                <p className="animate-reveal-down mt-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                  Gợi ý: <RichText text={currentQ.hint} />
-                </p>
-              )}
+              <AnimatePresence initial={false}>
+                {showHint && (
+                  <motion.p
+                    {...T3_REVEAL_MOTION}
+                    className="mt-1.5 text-sm"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
+                    Gợi ý: <RichText text={currentQ.hint} />
+                  </motion.p>
+                )}
+              </AnimatePresence>
             </div>
           )}
         </form>
 
-        {result?.checked && (
-          <div
-            className={`mt-5 rounded-xl border-[1.5px] p-4 ${
-              result.isCorrect ? 'animate-correct-burst' : 'animate-wrong-thud'
-            }`}
-            style={{
-              borderColor: result.isCorrect ? 'var(--ok)' : 'var(--err)',
-              backgroundColor: result.isCorrect ? 'var(--ok-soft)' : 'var(--err-soft)',
-            }}
-          >
-            <div className="flex items-center gap-2 text-base font-semibold">
-              {result.isCorrect ? (
-                <>
-                  <CheckCircle2 className="h-5 w-5" style={{ color: 'var(--ok)' }} />
-                  Chính xác!
-                  <CelebrationBurst triggerKey={burstKey} label="+1" />
-                </>
-              ) : (
-                <>
-                  <XCircle className="h-5 w-5" style={{ color: 'var(--err)' }} />
-                  Chưa khớp đáp án mẫu
-                </>
+        <AnimatePresence initial={false}>
+          {result?.checked && (
+            <motion.div
+              {...T3_REVEAL_MOTION}
+              className={`mt-5 rounded-xl border-[1.5px] p-4 ${
+                result.isCorrect ? 'animate-correct-burst' : 'animate-wrong-thud'
+              }`}
+              style={{
+                borderColor: result.isCorrect ? 'var(--ok)' : 'var(--err)',
+                backgroundColor: result.isCorrect ? 'var(--ok-soft)' : 'var(--err-soft)',
+              }}
+            >
+              <div className="flex items-center gap-2 text-base font-semibold">
+                {result.isCorrect ? (
+                  <>
+                    <CheckCircle2 className="h-5 w-5" style={{ color: 'var(--ok)' }} />
+                    Chính xác!
+                    <CelebrationBurst triggerKey={burstKey} label="+1" />
+                  </>
+                ) : (
+                  <>
+                    <XCircle className="h-5 w-5" style={{ color: 'var(--err)' }} />
+                    Chưa khớp đáp án mẫu
+                  </>
+                )}
+              </div>
+
+              <div className="mt-2 text-sm">
+                <span className="font-semibold">Đáp án chấp nhận: </span>
+                <RichText text={currentQ.acceptedAnswers.join(' / ')} />
+              </div>
+
+              {currentQ.explanation && (
+                <p className="mt-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  <RichText text={currentQ.explanation} />
+                </p>
               )}
-            </div>
 
-            <div className="mt-2 text-sm">
-              <span className="font-semibold">Đáp án chấp nhận: </span>
-              <RichText text={currentQ.acceptedAnswers.join(' / ')} />
-            </div>
-
-            {currentQ.explanation && (
-              <p className="mt-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                <RichText text={currentQ.explanation} />
-              </p>
-            )}
-
-            {!result.isCorrect && (
-              <button
-                type="button"
-                onClick={handleSelfConfirmCorrect}
-                className="btn-secondary mt-3 px-3 py-1.5 text-sm"
-              >
-                Câu trả lời của tôi đồng nghĩa (Đánh dấu đúng)
-              </button>
-            )}
-          </div>
-        )}
-      </div>
+              {!result.isCorrect && (
+                <button
+                  type="button"
+                  onClick={handleSelfConfirmCorrect}
+                  className="btn-secondary mt-3 px-3 py-1.5 text-sm"
+                >
+                  Câu trả lời của tôi đồng nghĩa (Đánh dấu đúng)
+                </button>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -21,6 +22,12 @@ import {
 import type { User } from 'firebase/auth';
 import type { AppSettings, OptionKey, QuestionKind, StudyDeck } from '../types';
 import type { AdminSubTab } from '../utils/router';
+import {
+  T3_CARD_SPRING,
+  T3_PILL_SPRING,
+  T3_REVEAL_MOTION,
+  T3_VIEW_TRANSITION,
+} from '../utils/motion';
 import { PdfImageCropper } from './PdfImageCropper';
 import {
   autoFillMissingAnswersWithGemini,
@@ -140,40 +147,47 @@ export function UploadManageView({
   if (isCloudMode && !isAdmin) {
     return (
       <div className="mx-auto max-w-xl py-8">
-        <div className="surface-card p-6 text-center sm:p-8">
+        <motion.div
+          initial={{ opacity: 0, y: 12, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={T3_CARD_SPRING}
+          className="surface-card p-6 text-center sm:p-8"
+        >
           <div
             className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl"
             style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
           >
             <Lock className="h-6 w-6" />
           </div>
-          <h1 className="text-2xl font-bold">Khu vực dành riêng cho Quản trị viên</h1>
-          <p className="mt-2 text-base" style={{ color: 'var(--text-secondary)' }}>
+          <h1 className="text-2xl font-bold">Khu vực quản trị</h1>
+          <p className="mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
             {checkingAdmin
-              ? 'Đang xác thực quyền Admin...'
+              ? 'Đang xác thực quyền...'
               : currentUser
-              ? `Tài khoản ${currentUser.email || currentUser.uid} chưa được cấp quyền Admin trong Firestore (admins). Chỉ Admin mới được phép tải đề mới, sửa hoặc xóa đề trên Database chung.`
-              : 'Chỉ Admin mới được phép tải đề cương lên thư viện chung. Học sinh có thể vào thẳng Thư viện đề để chọn môn và ôn tập ngay không cần đăng nhập.'}
+              ? `${currentUser.email || currentUser.uid} chưa có quyền quản trị.`
+              : 'Đăng nhập để tải lên hoặc chỉnh sửa đề cương.'}
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.975 }}
               onClick={onOpenAdminLogin}
               className="btn-primary flex items-center gap-2 px-5 py-2.5 text-sm"
             >
               <ShieldCheck className="h-4 w-4" />
-              {currentUser ? 'Kiểm tra / Đổi tài khoản Admin' : 'Đăng nhập Admin'}
-            </button>
-            <button
+              {currentUser ? 'Đổi tài khoản' : 'Đăng nhập'}
+            </motion.button>
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.975 }}
               onClick={onGoToLibrary}
               className="btn-secondary px-4 py-2.5 text-sm"
             >
-              Xem Thư viện đề chung
-            </button>
+              Về thư viện
+            </motion.button>
           </div>
-        </div>
+        </motion.div>
       </div>
     );
   }
@@ -219,7 +233,7 @@ export function UploadManageView({
       }
     } else if (missing.totalMissing > 0 && !settings.geminiApiKey) {
       localWarnings.unshift(
-        `Phát hiện ${missing.totalMissing} câu chưa có đáp án. Hãy nhập Gemini API Key ở mục Cài đặt rồi bấm nút "Tự động tìm & điền đáp án" bên dưới.`
+        `Phát hiện ${missing.totalMissing} câu chưa có đáp án. Hãy nhập Gemini API Key ở mục Cài đặt rồi bấm nút "Điền đáp án thiếu" bên dưới.`
       );
     }
 
@@ -264,7 +278,7 @@ export function UploadManageView({
 
     if (aiReformatOnUpload && settings.geminiApiKey) {
       setProgressNote(
-        `${prefix ? `${prefix} ` : ''}AI đang chuẩn hóa lại toàn bộ định dạng câu hỏi & đánh dấu đáp án cho bộ lọc đọc...`
+        `${prefix ? `${prefix} ` : ''}AI đang chuẩn hóa toàn bộ định dạng câu hỏi, đánh dấu đáp án cho bộ lọc đọc...`
       );
       try {
         textToParse = await reformatTextForFilterWithGemini(
@@ -362,7 +376,7 @@ export function UploadManageView({
       setBatchQueue((prev) =>
         prev.map((item) =>
           item.id === itemId
-            ? { ...item, status: 'processing', detail: 'Đang xử lý & lưu...' }
+            ? { ...item, status: 'processing', detail: 'Đang xử lý, lưu...' }
             : item
         )
       );
@@ -430,7 +444,7 @@ export function UploadManageView({
     try {
       let textToParse = pasteText;
       if (aiReformatOnUpload && settings.geminiApiKey) {
-        setProgressNote('AI đang chuẩn hóa lại định dạng & đánh dấu đáp án...');
+        setProgressNote('AI đang chuẩn hóa định dạng, đánh dấu đáp án...');
         textToParse = await reformatTextForFilterWithGemini(
           pasteText,
           settings.geminiApiKey,
@@ -760,155 +774,190 @@ export function UploadManageView({
         style={{ borderColor: 'var(--border)' }}
       >
         <div>
-          <h1 className="text-2xl font-bold">Quản trị đề cương (Admin)</h1>
+          <h1 className="text-2xl font-bold">{isCloudMode ? 'Quản trị đề' : 'Quản lý đề'}</h1>
           <p className="mt-0.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-            {isCloudMode
-              ? 'Đang kết nối Firebase Database: mọi đề tải lên hoặc chỉnh sửa sẽ đồng bộ ngay tới tất cả người dùng.'
-              : 'Chế độ cục bộ (chưa gắn Firebase). Gắn cấu hình VITE_FIREBASE_* để xuất bản lên Database chung.'}
+            {isCloudMode ? 'Đồng bộ trực tiếp với thư viện chung.' : 'Lưu cục bộ trên trình duyệt.'}
           </p>
         </div>
 
         <div
-          className="flex max-w-full shrink-0 overflow-x-auto rounded-lg border p-0.5 text-sm"
+          className="flex max-w-full shrink-0 rounded-lg border p-0.5 text-sm"
           style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-surface)' }}
+          role="tablist"
+          aria-label="Tác vụ quản lý đề"
         >
-          <button
-            type="button"
-            onClick={() => handleChangeSubTab('upload')}
-            className="whitespace-nowrap rounded-md px-3 py-1.5 font-medium"
-            style={{
-              backgroundColor: subTab === 'upload' ? 'var(--accent-soft)' : 'transparent',
-              color: subTab === 'upload' ? 'var(--accent)' : 'var(--text-secondary)',
-            }}
-          >
-            Tải file lên
-          </button>
-          <button
-            type="button"
-            onClick={() => handleChangeSubTab('paste')}
-            className="whitespace-nowrap rounded-md px-3 py-1.5 font-medium"
-            style={{
-              backgroundColor: subTab === 'paste' ? 'var(--accent-soft)' : 'transparent',
-              color: subTab === 'paste' ? 'var(--accent)' : 'var(--text-secondary)',
-            }}
-          >
-            Dán văn bản / AI
-          </button>
-          <button
-            type="button"
-            onClick={() => handleChangeSubTab('edit')}
-            className="whitespace-nowrap rounded-md px-3 py-1.5 font-medium"
-            style={{
-              backgroundColor: subTab === 'edit' ? 'var(--accent-soft)' : 'transparent',
-              color: subTab === 'edit' ? 'var(--accent)' : 'var(--text-secondary)',
-            }}
-          >
-            Chỉnh sửa & Giải tự động
-          </button>
+          {(
+            [
+              { id: 'upload', label: 'Tải file', tip: 'Tải đề cương từ file PDF, DOCX, TXT' },
+              { id: 'paste', label: 'Dán văn bản', tip: 'Dán nội dung đề cương để tự bóc tách' },
+              { id: 'edit', label: 'Chỉnh sửa', tip: 'Sửa câu hỏi, đáp án, ảnh và AI' },
+            ] as Array<{ id: AdminSubTab; label: string; tip: string }>
+          ).map((item) => {
+            const active = subTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => handleChangeSubTab(item.id)}
+                title={item.tip}
+                className="relative cursor-pointer whitespace-nowrap rounded-md border-0 bg-transparent px-3 py-1.5 font-medium transition-colors"
+                style={{
+                  color: active ? 'var(--accent)' : 'var(--text-secondary)',
+                }}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="t3-admin-subtab-pill"
+                    className="absolute inset-0 rounded-md"
+                    style={{ backgroundColor: 'var(--accent-soft)' }}
+                    transition={T3_PILL_SPRING}
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {/* Auto-solve banner whenever active deck has missing answers */}
-      {canManage && missingInfo.totalMissing > 0 && (
-        <div
-          className="flex flex-col items-start justify-between gap-3 rounded-xl border p-4 sm:flex-row sm:items-center"
-          style={{ borderColor: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }}
-        >
-          <div className="flex items-start gap-2.5 text-sm">
-            <Wand2 className="mt-0.5 h-5 w-5 shrink-0" style={{ color: 'var(--warn)' }} />
-            <div>
-              <div className="font-semibold" style={{ color: 'var(--warn)' }}>
-                Bộ đề "{activeDeck.title}" có {missingInfo.totalMissing} câu chưa có đáp án
-              </div>
-              <div className="mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-                Thiếu: {missingInfo.mcqMissing.length} Trắc nghiệm · {missingInfo.tfMissing.length} Đúng/Sai ·{' '}
-                {missingInfo.saMissing.length} Trả lời ngắn · {missingInfo.essayMissing.length} Tự luận.
+      <AnimatePresence initial={false}>
+        {canManage && missingInfo.totalMissing > 0 && (
+          <motion.div
+            key="missing-banner"
+            {...T3_REVEAL_MOTION}
+            className="flex flex-col items-start justify-between gap-3 rounded-xl border p-4 sm:flex-row sm:items-center"
+            style={{ borderColor: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }}
+          >
+            <div className="flex items-start gap-2.5 text-sm">
+              <Wand2 className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--warn)' }} />
+              <div>
+                <div className="font-semibold" style={{ color: 'var(--warn)' }}>
+                  Thiếu {missingInfo.totalMissing} đáp án
+                </div>
+                <div className="mt-0.5 text-xs tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+                  {missingInfo.mcqMissing.length} TN · {missingInfo.tfMissing.length} Đ/S ·{' '}
+                  {missingInfo.saMissing.length} TLN · {missingInfo.essayMissing.length} Tự luận
+                </div>
               </div>
             </div>
-          </div>
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => handleAutoSolveActiveDeck(false)}
-            className="btn-primary flex shrink-0 items-center gap-1.5 px-4 py-2 text-sm"
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.975 }}
+              disabled={busy}
+              onClick={() => handleAutoSolveActiveDeck(false)}
+              title={
+                settings.geminiApiKey
+                  ? `Tự động điền ${missingInfo.totalMissing} đáp án bằng AI`
+                  : 'Nhập Gemini API Key trong Cài đặt'
+              }
+              className="btn-primary flex shrink-0 items-center gap-1.5 px-4 py-2 text-sm"
+            >
+              {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+              {settings.geminiApiKey ? 'Điền đáp án thiếu' : 'Cần Gemini Key'}
+            </motion.button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence initial={false}>
+        {progressNote && (
+          <motion.div
+            key="progress-banner"
+            {...T3_REVEAL_MOTION}
+            className="flex items-center gap-2.5 rounded-xl border p-4 text-sm font-medium"
+            style={{ borderColor: 'var(--accent)', backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
           >
-            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-            {settings.geminiApiKey
-              ? `Tự động tìm & điền ${missingInfo.totalMissing} đáp án`
-              : 'Nhập Gemini Key để tự điền đáp án'}
-          </button>
-        </div>
-      )}
+            <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+            <span>{progressNote}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      {progressNote && (
-        <div
-          className="flex items-center gap-2.5 rounded-xl border p-4 text-sm font-medium"
-          style={{ borderColor: 'var(--accent)', backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
-        >
-          <Loader2 className="h-4 w-4 animate-spin shrink-0" />
-          <span>{progressNote}</span>
-        </div>
-      )}
+      <AnimatePresence initial={false}>
+        {statusMsg && (
+          <motion.div
+            key="status-banner"
+            {...T3_REVEAL_MOTION}
+            className="flex items-start gap-2.5 rounded-xl border p-4 text-sm"
+            style={{ borderColor: 'var(--ok)', backgroundColor: 'var(--ok-soft)' }}
+          >
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--ok)' }} />
+            <span>{statusMsg}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      {statusMsg && (
-        <div
-          className="flex items-start gap-2.5 rounded-xl border p-4 text-sm"
-          style={{ borderColor: 'var(--ok)', backgroundColor: 'var(--ok-soft)' }}
-        >
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" style={{ color: 'var(--ok)' }} />
-          <span>{statusMsg}</span>
-        </div>
-      )}
+      <AnimatePresence initial={false}>
+        {errorMsg && (
+          <motion.div
+            key="error-banner"
+            {...T3_REVEAL_MOTION}
+            className="flex items-start gap-2.5 rounded-xl border p-4 text-sm"
+            style={{ borderColor: 'var(--err)', backgroundColor: 'var(--err-soft)', color: 'var(--err)' }}
+          >
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>{errorMsg}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      {errorMsg && (
-        <div
-          className="flex items-start gap-2.5 rounded-xl border p-4 text-sm"
-          style={{ borderColor: 'var(--err)', backgroundColor: 'var(--err-soft)', color: 'var(--err)' }}
-        >
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
-          <span>{errorMsg}</span>
-        </div>
-      )}
+      <AnimatePresence initial={false}>
+        {warnings.length > 0 && (
+          <motion.div
+            key="warnings-banner"
+            {...T3_REVEAL_MOTION}
+            className="rounded-xl border p-4 text-sm"
+            style={{ borderColor: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }}
+          >
+            <div className="mb-1 font-semibold" style={{ color: 'var(--warn)' }}>
+              Lưu ý ({warnings.length})
+            </div>
+            <ul className="m-0 list-disc space-y-1 pl-5">
+              {warnings.slice(0, 6).map((w, i) => (
+                <li key={i}>{w}</li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      {warnings.length > 0 && (
-        <div
-          className="rounded-xl border p-4 text-sm"
-          style={{ borderColor: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }}
-        >
-          <div className="mb-1 font-semibold" style={{ color: 'var(--warn)' }}>
-            Lưu ý sau khi phân tích file ({warnings.length}):
-          </div>
-          <ul className="m-0 list-disc space-y-1 pl-5">
-            {warnings.slice(0, 6).map((w, i) => (
-              <li key={i}>{w}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
+      <AnimatePresence mode="wait" initial={false}>
       {subTab === 'upload' && (
-        <div className="space-y-6">
+        <motion.div
+          key="admin-upload"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={T3_VIEW_TRANSITION}
+          className="space-y-6"
+        >
           <div className="surface-card flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center">
             <div className="space-y-2">
-              <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium">
+              <label
+                className="flex cursor-pointer items-center gap-2.5 text-sm font-medium"
+                title="Dùng AI tách dòng A/B/C/D, giữ nguyên văn 100%, tự đánh đáp án cho bộ lọc đọc"
+              >
                 <input
                   type="checkbox"
                   checked={aiReformatOnUpload}
                   onChange={(e) => setAiReformatOnUpload(e.target.checked)}
                 />
-                <span>
-                  Dùng AI chuẩn hóa lại định dạng đề (tách dòng A/B/C/D, giữ nguyên văn 100%) & tự đánh đáp án cho bộ lọc đọc
-                </span>
+                <span>Chuẩn hóa định dạng đề bằng AI</span>
               </label>
-              <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium">
+              <label
+                className="flex cursor-pointer items-center gap-2.5 text-sm font-medium"
+                title="Tự động dùng AI tìm, điền đáp án bổ sung nếu còn câu bị thiếu"
+              >
                 <input
                   type="checkbox"
                   checked={autoSolveOnUpload}
                   onChange={(e) => setAutoSolveOnUpload(e.target.checked)}
                 />
-                <span>
-                  Tự động dùng AI tìm & điền đáp án bổ sung nếu còn câu bị thiếu
-                </span>
+                <span>Tự điền đáp án thiếu bằng AI</span>
               </label>
             </div>
             {!settings.geminiApiKey && (
@@ -960,13 +1009,13 @@ export function UploadManageView({
             )}
             <div className="text-lg font-bold">
               {busy
-                ? 'Đang xử lý file đề cương...'
+                ? 'Đang xử lý...'
                 : dragging
-                ? 'Thả các file vào đây để tải lên ngay'
-                : 'Kéo thả 1 hoặc nhiều file đề cương vào đây hoặc bấm để chọn'}
+                ? 'Thả file vào đây'
+                : 'Kéo thả hoặc chọn file đề cương'}
             </div>
-            <p className="mt-1.5 max-w-xl text-sm" style={{ color: 'var(--text-secondary)' }}>
-              Hỗ trợ kéo thả hoặc chọn cùng lúc nhiều file PDF, Word (.docx), Text (.txt), Markdown (.md) và JSON. Hệ thống tự động xử lý lần lượt từng file và lưu lên Database.
+            <p className="mt-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
+              PDF, Word (.docx), TXT, MD, JSON
             </p>
           </div>
 
@@ -977,26 +1026,27 @@ export function UploadManageView({
                 style={{ borderColor: 'var(--border)' }}
               >
                 <div className="min-w-0">
-                  <div className="text-sm font-bold">
-                    Tiến trình tải hàng loạt (
-                    {batchQueue.filter((i) => i.status === 'done' || i.status === 'error').length}/
-                    {batchQueue.length} file)
+                  <div className="text-sm font-bold tabular-nums">
+                    Tiến trình ({batchQueue.filter((i) => i.status === 'done' || i.status === 'error').length}/
+                    {batchQueue.length})
                   </div>
                   <div
                     className="mt-1.5 h-1.5 w-48 max-w-full overflow-hidden rounded-full sm:w-64"
                     style={{ backgroundColor: 'var(--bg-subtle)' }}
                   >
-                    <div
-                      className="h-full rounded-full transition-[width] duration-300"
-                      style={{
+                    <motion.div
+                      className="h-full rounded-full"
+                      initial={{ width: 0 }}
+                      animate={{
                         width: `${Math.round(
                           (batchQueue.filter((i) => i.status === 'done' || i.status === 'error')
                             .length /
                             batchQueue.length) *
                             100
                         )}%`,
-                        backgroundColor: 'var(--accent)',
                       }}
+                      transition={T3_CARD_SPRING}
+                      style={{ backgroundColor: 'var(--accent)' }}
                     />
                   </div>
                 </div>
@@ -1166,46 +1216,61 @@ export function UploadManageView({
               })}
             </div>
           </section>
-        </div>
+        </motion.div>
       )}
 
       {subTab === 'paste' && (
-        <section className="surface-card space-y-4 p-6">
+        <motion.section
+          key="admin-paste"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={T3_VIEW_TRANSITION}
+          className="surface-card space-y-4 p-6"
+        >
           <div>
-            <label className="mb-1.5 block text-sm font-semibold">Tên bộ đề cương</label>
+            <label className="mb-1.5 block text-sm font-semibold">Tên bộ đề</label>
             <input
               type="text"
               value={pasteTitle}
               onChange={(e) => setPasteTitle(e.target.value)}
-              placeholder="Ví dụ: Đề cương Địa lí 11 - Giữa kì I"
+              placeholder="Ví dụ: Địa lí 11 - Giữa kì I"
               className="input-field w-full px-3.5 py-2 text-base"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-semibold">Nội dung đề cương hoặc bài giảng</label>
+            <label className="mb-1.5 block text-sm font-semibold">Nội dung đề cương</label>
             <textarea
               rows={11}
               value={pasteText}
               onChange={(e) => setPasteText(e.target.value)}
-              placeholder={`Dán nội dung đề cương vào đây (có thể dán đề trắng không có đáp án, AI sẽ tự giải nếu bật tùy chọn tự giải):\nPHẦN I. TRẮC NGHIỆM\nCâu 1. Nội dung câu hỏi...\nA. Phương án A\nB. Phương án B\nC. Phương án C\nD. Phương án D`}
+              placeholder={`PHẦN I. TRẮC NGHIỆM\nCâu 1. ...\nA. ...\nB. ...\nC. ...\nD. ...`}
               className="input-field w-full p-4 text-sm leading-relaxed"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.975 }}
               disabled={!pasteText.trim() || busy}
               onClick={handleParsePastedLocal}
+              title={
+                autoSolveOnUpload && settings.geminiApiKey
+                  ? 'Tự phân tích và điền đáp án còn thiếu bằng AI'
+                  : 'Phân tích văn bản và lưu thành bộ đề mới'
+              }
               className="btn-primary px-5 py-2.5 text-sm"
             >
-              Phân tích & Đăng đề {autoSolveOnUpload && settings.geminiApiKey ? '(tự điền đáp án thiếu)' : ''}
-            </button>
-            <button
+              Phân tích và đăng đề
+            </motion.button>
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.975 }}
               disabled={!pasteText.trim() || busy}
               onClick={handleParsePastedAi}
+              title="Dùng Gemini AI biên soạn đủ 4 dạng câu hỏi"
               className="btn-secondary flex items-center gap-1.5 px-4 py-2.5 text-sm"
             >
               {busy ? (
@@ -1213,92 +1278,101 @@ export function UploadManageView({
               ) : (
                 <Sparkles className="h-4 w-4" style={{ color: 'var(--accent)' }} />
               )}
-              {settings.geminiApiKey
-                ? 'Biên soạn đủ 4 dạng bằng Gemini AI'
-                : 'Dùng Gemini AI cho bài giảng tự do'}
-            </button>
+              Tạo 4 dạng bằng AI
+            </motion.button>
           </div>
-        </section>
+        </motion.section>
       )}
 
       {subTab === 'edit' && (
-        <div className="space-y-6">
+        <motion.div
+          key="admin-edit"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={T3_VIEW_TRANSITION}
+          className="space-y-6"
+        >
           {/* AI auto-solve action bar */}
           <section className="surface-card flex flex-col justify-between gap-3 p-5 sm:flex-row sm:items-center">
             <div>
-              <h2 className="text-lg font-bold">Tự động giải & bổ sung đáp án bằng Gemini AI</h2>
+              <h2 className="text-lg font-bold">Công cụ AI</h2>
               <p className="mt-0.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                Tự động điền đáp án đúng, giải thích chi tiết và tách ý chính tự luận cho các câu còn thiếu (hoặc toàn bộ bộ đề).
+                Chuẩn hóa định dạng và điền đáp án tự động.
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2">
-              <button
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.975 }}
                 disabled={busy}
                 onClick={handleReformatActiveDeck}
+                title="Dùng AI chuẩn hóa lại định dạng và đáp án cho bộ đề hiện tại"
                 className="btn-primary flex items-center gap-1.5 px-4 py-2 text-sm"
               >
                 <Sparkles className="h-4 w-4" />
-                AI chuẩn hóa lại form & đáp án
-              </button>
-              <button
+                Chuẩn hóa đề
+              </motion.button>
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.975 }}
                 disabled={busy || missingInfo.totalMissing === 0}
                 onClick={() => handleAutoSolveActiveDeck(false)}
+                title={`Dùng AI điền ${missingInfo.totalMissing} câu còn thiếu đáp án`}
                 className="btn-secondary flex items-center gap-1.5 px-3.5 py-2 text-sm"
               >
                 <Wand2 className="h-4 w-4" />
-                Điền {missingInfo.totalMissing} câu thiếu
-              </button>
-              <button
+                Điền câu thiếu
+              </motion.button>
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.975 }}
                 disabled={busy}
                 onClick={() => handleAutoSolveActiveDeck(true)}
+                title="Dùng AI giải lại toàn bộ đáp án trong bộ đề"
                 className="btn-secondary flex items-center gap-1.5 px-3.5 py-2 text-sm"
               >
-                Giải lại toàn bộ đáp án
-              </button>
+                Giải lại tất cả
+              </motion.button>
             </div>
           </section>
 
           {/* Quick add question */}
           <form onSubmit={handleAddQuestion} className="surface-card space-y-4 p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-xl font-bold">Thêm câu hỏi vào "{activeDeck.title}"</h2>
+              <h2 className="text-xl font-bold">Thêm câu hỏi</h2>
               <div className="flex rounded-lg border p-0.5 text-sm" style={{ borderColor: 'var(--border)' }}>
-                <button
-                  type="button"
-                  onClick={() => setAddKind('mcq')}
-                  className="rounded px-3 py-1 font-medium"
-                  style={{
-                    backgroundColor: addKind === 'mcq' ? 'var(--accent-soft)' : 'transparent',
-                    color: addKind === 'mcq' ? 'var(--accent)' : 'var(--text-secondary)',
-                  }}
-                >
-                  Trắc nghiệm
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAddKind('short_answer')}
-                  className="rounded px-3 py-1 font-medium"
-                  style={{
-                    backgroundColor: addKind === 'short_answer' ? 'var(--accent-soft)' : 'transparent',
-                    color: addKind === 'short_answer' ? 'var(--accent)' : 'var(--text-secondary)',
-                  }}
-                >
-                  Trả lời ngắn
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAddKind('essay')}
-                  className="rounded px-3 py-1 font-medium"
-                  style={{
-                    backgroundColor: addKind === 'essay' ? 'var(--accent-soft)' : 'transparent',
-                    color: addKind === 'essay' ? 'var(--accent)' : 'var(--text-secondary)',
-                  }}
-                >
-                  Tự luận
-                </button>
+                {(
+                  [
+                    { id: 'mcq', label: 'Trắc nghiệm' },
+                    { id: 'short_answer', label: 'Trả lời ngắn' },
+                    { id: 'essay', label: 'Tự luận' },
+                  ] as Array<{ id: 'mcq' | 'short_answer' | 'essay'; label: string }>
+                ).map((item) => {
+                  const active = addKind === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setAddKind(item.id)}
+                      className="relative cursor-pointer rounded border-0 bg-transparent px-3 py-1 font-medium transition-colors"
+                      style={{
+                        color: active ? 'var(--accent)' : 'var(--text-secondary)',
+                      }}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="t3-admin-addkind-pill"
+                          className="absolute inset-0 rounded"
+                          style={{ backgroundColor: 'var(--accent-soft)' }}
+                          transition={T3_PILL_SPRING}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="relative z-10">{item.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -1394,7 +1468,7 @@ export function UploadManageView({
           {/* Fast answer key & image manager */}
           {activeDeck.mcq.length > 0 && (
             <section className="surface-card p-5">
-              <h2 className="mb-3 text-xl font-bold">Rà soát đáp án & ảnh — Trắc nghiệm</h2>
+              <h2 className="mb-3 text-xl font-bold">Đáp án Trắc nghiệm</h2>
               <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
                 {activeDeck.mcq.map((q) => (
                   <div
@@ -1465,7 +1539,7 @@ export function UploadManageView({
 
           {activeDeck.trueFalse.length > 0 && (
             <section className="surface-card p-5">
-              <h2 className="mb-3 text-xl font-bold">Rà soát đáp án & ảnh — Đúng / Sai</h2>
+              <h2 className="mb-3 text-xl font-bold">Đáp án Đúng / Sai</h2>
               <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
                 {activeDeck.trueFalse.map((q) => (
                   <div
@@ -1536,7 +1610,7 @@ export function UploadManageView({
 
           {activeDeck.shortAnswer.length > 0 && (
             <section className="surface-card p-5">
-              <h2 className="mb-3 text-xl font-bold">Quản lý ảnh — Trả lời ngắn</h2>
+              <h2 className="mb-3 text-xl font-bold">Ảnh Trả lời ngắn</h2>
               <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
                 {activeDeck.shortAnswer.map((q) => (
                   <div
@@ -1566,7 +1640,7 @@ export function UploadManageView({
                         }
                       >
                         <ImagePlus className="h-3.5 w-3.5" />
-                        {q.imageUrl ? 'Đổi ảnh' : 'Cắt/Thêm ảnh'}
+                        {q.imageUrl ? 'Đổi ảnh' : 'Thêm ảnh'}
                       </button>
                       {q.imageUrl && (
                         <button
@@ -1587,7 +1661,7 @@ export function UploadManageView({
 
           {activeDeck.essay.length > 0 && (
             <section className="surface-card p-5">
-              <h2 className="mb-3 text-xl font-bold">Quản lý ảnh — Tự luận</h2>
+              <h2 className="mb-3 text-xl font-bold">Ảnh Tự luận</h2>
               <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
                 {activeDeck.essay.map((q) => (
                   <div
@@ -1617,7 +1691,7 @@ export function UploadManageView({
                         }
                       >
                         <ImagePlus className="h-3.5 w-3.5" />
-                        {q.imageUrl ? 'Đổi ảnh' : 'Cắt/Thêm ảnh'}
+                        {q.imageUrl ? 'Đổi ảnh' : 'Thêm ảnh'}
                       </button>
                       {q.imageUrl && (
                         <button
@@ -1635,8 +1709,9 @@ export function UploadManageView({
               </div>
             </section>
           )}
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
 
       {imageTarget && (
         <PdfImageCropper

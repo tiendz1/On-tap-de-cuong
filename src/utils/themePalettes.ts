@@ -10,9 +10,9 @@ export interface AccentPalette {
 export const ACCENT_PALETTES: AccentPalette[] = [
   {
     id: 'ocean',
-    name: 'Xanh Coban',
-    accentLight: '#1d4ed8',
-    accentDark: '#60a5fa',
+    name: 'Xanh Things',
+    accentLight: '#2f74ea',
+    accentDark: '#6aa3fb',
   },
   {
     id: 'aurora',
@@ -91,7 +91,7 @@ function pickContrastText(hex: string): string {
     return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
   });
   const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return lum > 0.24 ? '#0b0e14' : '#ffffff';
+  return lum > 0.34 ? '#0f172a' : '#ffffff';
 }
 
 export function applyThemePalette(
@@ -102,7 +102,7 @@ export function applyThemePalette(
   const root = document.documentElement;
   root.setAttribute('data-theme', theme);
 
-  let accent = '#1d4ed8';
+  let accent = '#2f74ea';
 
   if (presetId === 'custom' && /^#[0-9a-f]{6}$/i.test(customHex)) {
     accent = theme === 'dark' ? mixSolidHex(customHex, '#ffffff', 0.24) : customHex;
@@ -114,19 +114,17 @@ export function applyThemePalette(
   const [r, g, b] = hexToRgb(accent);
   const accentHover =
     theme === 'dark'
-      ? mixSolidHex(accent, '#ffffff', 0.16)
-      : mixSolidHex(accent, '#000000', 0.14);
+      ? mixSolidHex(accent, '#ffffff', 0.14)
+      : mixSolidHex(accent, '#000000', 0.12);
 
-  // Deep solid bevel shadow color for tactile 3D button press
   const accentDeep =
     theme === 'dark'
-      ? mixSolidHex(accent, '#000000', 0.36)
-      : mixSolidHex(accent, '#000000', 0.28);
+      ? mixSolidHex(accent, '#000000', 0.28)
+      : mixSolidHex(accent, '#000000', 0.18);
 
-  // Pure opaque solid tint (never translucent muddy glass!)
   const accentSoft =
     theme === 'dark'
-      ? mixSolidHex('#131720', accent, 0.16)
+      ? mixSolidHex('#1d2129', accent, 0.16)
       : mixSolidHex('#ffffff', accent, 0.09);
 
   root.style.setProperty('--accent', accent);
@@ -135,13 +133,13 @@ export function applyThemePalette(
   root.style.setProperty('--accent-soft', accentSoft);
   root.style.setProperty(
     '--accent-ring',
-    `rgba(${r}, ${g}, ${b}, ${theme === 'dark' ? 0.28 : 0.22})`
+    `rgba(${r}, ${g}, ${b}, ${theme === 'dark' ? 0.26 : 0.18})`
   );
   root.style.setProperty('--accent-text', pickContrastText(accent));
 
-  // Sync mobile browser / PWA status bar color with solid page surface
+  // Sync mobile browser / PWA status bar color with solid Things 3 canvas
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   if (themeMeta) {
-    themeMeta.setAttribute('content', theme === 'dark' ? '#0b0e14' : '#f6f7f9');
+    themeMeta.setAttribute('content', theme === 'dark' ? '#171a20' : '#ffffff');
   }
 }
