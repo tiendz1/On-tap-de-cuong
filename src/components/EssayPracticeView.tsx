@@ -217,36 +217,36 @@ export function EssayPracticeView({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => onToggleFlag(currentQ.id)}
-            className="btn-secondary flex h-[34px] items-center gap-1.5 px-3 text-sm"
+            className="btn-secondary flex h-[34px] shrink-0 items-center gap-1 whitespace-nowrap px-2.5 text-xs sm:gap-1.5 sm:px-3 sm:text-sm"
             style={
               isFlagged
                 ? { borderColor: 'var(--warn)', color: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }
                 : undefined
             }
           >
-            <Flag className="h-4 w-4" />
+            <Flag className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
             <span>{isFlagged ? 'Đã đánh dấu' : 'Đánh dấu'}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setShowOutlineHints((v) => !v)}
-            className="btn-secondary flex h-[34px] items-center gap-1.5 px-3 text-sm"
+            className="btn-secondary flex h-[34px] shrink-0 items-center gap-1 whitespace-nowrap px-2.5 text-xs sm:gap-1.5 sm:px-3 sm:text-sm"
           >
-            <Lightbulb className="h-4 w-4" />
+            <Lightbulb className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
             <span>{showOutlineHints ? 'Ẩn gợi ý' : 'Gợi ý'}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setShowModelAnswer((v) => !v)}
-            className="btn-secondary flex h-[34px] items-center gap-1.5 px-3 text-sm"
+            className="btn-secondary flex h-[34px] shrink-0 items-center gap-1 whitespace-nowrap px-2.5 text-xs sm:gap-1.5 sm:px-3 sm:text-sm"
           >
-            {showModelAnswer ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            {showModelAnswer ? <EyeOff className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" /> : <Eye className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />}
             <span>{showModelAnswer ? 'Ẩn đáp án' : 'Đáp án mẫu'}</span>
           </button>
 

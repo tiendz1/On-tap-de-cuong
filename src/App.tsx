@@ -1455,7 +1455,7 @@ export default function App() {
         </header>
 
         {/* Scrollable Content Column */}
-        <main className="mobile-main-pad mx-auto w-full min-w-0 flex-1 px-4 pt-7 sm:px-8 lg:pt-12 lg:pb-14">
+        <main className="mobile-main-pad mx-auto w-full min-w-0 flex-1 px-4 pt-4 sm:px-8 sm:pt-7 lg:pt-12 lg:pb-14">
           <div
             className={`mx-auto w-full min-w-0 ${
               isWideView
@@ -1465,10 +1465,10 @@ export default function App() {
                 : 'max-w-[800px]'
             }`}
           >
-            {/* Practice Mode Navigation — Pill-strip without any horizontal scroll */}
+            {/* Practice Mode Navigation — Compact 3x2 grid on mobile, single row on xl */}
             {isPracticeTabActive && activeTab !== 'outline' && activeTab !== 'upload' && (
               <div
-                className="mb-6 grid grid-cols-2 gap-1 rounded-xl border p-1 sm:grid-cols-3 xl:flex xl:flex-nowrap"
+                className="mb-4 grid grid-cols-3 gap-1 rounded-xl border p-1 sm:mb-6 xl:flex xl:flex-nowrap"
                 style={{
                   backgroundColor: 'var(--bg-surface)',
                   borderColor: 'var(--border)',
@@ -1488,7 +1488,7 @@ export default function App() {
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => selectTab(item.id)}
-                        className="relative flex min-w-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border-0 bg-transparent px-2 py-2 text-[12.5px] font-semibold transition-colors xl:flex-auto xl:px-3 xl:text-[13px]"
+                        className="relative flex min-w-0 cursor-pointer items-center justify-center gap-1 whitespace-nowrap rounded-lg border-0 bg-transparent px-1.5 py-1.5 text-[11.5px] font-semibold transition-colors sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[12.5px] xl:flex-auto xl:px-3 xl:text-[13px]"
                         style={{
                           color: isActive ? 'var(--accent-text)' : 'var(--text-secondary)',
                         }}
@@ -1502,11 +1502,11 @@ export default function App() {
                             aria-hidden="true"
                           />
                         )}
-                        <Icon className="relative z-10 h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                        <Icon className="relative z-10 hidden h-3.5 w-3.5 shrink-0 sm:block sm:h-4 sm:w-4" />
                         <span className="relative z-10 truncate xl:overflow-visible xl:text-clip">{item.label}</span>
                         {typeof item.count === 'number' && (
                           <span
-                            className="relative z-10 shrink-0 text-[11.5px] tabular-nums xl:text-xs"
+                            className="relative z-10 shrink-0 text-[10.5px] tabular-nums sm:text-[11.5px] xl:text-xs"
                             style={{ opacity: isActive ? 0.9 : 0.72 }}
                           >
                             ({item.count})

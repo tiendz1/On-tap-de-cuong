@@ -87,7 +87,7 @@ export function QuestionNavBar({
       : undefined;
 
   return (
-    <div className="surface-card flex flex-col gap-2.5 px-3 py-2.5 sm:flex-row sm:items-center sm:gap-3 sm:px-3.5">
+    <div className="surface-card flex flex-col gap-2 px-2.5 py-2 sm:flex-row sm:items-center sm:gap-3 sm:px-3.5 sm:py-2.5">
       {/* Mobile row 1: Prev · Counter · Next / Desktop: split left & right */}
       <div className="flex items-center justify-between gap-2 sm:contents">
         <button

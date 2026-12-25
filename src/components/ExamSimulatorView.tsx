@@ -257,7 +257,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
             type="button"
             disabled={!canStart}
             onClick={handleStart}
-            className="btn-primary flex items-center gap-2 px-6 py-2.5 text-sm"
+            className="btn-primary flex w-full items-center justify-center gap-2 px-6 py-2.5 text-sm sm:w-auto"
           >
             <Play className="h-4 w-4" />
             Bắt đầu tính giờ làm bài
