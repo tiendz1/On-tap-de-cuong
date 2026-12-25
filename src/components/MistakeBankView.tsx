@@ -35,7 +35,6 @@ export function MistakeBankView({
   const baseWrongSa = deck.shortAnswer.filter((q) => mistakeSet.has(q.id));
   const baseWrongEssay = deck.essay.filter((q) => mistakeSet.has(q.id));
 
-  const [shuffleTick, setShuffleTick] = useState(0);
   const [shuffledData, setShuffledData] = useState<{
     mcq: typeof baseWrongMcq;
     tf: typeof baseWrongTf;
@@ -62,7 +61,6 @@ export function MistakeBankView({
       sa: shuffleShortAnswerQuestions(baseWrongSa),
       essay: shuffleEssayQuestions(baseWrongEssay),
     });
-    setShuffleTick((t) => t + 1);
   }
 
   return (
@@ -92,7 +90,7 @@ export function MistakeBankView({
               active={Boolean(shuffledData)}
               onClick={handleShuffleMistakes}
             >
-              <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
+              <Shuffle className="h-4 w-4" />
             </IconTooltipButton>
           </div>
         )}

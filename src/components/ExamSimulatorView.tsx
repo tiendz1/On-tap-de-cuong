@@ -26,9 +26,10 @@ import { SlidingSegmentedControl } from './SlidingSegmentedControl';
 interface ExamSimulatorViewProps {
   deck: StudyDeck;
   onSaveExamRecord: (record: ExamRecord) => void;
+  onStageChange?: (stage: 'setup' | 'running' | 'finished') => void;
 }
 
-export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewProps) {
+export function ExamSimulatorView({ deck, onSaveExamRecord, onStageChange }: ExamSimulatorViewProps) {
   const [stage, setStage] = useState<'setup' | 'running' | 'finished'>('setup');
   const [durationMin, setDurationMin] = useState(45);
   const [includeMcq, setIncludeMcq] = useState(deck.mcq.length > 0);
@@ -62,6 +63,10 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
     setIncludeSa(deck.shortAnswer.length > 0);
     setIncludeEssay(deck.essay.length > 0);
   }, [deck.id, deck.mcq.length, deck.trueFalse.length, deck.shortAnswer.length, deck.essay.length]);
+
+  useEffect(() => {
+    onStageChange?.(stage);
+  }, [stage, onStageChange]);
 
   useEffect(() => {
     if (stage !== 'running') return;
@@ -187,7 +192,7 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
           </p>
         </div>
 
-        <div className="surface-card max-w-2xl space-y-5 p-6">
+        <div className="surface-card space-y-5 p-6">
           <div>
             <label className="mb-1.5 block text-sm font-semibold">Thời gian (phút)</label>
             <input
@@ -269,10 +274,9 @@ export function ExamSimulatorView({ deck, onSaveExamRecord }: ExamSimulatorViewP
 
   return (
     <div className="space-y-6">
-      {/* Sticky Exam Status Bar — aligned cleanly to h-14 header */}
+      {/* Sticky Exam Status Bar — sits below mobile h-12 header on <lg, top-4 on desktop */}
       <div
-        className="surface-card sticky z-20 flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 shadow-sm"
-        style={{ top: 'calc(3.65rem + env(safe-area-inset-top, 0px))' }}
+        className="surface-card exam-sticky-bar sticky z-20 flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 shadow-sm top-[calc(3rem+1px+0.5rem+env(safe-area-inset-top,0px))] lg:top-4"
       >
         <div className="flex items-center gap-3">
           <Clock className="h-5 w-5" style={{ color: secondsLeft < 300 ? 'var(--err)' : 'var(--accent)' }} />

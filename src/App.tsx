@@ -208,6 +208,8 @@ export default function App() {
 
   const pendingScrollTopRef = useRef(false);
   const hasUserNavigatedRef = useRef(false);
+  const hasExamStageChangedRef = useRef(false);
+  const [examStage, setExamStage] = useState<'setup' | 'running' | 'finished'>('setup');
 
   // Reveal viewport scrollbar thumb only while scrolling
   useEffect(() => {
@@ -981,7 +983,18 @@ export default function App() {
     return map;
   }, [decks, activeDeck.id, activeProgress, allProgress]);
 
-  const isWideView = activeTab === 'exam' || activeTab === 'upload';
+  useEffect(() => {
+    setExamStage('setup');
+  }, [activeTab, activeDeck.id]);
+
+  const handleExamStageChange = useCallback((nextStage: 'setup' | 'running' | 'finished') => {
+    if (nextStage !== 'setup') {
+      hasExamStageChangedRef.current = true;
+    }
+    setExamStage(nextStage);
+  }, []);
+
+  const isWideView = activeTab === 'upload' || (activeTab === 'exam' && examStage !== 'setup');
 
   return (
     <MotionConfig reducedMotion={settings.reduceEffects ? 'always' : 'user'}>
@@ -1507,7 +1520,7 @@ export default function App() {
                 ? '920px'
                 : '800px',
               transition:
-                !settings.reduceEffects && hasUserNavigatedRef.current
+                !settings.reduceEffects && (hasUserNavigatedRef.current || hasExamStageChangedRef.current)
                   ? 'max-width 360ms cubic-bezier(0.22, 1, 0.36, 1) 120ms'
                   : 'none',
             }}
@@ -1729,7 +1742,11 @@ export default function App() {
               )}
 
               {activeTab === 'exam' && (
-                <ExamSimulatorView deck={activeDeck} onSaveExamRecord={handleSaveExam} />
+                <ExamSimulatorView
+                  deck={activeDeck}
+                  onSaveExamRecord={handleSaveExam}
+                  onStageChange={handleExamStageChange}
+                />
               )}
 
               {activeTab === 'mistakes' && (

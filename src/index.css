@@ -483,7 +483,6 @@ input[type='color']:disabled {
 /* Gaussian blur for cards — keep unprefixed backdrop-filter LAST so LightningCSS preserves it for Firefox/Chromium */
 [data-card-blur='true'] .surface-card,
 [data-card-blur='true'] .surface-card-interactive {
-  position: relative;
   background-color: color-mix(in srgb, var(--bg-surface) 68%, transparent);
   -webkit-backdrop-filter: blur(10px) saturate(140%);
   backdrop-filter: blur(10px) saturate(140%);
@@ -493,6 +492,16 @@ input[type='color']:disabled {
 [data-card-blur='true'][data-theme='dark'] .surface-card-interactive {
   background-color: color-mix(in srgb, var(--bg-surface) 62%, transparent);
   border-color: color-mix(in srgb, var(--border-strong) 65%, transparent);
+}
+
+[data-card-blur='true'] .surface-card.exam-sticky-bar {
+  background-color: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+
+[data-card-blur='true'][data-theme='dark'] .surface-card.exam-sticky-bar {
+  background-color: color-mix(in srgb, var(--bg-surface) 86%, transparent);
 }
 
 [data-card-blur='true'] .surface-card-interactive:hover {
@@ -700,18 +709,37 @@ input[type='color']:disabled {
 }
 
 .spoiler-answer {
-  filter: blur(0px);
-  transition: filter 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+  color: var(--spoiler-color, inherit);
+  border-radius: 6px;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spoiler-answer > * {
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .spoiler-hidden {
-  filter: blur(6px);
+  background-color: color-mix(in srgb, var(--text-muted) 20%, transparent);
+  color: transparent;
   user-select: none;
-  opacity: 0.78;
+  cursor: pointer;
 }
 
-.spoiler-hidden:hover {
-  filter: blur(0px);
+.spoiler-hidden > * {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.spoiler-hidden:hover,
+.spoiler-hidden:focus-visible {
+  background-color: transparent;
+  color: var(--spoiler-color, inherit);
+  outline: none;
+}
+
+.spoiler-hidden:hover > *,
+.spoiler-hidden:focus-visible > * {
   opacity: 1;
 }
 
@@ -867,15 +895,6 @@ input[type='color']:disabled {
   }
 }
 
-@keyframes shuffleSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(180deg);
-  }
-}
-
 @keyframes correctBurst {
   0% {
     transform: scale(0.96);
@@ -1025,10 +1044,6 @@ input[type='color']:disabled {
   animation: sheetUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.animate-shuffle-spin {
-  animation: shuffleSpin 320ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 .animate-correct-burst,
 .animate-answer-pop {
   animation: correctBurst 340ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -1113,7 +1128,6 @@ input[type='color']:disabled {
   .animate-popover-in,
   .animate-backdrop-fade,
   .animate-sheet-up,
-  .animate-shuffle-spin,
   .animate-correct-burst,
   .animate-answer-pop,
   .animate-wrong-thud,

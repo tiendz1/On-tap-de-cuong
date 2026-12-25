@@ -319,8 +319,9 @@ export function OutlineView({
                       </div>
                       <div className="mt-2">
                         <span
-                          className={`spoiler-answer inline-block max-w-full text-sm font-semibold ${hideAnswers ? 'spoiler-hidden' : ''}`}
-                          style={{ color: 'var(--accent)' }}
+                          tabIndex={hideAnswers ? 0 : undefined}
+                          className={`spoiler-answer inline-block max-w-full px-1.5 py-0.5 text-sm font-semibold ${hideAnswers ? 'spoiler-hidden' : '-mx-1.5'}`}
+                          style={{ ['--spoiler-color' as string]: 'var(--accent)' }}
                         >
                           Đáp án: {q.correctKey}. <RichText text={ans?.text} />
                         </span>
@@ -358,8 +359,9 @@ export function OutlineView({
                             <RichText text={s.text} />
                           </span>
                           <span
-                            className={`spoiler-answer shrink-0 font-semibold ${hideAnswers ? 'spoiler-hidden' : ''}`}
-                            style={{ color: s.isTrue ? 'var(--ok)' : 'var(--err)' }}
+                            tabIndex={hideAnswers ? 0 : undefined}
+                            className={`spoiler-answer w-[4.5rem] shrink-0 whitespace-nowrap px-2 py-0.5 text-center font-semibold ${hideAnswers ? 'spoiler-hidden' : ''}`}
+                            style={{ ['--spoiler-color' as string]: s.isTrue ? 'var(--ok)' : 'var(--err)' }}
                           >
                             {s.isTrue ? 'Đúng' : 'Sai'}
                           </span>
@@ -385,8 +387,9 @@ export function OutlineView({
                     <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                     <div className="mt-1">
                       <span
-                        className={`spoiler-answer inline-block max-w-full text-sm font-semibold ${hideAnswers ? 'spoiler-hidden' : ''}`}
-                        style={{ color: 'var(--accent)' }}
+                        tabIndex={hideAnswers ? 0 : undefined}
+                        className={`spoiler-answer inline-block max-w-full px-1.5 py-0.5 text-sm font-semibold ${hideAnswers ? 'spoiler-hidden' : '-mx-1.5'}`}
+                        style={{ ['--spoiler-color' as string]: 'var(--accent)' }}
                       >
                         Đáp án: <RichText text={q.acceptedAnswers.join(' / ')} />
                       </span>
@@ -409,8 +412,9 @@ export function OutlineView({
                     <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                     <div>
                       <span
-                        className={`spoiler-answer inline-block max-w-full text-base leading-relaxed ${hideAnswers ? 'spoiler-hidden' : ''}`}
-                        style={{ color: 'var(--text-secondary)' }}
+                        tabIndex={hideAnswers ? 0 : undefined}
+                        className={`spoiler-answer inline-block max-w-full px-1.5 py-0.5 text-base leading-relaxed ${hideAnswers ? 'spoiler-hidden' : '-mx-1.5'}`}
+                        style={{ ['--spoiler-color' as string]: 'var(--text-secondary)' }}
                       >
                         <RichText text={q.modelAnswer} preserveNewlines />
                       </span>

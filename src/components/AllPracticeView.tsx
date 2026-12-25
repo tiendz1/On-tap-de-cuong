@@ -1045,7 +1045,7 @@ export function AllPracticeView({
               onClick={handleShuffle}
               onHold={isShuffled ? handleUnshuffle : undefined}
             >
-              <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
+              <Shuffle className="h-4 w-4" />
             </IconTooltipButton>
 
             <IconTooltipButton
