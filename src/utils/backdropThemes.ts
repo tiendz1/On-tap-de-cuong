@@ -95,7 +95,7 @@ export const BACKDROP_THEMES: BackdropThemeConfig[] = [
   },
   {
     id: 'none',
-    name: 'Tắt hạt nền',
+    name: 'Tắt',
     preview: '○',
     mode: 'none',
     direction: 'up',

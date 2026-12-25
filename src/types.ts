@@ -167,6 +167,8 @@ export interface AppSettings {
   customAccentHex: string;
   backdropPreset: BackdropPresetId;
   customBackdropIcons: string;
+  cardBlur?: boolean;
+  reduceEffects?: boolean;
   soundEnabled: boolean;
   soundVolume: number;
   geminiApiKey: string;

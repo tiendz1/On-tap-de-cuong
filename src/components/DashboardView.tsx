@@ -216,9 +216,9 @@ export function DashboardView({
   }, [decks, deckQuery]);
 
   return (
-    <div className="mx-auto w-full max-w-[780px] space-y-9">
+    <div className="mx-auto w-full max-w-[780px] space-y-5">
       {/* Classic Things 3 "Hôm nay" Header */}
-      <div className="flex items-center justify-between gap-3">
+      <div className="surface-card flex items-center justify-between gap-3 px-5 py-4">
         <div className="flex items-center gap-3">
           <Star
             className="h-7 w-7 shrink-0 fill-current"
@@ -249,8 +249,8 @@ export function DashboardView({
 
       {/* Strict Active Deck Prominent Card (never auto-switches away from user's chosen deck) */}
       <motion.section
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ y: 12, scale: 0.99 }}
+        animate={{ y: 0, scale: 1 }}
         transition={T3_CARD_SPRING}
         className="surface-card p-5 sm:p-6"
         aria-label="Bộ đề đang học dở"
@@ -351,7 +351,7 @@ export function DashboardView({
       </motion.section>
 
       {/* Dynamic "Cần làm hôm nay" Things 3 Checklist */}
-      <section aria-label="Cần làm hôm nay">
+      <section aria-label="Cần làm hôm nay" className="surface-card p-5 sm:p-6">
         <div
           className="mb-1.5 flex items-center justify-between border-b pb-2"
           style={{ borderColor: 'var(--border)' }}
@@ -447,7 +447,7 @@ export function DashboardView({
       </section>
 
       {/* "Tất cả bộ đề cương" — Find ANY deck immediately */}
-      <section aria-label="Tất cả bộ đề cương">
+      <section aria-label="Tất cả bộ đề cương" className="surface-card p-5 sm:p-6">
         <div
           className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b pb-2"
           style={{ borderColor: 'var(--border)' }}
@@ -561,8 +561,8 @@ export function DashboardView({
 
       {/* Quiet Single-Line Study Summary */}
       <footer
-        className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t pt-4 text-xs tabular-nums"
-        style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+        className="surface-card flex flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3.5 text-xs tabular-nums"
+        style={{ color: 'var(--text-muted)' }}
       >
         <span>
           Chuỗi:{' '}

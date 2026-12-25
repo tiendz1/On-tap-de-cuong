@@ -168,98 +168,100 @@ export function LibraryView({
   const firstActionTab: StudyTab = practiceKinds[0]?.tab ?? 'outline';
 
   return (
-    <div className="mx-auto w-full max-w-[780px] space-y-9">
+    <div className="mx-auto w-full max-w-[780px] space-y-5">
       {/* Active Deck as a clean Things 3 "Project" View */}
       {activeDeck && !cloudLoading && (
-        <section aria-label="Bộ đề đang học">
-          <div className="mb-4 flex items-center justify-between gap-2">
-            {onNavigate ? (
-              <button
-                type="button"
-                onClick={() => {
-                  sfx.click();
-                  onNavigate('dashboard');
-                }}
-                className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-xs font-medium hover:underline"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                Hôm nay
-              </button>
-            ) : (
-              <span />
-            )}
-
-            {onShareDeck && (
-              <button
-                type="button"
-                onClick={() => {
-                  onShareDeck(activeDeck);
-                  setCopiedDeckId(activeDeck.id);
-                  window.setTimeout(() => {
-                    setCopiedDeckId((curr) => (curr === activeDeck.id ? null : curr));
-                  }, 1800);
-                }}
-                className="btn-secondary inline-flex items-center gap-1.5 px-2.5 py-1 text-xs"
-                style={
-                  copiedDeckId === activeDeck.id
-                    ? { borderColor: 'var(--ok)', color: 'var(--ok)', backgroundColor: 'var(--ok-soft)' }
-                    : undefined
-                }
-              >
-                {copiedDeckId === activeDeck.id ? (
-                  <Check className="h-3.5 w-3.5" />
-                ) : (
-                  <Share2 className="h-3.5 w-3.5" />
-                )}
-                {copiedDeckId === activeDeck.id ? 'Đã chép link' : 'Chia sẻ'}
-              </button>
-            )}
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={T3_CARD_SPRING}
-            className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start"
-          >
-            <div className="flex min-w-0 items-start gap-3.5">
-              <div className="mt-1.5">
-                <DeckProgressPie percent={activePct} size={24} />
-              </div>
-              <div className="min-w-0">
-                <h1
-                  className="break-words text-2xl font-bold leading-snug tracking-tight sm:text-[28px]"
-                  style={{ color: 'var(--text-primary)' }}
+        <section aria-label="Bộ đề đang học" className="space-y-5">
+          <div className="surface-card p-5 sm:p-6">
+            <div className="mb-4 flex items-center justify-between gap-2">
+              {onNavigate ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfx.click();
+                    onNavigate('dashboard');
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-xs font-medium hover:underline"
+                  style={{ color: 'var(--text-muted)' }}
                 >
-                  {activeDeck.title}
-                </h1>
-                <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                  {activeDeck.subject}
-                  {activeDeck.scope ? ` · ${activeDeck.scope}` : ''}
-                </p>
-              </div>
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  Hôm nay
+                </button>
+              ) : (
+                <span />
+              )}
+
+              {onShareDeck && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onShareDeck(activeDeck);
+                    setCopiedDeckId(activeDeck.id);
+                    window.setTimeout(() => {
+                      setCopiedDeckId((curr) => (curr === activeDeck.id ? null : curr));
+                    }, 1800);
+                  }}
+                  className="btn-secondary inline-flex items-center gap-1.5 px-2.5 py-1 text-xs"
+                  style={
+                    copiedDeckId === activeDeck.id
+                      ? { borderColor: 'var(--ok)', color: 'var(--ok)', backgroundColor: 'var(--ok-soft)' }
+                      : undefined
+                  }
+                >
+                  {copiedDeckId === activeDeck.id ? (
+                    <Check className="h-3.5 w-3.5" />
+                  ) : (
+                    <Share2 className="h-3.5 w-3.5" />
+                  )}
+                  {copiedDeckId === activeDeck.id ? 'Đã chép link' : 'Chia sẻ'}
+                </button>
+              )}
             </div>
 
-            {onNavigate && (
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.975 }}
-                onClick={() => {
-                  sfx.click();
-                  onNavigate(firstActionTab);
-                }}
-                className="btn-primary inline-flex shrink-0 items-center justify-center gap-1.5 px-4 py-2 text-sm"
-              >
-                Luyện tiếp
-                <ArrowRight className="h-4 w-4" />
-              </motion.button>
-            )}
-          </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={T3_CARD_SPRING}
+              className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start"
+            >
+              <div className="flex min-w-0 items-start gap-3.5">
+                <div className="mt-1.5">
+                  <DeckProgressPie percent={activePct} size={24} />
+                </div>
+                <div className="min-w-0">
+                  <h1
+                    className="break-words text-2xl font-bold leading-snug tracking-tight sm:text-[28px]"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    {activeDeck.title}
+                  </h1>
+                  <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                    {activeDeck.subject}
+                    {activeDeck.scope ? ` · ${activeDeck.scope}` : ''}
+                  </p>
+                </div>
+              </div>
+
+              {onNavigate && (
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.975 }}
+                  onClick={() => {
+                    sfx.click();
+                    onNavigate(firstActionTab);
+                  }}
+                  className="btn-primary inline-flex shrink-0 items-center justify-center gap-1.5 px-4 py-2 text-sm"
+                >
+                  Luyện tiếp
+                  <ArrowRight className="h-4 w-4" />
+                </motion.button>
+              )}
+            </motion.div>
+          </div>
 
           {/* Checklist: Dạng bài tập */}
           {onNavigate && practiceKinds.length > 0 && (
-            <div className="mt-7">
+            <div className="surface-card p-5 sm:p-6">
               <h2
                 className="mb-1.5 border-b pb-1.5 text-sm font-bold"
                 style={{ borderColor: 'var(--border)', color: 'var(--accent)' }}
@@ -316,7 +318,7 @@ export function LibraryView({
 
           {/* Checklist: Công cụ ôn tập */}
           {onNavigate && (
-            <div className="mt-7">
+            <div className="surface-card p-5 sm:p-6">
               <h2
                 className="mb-1.5 border-b pb-1.5 text-sm font-bold"
                 style={{ borderColor: 'var(--border)', color: 'var(--accent)' }}
@@ -416,7 +418,7 @@ export function LibraryView({
       )}
 
       {/* Full Searchable Deck Library List */}
-      <section aria-label="Tất cả đề cương trong thư viện" className="space-y-4">
+      <section aria-label="Tất cả đề cương trong thư viện" className="surface-card space-y-4 p-5 sm:p-6">
         <div
           className="flex flex-col justify-between gap-2 border-b pb-3 sm:flex-row sm:items-end"
           style={{ borderColor: 'var(--border)' }}

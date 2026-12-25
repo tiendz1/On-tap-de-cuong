@@ -96,6 +96,16 @@ export function TrueFalsePracticeView({
     setCheckedMap({});
   }
 
+  function handleUnshuffle() {
+    sfx.click();
+    setWorkingQuestions(questions);
+    setIsShuffled(false);
+    setShuffleTick((t) => t + 1);
+    setIndex(0);
+    setAnswersMap({});
+    setCheckedMap({});
+  }
+
   if (workingQuestions.length === 0) {
     return (
       <div className="surface-card p-8 text-center">
@@ -195,9 +205,10 @@ export function TrueFalsePracticeView({
           </button>
 
           <IconTooltipButton
-            tooltip="Trộn câu, ý"
+            tooltip={isShuffled ? 'Giữ 1.5s về thứ tự gốc' : 'Trộn câu, ý'}
             active={isShuffled}
             onClick={handleShuffle}
+            onHold={isShuffled ? handleUnshuffle : undefined}
           >
             <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
           </IconTooltipButton>

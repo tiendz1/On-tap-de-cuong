@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, MotionGlobalConfig, motion } from 'framer-motion';
+import { useSlidingIndicator } from './hooks/useSlidingIndicator';
 import { T3_CARD_SPRING, T3_EASE, T3_PAGE_MOTION, T3_PILL_SPRING } from './utils/motion';
 import {
   AlertCircle,
@@ -207,6 +208,7 @@ export default function App() {
   );
 
   const pendingScrollTopRef = useRef(false);
+  const hasUserNavigatedRef = useRef(false);
 
   // Reveal viewport scrollbar thumb only while scrolling
   useEffect(() => {
@@ -389,7 +391,17 @@ export default function App() {
   );
 
   useEffect(() => {
+    const reduce = Boolean(settings.reduceEffects);
+    MotionGlobalConfig.skipAnimations = reduce;
     applyThemePalette(settings.theme, settings.accentPreset, settings.customAccentHex);
+    document.documentElement.setAttribute(
+      'data-card-blur',
+      !reduce && (settings.cardBlur ?? true) ? 'true' : 'false'
+    );
+    document.documentElement.setAttribute(
+      'data-reduce-effects',
+      reduce ? 'true' : 'false'
+    );
     configureSfx({
       enabled: settings.soundEnabled ?? true,
       volume: settings.soundVolume ?? 0.7,
@@ -411,6 +423,7 @@ export default function App() {
   // Listen to browser Back / Forward navigation (popstate)
   useEffect(() => {
     function handlePopState() {
+      hasUserNavigatedRef.current = true;
       const next = parseCurrentRoute();
       setActiveTab(next.tab);
       if (next.deckId) {
@@ -768,6 +781,12 @@ export default function App() {
 
   const practiceTabIds = PRACTICE_TAB_IDS;
   const isPracticeTabActive = practiceTabIds.includes(activeTab);
+  const showPracticeBar = isPracticeTabActive && activeTab !== 'outline' && activeTab !== 'upload';
+  const { containerRef: practiceTabsRef, pillStyle: practiceTabPillStyle } =
+    useSlidingIndicator<HTMLDivElement>(showPracticeBar ? activeTab : null, [
+      showPracticeBar,
+      totalDeckQuestions,
+    ]);
 
   const navigateTo = useCallback(
     (
@@ -793,6 +812,7 @@ export default function App() {
       if (PRACTICE_TAB_IDS.includes(targetTab)) {
         setLastPracticeTab(targetTab);
       }
+      hasUserNavigatedRef.current = true;
       setActiveTab(targetTab);
       if (targetDeckId) {
         setActiveDeckId(targetDeckId);
@@ -818,10 +838,14 @@ export default function App() {
       );
 
       if (options?.scrollTop !== false) {
-        pendingScrollTopRef.current = true;
+        if (settings.reduceEffects) {
+          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        } else {
+          pendingScrollTopRef.current = true;
+        }
       }
     },
-    [activeTab, activeDeck.id, outlineSection, adminSubTab]
+    [activeTab, activeDeck.id, outlineSection, adminSubTab, settings.reduceEffects]
   );
 
   function selectTab(tab: StudyTab) {
@@ -847,7 +871,7 @@ export default function App() {
 
   const handleActiveQuestionChange = useCallback(
     (qNum: number) => {
-      setRouteQuestionNumber(qNum);
+      setRouteQuestionNumber((prev) => (prev === qNum ? prev : qNum));
       navigateRoute(
         {
           tab: activeTab,
@@ -964,7 +988,7 @@ export default function App() {
   const isWideView = activeTab === 'exam' || activeTab === 'upload';
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={settings.reduceEffects ? 'always' : 'user'}>
     <div
       className="relative flex min-h-screen w-full"
       style={{ backgroundColor: 'var(--bg-page)', color: 'var(--text-primary)' }}
@@ -973,7 +997,7 @@ export default function App() {
       <AmbientBackdrop
         theme={settings.theme}
         accentKey={`${settings.accentPreset}-${settings.customAccentHex}`}
-        backdropPreset={settings.backdropPreset ?? 'none'}
+        backdropPreset={settings.reduceEffects ? 'none' : (settings.backdropPreset ?? 'none')}
         customBackdropIcons={settings.customBackdropIcons ?? '❄️ 🎄 ⭐ ✨'}
       />
 
@@ -1215,11 +1239,19 @@ export default function App() {
           </div>
         </div>
 
-        {/* Quiet Bottom Footer with Utilities Popover */}
-        <div
-          className="relative mt-3 border-t pt-2.5"
-          style={{ borderColor: 'var(--border)' }}
-        >
+        {/* Pomodoro right above the footer separator */}
+        <div className="mt-3 shrink-0 space-y-2.5">
+          <PomodoroControl
+            focusMinutes={settings.pomodoroFocusMin}
+            breakMinutes={settings.pomodoroBreakMin}
+            onMinuteCompleted={handlePomodoroMinute}
+          />
+
+          {/* Quiet Bottom Footer with Utilities Popover */}
+          <div
+            className="relative border-t pt-2.5"
+            style={{ borderColor: 'var(--border)' }}
+          >
           <div className="flex items-center justify-between gap-1 px-1">
             <span
               className="flex min-w-0 items-center gap-1.5 truncate text-xs"
@@ -1278,11 +1310,12 @@ export default function App() {
                   sfx.click();
                   setUtilitiesOpen((o) => !o);
                 }}
-                className="cursor-pointer rounded-md border-0 bg-transparent px-2 py-1 text-xs font-medium hover:opacity-80"
-                style={{ color: 'var(--text-secondary)' }}
-                title="Pomodoro, màu sắc, chia sẻ, cài đặt"
+                className="cursor-pointer rounded-md border-0 bg-transparent p-1.5 hover:opacity-80"
+                style={{ color: utilitiesOpen ? 'var(--accent)' : 'var(--text-secondary)' }}
+                title="Màu sắc, chia sẻ, cài đặt"
+                aria-label="Tiện ích và cài đặt"
               >
-                Tiện ích
+                <Settings className="h-4 w-4" />
               </button>
             </div>
           </div>
@@ -1300,8 +1333,8 @@ export default function App() {
                   aria-hidden="true"
                 />
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.94, y: 8 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  initial={{ scale: 0.94, y: 8 }}
+                  animate={{ scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95, y: 6 }}
                   transition={T3_CARD_SPRING}
                   style={{ transformOrigin: 'bottom left' }}
@@ -1325,18 +1358,13 @@ export default function App() {
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <PomodoroControl
-                    focusMinutes={settings.pomodoroFocusMin}
-                    breakMinutes={settings.pomodoroBreakMin}
-                    onMinuteCompleted={handlePomodoroMinute}
-                  />
-
                   <ThemePalettePicker
                     theme={settings.theme}
                     accentPreset={settings.accentPreset}
                     customAccentHex={settings.customAccentHex}
                     backdropPreset={settings.backdropPreset ?? 'none'}
                     customBackdropIcons={settings.customBackdropIcons ?? '❄️ 🎄 ⭐ ✨'}
+                    cardBlur={settings.cardBlur ?? true}
                     onToggleTheme={() =>
                       setSettings((s) => ({ ...s, theme: s.theme === 'light' ? 'dark' : 'light' }))
                     }
@@ -1354,6 +1382,9 @@ export default function App() {
                         customBackdropIcons:
                           customIcons !== undefined ? customIcons : s.customBackdropIcons,
                       }))
+                    }
+                    onToggleCardBlur={(enabled) =>
+                      setSettings((s) => ({ ...s, cardBlur: enabled }))
                     }
                   />
 
@@ -1386,6 +1417,7 @@ export default function App() {
               </>
             )}
           </AnimatePresence>
+          </div>
         </div>
       </aside>
 
@@ -1457,69 +1489,82 @@ export default function App() {
         {/* Scrollable Content Column */}
         <main className="mobile-main-pad mx-auto w-full min-w-0 flex-1 px-4 pt-4 sm:px-8 sm:pt-7 lg:pt-12 lg:pb-14">
           <div
-            className={`mx-auto w-full min-w-0 ${
-              isWideView
-                ? 'max-w-[980px]'
+            className="mx-auto w-full min-w-0 motion-reduce:transition-none"
+            style={{
+              maxWidth: isWideView
+                ? '980px'
                 : isPracticeTabActive && activeTab !== 'outline'
-                ? 'max-w-[920px]'
-                : 'max-w-[800px]'
-            }`}
+                ? '920px'
+                : '800px',
+              transition:
+                !settings.reduceEffects && hasUserNavigatedRef.current
+                  ? 'max-width 360ms cubic-bezier(0.22, 1, 0.36, 1) 120ms'
+                  : 'none',
+            }}
           >
-            {/* Practice Mode Navigation — Compact 3x2 grid on mobile, single row on xl */}
-            {isPracticeTabActive && activeTab !== 'outline' && activeTab !== 'upload' && (
-              <div
-                className="mb-4 grid grid-cols-3 gap-1 rounded-xl border p-1 sm:mb-6 xl:flex xl:flex-nowrap"
-                style={{
-                  backgroundColor: 'var(--bg-surface)',
-                  borderColor: 'var(--border)',
-                }}
-                role="tablist"
-                aria-label="Chọn dạng bài luyện tập"
-              >
-                {practiceSubTabs
-                  .filter((item) => item.id !== 'outline' && item.id !== 'upload')
-                  .map((item) => {
-                    const Icon = item.icon;
-                    const isActive = activeTab === item.id;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        onClick={() => selectTab(item.id)}
-                        className="relative flex min-w-0 cursor-pointer items-center justify-center gap-1 whitespace-nowrap rounded-lg border-0 bg-transparent px-1.5 py-1.5 text-[11.5px] font-semibold transition-colors sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[12.5px] xl:flex-auto xl:px-3 xl:text-[13px]"
-                        style={{
-                          color: isActive ? 'var(--accent-text)' : 'var(--text-secondary)',
-                        }}
-                      >
-                        {isActive && (
-                          <motion.span
-                            layoutId="t3-practice-tab-pill"
-                            className="absolute inset-0 rounded-lg"
-                            style={{ backgroundColor: 'var(--accent)' }}
-                            transition={T3_PILL_SPRING}
-                            aria-hidden="true"
-                          />
-                        )}
-                        <Icon className="relative z-10 hidden h-3.5 w-3.5 shrink-0 sm:block sm:h-4 sm:w-4" />
-                        <span className="relative z-10 truncate xl:overflow-visible xl:text-clip">{item.label}</span>
-                        {typeof item.count === 'number' && (
-                          <span
-                            className="relative z-10 shrink-0 text-[10.5px] tabular-nums sm:text-[11.5px] xl:text-xs"
-                            style={{ opacity: isActive ? 0.9 : 0.72 }}
-                          >
-                            ({item.count})
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })}
+            {/* Practice Mode Navigation — Native CSS grid expand/collapse + GPU sliding pill */}
+            <div
+              className={`practice-bar-collapse ${showPracticeBar ? 'is-open' : ''}`}
+              aria-hidden={!showPracticeBar}
+            >
+              <div className="practice-bar-collapse-inner">
+                <div
+                  ref={practiceTabsRef}
+                  className="relative mb-4 grid grid-cols-3 gap-1 rounded-xl border p-1 sm:mb-6 xl:flex xl:flex-nowrap"
+                  style={{
+                    backgroundColor: 'var(--bg-surface)',
+                    borderColor: 'var(--border)',
+                  }}
+                  role="tablist"
+                  aria-label="Chọn dạng bài luyện tập"
+                >
+                  <span
+                    data-slide-pill="true"
+                    aria-hidden="true"
+                    className="sliding-pill z-0 rounded-lg"
+                    style={{
+                      ...practiceTabPillStyle,
+                      backgroundColor: 'var(--accent)',
+                    }}
+                  />
+                  {practiceSubTabs
+                    .filter((item) => item.id !== 'outline' && item.id !== 'upload')
+                    .map((item) => {
+                      const Icon = item.icon;
+                      const isActive = activeTab === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          role="tab"
+                          tabIndex={showPracticeBar ? 0 : -1}
+                          aria-selected={isActive}
+                          data-slide-active={isActive ? 'true' : undefined}
+                          onClick={() => selectTab(item.id)}
+                          className="relative z-10 flex min-w-0 cursor-pointer items-center justify-center gap-1 whitespace-nowrap rounded-lg border-0 bg-transparent px-1.5 py-1.5 text-[11.5px] font-semibold transition-colors sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[12.5px] xl:flex-auto xl:px-3 xl:text-[13px]"
+                          style={{
+                            color: isActive ? 'var(--accent-text)' : 'var(--text-secondary)',
+                          }}
+                        >
+                          <Icon className="hidden h-3.5 w-3.5 shrink-0 sm:block sm:h-4 sm:w-4" />
+                          <span className="truncate xl:overflow-visible xl:text-clip">{item.label}</span>
+                          {typeof item.count === 'number' && (
+                            <span
+                              className="shrink-0 text-[10.5px] tabular-nums sm:text-[11.5px] xl:text-xs"
+                              style={{ opacity: isActive ? 0.9 : 0.72 }}
+                            >
+                              ({item.count})
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                </div>
               </div>
-            )}
+            </div>
 
             <AnimatePresence
-              mode="wait"
+              mode={settings.reduceEffects ? 'sync' : 'wait'}
               initial={false}
               onExitComplete={() => {
                 if (pendingScrollTopRef.current) {
@@ -1530,10 +1575,10 @@ export default function App() {
             >
               <motion.div
                 key={`${activeDeck.id}-${activeTab}`}
-                initial={T3_PAGE_MOTION.initial}
-                animate={T3_PAGE_MOTION.animate}
-                exit={T3_PAGE_MOTION.exit}
-                style={{ transformOrigin: 'top center', willChange: 'transform, opacity' }}
+                initial={!settings.reduceEffects && hasUserNavigatedRef.current ? T3_PAGE_MOTION.initial : false}
+                animate={settings.reduceEffects ? { opacity: 1, y: 0, scale: 1, transition: { duration: 0 } } : T3_PAGE_MOTION.animate}
+                exit={!settings.reduceEffects && hasUserNavigatedRef.current ? T3_PAGE_MOTION.exit : undefined}
+                style={{ transformOrigin: 'top center' }}
                 className="min-w-0"
               >
               {activeTab === 'dashboard' && (
@@ -1703,23 +1748,27 @@ export default function App() {
       {/* Mobile Bottom Sheet for More Study Modes & Utilities */}
       <AnimatePresence>
         {mobileSheetOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.16, ease: T3_EASE }}
-            className="fixed inset-0 z-40 flex items-end bg-black/40 backdrop-blur-[2px] lg:hidden"
+          <div
+            className="fixed inset-0 z-40 flex items-end lg:hidden"
             onClick={() => setMobileSheetOpen(false)}
             role="dialog"
             aria-modal="true"
             aria-label="Chọn chế độ luyện tập"
           >
             <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.16, ease: T3_EASE }}
+              className="pointer-events-none absolute inset-0 bg-black/35"
+              aria-hidden="true"
+            />
+            <motion.div
               initial={{ y: '100%' }}
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
               transition={T3_CARD_SPRING}
-              className="surface-popover max-h-[85dvh] w-full overflow-y-auto rounded-b-none rounded-t-2xl p-4 pb-6"
+              className="surface-popover relative z-10 max-h-[85dvh] w-full overflow-y-auto rounded-b-none rounded-t-2xl p-4 pb-6"
               onClick={(e) => e.stopPropagation()}
             >
             <div className="mb-3 flex items-center justify-between gap-2">
@@ -1732,6 +1781,14 @@ export default function App() {
               >
                 <X className="h-4 w-4" />
               </button>
+            </div>
+
+            <div className="mb-3">
+              <PomodoroControl
+                focusMinutes={settings.pomodoroFocusMin}
+                breakMinutes={settings.pomodoroBreakMin}
+                onMinuteCompleted={handlePomodoroMinute}
+              />
             </div>
 
             <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
@@ -1769,7 +1826,7 @@ export default function App() {
                 })}
             </div>
             </motion.div>
-          </motion.div>
+          </div>
         )}
       </AnimatePresence>
 

@@ -128,6 +128,15 @@ export function EssayPracticeView({
     setShowModelAnswer(false);
   }
 
+  function handleUnshuffle() {
+    sfx.click();
+    setWorkingQuestions(questions);
+    setIsShuffled(false);
+    setShuffleTick((t) => t + 1);
+    setIndex(0);
+    setShowModelAnswer(false);
+  }
+
   if (workingQuestions.length === 0) {
     return (
       <div className="surface-card p-8 text-center">
@@ -232,29 +241,28 @@ export function EssayPracticeView({
             <span>{isFlagged ? 'Đã đánh dấu' : 'Đánh dấu'}</span>
           </button>
 
-          <button
-            type="button"
+          <IconTooltipButton
+            tooltip={showOutlineHints ? 'Ẩn gợi ý' : 'Gợi ý'}
+            active={showOutlineHints}
             onClick={() => setShowOutlineHints((v) => !v)}
-            className="btn-secondary flex h-[34px] shrink-0 items-center gap-1 whitespace-nowrap px-2.5 text-xs sm:gap-1.5 sm:px-3 sm:text-sm"
           >
-            <Lightbulb className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-            <span>{showOutlineHints ? 'Ẩn gợi ý' : 'Gợi ý'}</span>
-          </button>
+            <Lightbulb className="h-4 w-4" />
+          </IconTooltipButton>
 
-          <button
-            type="button"
+          <IconTooltipButton
+            tooltip={showModelAnswer ? 'Ẩn đáp án mẫu' : 'Đáp án mẫu'}
+            active={showModelAnswer}
             onClick={() => setShowModelAnswer((v) => !v)}
-            className="btn-secondary flex h-[34px] shrink-0 items-center gap-1 whitespace-nowrap px-2.5 text-xs sm:gap-1.5 sm:px-3 sm:text-sm"
           >
-            {showModelAnswer ? <EyeOff className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" /> : <Eye className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />}
-            <span>{showModelAnswer ? 'Ẩn đáp án' : 'Đáp án mẫu'}</span>
-          </button>
+            {showModelAnswer ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          </IconTooltipButton>
 
           {workingQuestions.length > 1 && (
             <IconTooltipButton
-              tooltip="Trộn câu"
+              tooltip={isShuffled ? 'Giữ 1.5s về thứ tự gốc' : 'Trộn câu'}
               active={isShuffled}
               onClick={handleShuffle}
+              onHold={isShuffled ? handleUnshuffle : undefined}
             >
               <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
             </IconTooltipButton>
@@ -302,24 +310,35 @@ export function EssayPracticeView({
         </p>
         <QuestionImage src={currentQ.imageUrl} caption={currentQ.imageCaption} />
 
-        {showOutlineHints && (
-          <div className="surface-subtle mb-4 p-4">
-            <div className="mb-2 text-sm font-semibold" style={{ color: 'var(--accent)' }}>
-              Gợi ý các từ khóa cần có (tập triển khai thành câu hoàn chỉnh):
-            </div>
-            <ul className="m-0 list-disc space-y-1.5 pl-5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-              {currentQ.ideaPoints.map((pt, idx) => (
-                <li key={pt.id}>
-                  <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
-                    Ý {idx + 1}
-                    {pt.section ? ` (${pt.section})` : ''}:
-                  </span>{' '}
-                  {pt.keywords.map((k) => k.split('|')[0]).join(' · ')}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <AnimatePresence initial={false}>
+          {showOutlineHints && (
+            <motion.div
+              key="outline-hints"
+              initial={{ height: 0, opacity: 0, y: -4 }}
+              animate={{ height: 'auto', opacity: 1, y: 0 }}
+              exit={{ height: 0, opacity: 0, y: -4 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="surface-subtle mb-4 p-4">
+                <div className="mb-2 text-sm font-semibold" style={{ color: 'var(--accent)' }}>
+                  Gợi ý các từ khóa cần có (tập triển khai thành câu hoàn chỉnh):
+                </div>
+                <ul className="m-0 list-disc space-y-1.5 pl-5 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  {currentQ.ideaPoints.map((pt, idx) => (
+                    <li key={pt.id}>
+                      <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
+                        Ý {idx + 1}
+                        {pt.section ? ` (${pt.section})` : ''}:
+                      </span>{' '}
+                      {pt.keywords.map((k) => k.split('|')[0]).join(' · ')}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <textarea
           rows={9}
@@ -588,14 +607,25 @@ export function EssayPracticeView({
       )}
 
       {/* Model answer panel */}
-      {showModelAnswer && (
-        <section className="surface-card p-5">
-          <h2 className="mb-3 text-xl font-bold">Hướng dẫn trả lời đầy đủ</h2>
-          <div className="text-base leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-            <RichText text={currentQ.modelAnswer} preserveNewlines />
-          </div>
-        </section>
-      )}
+      <AnimatePresence initial={false}>
+        {showModelAnswer && (
+          <motion.div
+            key="model-answer"
+            initial={{ height: 0, opacity: 0, y: -6 }}
+            animate={{ height: 'auto', opacity: 1, y: 0 }}
+            exit={{ height: 0, opacity: 0, y: -6 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden"
+          >
+            <section className="surface-card p-5">
+              <h2 className="mb-3 text-xl font-bold">Hướng dẫn trả lời đầy đủ</h2>
+              <div className="text-base leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                <RichText text={currentQ.modelAnswer} preserveNewlines />
+              </div>
+            </section>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

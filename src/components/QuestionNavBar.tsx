@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useSlidingIndicator } from '../hooks/useSlidingIndicator';
 import { sfx } from '../utils/sfx';
@@ -23,46 +23,20 @@ export function QuestionNavBar({
   const stripRef = useRef<HTMLDivElement>(null);
   const activeBtnRef = useRef<HTMLButtonElement>(null);
   const activeId = items[currentIndex]?.id ?? currentIndex;
-  const [fadeEdges, setFadeEdges] = useState({ left: false, right: false });
 
   const { containerRef: innerTrackRef, pillStyle } = useSlidingIndicator<HTMLDivElement>(
     activeId,
     [currentIndex, items.length]
   );
 
-  const updateFadeEdges = useCallback(() => {
-    const el = stripRef.current;
-    if (!el) return;
-    const left = el.scrollLeft > 2;
-    const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
-    setFadeEdges((prev) =>
-      prev.left === left && prev.right === right ? prev : { left, right }
-    );
-  }, []);
-
   useEffect(() => {
-    updateFadeEdges();
-    const el = stripRef.current;
-    if (!el) return;
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateFadeEdges) : null;
-    ro?.observe(el);
-    window.addEventListener('resize', updateFadeEdges);
-    return () => {
-      ro?.disconnect();
-      window.removeEventListener('resize', updateFadeEdges);
-    };
-  }, [items.length, updateFadeEdges]);
-
-  useEffect(() => {
-    if (activeBtnRef.current && stripRef.current) {
-      const container = stripRef.current;
-      const el = activeBtnRef.current;
-      const targetLeft = el.offsetLeft - container.clientWidth / 2 + el.clientWidth / 2;
-      container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
-    }
-    const timer = window.setTimeout(updateFadeEdges, 260);
-    return () => window.clearTimeout(timer);
-  }, [currentIndex, items.length, updateFadeEdges]);
+    const container = stripRef.current;
+    const el = activeBtnRef.current;
+    if (!el || !container) return;
+    const targetLeft = Math.max(0, el.offsetLeft - container.clientWidth / 2 + el.clientWidth / 2);
+    if (Math.abs(container.scrollLeft - targetLeft) < 2) return;
+    container.scrollTo({ left: targetLeft, behavior: 'smooth' });
+  }, [currentIndex, items.length]);
 
   const total = items.length;
   const isFirst = currentIndex <= 0;
@@ -73,18 +47,8 @@ export function QuestionNavBar({
     if (!stripRef.current) return;
     if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
       stripRef.current.scrollLeft += e.deltaY;
-      updateFadeEdges();
     }
   }
-
-  const maskGradient =
-    fadeEdges.left && fadeEdges.right
-      ? 'linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%)'
-      : fadeEdges.left
-      ? 'linear-gradient(to right, transparent 0, #000 28px, #000 100%)'
-      : fadeEdges.right
-      ? 'linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%)'
-      : undefined;
 
   return (
     <div className="surface-card flex flex-col gap-2 px-2.5 py-2 sm:flex-row sm:items-center sm:gap-3 sm:px-3.5 sm:py-2.5">
@@ -124,20 +88,12 @@ export function QuestionNavBar({
         </button>
       </div>
 
-      {/* Horizontal scrollable quick-jump strip with dynamic edge fade masks */}
+      {/* Horizontal scrollable quick-jump strip */}
       <div
         ref={stripRef}
-        onScroll={updateFadeEdges}
         onWheel={handleWheel}
         className="no-scrollbar flex min-w-0 flex-1 items-center overflow-x-auto py-1 sm:order-2"
-        style={
-          maskGradient
-            ? {
-                WebkitMaskImage: maskGradient,
-                maskImage: maskGradient,
-              }
-            : undefined
-        }
+        style={{ contain: 'layout paint' }}
         aria-label="Điều hướng nhanh câu hỏi"
       >
         <div

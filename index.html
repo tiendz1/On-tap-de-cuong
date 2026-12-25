@@ -22,6 +22,23 @@
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
       rel="stylesheet"
     />
+    <!-- Apply saved theme and card blur before first paint -->
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('on_de_cuong_settings_v1');
+          var s = raw ? JSON.parse(raw) : null;
+          var theme = s && s.theme === 'dark' ? 'dark' : 'light';
+          var reduce = Boolean(s && s.reduceEffects);
+          var blur = !reduce && (s && typeof s.cardBlur === 'boolean' ? s.cardBlur : true);
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.setAttribute('data-card-blur', blur ? 'true' : 'false');
+          document.documentElement.setAttribute('data-reduce-effects', reduce ? 'true' : 'false');
+        } catch (e) {
+          document.documentElement.setAttribute('data-card-blur', 'true');
+        }
+      })();
+    </script>
     <!-- Restore clean SPA route redirected from GitHub Pages 404.html before React boots -->
     <script>
       (function () {

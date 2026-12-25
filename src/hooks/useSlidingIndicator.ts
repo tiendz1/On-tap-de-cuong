@@ -46,19 +46,31 @@ export function useSlidingIndicator<T extends HTMLElement = HTMLDivElement>(
     if (nextW === 0 && nextH === 0) return;
 
     const alreadyReady = hasMeasuredRef.current;
-    setIndicator({
-      x: nextX,
-      y: nextY,
-      width: nextW,
-      height: nextH,
-      visible: true,
-      ready: alreadyReady,
+    setIndicator((prev) => {
+      if (
+        prev.x === nextX &&
+        prev.y === nextY &&
+        prev.width === nextW &&
+        prev.height === nextH &&
+        prev.visible === true &&
+        prev.ready === alreadyReady
+      ) {
+        return prev;
+      }
+      return {
+        x: nextX,
+        y: nextY,
+        width: nextW,
+        height: nextH,
+        visible: true,
+        ready: alreadyReady,
+      };
     });
 
     if (!alreadyReady) {
       window.requestAnimationFrame(() => {
         hasMeasuredRef.current = true;
-        setIndicator((prev) => (prev.visible ? { ...prev, ready: true } : prev));
+        setIndicator((prev) => (prev.visible && !prev.ready ? { ...prev, ready: true } : prev));
       });
     }
   }, []);
@@ -74,15 +86,29 @@ export function useSlidingIndicator<T extends HTMLElement = HTMLDivElement>(
   useLayoutEffect(() => {
     const container = containerRef.current;
     if (!container || typeof ResizeObserver === 'undefined') return;
-    const ro = new ResizeObserver(() => measure());
+    let rafId = 0;
+    const scheduleMeasure = () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        measure();
+      });
+    };
+    const ro = new ResizeObserver(scheduleMeasure);
     ro.observe(container);
-    // Also observe children in case badge widths change
-    Array.from(container.children).forEach((child) => {
-      if (child instanceof HTMLElement && !child.hasAttribute('data-slide-pill')) {
-        ro.observe(child);
-      }
-    });
-    return () => ro.disconnect();
+    // Observe individual children only for small segmented controls (avoid 60+ observers in long strips)
+    const children = Array.from(container.children);
+    if (children.length <= 12) {
+      children.forEach((child) => {
+        if (child instanceof HTMLElement && !child.hasAttribute('data-slide-pill')) {
+          ro.observe(child);
+        }
+      });
+    }
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
   }, [measure, activeKey]);
 
   const pillStyle: React.CSSProperties = {

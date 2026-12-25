@@ -1,15 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertTriangle,
   CheckCircle2,
   Download,
   ExternalLink,
   Monitor,
-  PlayCircle,
   Smartphone,
-  WifiOff,
   X,
-  Zap,
 } from 'lucide-react';
 import {
   CUSTOM_ALL_DEVICES_VIDEO_URL,
@@ -19,6 +17,7 @@ import {
   subscribePwaInstallChange,
   type DevicePlatform,
 } from '../utils/pwa';
+import { T3_EASE } from '../utils/motion';
 import { sfx } from '../utils/sfx';
 import { BrandMark } from './BrandMark';
 import { SlidingSegmentedControl } from './SlidingSegmentedControl';
@@ -26,164 +25,177 @@ import { SlidingSegmentedControl } from './SlidingSegmentedControl';
 interface BrowserGuide {
   id: string;
   label: string;
-  badge?: string;
   steps: string[];
-  videoLabel: string;
-  videoUrl: string;
+  note?: string;
+  videoQuery?: string;
 }
 
 const YT_SEARCH = (q: string) =>
   `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
-
-const ALL_DEVICES_VIDEO_URL =
-  CUSTOM_ALL_DEVICES_VIDEO_URL ||
-  YT_SEARCH('hướng dẫn cài đặt ứng dụng web PWA thêm vào màn hình chính iPhone Android máy tính');
 
 const PLATFORM_GUIDES: Record<DevicePlatform, BrowserGuide[]> = {
   ios: [
     {
       id: 'ios-safari',
       label: 'Safari',
-      badge: 'Khuyên dùng',
       steps: [
-        'Mở trang Ôn Đề Cương bằng trình duyệt Safari trên iPhone / iPad.',
-        'Bấm biểu tượng Chia sẻ (ô vuông có mũi tên hướng lên ⬆️) ở thanh dưới cùng.',
-        'Cuộn xuống chọn "Thêm vào MH chính".',
-        'Bấm "Thêm" ở góc phải trên → App sẽ xuất hiện ngoài màn hình chính như ứng dụng thật.',
+        'Bấm **Chia sẻ** ở thanh dưới cùng (biểu tượng ô vuông mũi tên lên).',
+        'Cuộn xuống, chọn **Thêm vào MH chính**.',
+        'Bấm **Thêm** ở góc trên bên phải.',
       ],
-      videoLabel: 'Xem video cài trên iPhone Safari',
-      videoUrl: YT_SEARCH('hướng dẫn thêm trang web vào màn hình chính iPhone Safari'),
+      videoQuery: 'thêm trang web vào màn hình chính iPhone Safari',
     },
     {
-      id: 'ios-chrome',
-      label: 'Chrome / Edge',
+      id: 'ios-other',
+      label: 'Chrome / Edge / Firefox',
       steps: [
-        'Mở trang web bằng Chrome hoặc Edge trên iPhone (iOS 16.4 trở lên).',
-        'Bấm biểu tượng Chia sẻ (⬆️) ngay góc phải thanh địa chỉ phía trên.',
-        'Chọn "Thêm vào Màn hình chính".',
-        'Bấm "Thêm" để hoàn tất. (Nếu không thấy mục này, hãy mở trang bằng Safari).',
+        'Bấm **Chia sẻ** trên thanh địa chỉ.',
+        'Chọn **Thêm vào Màn hình chính**.',
+        'Bấm **Thêm** để xác nhận.',
       ],
-      videoLabel: 'Xem video cài trên Chrome iPhone',
-      videoUrl: YT_SEARCH('hướng dẫn thêm trang web vào màn hình chính Chrome iPhone iOS'),
+      note: 'Yêu cầu iOS 16.4 trở lên. Nếu không thấy mục này, hãy mở bằng Safari.',
+      videoQuery: 'thêm trang web vào màn hình chính Chrome iPhone',
     },
     {
       id: 'ios-inapp',
       label: 'Zalo / Messenger',
       steps: [
-        'Trình duyệt mở bên trong Zalo, Messenger, Facebook hay TikTok không cho phép cài trực tiếp.',
-        'Bấm biểu tượng ⋯ hoặc nút la bàn Safari ở góc dưới / góc phải màn hình.',
-        'Chọn "Mở bằng Safari" (hoặc "Mở bằng trình duyệt mặc định").',
-        'Sau khi sang Safari, bấm Chia sẻ (⬆️) → "Thêm vào MH chính" → "Thêm".',
+        'Bấm **⋯** hoặc biểu tượng la bàn ở góc màn hình.',
+        'Chọn **Mở bằng Safari**.',
+        'Trong Safari, bấm **Chia sẻ** → **Thêm vào MH chính** → **Thêm**.',
       ],
-      videoLabel: 'Xem video mở link từ Zalo/FB sang Safari',
-      videoUrl: YT_SEARCH('cách mở link Zalo Facebook bằng Safari thêm vào màn hình chính iPhone'),
+      videoQuery: 'mở link Zalo Facebook bằng Safari thêm vào màn hình chính',
     },
   ],
   android: [
     {
       id: 'android-chrome',
       label: 'Chrome',
-      badge: 'Phổ biến',
       steps: [
-        'Mở trang Ôn Đề Cương bằng Google Chrome trên điện thoại Android.',
-        'Bấm biểu tượng dấu 3 chấm dọc (⋮) ở góc trên bên phải màn hình.',
-        'Chọn "Cài đặt ứng dụng" hoặc "Thêm vào màn hình chính".',
-        'Bấm "Cài đặt" ở hộp thoại xác nhận → Icon App xuất hiện ngay ngoài màn hình chính.',
+        'Bấm **⋮** ở góc trên bên phải.',
+        'Chọn **Cài đặt ứng dụng** hoặc **Thêm vào màn hình chính**.',
+        'Bấm **Cài đặt** để hoàn tất.',
       ],
-      videoLabel: 'Xem video cài trên Android Chrome',
-      videoUrl: YT_SEARCH('hướng dẫn cài đặt ứng dụng web PWA thêm vào màn hình chính Chrome Android'),
+      videoQuery: 'cài đặt PWA thêm vào màn hình chính Chrome Android',
     },
     {
       id: 'android-samsung',
-      label: 'Samsung Internet',
+      label: 'Samsung',
       steps: [
-        'Mở trang web bằng trình duyệt Samsung Internet.',
-        'Bấm biểu tượng tải xuống (↓) trên thanh địa chỉ hoặc bấm nút Menu (☰) ở góc dưới phải.',
-        'Chọn "Thêm trang vào" → "Màn hình chờ".',
-        'Bấm "Thêm" / "Cài đặt" để đưa Ôn Đề Cương ra màn hình chính.',
+        'Bấm **↓** trên thanh địa chỉ hoặc **☰** ở góc dưới.',
+        'Chọn **Thêm trang vào** → **Màn hình chờ**.',
+        'Bấm **Thêm** hoặc **Cài đặt**.',
       ],
-      videoLabel: 'Xem video cài trên Samsung Internet',
-      videoUrl: YT_SEARCH('hướng dẫn thêm trang web vào màn hình chính Samsung Internet Android'),
+      videoQuery: 'thêm trang web vào màn hình chờ Samsung Internet',
     },
     {
-      id: 'android-edge-coccoc',
-      label: 'Edge / Cốc Cốc / Firefox',
+      id: 'android-other',
+      label: 'Edge / Firefox / Cốc Cốc',
       steps: [
-        'Mở menu trình duyệt (biểu tượng ☰ hoặc dấu 3 chấm ⋮ ở góc màn hình).',
-        'Với Edge / Firefox: chọn "Thêm vào điện thoại" hoặc "Cài đặt".',
-        'Với Cốc Cốc / Opera / Brave: chọn "Thêm vào màn hình chính".',
-        'Xác nhận "Cài đặt" hoặc "Thêm" để hoàn tất.',
+        'Mở menu trình duyệt (**⋯**, **⋮** hoặc **☰**).',
+        'Edge / Firefox: chọn **Thêm vào điện thoại** hoặc **Cài đặt**.',
+        'Cốc Cốc / Brave: chọn **Thêm vào màn hình chính**.',
       ],
-      videoLabel: 'Xem video cài trên Edge / Cốc Cốc / Firefox',
-      videoUrl: YT_SEARCH('cách cài đặt PWA thêm vào màn hình chính Edge Firefox Cốc Cốc Android'),
+      videoQuery: 'thêm trang web vào màn hình chính Edge Firefox Android',
     },
     {
       id: 'android-inapp',
       label: 'Zalo / Messenger',
       steps: [
-        'Khi bấm link trong Zalo, Messenger, Facebook hay TikTok, bạn đang ở trình duyệt rút gọn.',
-        'Bấm dấu 3 chấm (⋮) hoặc (⋯) ở góc trên bên phải.',
-        'Chọn "Mở bằng Chrome" hoặc "Mở bằng trình duyệt".',
-        'Sau khi mở bằng Chrome, bấm nút "Cài đặt ngay" hoặc ⋮ → "Cài đặt ứng dụng".',
+        'Bấm **⋮** hoặc **⋯** ở góc trên bên phải.',
+        'Chọn **Mở bằng Chrome** hoặc **Mở bằng trình duyệt**.',
+        'Trong Chrome, bấm **⋮** → **Cài đặt ứng dụng**.',
       ],
-      videoLabel: 'Xem video mở link Zalo/FB bằng Chrome',
-      videoUrl: YT_SEARCH('cách mở link Zalo Messenger bằng Chrome Android cài đặt ứng dụng'),
+      videoQuery: 'mở link Zalo Messenger bằng Chrome Android',
     },
   ],
   desktop: [
     {
       id: 'desktop-chrome',
       label: 'Chrome / Cốc Cốc',
-      badge: 'Nhanh nhất',
       steps: [
-        'Nhìn vào góc phải của thanh địa chỉ URL phía trên cùng.',
-        'Bấm biểu tượng Cài đặt (màn hình có mũi tên tải xuống) hoặc vào menu ⋮ → "Truyền, lưu và chia sẻ" → "Cài đặt trang dưới dạng ứng dụng".',
-        'Bấm "Cài đặt" → Mở Ôn Đề Cương thành cửa sổ App riêng ngay trên Desktop.',
+        'Bấm biểu tượng **Cài đặt** ở cuối thanh địa chỉ.',
+        'Hoặc mở **⋮** → **Truyền, lưu và chia sẻ** → **Cài đặt trang dưới dạng ứng dụng**.',
+        'Bấm **Cài đặt**.',
       ],
-      videoLabel: 'Xem video cài trên Chrome máy tính',
-      videoUrl: YT_SEARCH('hướng dẫn cài đặt trang web làm ứng dụng PWA trên Chrome máy tính Windows Mac'),
+      videoQuery: 'cài đặt trang web làm ứng dụng Chrome máy tính',
     },
     {
       id: 'desktop-edge',
-      label: 'Microsoft Edge',
+      label: 'Edge',
       steps: [
-        'Bấm biểu tượng "Ứng dụng khả dụng" (3 ô vuông có dấu +) ở góc phải thanh địa chỉ.',
-        'Hoặc bấm dấu 3 chấm (⋯) → "Ứng dụng" → "Cài đặt trang web này dưới dạng ứng dụng".',
-        'Bấm "Cài đặt" và ghim lên thanh Taskbar để mở học nhanh mỗi ngày.',
+        'Bấm biểu tượng **Cài đặt** ở cuối thanh địa chỉ.',
+        'Hoặc mở **⋯** → **Ứng dụng** → **Cài đặt trang web này dưới dạng ứng dụng**.',
+        'Bấm **Cài đặt**.',
       ],
-      videoLabel: 'Xem video cài trên Microsoft Edge',
-      videoUrl: YT_SEARCH('hướng dẫn cài trang web làm ứng dụng trên Microsoft Edge'),
+      videoQuery: 'cài trang web làm ứng dụng Microsoft Edge',
     },
     {
       id: 'desktop-safari',
-      label: 'Safari macOS',
+      label: 'Safari',
       steps: [
-        'Trên máy Mac (macOS Sonoma trở lên), mở trang web bằng Safari.',
-        'Trên thanh menu trên cùng chọn Tệp → "Thêm vào Dock...".',
-        'Bấm "Thêm" để gắn icon Ôn Đề Cương ngay trên thanh Dock.',
+        'Mở menu **Tệp** trên thanh menu macOS.',
+        'Chọn **Thêm vào Dock...**.',
+        'Bấm **Thêm**.',
       ],
-      videoLabel: 'Xem video thêm web vào Dock macOS Safari',
-      videoUrl: YT_SEARCH('hướng dẫn thêm trang web vào Dock Safari macOS'),
+      note: 'Yêu cầu macOS Sonoma trở lên.',
+      videoQuery: 'thêm trang web vào Dock Safari macOS',
+    },
+    {
+      id: 'desktop-firefox',
+      label: 'Firefox',
+      steps: [
+        'Firefox máy tính chưa hỗ trợ cài trang web thành ứng dụng riêng.',
+        'Lưu dấu trang hoặc mở bằng **Chrome** / **Edge** / **Safari** để cài.',
+      ],
     },
   ],
 };
 
+function renderStepText(step: string) {
+  const parts = step.split(/(\*\*[^*]+\*\*|→)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <kbd
+          key={i}
+          className="inline-block rounded-md border px-1.5 py-0.5 align-baseline font-sans text-[12.5px] font-semibold leading-none"
+          style={{
+            backgroundColor: 'var(--bg-surface)',
+            borderColor: 'var(--border-strong)',
+            color: 'var(--text-primary)',
+          }}
+        >
+          {part.slice(2, -2)}
+        </kbd>
+      );
+    }
+    if (part === '→') {
+      return (
+        <span key={i} className="mx-0.5 font-semibold" style={{ color: 'var(--text-muted)' }}>
+          →
+        </span>
+      );
+    }
+    return <span key={i}>{part}</span>;
+  });
+}
+
 function pickInitialBrowserId(platform: DevicePlatform, browser: string, isInApp: boolean): string {
   if (platform === 'ios') {
     if (isInApp) return 'ios-inapp';
-    if (browser === 'chrome' || browser === 'edge') return 'ios-chrome';
+    if (browser === 'chrome' || browser === 'edge' || browser === 'firefox') return 'ios-other';
     return 'ios-safari';
   }
   if (platform === 'android') {
     if (isInApp) return 'android-inapp';
     if (browser === 'samsung') return 'android-samsung';
-    if (browser === 'edge' || browser === 'coccoc' || browser === 'firefox') {
-      return 'android-edge-coccoc';
-    }
+    if (browser === 'edge' || browser === 'coccoc' || browser === 'firefox') return 'android-other';
     return 'android-chrome';
   }
   if (browser === 'edge') return 'desktop-edge';
   if (browser === 'safari') return 'desktop-safari';
+  if (browser === 'firefox') return 'desktop-firefox';
   return 'desktop-chrome';
 }
 
@@ -206,6 +218,19 @@ export function PwaInstallGuideModal({
   const [nativeInstallReady, setNativeInstallReady] = useState(() => canPromptPwaInstall());
   const [installing, setInstalling] = useState(false);
   const [installedOk, setInstalledOk] = useState(false);
+  const stepsContentRef = useRef<HTMLDivElement>(null);
+  const [stepsHeight, setStepsHeight] = useState<number | 'auto'>('auto');
+
+  useLayoutEffect(() => {
+    const el = stepsContentRef.current;
+    if (!el) return;
+    const measure = () => setStepsHeight(el.offsetHeight);
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [platform, browserId]);
 
   useEffect(() => {
     return subscribePwaInstallChange(() => {
@@ -238,42 +263,40 @@ export function PwaInstallGuideModal({
       if (outcome === 'accepted') {
         setInstalledOk(true);
         sfx.complete();
-        window.setTimeout(() => onClose(), 1200);
+        window.setTimeout(() => onClose(), 1000);
       }
     } finally {
       setInstalling(false);
     }
   }
 
+  const videoUrl = CUSTOM_ALL_DEVICES_VIDEO_URL || (activeGuide.videoQuery ? YT_SEARCH(activeGuide.videoQuery) : '');
+
   return (
     <div
-      className="animate-backdrop-fade fixed inset-0 z-50 flex items-end justify-center bg-black/55 p-2.5 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center p-2.5 sm:items-center sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Hướng dẫn cài đặt ứng dụng Ôn Đề Cương"
+      aria-label="Cài ứng dụng"
     >
       <div
-        className="surface-popover animate-modal-in max-h-[calc(100dvh-1.5rem)] w-full min-w-0 max-w-[min(32rem,calc(100vw-1.25rem))] overflow-y-auto overflow-x-hidden p-4 sm:max-h-[calc(100dvh-2.5rem)] sm:p-6"
+        className="animate-backdrop-fade pointer-events-none absolute inset-0 bg-black/35"
+        aria-hidden="true"
+      />
+      <div
+        className="surface-popover animate-modal-in relative z-10 max-h-[calc(100dvh-1.5rem)] w-full max-w-[460px] overflow-y-auto p-5 sm:max-h-[calc(100dvh-2.5rem)]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header with Brand Photo Icon */}
+        {/* Header */}
         <div
-          className="flex items-start justify-between gap-3 border-b pb-3.5"
+          className="flex items-center justify-between gap-3 border-b pb-3.5"
           style={{ borderColor: 'var(--border)' }}
         >
-          <div className="flex min-w-0 items-center gap-3">
-            <BrandMark size={40} />
-            <div className="min-w-0">
-              <h2 className="text-base font-extrabold leading-tight tracking-tight sm:text-xl">
-                Cài App Ôn Đề Cương
-              </h2>
-              <p className="mt-0.5 text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
-                Mở toàn màn hình · Học mượt khi mất mạng
-              </p>
-            </div>
+          <div className="flex min-w-0 items-center gap-2.5">
+            <BrandMark size={30} />
+            <h2 className="truncate text-base font-semibold">Cài ứng dụng</h2>
           </div>
-
           <button
             type="button"
             onClick={() => {
@@ -281,85 +304,60 @@ export function PwaInstallGuideModal({
               onClose();
             }}
             className="btn-secondary shrink-0 p-1.5"
-            aria-label="Đóng hướng dẫn cài đặt"
+            aria-label="Đóng"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="mt-4 space-y-4">
-          {/* Quick Benefits Strip */}
-          <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
-            <div className="surface-subtle flex min-w-0 items-center justify-center gap-1.5 px-2 py-2">
-              <WifiOff className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
-              <span>Học Offline</span>
-            </div>
-            <div className="surface-subtle flex min-w-0 items-center justify-center gap-1.5 px-2 py-2">
-              <Zap className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--warm)' }} />
-              <span>Mở như App</span>
-            </div>
-          </div>
-
-          {/* In-App Browser Alert (Zalo / Messenger / Facebook / TikTok) */}
+          {/* In-app browser warning */}
           {env.isInAppBrowser && (
             <div
-              className="flex items-start gap-2.5 rounded-xl border p-3 text-xs leading-relaxed sm:text-sm"
+              className="flex items-start gap-2.5 rounded-lg border px-3 py-2.5 text-xs leading-relaxed"
               style={{
                 borderColor: 'var(--warn)',
                 backgroundColor: 'var(--warn-soft)',
                 color: 'var(--text-primary)',
               }}
             >
-              <AlertTriangle
-                className="mt-0.5 h-4 w-4 shrink-0"
-                style={{ color: 'var(--warn)' }}
-              />
-              <div className="min-w-0">
-                <span className="font-bold" style={{ color: 'var(--warn)' }}>
-                  Bạn đang mở trong {env.inAppName}:
-                </span>{' '}
-                hãy bấm nút <strong>⋯ / ⋮</strong> ở góc màn hình rồi chọn{' '}
-                <strong>
-                  {env.platform === 'ios' ? 'Mở bằng Safari' : 'Mở bằng Chrome'}
-                </strong>{' '}
-                để cài đặt được nhé!
-              </div>
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--warn)' }} />
+              <span>
+                Đang mở trong <strong>{env.inAppName}</strong>. Mở bằng{' '}
+                <strong>{env.platform === 'ios' ? 'Safari' : 'Chrome'}</strong> để cài.
+              </span>
             </div>
           )}
 
-          {/* 1-Tap Native Install CTA (when supported by browser) */}
+          {/* Direct native install button (Chromium) */}
           {nativeInstallReady && !installedOk && (
             <button
               type="button"
               disabled={installing}
               onClick={handleNativeInstall}
-              className="btn-primary flex w-full items-center justify-center gap-2 px-4 py-3 text-sm font-bold"
+              className="btn-primary flex w-full items-center justify-center gap-2 px-4 py-2.5 text-sm"
             >
-              <Download className="h-4.5 w-4.5 shrink-0" />
-              {installing ? 'Đang mở hộp thoại cài đặt...' : 'Cài đặt ứng dụng ngay (1 chạm)'}
+              <Download className="h-4 w-4 shrink-0" />
+              {installing ? 'Đang mở...' : 'Cài đặt ngay'}
             </button>
           )}
 
           {installedOk && (
             <div
-              className="flex items-center justify-center gap-2 rounded-xl border p-3 text-sm font-bold"
+              className="flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium"
               style={{
                 borderColor: 'var(--ok)',
                 backgroundColor: 'var(--ok-soft)',
                 color: 'var(--ok)',
               }}
             >
-              <CheckCircle2 className="h-5 w-5 shrink-0" />
-              Đã cài đặt thành công! Bạn có thể mở từ màn hình chính.
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
+              Đã cài đặt.
             </div>
           )}
 
-          {/* Platform Switcher: iPhone / Android / Desktop */}
+          {/* Platform & Browser selectors */}
           <div className="space-y-2.5">
-            <div className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
-              Chọn thiết bị và trình duyệt:
-            </div>
-
             <SlidingSegmentedControl
               value={platform}
               onChange={handlePlatformChange}
@@ -371,9 +369,7 @@ export function PwaInstallGuideModal({
                   label: (
                     <>
                       <Smartphone className="h-3.5 w-3.5 shrink-0" />
-                      <span>
-                        iPhone<span className="hidden sm:inline"> / iPad</span>
-                      </span>
+                      <span>iOS</span>
                     </>
                   ),
                 },
@@ -398,7 +394,6 @@ export function PwaInstallGuideModal({
               ]}
             />
 
-            {/* Browser Sub-Tabs */}
             <div className="flex flex-wrap gap-1.5">
               {guides.map((g) => {
                 const selected = g.id === activeGuide.id;
@@ -410,80 +405,86 @@ export function PwaInstallGuideModal({
                       sfx.select();
                       setBrowserId(g.id);
                     }}
-                    className="btn-secondary flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+                    className="cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors"
                     style={{
                       borderColor: selected ? 'var(--accent)' : 'var(--border)',
-                      backgroundColor: selected ? 'var(--accent-soft)' : 'var(--bg-subtle)',
-                      color: selected ? 'var(--accent)' : 'var(--text-primary)',
-                      boxShadow: 'none',
+                      backgroundColor: selected ? 'var(--accent-soft)' : 'transparent',
+                      color: selected ? 'var(--accent)' : 'var(--text-secondary)',
                     }}
                   >
-                    <span>{g.label}</span>
-                    {g.badge && (
-                      <span
-                        className="rounded px-1 py-0.2 text-[10px] font-bold"
-                        style={{
-                          backgroundColor: selected ? 'var(--accent)' : 'var(--bg-surface)',
-                          color: selected ? 'var(--accent-text)' : 'var(--text-secondary)',
-                        }}
-                      >
-                        {g.badge}
-                      </span>
-                    )}
+                    {g.label}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Step-by-Step Instructions Card */}
-          <div className="surface-subtle space-y-2.5 p-3.5">
-            {activeGuide.steps.map((step, i) => (
-              <div key={i} className="flex items-start gap-2.5 text-sm leading-snug">
-                <span
-                  className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-extrabold tabular-nums"
-                  style={{
-                    backgroundColor: 'var(--accent)',
-                    color: 'var(--accent-text)',
-                  }}
-                >
-                  {i + 1}
-                </span>
-                <span className="min-w-0 flex-1 break-words">{step}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* Video Tutorial CTA Buttons */}
-          <div className="space-y-2">
-            <a
-              href={activeGuide.videoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => sfx.click()}
-              className="btn-primary flex w-full items-center justify-center gap-2 px-3.5 py-2.5 text-center text-sm font-bold leading-snug no-underline"
-            >
-              <PlayCircle className="h-4.5 w-4.5 shrink-0" />
-              <span>{activeGuide.videoLabel}</span>
-              <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-85" />
-            </a>
-
-            <a
-              href={ALL_DEVICES_VIDEO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => sfx.click()}
-              className="btn-secondary flex w-full items-center justify-center gap-2 px-3 py-2 text-center text-xs font-semibold leading-snug no-underline sm:text-sm"
-            >
-              <PlayCircle className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
-              <span>Video hướng dẫn cho mọi thiết bị và trình duyệt</span>
-              <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-75" />
-            </a>
-          </div>
-
-          {/* Footer Dismiss Controls */}
+          {/* Steps with smooth animated height expand/collapse */}
           <div
-            className="flex flex-wrap items-center justify-between gap-2 border-t pt-3.5"
+            className="overflow-hidden rounded-lg border"
+            style={{
+              height: stepsHeight === 'auto' ? 'auto' : `${stepsHeight}px`,
+              transition: 'height 260ms cubic-bezier(0.22, 1, 0.36, 1)',
+              borderColor: 'var(--border)',
+              backgroundColor: 'var(--bg-subtle)',
+            }}
+          >
+            <div ref={stepsContentRef} className="p-3.5">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={`${platform}-${activeGuide.id}`}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.16, ease: T3_EASE }}
+                  className="space-y-3"
+                >
+                  <ol className="m-0 list-none space-y-3 p-0">
+                    {activeGuide.steps.map((step, i) => (
+                      <li key={i} className="flex items-start gap-2.5 text-sm leading-relaxed">
+                        <span
+                          className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-semibold tabular-nums"
+                          style={{
+                            backgroundColor: 'var(--accent)',
+                            color: 'var(--accent-text)',
+                          }}
+                        >
+                          {i + 1}
+                        </span>
+                        <span className="min-w-0 flex-1" style={{ color: 'var(--text-secondary)' }}>
+                          {renderStepText(step)}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+
+                  {activeGuide.note && (
+                    <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                      {activeGuide.note}
+                    </p>
+                  )}
+
+                  {videoUrl && (
+                    <a
+                      href={videoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => sfx.click()}
+                      className="inline-flex items-center gap-1 text-xs font-medium no-underline hover:underline"
+                      style={{ color: 'var(--accent)' }}
+                    >
+                      Xem hướng dẫn video
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* Footer */}
+          <div
+            className="flex items-center justify-between gap-2 border-t pt-3.5"
             style={{ borderColor: 'var(--border)' }}
           >
             {isAutoPrompt && onDismissForever ? (
@@ -493,15 +494,13 @@ export function PwaInstallGuideModal({
                   sfx.click();
                   onDismissForever();
                 }}
-                className="cursor-pointer border-0 bg-transparent px-1 py-1.5 text-xs font-semibold hover:underline"
+                className="cursor-pointer border-0 bg-transparent px-1 py-1 text-xs font-medium hover:underline"
                 style={{ color: 'var(--text-muted)' }}
               >
                 Không hiện lại
               </button>
             ) : (
-              <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                Mở lại trong Cài đặt
-              </span>
+              <span />
             )}
 
             <button
@@ -510,9 +509,9 @@ export function PwaInstallGuideModal({
                 sfx.click();
                 onClose();
               }}
-              className="btn-secondary px-4 py-2 text-sm font-semibold"
+              className="btn-secondary px-4 py-1.5 text-sm"
             >
-              {isAutoPrompt ? 'Để sau, vào học ngay' : 'Đóng'}
+              {isAutoPrompt ? 'Để sau' : 'Đóng'}
             </button>
           </div>
         </div>

@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import type { BackdropPresetId } from '../types';
+import { getCachedAppleEmojiImage, isEmojiToken } from '../utils/appleEmoji';
 import { MATRIX_CODE_GLYPHS, resolveBackdropConfig } from '../utils/backdropThemes';
+import { SnowfallBackground } from './SnowfallBackground';
 
 interface AmbientBackdropProps {
   theme: 'light' | 'dark';
@@ -94,6 +96,8 @@ export function AmbientBackdrop({
 }: AmbientBackdropProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
+  const isChristmas = backdropPreset === 'christmas';
+
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -103,6 +107,7 @@ export function AmbientBackdrop({
     if (!ctx) return;
 
     if (
+      isChristmas ||
       config.mode === 'none' ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
@@ -119,8 +124,25 @@ export function AmbientBackdrop({
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, isMatrix ? 1.5 : 2);
     let matrixCols: MatrixColumn[] = [];
+    const matrixAlphaCurves = new Map<number, Float32Array>();
+    function getAlphaCurve(len: number): Float32Array {
+      let curve = matrixAlphaCurves.get(len);
+      if (!curve) {
+        curve = new Float32Array(len);
+        for (let k = 0; k < len; k++) {
+          curve[k] = Math.pow(1 - k / len, 1.35);
+        }
+        matrixAlphaCurves.set(len, curve);
+      }
+      return curve;
+    }
+    const matrixFonts = [
+      `700 13px ${MONO_FONT}`,
+      `700 15px ${MONO_FONT}`,
+      `700 17px ${MONO_FONT}`,
+    ];
 
     function resize() {
       if (!canvas || !ctx) return;
@@ -243,27 +265,32 @@ export function AmbientBackdrop({
           softenCenter && col.x > sideGutter && col.x < width - sideGutter;
         const bandFactor = inCenterBand ? 0.5 : 1;
         const boost = nearPointer ? 1.28 : 1;
+        const colBaseAlpha = col.baseAlpha * bandFactor * boost;
+        const curve = getAlphaCurve(col.trailLen);
 
-        ctx.font = `700 ${col.fontSize}px ${MONO_FONT}`;
+        ctx.font = matrixFonts[c % 3];
 
-        for (let k = 0; k < col.trailLen; k++) {
+        // Draw trail glyphs with a single fillStyle assignment per column
+        ctx.fillStyle = col.useAccent ? accentColor : matrixTrailColor;
+        for (let k = 1; k < col.trailLen; k++) {
           const gy = col.y - k * col.stepY;
           if (gy < -col.stepY || gy > height + col.stepY) continue;
 
-          const ratio = 1 - k / col.trailLen;
-          const alpha = Math.min(
-            0.95,
-            col.baseAlpha * bandFactor * boost * Math.pow(ratio, 1.35)
-          );
+          const alpha = Math.min(0.95, colBaseAlpha * curve[k]);
           if (alpha < 0.025) continue;
 
-          ctx.globalAlpha = k === 0 ? Math.min(0.95, alpha * 1.35) : alpha;
-          if (k === 0) {
-            ctx.fillStyle = col.useAccent ? accentColor : matrixHeadColor;
-          } else {
-            ctx.fillStyle = col.useAccent ? accentColor : matrixTrailColor;
-          }
+          ctx.globalAlpha = alpha;
           ctx.fillText(col.glyphs[k], col.x, gy);
+        }
+
+        // Draw head glyph separately
+        if (col.y >= -col.stepY && col.y <= height + col.stepY) {
+          const headAlpha = Math.min(0.95, colBaseAlpha * 1.35);
+          if (headAlpha >= 0.025) {
+            ctx.globalAlpha = headAlpha;
+            ctx.fillStyle = col.useAccent ? accentColor : matrixHeadColor;
+            ctx.fillText(col.glyphs[0], col.x, col.y);
+          }
         }
       }
       ctx.globalAlpha = 1;
@@ -372,28 +399,38 @@ export function AmbientBackdrop({
         } else {
           const isTextToken =
             config.mode === 'symbol' || ASCII_CODE_OR_MATH_RE.test(p.token);
-          const fontSize =
-            isTextToken && p.token.length >= 4
-              ? Math.round(p.size * 0.72)
-              : isTextToken && p.token.length >= 3
-              ? Math.round(p.size * 0.8)
-              : Math.round(p.size);
-          const fontFamily = isTextToken
-            ? isCodeMode
-              ? MONO_FONT
-              : SYMBOL_FONT
-            : EMOJI_FONT;
+          const appleImg =
+            !isTextToken && isEmojiToken(p.token)
+              ? getCachedAppleEmojiImage(p.token)
+              : null;
 
-          ctx.font = `${isTextToken ? '700 ' : ''}${fontSize}px ${fontFamily}`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-
-          if (isHacker && isTextToken) {
-            ctx.fillStyle = p.useAccent ? hackerPrimaryColor : accentColor;
+          if (appleImg) {
+            const drawSize = Math.round(p.size);
+            ctx.drawImage(appleImg, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
           } else {
-            ctx.fillStyle = p.useAccent ? accentColor : mutedColor;
+            const fontSize =
+              isTextToken && p.token.length >= 4
+                ? Math.round(p.size * 0.72)
+                : isTextToken && p.token.length >= 3
+                ? Math.round(p.size * 0.8)
+                : Math.round(p.size);
+            const fontFamily = isTextToken
+              ? isCodeMode
+                ? MONO_FONT
+                : SYMBOL_FONT
+              : EMOJI_FONT;
+
+            ctx.font = `${isTextToken ? '700 ' : ''}${fontSize}px ${fontFamily}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            if (isHacker && isTextToken) {
+              ctx.fillStyle = p.useAccent ? hackerPrimaryColor : accentColor;
+            } else {
+              ctx.fillStyle = p.useAccent ? accentColor : mutedColor;
+            }
+            ctx.fillText(p.token, 0, 0);
           }
-          ctx.fillText(p.token, 0, 0);
         }
 
         ctx.restore();
@@ -409,7 +446,7 @@ export function AmbientBackdrop({
       window.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [theme, accentKey, backdropPreset, customBackdropIcons]);
+  }, [theme, accentKey, backdropPreset, customBackdropIcons, isChristmas]);
 
   return (
     <div
@@ -420,8 +457,12 @@ export function AmbientBackdrop({
       <div className="studio-dot-grid absolute inset-0" />
       {/* Subtle top-edge horizon depth */}
       <div className="studio-horizon-tint absolute inset-x-0 top-0 h-[340px]" />
-      {/* Themed floating particles / falling code rain */}
-      <canvas ref={canvasRef} className="absolute inset-0" />
+      {/* Bundui snowfall animation for Christmas theme, otherwise themed particles / code rain */}
+      {isChristmas ? (
+        <SnowfallBackground theme={theme} />
+      ) : (
+        <canvas ref={canvasRef} className="absolute inset-0" />
+      )}
     </div>
   );
 }

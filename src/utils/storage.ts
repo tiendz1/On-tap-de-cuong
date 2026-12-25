@@ -11,6 +11,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
   customAccentHex: '#2563eb',
   backdropPreset: 'none',
   customBackdropIcons: '❄️ 🎄 ⭐ ✨',
+  cardBlur: true,
+  reduceEffects: false,
   soundEnabled: true,
   soundVolume: 0.7,
   geminiApiKey: '',

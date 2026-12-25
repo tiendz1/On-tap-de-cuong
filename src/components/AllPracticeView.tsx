@@ -97,7 +97,14 @@ export function AllPracticeView({
   const [filterFlagged, setFilterFlagged] = useState(false);
   const [isShuffled, setIsShuffled] = useState(false);
   const [shuffleTick, setShuffleTick] = useState(0);
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() => {
+    const total =
+      deck.mcq.length + deck.trueFalse.length + deck.shortAnswer.length + deck.essay.length;
+    if (initialQuestionNumber && initialQuestionNumber >= 1 && initialQuestionNumber <= total) {
+      return initialQuestionNumber - 1;
+    }
+    return 0;
+  });
 
   // Per-question session states
   const [mcqSelected, setMcqSelected] = useState<Record<string, OptionKey>>({});
@@ -116,10 +123,12 @@ export function AllPracticeView({
   const [burstKey, setBurstKey] = useState(0);
   const [burstId, setBurstId] = useState<string | null>(null);
 
-  const syncedDeckIdRef = useRef<string | null>(null);
+  const syncedDeckIdRef = useRef<string>(deck.id);
+  const syncedDeckRef = useRef<StudyDeck>(deck);
 
-  // Reset cleanly when switching decks
+  // Reset cleanly only when switching to a different deck (skip redundant initial mount reset)
   useEffect(() => {
+    if (syncedDeckIdRef.current === deck.id) return;
     const initial = buildInitialItems(deck);
     setWorkingItems(initial);
     setIsShuffled(false);
@@ -142,11 +151,13 @@ export function AllPracticeView({
       setIndex(0);
     }
     syncedDeckIdRef.current = deck.id;
+    syncedDeckRef.current = deck;
   }, [deck.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Keep synced if same deck edits question count
+  // Keep synced only if the same deck object actually changed
   useEffect(() => {
-    if (syncedDeckIdRef.current === deck.id && !isShuffled) {
+    if (syncedDeckIdRef.current === deck.id && syncedDeckRef.current !== deck && !isShuffled) {
+      syncedDeckRef.current = deck;
       setWorkingItems(buildInitialItems(deck));
     }
   }, [deck, isShuffled]);
@@ -301,6 +312,21 @@ export function AllPracticeView({
     setBurstId(null);
   }
 
+  function handleUnshuffle() {
+    sfx.click();
+    setWorkingItems(buildInitialItems(deck));
+    setIsShuffled(false);
+    setShuffleTick((t) => t + 1);
+    setIndex(0);
+    setMcqSelected({});
+    setTfAnswers({});
+    setTfChecked({});
+    setSaResults({});
+    setEssayEvals({});
+    setStreak(0);
+    setBurstId(null);
+  }
+
   function handleReset() {
     sfx.click();
     setWorkingItems(buildInitialItems(deck));
@@ -371,7 +397,7 @@ export function AllPracticeView({
       <motion.div
         key={`${item.key}-${shuffleTick}`}
         {...(viewMode === 'single' ? T3_QUESTION_MOTION : {})}
-        className="surface-card p-5 sm:p-6"
+        className={`surface-card p-5 sm:p-6${viewMode === 'list' ? ' list-card-virtual' : ''}`}
       >
         {/* Clean Things 3 Question Header */}
         <div className="mb-3 flex flex-wrap items-start justify-between gap-2.5">
@@ -797,52 +823,57 @@ export function AllPracticeView({
                 <span>
                   Thang điểm {q.maxPoints} điểm · {q.ideaPoints.length} ý trọng tâm
                 </span>
-                <div className="flex items-center gap-3 tabular-nums">
-                  <span>{wordCount} từ</span>
+                <div className="flex items-center gap-2 tabular-nums">
+                  <span className="mr-1">{wordCount} từ</span>
                   {q.ideaPoints.length > 0 && (
-                    <button
-                      type="button"
+                    <IconTooltipButton
+                      tooltip={showHints ? 'Ẩn gợi ý' : 'Gợi ý'}
+                      active={showHints}
                       onClick={() => {
                         sfx.select();
                         setEssayShowHints((prev) => ({ ...prev, [q.id]: !prev[q.id] }));
                       }}
-                      className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 font-medium"
-                      style={{ color: 'var(--accent)' }}
                     >
-                      <Lightbulb className="h-3.5 w-3.5" />
-                      {showHints ? 'Ẩn gợi ý ý' : 'Gợi ý ý'}
-                    </button>
+                      <Lightbulb className="h-4 w-4" />
+                    </IconTooltipButton>
                   )}
                   {q.modelAnswer && (
-                    <button
-                      type="button"
+                    <IconTooltipButton
+                      tooltip={showModel ? 'Ẩn đáp án mẫu' : 'Đáp án mẫu'}
+                      active={showModel}
                       onClick={() => {
                         sfx.select();
                         setEssayShowModel((prev) => ({ ...prev, [q.id]: !prev[q.id] }));
                       }}
-                      className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 font-medium"
-                      style={{ color: 'var(--text-secondary)' }}
                     >
-                      {showModel ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                      {showModel ? 'Ẩn đáp án mẫu' : 'Đáp án mẫu'}
-                    </button>
+                      {showModel ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </IconTooltipButton>
                   )}
                 </div>
               </div>
 
               <AnimatePresence initial={false}>
                 {showHints && (
-                  <motion.div {...T3_REVEAL_MOTION} className="surface-subtle p-3.5 text-sm">
-                    <ul className="m-0 list-disc space-y-1 pl-5" style={{ color: 'var(--text-secondary)' }}>
-                      {q.ideaPoints.map((pt, idx) => (
-                        <li key={pt.id}>
-                          <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
-                            Ý {idx + 1}{pt.section ? ` (${pt.section})` : ''}:
-                          </span>{' '}
-                          {pt.keywords.map((k) => k.split('|')[0]).join(' · ')}
-                        </li>
-                      ))}
-                    </ul>
+                  <motion.div
+                    key="essay-hints"
+                    initial={{ height: 0, opacity: 0, y: -4 }}
+                    animate={{ height: 'auto', opacity: 1, y: 0 }}
+                    exit={{ height: 0, opacity: 0, y: -4 }}
+                    transition={{ duration: 0.22, ease: T3_EASE }}
+                    className="overflow-hidden"
+                  >
+                    <div className="surface-subtle p-3.5 text-sm">
+                      <ul className="m-0 list-disc space-y-1 pl-5" style={{ color: 'var(--text-secondary)' }}>
+                        {q.ideaPoints.map((pt, idx) => (
+                          <li key={pt.id}>
+                            <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
+                              Ý {idx + 1}{pt.section ? ` (${pt.section})` : ''}:
+                            </span>{' '}
+                            {pt.keywords.map((k) => k.split('|')[0]).join(' · ')}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -870,14 +901,22 @@ export function AllPracticeView({
               <AnimatePresence initial={false}>
                 {showModel && q.modelAnswer && (
                   <motion.div
-                    {...T3_REVEAL_MOTION}
-                    className="rounded-lg border p-4 text-sm leading-relaxed"
-                    style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-subtle)' }}
+                    key="essay-model"
+                    initial={{ height: 0, opacity: 0, y: -4 }}
+                    animate={{ height: 'auto', opacity: 1, y: 0 }}
+                    exit={{ height: 0, opacity: 0, y: -4 }}
+                    transition={{ duration: 0.24, ease: T3_EASE }}
+                    className="overflow-hidden"
                   >
-                    <div className="mb-1 text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--accent)' }}>
-                      Đáp án mẫu tham khảo
+                    <div
+                      className="rounded-lg border p-4 text-sm leading-relaxed"
+                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-subtle)' }}
+                    >
+                      <div className="mb-1 text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--accent)' }}>
+                        Đáp án mẫu tham khảo
+                      </div>
+                      <RichText text={q.modelAnswer} preserveNewlines />
                     </div>
-                    <RichText text={q.modelAnswer} preserveNewlines />
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -937,6 +976,17 @@ export function AllPracticeView({
     );
   }
 
+  const navItems = useMemo(
+    () =>
+      orderedItems.map((item, idx) => ({
+        id: item.key,
+        label: idx + 1,
+        status: getItemStatus(item),
+      })),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [orderedItems, mcqSelected, tfChecked, tfAnswers, saResults, essayEvals]
+  );
+
   return (
     <div className="space-y-5">
       <div className="flex flex-col gap-3 border-b pb-4" style={{ borderColor: 'var(--border)' }}>
@@ -954,9 +1004,9 @@ export function AllPracticeView({
           style={{ backgroundColor: 'var(--bg-subtle)' }}
         >
           <motion.div
-            className="h-full rounded-full"
-            initial={{ width: 0 }}
-            animate={{ width: `${sessionStats.pct}%` }}
+            className="h-full w-full origin-left rounded-full"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: sessionStats.pct / 100 }}
             transition={{ duration: 0.35, ease: T3_EASE }}
             style={{
               backgroundColor:
@@ -990,9 +1040,10 @@ export function AllPracticeView({
             </button>
 
             <IconTooltipButton
-              tooltip="Trộn toàn bộ"
+              tooltip={isShuffled ? 'Giữ 1.5s về thứ tự gốc' : 'Trộn toàn bộ'}
               active={isShuffled}
               onClick={handleShuffle}
+              onHold={isShuffled ? handleUnshuffle : undefined}
             >
               <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
             </IconTooltipButton>
@@ -1026,26 +1077,40 @@ export function AllPracticeView({
         <div className="surface-card p-8 text-center text-base" style={{ color: 'var(--text-secondary)' }}>
           Chưa có câu nào được đánh dấu. Bỏ bộ lọc để xem toàn bộ đề.
         </div>
-      ) : viewMode === 'single' && currentItem ? (
-        <div className="space-y-4">
-          <QuestionNavBar
-            items={orderedItems.map((item, idx) => ({
-              id: item.key,
-              label: idx + 1,
-              status: getItemStatus(item),
-            }))}
-            currentIndex={safeIndex}
-            onSelectIndex={setIndex}
-          />
-
-          <AnimatePresence mode="wait" initial={false}>
-            {renderUnifiedCard(currentItem, safeIndex)}
-          </AnimatePresence>
-        </div>
       ) : (
-        <div className="space-y-4">
-          {orderedItems.map((item, idx) => renderUnifiedCard(item, idx))}
-        </div>
+        <AnimatePresence mode="wait" initial={false}>
+          {viewMode === 'single' && currentItem ? (
+            <motion.div
+              key="mode-single"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18, ease: T3_EASE }}
+              className="space-y-4"
+            >
+              <QuestionNavBar
+                items={navItems}
+                currentIndex={safeIndex}
+                onSelectIndex={setIndex}
+              />
+
+              <AnimatePresence mode="wait" initial={false}>
+                {renderUnifiedCard(currentItem, safeIndex)}
+              </AnimatePresence>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="mode-list"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18, ease: T3_EASE }}
+              className="space-y-4"
+            >
+              {orderedItems.map((item, idx) => renderUnifiedCard(item, idx))}
+            </motion.div>
+          )}
+        </AnimatePresence>
       )}
     </div>
   );

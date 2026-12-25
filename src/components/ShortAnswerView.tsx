@@ -106,6 +106,18 @@ export function ShortAnswerView({
     setStreak(0);
   }
 
+  function handleUnshuffle() {
+    sfx.click();
+    setWorkingQuestions(questions);
+    setIsShuffled(false);
+    setShuffleTick((t) => t + 1);
+    setIndex(0);
+    setInputVal('');
+    setShowHint(false);
+    setResult(null);
+    setStreak(0);
+  }
+
   if (workingQuestions.length === 0) {
     return (
       <div className="surface-card p-8 text-center">
@@ -185,9 +197,10 @@ export function ShortAnswerView({
           </button>
 
           <IconTooltipButton
-            tooltip="Trộn câu, ý"
+            tooltip={isShuffled ? 'Giữ 1.5s về thứ tự gốc' : 'Trộn câu, ý'}
             active={isShuffled}
             onClick={handleShuffle}
+            onHold={isShuffled ? handleUnshuffle : undefined}
           >
             <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
           </IconTooltipButton>

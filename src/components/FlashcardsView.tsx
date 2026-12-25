@@ -50,6 +50,15 @@ export function FlashcardsView({
     setFlipped(false);
   }
 
+  function handleUnshuffle() {
+    sfx.click();
+    setWorkingCards(cards);
+    setIsShuffled(false);
+    setShuffleTick((t) => t + 1);
+    setIndex(0);
+    setFlipped(false);
+  }
+
   const visibleCards = useMemo(() => {
     if (!onlyDue) return workingCards;
     return workingCards.filter((c) => isCardDue(progress.srs[c.id]));
@@ -131,9 +140,10 @@ export function FlashcardsView({
 
             {cards.length > 1 && (
               <IconTooltipButton
-                tooltip="Trộn thẻ"
+                tooltip={isShuffled ? 'Giữ 1.5s về thứ tự gốc' : 'Trộn thẻ'}
                 active={isShuffled}
                 onClick={handleShuffle}
+                onHold={isShuffled ? handleUnshuffle : undefined}
               >
                 <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
               </IconTooltipButton>

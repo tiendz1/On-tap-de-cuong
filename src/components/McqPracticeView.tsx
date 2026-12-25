@@ -8,7 +8,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { DeckProgress, McqQuestion, OptionKey } from '../types';
-import { T3_QUESTION_MOTION, T3_REVEAL_MOTION } from '../utils/motion';
+import { T3_EASE, T3_QUESTION_MOTION, T3_REVEAL_MOTION } from '../utils/motion';
 import { sfx } from '../utils/sfx';
 import { shuffleMcqQuestions } from '../utils/shuffle';
 import { CelebrationBurst } from './CelebrationBurst';
@@ -132,6 +132,17 @@ export function McqPracticeView({
     setCorrectStreak(0);
   }
 
+  function handleUnshuffle() {
+    sfx.click();
+    setWorkingQuestions(questions);
+    setIsShuffled(false);
+    setShuffleTick((t) => t + 1);
+    setIndex(0);
+    setSelectedMap({});
+    setBurstTarget(null);
+    setCorrectStreak(0);
+  }
+
   function handleResetSession() {
     sfx.click();
     setSelectedMap({});
@@ -200,7 +211,7 @@ export function McqPracticeView({
       <motion.div
         key={`${q.id}-${shuffleTick}`}
         {...(viewMode === 'single' ? T3_QUESTION_MOTION : {})}
-        className="surface-card p-5 sm:p-6"
+        className={`surface-card p-5 sm:p-6${viewMode === 'list' ? ' list-card-virtual' : ''}`}
       >
         <div className="mb-3 flex items-start justify-between gap-3">
           <div className="text-sm font-semibold tabular-nums" style={{ color: 'var(--accent)' }}>
@@ -366,9 +377,10 @@ export function McqPracticeView({
             </button>
 
             <IconTooltipButton
-              tooltip="Trộn câu, đáp án"
+              tooltip={isShuffled ? 'Giữ 1.5s về thứ tự gốc' : 'Trộn câu, đáp án'}
               active={isShuffled}
               onClick={handleShuffle}
+              onHold={isShuffled ? handleUnshuffle : undefined}
             >
               <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
             </IconTooltipButton>
@@ -402,29 +414,47 @@ export function McqPracticeView({
         <div className="surface-card p-8 text-center text-base" style={{ color: 'var(--text-secondary)' }}>
           Chưa có câu nào được đánh dấu. Bỏ bộ lọc để xem toàn bộ câu hỏi.
         </div>
-      ) : viewMode === 'single' && currentQ ? (
-        <div className="space-y-4">
-          <QuestionNavBar
-            items={orderedQuestions.map((q, idx) => {
-              const ans = selectedMap[q.id];
-              return {
-                id: q.id,
-                label: q.number || idx + 1,
-                status: ans ? (ans === q.correctKey ? 'correct' : 'wrong') : 'idle',
-              };
-            })}
-            currentIndex={safeIndex}
-            onSelectIndex={setIndex}
-          />
-
-          <AnimatePresence mode="wait" initial={false}>
-            {renderQuestionCard(currentQ, safeIndex)}
-          </AnimatePresence>
-        </div>
       ) : (
-        <div className="space-y-4">
-          {orderedQuestions.map((q, idx) => renderQuestionCard(q, idx))}
-        </div>
+        <AnimatePresence mode="wait" initial={false}>
+          {viewMode === 'single' && currentQ ? (
+            <motion.div
+              key="mode-single"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18, ease: T3_EASE }}
+              className="space-y-4"
+            >
+              <QuestionNavBar
+                items={orderedQuestions.map((q, idx) => {
+                  const ans = selectedMap[q.id];
+                  return {
+                    id: q.id,
+                    label: q.number || idx + 1,
+                    status: ans ? (ans === q.correctKey ? 'correct' : 'wrong') : 'idle',
+                  };
+                })}
+                currentIndex={safeIndex}
+                onSelectIndex={setIndex}
+              />
+
+              <AnimatePresence mode="wait" initial={false}>
+                {renderQuestionCard(currentQ, safeIndex)}
+              </AnimatePresence>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="mode-list"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18, ease: T3_EASE }}
+              className="space-y-4"
+            >
+              {orderedQuestions.map((q, idx) => renderQuestionCard(q, idx))}
+            </motion.div>
+          )}
+        </AnimatePresence>
       )}
     </div>
   );

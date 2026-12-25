@@ -317,11 +317,13 @@ export function OutlineView({
                           </div>
                         ))}
                       </div>
-                      <div
-                        className={`spoiler-answer mt-2 text-sm font-semibold ${hideAnswers ? 'spoiler-hidden' : ''}`}
-                        style={{ color: 'var(--accent)' }}
-                      >
-                        Đáp án: {q.correctKey}. <RichText text={ans?.text} />
+                      <div className="mt-2">
+                        <span
+                          className={`spoiler-answer inline-block max-w-full text-sm font-semibold ${hideAnswers ? 'spoiler-hidden' : ''}`}
+                          style={{ color: 'var(--accent)' }}
+                        >
+                          Đáp án: {q.correctKey}. <RichText text={ans?.text} />
+                        </span>
                       </div>
                     </div>
                   );
@@ -381,11 +383,13 @@ export function OutlineView({
                       <RichText text={q.prompt} preserveNewlines />
                     </div>
                     <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
-                    <div
-                      className={`spoiler-answer mt-1 text-sm font-semibold ${hideAnswers ? 'spoiler-hidden' : ''}`}
-                      style={{ color: 'var(--accent)' }}
-                    >
-                      Đáp án: <RichText text={q.acceptedAnswers.join(' / ')} />
+                    <div className="mt-1">
+                      <span
+                        className={`spoiler-answer inline-block max-w-full text-sm font-semibold ${hideAnswers ? 'spoiler-hidden' : ''}`}
+                        style={{ color: 'var(--accent)' }}
+                      >
+                        Đáp án: <RichText text={q.acceptedAnswers.join(' / ')} />
+                      </span>
                     </div>
                   </div>
                 ))}
@@ -403,11 +407,13 @@ export function OutlineView({
                       Câu {q.number}. <RichText text={q.prompt} />
                     </div>
                     <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
-                    <div
-                      className={`spoiler-answer text-base leading-relaxed ${hideAnswers ? 'spoiler-hidden' : ''}`}
-                      style={{ color: 'var(--text-secondary)' }}
-                    >
-                      <RichText text={q.modelAnswer} preserveNewlines />
+                    <div>
+                      <span
+                        className={`spoiler-answer inline-block max-w-full text-base leading-relaxed ${hideAnswers ? 'spoiler-hidden' : ''}`}
+                        style={{ color: 'var(--text-secondary)' }}
+                      >
+                        <RichText text={q.modelAnswer} preserveNewlines />
+                      </span>
                     </div>
                   </div>
                 ))}

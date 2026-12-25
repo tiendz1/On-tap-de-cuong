@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pause, Play, RotateCcw, Timer } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronDown, ChevronUp, Pause, Play, RotateCcw, Timer } from 'lucide-react';
+import { T3_EASE } from '../utils/motion';
 import { sfx } from '../utils/sfx';
 import { SlidingSegmentedControl } from './SlidingSegmentedControl';
 
@@ -17,9 +19,8 @@ export function PomodoroControl({
   const [phase, setPhase] = useState<'focus' | 'break'>('focus');
   const [secondsLeft, setSecondsLeft] = useState(focusMinutes * 60);
   const [running, setRunning] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const elapsedFocusSecRef = useRef(0);
-  const popoverRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!running) {
@@ -51,87 +52,135 @@ export function PomodoroControl({
     return () => window.clearInterval(id);
   }, [running, phase, focusMinutes, breakMinutes, onMinuteCompleted]);
 
-  useEffect(() => {
-    function handleOutside(e: MouseEvent) {
-      if (popoverRef.current && !popoverRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    }
-    if (open) document.addEventListener('mousedown', handleOutside);
-    return () => document.removeEventListener('mousedown', handleOutside);
-  }, [open]);
-
   const mins = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
   const secs = String(secondsLeft % 60).padStart(2, '0');
 
   return (
-    <div className="relative" ref={popoverRef}>
+    <div
+      className="overflow-hidden rounded-xl border"
+      style={{
+        borderColor: running ? 'var(--accent)' : 'var(--border)',
+        backgroundColor: 'var(--bg-surface)',
+      }}
+    >
       <button
         type="button"
         onClick={() => {
           sfx.click();
-          setOpen((o) => !o);
+          setExpanded((o) => !o);
         }}
-        className="btn-secondary flex h-9 w-full items-center gap-2 px-3 text-sm tabular-nums"
-        title="Đồng hồ Pomodoro tập trung học tập"
+        aria-expanded={expanded}
+        className="flex h-9 w-full cursor-pointer items-center justify-between gap-2 border-0 bg-transparent px-3 text-sm font-medium transition-colors hover:bg-[var(--bg-subtle)]"
+        style={{ color: 'var(--text-primary)' }}
       >
-        <Timer className="h-4 w-4 shrink-0" style={{ color: running ? 'var(--accent)' : 'var(--text-secondary)' }} />
-        <span>Pomodoro {mins}:{secs}</span>
+        <span className="flex items-center gap-2">
+          <Timer
+            className="h-4 w-4 shrink-0"
+            style={{ color: running ? 'var(--accent)' : 'var(--text-secondary)' }}
+          />
+          <span>Pomodoro</span>
+        </span>
+        {expanded ? (
+          <ChevronDown className="h-4 w-4 shrink-0" style={{ color: 'var(--text-muted)' }} />
+        ) : (
+          <ChevronUp className="h-4 w-4 shrink-0" style={{ color: 'var(--text-muted)' }} />
+        )}
       </button>
 
-      {open && (
-        <div
-          className="surface-popover animate-popover-in fixed left-3 right-3 top-28 z-50 mx-auto max-w-xs p-4 sm:absolute sm:bottom-0 sm:left-full sm:right-auto sm:top-auto sm:ml-2 sm:mx-0 sm:w-64"
-          role="dialog"
-          aria-label="Đồng hồ Pomodoro"
-        >
-          <div className="mb-3 flex items-center justify-between">
-            <span className="text-sm font-semibold">
-              {phase === 'focus' ? 'Phiên tập trung' : 'Nghỉ giải lao'}
-            </span>
-            <SlidingSegmentedControl
-              value={phase}
-              size="xs"
-              onChange={(next) => {
-                sfx.select();
-                setRunning(false);
-                setPhase(next);
-                setSecondsLeft((next === 'focus' ? focusMinutes : breakMinutes) * 60);
+      <AnimatePresence initial={false}>
+        {expanded && (
+          <motion.div
+            key="pomodoro-panel"
+            initial={{ height: 0 }}
+            animate={{ height: 'auto', transition: { duration: 0.28, ease: T3_EASE } }}
+            exit={{ height: 0, transition: { duration: 0.22, ease: T3_EASE, delay: 0.05 } }}
+            className="overflow-hidden"
+          >
+            <motion.div
+              className="space-y-3 border-t p-3"
+              style={{ borderColor: 'var(--border)' }}
+              initial="hidden"
+              animate="show"
+              exit="exit"
+              variants={{
+                hidden: {},
+                show: { transition: { staggerChildren: 0.055, delayChildren: 0.07 } },
+                exit: { transition: { staggerChildren: 0.025, staggerDirection: -1 } },
               }}
-              options={[
-                { value: 'focus', label: 'Học' },
-                { value: 'break', label: 'Nghỉ' },
-              ]}
-            />
-          </div>
-
-          <div className="mb-4 text-center text-3xl font-bold tabular-nums tracking-tight">
-            {mins}:{secs}
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setRunning((r) => !r)}
-              className="btn-primary flex flex-1 items-center justify-center gap-1.5 px-3 py-2 text-sm"
             >
-              {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-              {running ? 'Tạm dừng' : 'Bắt đầu'}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setRunning(false);
-                setSecondsLeft((phase === 'focus' ? focusMinutes : breakMinutes) * 60);
-              }}
-              className="btn-secondary p-2"
-              title="Đặt lại đồng hồ"
-            >
-              <RotateCcw className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-      )}
+              <motion.div
+                className="flex items-center justify-center"
+                variants={{
+                  hidden: { opacity: 0, y: 6 },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.2, ease: T3_EASE } },
+                  exit: { opacity: 0, y: 4, transition: { duration: 0.1 } },
+                }}
+              >
+                <SlidingSegmentedControl
+                  value={phase}
+                  size="xs"
+                  fullWidth
+                  onChange={(next) => {
+                    sfx.select();
+                    setRunning(false);
+                    setPhase(next);
+                    setSecondsLeft((next === 'focus' ? focusMinutes : breakMinutes) * 60);
+                  }}
+                  options={[
+                    { value: 'focus', label: 'Học' },
+                    { value: 'break', label: 'Nghỉ' },
+                  ]}
+                />
+              </motion.div>
+
+              <motion.div
+                className="py-1 text-center text-3xl font-bold tabular-nums tracking-tight"
+                variants={{
+                  hidden: { opacity: 0, y: 8, scale: 0.96 },
+                  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.22, ease: T3_EASE } },
+                  exit: { opacity: 0, y: 4, scale: 0.98, transition: { duration: 0.1 } },
+                }}
+              >
+                {mins}:{secs}
+              </motion.div>
+
+              <motion.div
+                className="flex items-center gap-2"
+                variants={{
+                  hidden: { opacity: 0, y: 6 },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.2, ease: T3_EASE } },
+                  exit: { opacity: 0, y: 4, transition: { duration: 0.1 } },
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfx.click();
+                    setRunning((r) => !r);
+                  }}
+                  className="btn-primary flex flex-1 items-center justify-center gap-1.5 px-3 py-1.5 text-sm"
+                >
+                  {running ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                  {running ? 'Tạm dừng' : 'Bắt đầu'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfx.click();
+                    setRunning(false);
+                    setSecondsLeft((phase === 'focus' ? focusMinutes : breakMinutes) * 60);
+                  }}
+                  className="btn-secondary p-1.5"
+                  aria-label="Đặt lại đồng hồ"
+                  title="Đặt lại"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                </button>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

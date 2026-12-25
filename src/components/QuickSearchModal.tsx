@@ -104,23 +104,27 @@ export function QuickSearchModal({
   );
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.16, ease: T3_EASE }}
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/35 px-3 pt-16 backdrop-blur-[2px] sm:pt-24"
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center px-3 pt-16 sm:pt-24"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Tìm nhanh đề cương và chức năng"
     >
       <motion.div
-        initial={{ opacity: 0, scale: 0.965, y: -12 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.16, ease: T3_EASE }}
+        className="pointer-events-none absolute inset-0 bg-black/35"
+        aria-hidden="true"
+      />
+      <motion.div
+        initial={{ scale: 0.965, y: -12 }}
+        animate={{ scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.975, y: -8 }}
         transition={T3_CARD_SPRING}
-        className="surface-popover w-full max-w-lg overflow-hidden"
+        className="surface-popover relative z-10 w-full max-w-lg overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div
@@ -241,6 +245,6 @@ export function QuickSearchModal({
           )}
         </div>
       </motion.div>
-    </motion.div>
+    </div>
   );
 }
