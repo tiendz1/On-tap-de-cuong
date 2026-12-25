@@ -1,25 +1,34 @@
 import { useMemo, useState } from 'react';
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   Check,
   CheckCircle2,
+  ChevronRight,
+  ClipboardCheck,
   Cloud,
   Database,
   HardDriveDownload,
+  Layers,
+  ListChecks,
+  PenLine,
   RefreshCw,
   Search,
   Share2,
+  Target,
+  Type,
   WifiOff,
 } from 'lucide-react';
 import type { DeckProgress, StudyDeck, StudyTab } from '../types';
-import { formatOfflineSyncTime } from '../utils/offlineDeckCache';
 import { sfx } from '../utils/sfx';
 import { isCardDue } from '../utils/srs';
 import { motion } from 'framer-motion';
 import { DeckProgressPie } from './DeckProgressPie';
 import {
   T3_CARD_SPRING,
+  T3_EASE,
   T3_LIST_CONTAINER,
   T3_LIST_ITEM,
 } from '../utils/motion';
@@ -31,7 +40,6 @@ interface LibraryViewProps {
   allProgress?: Record<string, DeckProgress>;
   isCloudMode: boolean;
   isOnline: boolean;
-  offlineSyncedAt: string | null;
   cachedDeckCount: number;
   syncingOffline: boolean;
   cloudLoading: boolean;
@@ -62,7 +70,6 @@ export function LibraryView({
   allProgress = {},
   isCloudMode,
   isOnline,
-  offlineSyncedAt,
   cachedDeckCount,
   syncingOffline,
   cloudLoading,
@@ -111,65 +118,105 @@ export function LibraryView({
 
   const mistakeCount = currentProgress?.mistakeIds.length ?? 0;
 
-  const totalAllQuestions = activeDeck
-    ? activeDeck.mcq.length +
-      activeDeck.trueFalse.length +
-      activeDeck.shortAnswer.length +
-      activeDeck.essay.length
-    : 0;
-  const totalAllDone = activeDeck
+  const allQuestionIds = activeDeck
     ? [
         ...activeDeck.mcq.map((q) => q.id),
         ...activeDeck.trueFalse.map((q) => q.id),
         ...activeDeck.shortAnswer.map((q) => q.id),
         ...activeDeck.essay.map((q) => q.id),
-      ].filter((id) => Boolean(currentProgress?.attempts[id])).length
+      ]
+    : [];
+  const totalAllQuestions = allQuestionIds.length;
+  const totalAllDone = allQuestionIds.filter((id) =>
+    Boolean(currentProgress?.attempts[id])
+  ).length;
+  const activeMastered = currentProgress
+    ? Object.values(currentProgress.attempts).filter((a) => a.lastScore >= 0.75).length
     : 0;
 
   const practiceKinds = activeDeck
     ? [
-        ...(totalAllQuestions > 0
-          ? [
-              {
-                tab: 'practice_all' as StudyTab,
-                label: 'Làm cả đề',
-                desc: 'Toàn bộ câu hỏi liền mạch',
-                stat: { done: totalAllDone, total: totalAllQuestions },
-              },
-            ]
-          : []),
         {
           tab: 'mcq' as StudyTab,
           label: 'Trắc nghiệm',
           desc: 'Đáp án A–D',
+          icon: CheckCircle2,
           stat: calcKindDone(activeDeck.mcq.map((q) => q.id), currentProgress),
         },
         {
           tab: 'true_false' as StudyTab,
           label: 'Đúng / Sai',
           desc: 'Chấm từng ý a–d',
+          icon: Target,
           stat: calcKindDone(activeDeck.trueFalse.map((q) => q.id), currentProgress),
         },
         {
           tab: 'short_answer' as StudyTab,
           label: 'Trả lời ngắn',
           desc: 'Nhập đáp án',
+          icon: Type,
           stat: calcKindDone(activeDeck.shortAnswer.map((q) => q.id), currentProgress),
         },
         {
           tab: 'essay' as StudyTab,
           label: 'Tự luận',
           desc: 'Chấm theo ý',
+          icon: PenLine,
           stat: calcKindDone(activeDeck.essay.map((q) => q.id), currentProgress),
         },
       ].filter((k) => k.stat.total > 0)
     : [];
 
-  const firstActionTab: StudyTab = practiceKinds[0]?.tab ?? 'outline';
+  const studyTools = activeDeck
+    ? [
+        {
+          tab: 'flashcards' as StudyTab,
+          label: 'Flashcards',
+          meta:
+            dueFlashcards > 0
+              ? `${dueFlashcards} đến hạn`
+              : `${activeDeck.flashcards.length} thẻ`,
+          metaColor: dueFlashcards > 0 ? 'var(--accent)' : 'var(--text-muted)',
+          icon: Layers,
+          iconBg: 'var(--bg-subtle)',
+          iconColor: 'var(--accent)',
+        },
+        {
+          tab: 'outline' as StudyTab,
+          label: 'Đề cương',
+          meta: 'Đọc, xuất PDF',
+          metaColor: 'var(--text-muted)',
+          icon: BookOpen,
+          iconBg: 'var(--bg-subtle)',
+          iconColor: 'var(--text-secondary)',
+        },
+        {
+          tab: 'exam' as StudyTab,
+          label: 'Thi thử bấm giờ',
+          meta: 'Trộn đề',
+          metaColor: 'var(--text-muted)',
+          icon: ClipboardCheck,
+          iconBg: 'var(--bg-subtle)',
+          iconColor: 'var(--text-secondary)',
+        },
+        {
+          tab: 'mistakes' as StudyTab,
+          label: 'Sổ tay câu sai',
+          meta: mistakeCount > 0 ? `${mistakeCount} câu sai` : '0 câu',
+          metaColor: mistakeCount > 0 ? 'var(--err)' : 'var(--ok)',
+          icon: AlertCircle,
+          iconBg: mistakeCount > 0 ? 'var(--err-soft)' : 'var(--ok-soft)',
+          iconColor: mistakeCount > 0 ? 'var(--err)' : 'var(--ok)',
+        },
+      ]
+    : [];
+
+  const firstActionTab: StudyTab =
+    totalAllQuestions > 0 ? 'practice_all' : practiceKinds[0]?.tab ?? 'outline';
 
   return (
     <div className="mx-auto w-full max-w-[780px] space-y-5">
-      {/* Active Deck as a clean Things 3 "Project" View */}
+      {/* Active Deck Header & Progress */}
       {activeDeck && !cloudLoading && (
         <section aria-label="Bộ đề đang học" className="space-y-5">
           <div className="surface-card p-5 sm:p-6">
@@ -225,8 +272,8 @@ export function LibraryView({
               className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start"
             >
               <div className="flex min-w-0 items-start gap-3.5">
-                <div className="mt-1.5">
-                  <DeckProgressPie percent={activePct} size={24} />
+                <div className="mt-1">
+                  <DeckProgressPie percent={activePct} size={26} />
                 </div>
                 <div className="min-w-0">
                   <h1
@@ -252,165 +299,270 @@ export function LibraryView({
                   }}
                   className="btn-primary inline-flex shrink-0 items-center justify-center gap-1.5 px-4 py-2 text-sm"
                 >
-                  Luyện tiếp
+                  {totalAllDone > 0 ? 'Luyện tiếp' : 'Bắt đầu'}
                   <ArrowRight className="h-4 w-4" />
                 </motion.button>
               )}
             </motion.div>
+
+            {totalAllQuestions > 0 && (
+              <div className="mt-5">
+                <div className="mb-1.5 flex items-center justify-between gap-2 text-xs tabular-nums">
+                  <span style={{ color: 'var(--text-secondary)' }}>
+                    <strong style={{ color: 'var(--text-primary)' }}>
+                      {activeMastered}/{totalAllQuestions}
+                    </strong>{' '}
+                    câu
+                  </span>
+                  <span
+                    className="font-semibold"
+                    style={{ color: activePct === 100 ? 'var(--ok)' : 'var(--accent)' }}
+                  >
+                    {activePct}%
+                  </span>
+                </div>
+                <div
+                  className="h-1.5 w-full overflow-hidden rounded-full"
+                  style={{ backgroundColor: 'var(--bg-subtle)' }}
+                >
+                  <motion.div
+                    className="h-full rounded-full"
+                    initial={{ width: 0 }}
+                    animate={{ width: `${activePct}%` }}
+                    transition={{ duration: 0.45, ease: T3_EASE }}
+                    style={{
+                      backgroundColor: activePct === 100 ? 'var(--ok)' : 'var(--accent)',
+                    }}
+                  />
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Checklist: Dạng bài tập */}
-          {onNavigate && practiceKinds.length > 0 && (
-            <div className="surface-card p-5 sm:p-6">
-              <h2
-                className="mb-1.5 border-b pb-1.5 text-sm font-bold"
-                style={{ borderColor: 'var(--border)', color: 'var(--accent)' }}
-              >
-                Dạng bài tập
-              </h2>
-              <motion.div
-                variants={T3_LIST_CONTAINER}
-                initial="hidden"
-                animate="show"
-                className="divide-y"
-                style={{ borderColor: 'var(--border)' }}
-              >
-                {practiceKinds.map((item) => {
-                  const completed = item.stat.done >= item.stat.total && item.stat.total > 0;
-                  return (
-                    <motion.button
-                      key={item.tab}
-                      variants={T3_LIST_ITEM}
-                      whileTap={{ scale: 0.992 }}
-                      type="button"
-                      onClick={() => {
-                        sfx.click();
-                        onNavigate(item.tab);
+          {/* Practice Modes — icon tiles with progress bars (no todo checkboxes) */}
+          {onNavigate && (totalAllQuestions > 0 || practiceKinds.length > 0) && (
+            <div className="surface-card space-y-3 p-5 sm:p-6">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-sm font-bold" style={{ color: 'var(--accent)' }}>
+                  Dạng bài tập
+                </h2>
+                <span
+                  className="text-xs font-medium tabular-nums"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  {totalAllDone}/{totalAllQuestions} đã làm
+                </span>
+              </div>
+
+              {totalAllQuestions > 0 && (
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.992 }}
+                  onClick={() => {
+                    sfx.click();
+                    onNavigate('practice_all');
+                  }}
+                  className="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border p-3.5 text-left transition-colors hover:border-[var(--border-strong)]"
+                  style={{
+                    borderColor: 'var(--border)',
+                    backgroundColor: 'var(--bg-subtle)',
+                  }}
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
+                      style={{
+                        backgroundColor:
+                          totalAllDone >= totalAllQuestions
+                            ? 'var(--ok-soft)'
+                            : 'var(--accent-soft)',
+                        color:
+                          totalAllDone >= totalAllQuestions
+                            ? 'var(--ok)'
+                            : 'var(--accent)',
                       }}
-                      className="t3-row -mx-2 w-[calc(100%+1rem)] px-2 sm:-mx-3 sm:w-[calc(100%+1.5rem)] sm:px-3"
-                      style={{ borderColor: 'var(--border)' }}
                     >
-                      <div className="flex min-w-0 items-start gap-3">
-                        <span className={`t3-checkbox mt-0.5 ${completed ? 'is-done' : ''}`}>
-                          {completed && <Check className="h-3 w-3" />}
-                        </span>
-                        <div className="min-w-0">
-                          <div className="text-[15px] font-medium" style={{ color: 'var(--text-primary)' }}>
+                      <ListChecks className="h-[18px] w-[18px]" />
+                    </span>
+                    <div className="min-w-0">
+                      <div
+                        className="text-[15px] font-semibold leading-snug"
+                        style={{ color: 'var(--text-primary)' }}
+                      >
+                        Làm cả đề
+                      </div>
+                      <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                        Toàn bộ câu hỏi liền mạch
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <span
+                      className="text-xs font-semibold tabular-nums"
+                      style={{
+                        color:
+                          totalAllDone >= totalAllQuestions
+                            ? 'var(--ok)'
+                            : totalAllDone > 0
+                            ? 'var(--accent)'
+                            : 'var(--text-muted)',
+                      }}
+                    >
+                      {totalAllDone}/{totalAllQuestions}
+                    </span>
+                    <ChevronRight
+                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                      style={{ color: 'var(--text-muted)' }}
+                    />
+                  </div>
+                </motion.button>
+              )}
+
+              {practiceKinds.length > 0 && (
+                <motion.div
+                  variants={T3_LIST_CONTAINER}
+                  initial="hidden"
+                  animate="show"
+                  className="grid grid-cols-1 gap-2.5 sm:grid-cols-2"
+                >
+                  {practiceKinds.map((item) => {
+                    const Icon = item.icon;
+                    const completed =
+                      item.stat.done >= item.stat.total && item.stat.total > 0;
+                    const pct =
+                      item.stat.total > 0
+                        ? Math.round((item.stat.done / item.stat.total) * 100)
+                        : 0;
+                    return (
+                      <motion.button
+                        key={item.tab}
+                        variants={T3_LIST_ITEM}
+                        whileTap={{ scale: 0.988 }}
+                        type="button"
+                        onClick={() => {
+                          sfx.click();
+                          onNavigate(item.tab);
+                        }}
+                        className="group flex cursor-pointer flex-col gap-3 rounded-xl border p-3.5 text-left transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]"
+                        style={{
+                          borderColor: 'var(--border)',
+                          backgroundColor: 'var(--bg-surface)',
+                        }}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <span
+                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+                            style={{
+                              backgroundColor: completed
+                                ? 'var(--ok-soft)'
+                                : 'var(--bg-subtle)',
+                              color: completed ? 'var(--ok)' : 'var(--accent)',
+                            }}
+                          >
+                            <Icon className="h-4 w-4" />
+                          </span>
+                          <span
+                            className="mt-0.5 text-xs font-semibold tabular-nums"
+                            style={{
+                              color: completed
+                                ? 'var(--ok)'
+                                : item.stat.done > 0
+                                ? 'var(--accent)'
+                                : 'var(--text-muted)',
+                            }}
+                          >
+                            {item.stat.done}/{item.stat.total}
+                          </span>
+                        </div>
+
+                        <div>
+                          <div
+                            className="text-[15px] font-semibold leading-snug"
+                            style={{ color: 'var(--text-primary)' }}
+                          >
                             {item.label}
                           </div>
-                          <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                          <div className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>
                             {item.desc}
                           </div>
                         </div>
-                      </div>
-                      <span
-                        className="shrink-0 text-xs font-medium tabular-nums"
-                        style={{ color: item.stat.done > 0 ? 'var(--accent)' : 'var(--text-muted)' }}
-                      >
-                        {item.stat.done} / {item.stat.total}
-                      </span>
-                    </motion.button>
-                  );
-                })}
-              </motion.div>
+
+                        <div
+                          className="h-1 w-full overflow-hidden rounded-full"
+                          style={{ backgroundColor: 'var(--bg-subtle)' }}
+                        >
+                          <div
+                            className="h-full rounded-full transition-[width] duration-300"
+                            style={{
+                              width: `${pct}%`,
+                              backgroundColor: completed ? 'var(--ok)' : 'var(--accent)',
+                            }}
+                          />
+                        </div>
+                      </motion.button>
+                    );
+                  })}
+                </motion.div>
+              )}
             </div>
           )}
 
-          {/* Checklist: Công cụ ôn tập */}
+          {/* Study Tools — compact 2x2 grid with real icons (no todo checkboxes) */}
           {onNavigate && (
-            <div className="surface-card p-5 sm:p-6">
-              <h2
-                className="mb-1.5 border-b pb-1.5 text-sm font-bold"
-                style={{ borderColor: 'var(--border)', color: 'var(--accent)' }}
-              >
+            <div className="surface-card space-y-3 p-5 sm:p-6">
+              <h2 className="text-sm font-bold" style={{ color: 'var(--accent)' }}>
                 Công cụ ôn tập
               </h2>
-              <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    sfx.click();
-                    onNavigate('flashcards');
-                  }}
-                  className="t3-row -mx-2 w-[calc(100%+1rem)] px-2 sm:-mx-3 sm:w-[calc(100%+1.5rem)] sm:px-3"
-                  style={{ borderColor: 'var(--border)' }}
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="t3-checkbox" />
-                    <span className="text-[15px] font-medium" style={{ color: 'var(--text-primary)' }}>
-                      Flashcards
-                    </span>
-                  </div>
-                  <span
-                    className="shrink-0 text-xs font-semibold tabular-nums"
-                    style={{ color: dueFlashcards > 0 ? 'var(--accent)' : 'var(--text-muted)' }}
-                  >
-                    {dueFlashcards > 0 ? `${dueFlashcards} đến hạn` : `${activeDeck.flashcards.length} thẻ`}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    sfx.click();
-                    onNavigate('outline');
-                  }}
-                  className="t3-row -mx-2 w-[calc(100%+1rem)] px-2 sm:-mx-3 sm:w-[calc(100%+1.5rem)] sm:px-3"
-                  style={{ borderColor: 'var(--border)' }}
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="t3-checkbox" />
-                    <span className="text-[15px] font-medium" style={{ color: 'var(--text-primary)' }}>
-                      Đề cương
-                    </span>
-                  </div>
-                  <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                    Đọc, xuất PDF
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    sfx.click();
-                    onNavigate('exam');
-                  }}
-                  className="t3-row -mx-2 w-[calc(100%+1rem)] px-2 sm:-mx-3 sm:w-[calc(100%+1.5rem)] sm:px-3"
-                  style={{ borderColor: 'var(--border)' }}
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="t3-checkbox" />
-                    <span className="text-[15px] font-medium" style={{ color: 'var(--text-primary)' }}>
-                      Thi thử bấm giờ
-                    </span>
-                  </div>
-                  <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                    Trộn đề
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    sfx.click();
-                    onNavigate('mistakes');
-                  }}
-                  className="t3-row -mx-2 w-[calc(100%+1rem)] px-2 sm:-mx-3 sm:w-[calc(100%+1.5rem)] sm:px-3"
-                  style={{ borderColor: 'var(--border)' }}
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="t3-checkbox" />
-                    <span className="text-[15px] font-medium" style={{ color: 'var(--text-primary)' }}>
-                      Sổ tay câu sai
-                    </span>
-                  </div>
-                  <span
-                    className="shrink-0 text-xs font-semibold tabular-nums"
-                    style={{ color: mistakeCount > 0 ? 'var(--err)' : 'var(--ok)' }}
-                  >
-                    {mistakeCount > 0 ? `${mistakeCount} câu sai` : '0 câu'}
-                  </span>
-                </button>
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {studyTools.map((tool) => {
+                  const Icon = tool.icon;
+                  return (
+                    <motion.button
+                      key={tool.tab}
+                      whileTap={{ scale: 0.988 }}
+                      type="button"
+                      onClick={() => {
+                        sfx.click();
+                        onNavigate(tool.tab);
+                      }}
+                      className="group flex cursor-pointer items-center justify-between gap-3 rounded-xl border p-3 text-left transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]"
+                      style={{
+                        borderColor: 'var(--border)',
+                        backgroundColor: 'var(--bg-surface)',
+                      }}
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span
+                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+                          style={{
+                            backgroundColor: tool.iconBg,
+                            color: tool.iconColor,
+                          }}
+                        >
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <div className="min-w-0">
+                          <div
+                            className="truncate text-[14.5px] font-semibold leading-snug"
+                            style={{ color: 'var(--text-primary)' }}
+                          >
+                            {tool.label}
+                          </div>
+                          <div
+                            className="truncate text-xs font-medium tabular-nums"
+                            style={{ color: tool.metaColor }}
+                          >
+                            {tool.meta}
+                          </div>
+                        </div>
+                      </div>
+                      <ChevronRight
+                        className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+                        style={{ color: 'var(--text-muted)' }}
+                      />
+                    </motion.button>
+                  );
+                })}
               </div>
             </div>
           )}
@@ -420,25 +572,23 @@ export function LibraryView({
       {/* Full Searchable Deck Library List */}
       <section aria-label="Tất cả đề cương trong thư viện" className="surface-card space-y-4 p-5 sm:p-6">
         <div
-          className="flex flex-col justify-between gap-2 border-b pb-3 sm:flex-row sm:items-end"
+          className="flex flex-col justify-between gap-2 border-b pb-3 sm:flex-row sm:items-center"
           style={{ borderColor: 'var(--border)' }}
         >
           <div>
             <h2 className="text-sm font-bold" style={{ color: 'var(--accent)' }}>
               Kho đề cương chung
             </h2>
-            <p className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>
-              {!isCloudMode
-                ? 'Lưu trên trình duyệt.'
-                : !isOnline
-                ? `Ngoại tuyến · ${cachedDeckCount} bộ đề`
-                : 'Đồng bộ Firebase.'}
-            </p>
+            {!isCloudMode && (
+              <p className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>
+                Lưu trên trình duyệt.
+              </p>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className="inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs font-medium"
+              className="inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs font-medium tabular-nums"
               style={{
                 borderColor: !isOnline ? 'var(--warn)' : 'var(--border)',
                 color: !isOnline ? 'var(--warn)' : 'var(--text-secondary)',
@@ -455,13 +605,11 @@ export function LibraryView({
               )}
               <span>
                 {!isCloudMode
-                  ? 'Lưu cục bộ'
+                  ? 'Lưu trên máy'
                   : !isOnline
-                  ? `Offline · ${cachedDeckCount} đề`
+                  ? `Ngoại tuyến · ${cachedDeckCount} đề`
                   : cachedDeckCount > 0
-                  ? `Offline sẵn (${cachedDeckCount}${
-                      offlineSyncedAt ? ` · ${formatOfflineSyncTime(offlineSyncedAt)}` : ''
-                    })`
+                  ? `Đã lưu ${cachedDeckCount} đề`
                   : 'Trực tuyến'}
               </span>
             </span>

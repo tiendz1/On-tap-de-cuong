@@ -163,7 +163,6 @@ export default function App() {
   const [cloudLoading, setCloudLoading] = useState<boolean>(isFirebaseConfigured);
   const [cloudError, setCloudError] = useState<string | null>(null);
   const [offlineHydrated, setOfflineHydrated] = useState<boolean>(!isFirebaseConfigured);
-  const [offlineSyncedAt, setOfflineSyncedAt] = useState<string | null>(null);
   const [syncingOffline, setSyncingOffline] = useState<boolean>(false);
   const [isOnline, setIsOnline] = useState<boolean>(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true
@@ -292,7 +291,6 @@ export default function App() {
           hasSavedCache = true;
           cachedDecksCountRef.current = cached.decks.length;
           setCloudDecks(cached.decks);
-          setOfflineSyncedAt(cached.syncedAt);
           setCloudError(null);
           setCloudLoading(false);
         } else if (!navigator.onLine) {
@@ -331,9 +329,8 @@ export default function App() {
           // Persist to IndexedDB whenever we get fresh server data or if cache was empty
           if (!meta.fromCache || !hasSavedCache) {
             saveCachedCloudDecks(list)
-              .then((ts) => {
+              .then(() => {
                 hasSavedCache = true;
-                if (!cancelled) setOfflineSyncedAt(ts);
               })
               .catch(() => {
                 // Ignore background cache write errors
@@ -610,8 +607,7 @@ export default function App() {
       if (fresh.length > 0) {
         cachedDecksCountRef.current = fresh.length;
         setCloudDecks(fresh);
-        const ts = await saveCachedCloudDecks(fresh);
-        setOfflineSyncedAt(ts);
+        await saveCachedCloudDecks(fresh);
         setCloudError(null);
         sfx.correct(1);
       }
@@ -794,7 +790,7 @@ export default function App() {
       options?: { replace?: boolean; scrollTop?: boolean }
     ) => {
       const targetTab = next.tab ?? activeTab;
-      const targetDeckId =
+      const routeDeckId =
         targetTab === 'library' || targetTab === 'upload'
           ? undefined
           : next.deckId ?? activeDeck.id;
@@ -814,8 +810,8 @@ export default function App() {
       }
       hasUserNavigatedRef.current = true;
       setActiveTab(targetTab);
-      if (targetDeckId) {
-        setActiveDeckId(targetDeckId);
+      if (next.deckId) {
+        setActiveDeckId(next.deckId);
       }
       setRouteQuestionNumber(targetQuestion);
       if (targetOutline) {
@@ -829,7 +825,7 @@ export default function App() {
       navigateRoute(
         {
           tab: targetTab,
-          deckId: targetDeckId,
+          deckId: routeDeckId,
           questionNumber: targetQuestion,
           outlineSection: targetOutline,
           adminSubTab: targetAdminSub,
@@ -1256,14 +1252,28 @@ export default function App() {
             <span
               className="flex min-w-0 items-center gap-1.5 truncate text-xs"
               style={{ color: 'var(--text-muted)' }}
-              title={isOnline ? 'Trạng thái đồng bộ sẵn sàng' : 'Đang học ngoại tuyến'}
+              title={
+                !isFirebaseConfigured
+                  ? 'Dữ liệu đang lưu trên trình duyệt'
+                  : isOnline
+                  ? cloudDecks.length > 0
+                    ? 'Đã lưu bộ đề trên máy, học được khi mất mạng'
+                    : 'Đang kết nối Firebase'
+                  : 'Đang dùng bản lưu trên máy'
+              }
             >
               <span
                 className="h-2 w-2 shrink-0 rounded-full"
                 style={{ backgroundColor: isOnline ? 'var(--ok)' : 'var(--warn)' }}
               />
               <span className="truncate">
-                {!isFirebaseConfigured ? 'Lưu máy' : isOnline ? 'Offline sẵn' : 'Ngoại tuyến'}
+                {!isFirebaseConfigured
+                  ? 'Lưu trên máy'
+                  : !isOnline
+                  ? 'Ngoại tuyến'
+                  : cloudDecks.length > 0
+                  ? 'Đã lưu trên máy'
+                  : 'Trực tuyến'}
               </span>
             </span>
 
@@ -1605,7 +1615,6 @@ export default function App() {
                   allProgress={allProgress}
                   isCloudMode={isFirebaseConfigured}
                   isOnline={isOnline}
-                  offlineSyncedAt={offlineSyncedAt}
                   cachedDeckCount={cloudDecks.length}
                   syncingOffline={syncingOffline}
                   cloudLoading={cloudLoading}
