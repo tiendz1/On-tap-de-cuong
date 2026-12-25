@@ -413,7 +413,7 @@ export function DashboardView({
                   sfx.click();
                   onNavigate(item.tab);
                 }}
-                className="t3-row -mx-2 w-[calc(100%+1rem)] px-2 sm:-mx-3 sm:w-[calc(100%+1.5rem)] sm:px-3"
+                className="t3-row w-full px-3"
                 style={{ borderColor: 'var(--border)' }}
               >
                 <div className="flex min-w-0 items-start gap-3">
@@ -500,7 +500,7 @@ export function DashboardView({
                   sfx.select();
                   onSelectDeck(d.id, 'library');
                 }}
-                className="t3-row -mx-2 w-[calc(100%+1rem)] px-2 sm:-mx-3 sm:w-[calc(100%+1.5rem)] sm:px-3"
+                className="t3-row w-full px-3"
                 style={{
                   borderColor: 'var(--border)',
                   backgroundColor: isSelected ? 'var(--accent-soft)' : undefined,

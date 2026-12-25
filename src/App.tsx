@@ -1088,7 +1088,7 @@ export default function App() {
                   active: activeTab === 'library',
                   onClick: () => selectTab('library'),
                   label: 'Bộ đề đang học',
-                  icon: <Inbox className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />,
+                  icon: <Inbox className="h-4 w-4 shrink-0" style={{ color: 'var(--inbox-icon)' }} />,
                 },
                 {
                   id: 'practice',
@@ -1107,14 +1107,14 @@ export default function App() {
                   active: activeTab === 'outline',
                   onClick: () => selectTab('outline'),
                   label: 'Đề cương',
-                  icon: <BookOpen className="h-4 w-4 shrink-0" style={{ color: 'var(--text-secondary)' }} />,
+                  icon: <BookOpen className="h-4 w-4 shrink-0" style={{ color: 'var(--violet)' }} />,
                 },
                 {
                   id: 'exam',
                   active: activeTab === 'exam',
                   onClick: () => selectTab('exam'),
                   label: 'Thi thử bấm giờ',
-                  icon: <ClipboardCheck className="h-4 w-4 shrink-0" style={{ color: 'var(--text-secondary)' }} />,
+                  icon: <ClipboardCheck className="h-4 w-4 shrink-0" style={{ color: 'var(--warm)' }} />,
                 },
                 {
                   id: 'mistakes',

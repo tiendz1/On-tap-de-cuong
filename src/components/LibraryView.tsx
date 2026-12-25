@@ -187,8 +187,8 @@ export function LibraryView({
           meta: 'Đọc, xuất PDF',
           metaColor: 'var(--text-muted)',
           icon: BookOpen,
-          iconBg: 'var(--bg-subtle)',
-          iconColor: 'var(--text-secondary)',
+          iconBg: 'var(--violet-soft)',
+          iconColor: 'var(--violet)',
         },
         {
           tab: 'exam' as StudyTab,
@@ -196,8 +196,8 @@ export function LibraryView({
           meta: 'Trộn đề',
           metaColor: 'var(--text-muted)',
           icon: ClipboardCheck,
-          iconBg: 'var(--bg-subtle)',
-          iconColor: 'var(--text-secondary)',
+          iconBg: 'var(--warm-soft)',
+          iconColor: 'var(--warm)',
         },
         {
           tab: 'mistakes' as StudyTab,
@@ -724,7 +724,7 @@ export function LibraryView({
                       onSelectDeck(d.id);
                     }
                   }}
-                  className="t3-row -mx-2 w-[calc(100%+1rem)] px-2 sm:-mx-3 sm:w-[calc(100%+1.5rem)] sm:px-3"
+                  className="t3-row w-full px-3"
                   style={{
                     borderColor: 'var(--border)',
                     backgroundColor: isActive ? 'var(--accent-soft)' : undefined,

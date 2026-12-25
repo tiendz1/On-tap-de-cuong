@@ -25,6 +25,7 @@
 
   /* Semantic Status */
   --today-star: #eab308;
+  --inbox-icon: #2f74ea;
   --warm: #c2410c;
   --warm-soft: #fff7ed;
   --ok: #15803d;
@@ -35,6 +36,8 @@
   --err: #dc2626;
   --err-deep: #b91c1c;
   --err-soft: #fef2f2;
+  --violet: #7c3aed;
+  --violet-soft: #f5f3ff;
 
   /* Quiet Things 3 Elevation (No heavy 3D bevels) */
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
@@ -70,6 +73,7 @@
   --accent-text: #0f172a;
 
   --today-star: #facc15;
+  --inbox-icon: #6aa3fb;
   --warm: #fb923c;
   --warm-soft: #2e2015;
   --ok: #4ade80;
@@ -80,6 +84,8 @@
   --err: #fb7185;
   --err-deep: #be2c46;
   --err-soft: #31171f;
+  --violet: #a78bfa;
+  --violet-soft: #251d3a;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
   --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.24);
@@ -278,28 +284,30 @@ html.is-scrolling::-webkit-scrollbar-thumb {
 }
 
 /* Things 3 Checklist Row & Square Checkbox */
-.t3-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  padding: 11px 12px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  text-align: left;
-  color: inherit;
-  cursor: pointer;
-  transition: background-color 120ms ease;
-}
+@layer components {
+  .t3-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color 120ms ease;
+  }
 
-.t3-row:hover {
-  background-color: var(--bg-subtle);
-}
+  .t3-row:hover {
+    background-color: var(--bg-subtle);
+  }
 
-.t3-row:active {
-  transform: scale(0.996);
+  .t3-row:active {
+    transform: scale(0.996);
+  }
 }
 
 .t3-checkbox {
@@ -371,54 +379,105 @@ input[type='checkbox']:disabled {
   cursor: not-allowed;
 }
 
+/* Global styled native color picker (removes default browser swatch chrome) */
+input[type='color'] {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 6px;
+  flex-shrink: 0;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+input[type='color']::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type='color']::-webkit-color-swatch {
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: inherit;
+}
+
+[data-theme='dark'] input[type='color']::-webkit-color-swatch {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+input[type='color']::-moz-color-swatch {
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: inherit;
+}
+
+[data-theme='dark'] input[type='color']::-moz-color-swatch {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+input[type='color']:hover:not(:disabled) {
+  transform: scale(1.06);
+}
+
+input[type='color']:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+input[type='color']:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 /* Quiet Flat Surfaces (Replaces heavy bordered box-in-box cards) */
-.surface-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: var(--shadow-card);
-  max-width: 100%;
-  min-width: 0;
-  transition: background-color 160ms ease-out, border-color 140ms ease-out;
+@layer components {
+  .surface-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    max-width: 100%;
+    min-width: 0;
+    transition: background-color 160ms ease-out, border-color 140ms ease-out;
+  }
+
+  .surface-popover {
+    background-color: var(--bg-surface-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    box-shadow: var(--shadow-popover);
+  }
+
+  .surface-card-interactive {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    max-width: 100%;
+    min-width: 0;
+    cursor: pointer;
+    transition: border-color 140ms ease-out, background-color 140ms ease-out,
+      box-shadow 140ms ease-out;
+  }
+
+  .surface-card-interactive:hover {
+    border-color: var(--border-strong);
+    background-color: var(--bg-subtle);
+  }
+
+  .surface-card-interactive:active {
+    transform: scale(0.995);
+  }
+
+  .surface-subtle {
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
 }
 
 /* Skip layout/paint/blur for off-screen cards in long list views */
 .list-card-virtual {
   content-visibility: auto;
   contain-intrinsic-size: auto 240px;
-}
-
-.surface-popover {
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-strong);
-  border-radius: 12px;
-  box-shadow: var(--shadow-popover);
-}
-
-.surface-card-interactive {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  max-width: 100%;
-  min-width: 0;
-  cursor: pointer;
-  transition: border-color 140ms ease-out, background-color 140ms ease-out,
-    box-shadow 140ms ease-out;
-}
-
-.surface-card-interactive:hover {
-  border-color: var(--border-strong);
-  background-color: var(--bg-subtle);
-}
-
-.surface-card-interactive:active {
-  transform: scale(0.995);
-}
-
-.surface-subtle {
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border);
-  border-radius: 10px;
 }
 
 /* Gaussian blur for cards — keep unprefixed backdrop-filter LAST so LightningCSS preserves it for Firefox/Chromium */

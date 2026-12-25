@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import {
@@ -11,6 +12,9 @@ import {
   Loader2,
   X,
 } from 'lucide-react';
+import { T3_CARD_SPRING, T3_EASE, T3_REVEAL_MOTION } from '../utils/motion';
+import { sfx } from '../utils/sfx';
+import { SlidingSegmentedControl } from './SlidingSegmentedControl';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
@@ -48,7 +52,6 @@ export function compressCanvasToDataUrl(canvas: HTMLCanvasElement, maxWidth = 82
     }
   }
 
-  // Try WebP first (much smaller for diagrams), fallback to JPEG
   const webp = targetCanvas.toDataURL('image/webp', 0.84);
   if (webp.startsWith('data:image/webp') && webp.length < 180_000) {
     return webp;
@@ -68,7 +71,7 @@ async function compressImageFile(file: File | Blob): Promise<string> {
         canvas.width = img.naturalWidth || img.width;
         canvas.height = img.naturalHeight || img.height;
         const ctx = canvas.getContext('2d');
-        if (!ctx) throw new Error('Không thể khởi tạo canvas.');
+        if (!ctx) throw new Error('Không khởi tạo được canvas.');
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(img, 0, 0);
@@ -82,7 +85,7 @@ async function compressImageFile(file: File | Blob): Promise<string> {
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
-      reject(new Error('Không thể đọc file ảnh này.'));
+      reject(new Error('Không đọc được file ảnh.'));
     };
     img.src = url;
   });
@@ -114,7 +117,14 @@ export function PdfImageCropper({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Support Ctrl+V paste screenshot anywhere inside the modal
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') onClose();
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
   useEffect(() => {
     async function handlePaste(e: ClipboardEvent) {
       const items = e.clipboardData?.items;
@@ -129,8 +139,9 @@ export function PdfImageCropper({
               const compressed = await compressImageFile(blob);
               setPreviewUrl(compressed);
               setMode('upload');
+              sfx.select();
             } catch (err) {
-              setError(err instanceof Error ? err.message : 'Không đọc được ảnh từ clipboard.');
+              setError(err instanceof Error ? err.message : 'Không đọc được ảnh.');
             }
           }
           break;
@@ -141,7 +152,6 @@ export function PdfImageCropper({
     return () => window.removeEventListener('paste', handlePaste);
   }, []);
 
-  // Render current PDF page onto canvas
   useEffect(() => {
     let cancelled = false;
     async function renderPage() {
@@ -159,7 +169,7 @@ export function PdfImageCropper({
         await page.render({ canvas, canvasContext: ctx, viewport }).promise;
       } catch (err) {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : 'Không thể hiển thị trang PDF.');
+          setError(err instanceof Error ? err.message : 'Không hiển thị được trang PDF.');
         }
       } finally {
         if (!cancelled) setRendering(false);
@@ -183,8 +193,9 @@ export function PdfImageCropper({
       setPdfDoc(doc);
       setNumPages(doc.numPages);
       setPageNum(1);
+      sfx.select();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Không thể mở file PDF này.');
+      setError(err instanceof Error ? err.message : 'Không mở được file PDF.');
       setRendering(false);
     }
   }
@@ -197,8 +208,9 @@ export function PdfImageCropper({
     try {
       const compressed = await compressImageFile(file);
       setPreviewUrl(compressed);
+      sfx.select();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Không thể đọc ảnh này.');
+      setError(err instanceof Error ? err.message : 'Không đọc được ảnh.');
     }
   }
 
@@ -257,6 +269,7 @@ export function PdfImageCropper({
         outCanvas.height
       );
       setPreviewUrl(compressCanvasToDataUrl(outCanvas, 820));
+      sfx.select();
     }
   }
 
@@ -267,9 +280,10 @@ export function PdfImageCropper({
     setError(null);
     try {
       await onSaveImage(finalUrl, caption.trim() || undefined);
+      sfx.correct(1);
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Không thể lưu ảnh vào câu hỏi.');
+      setError(err instanceof Error ? err.message : 'Không lưu được ảnh.');
     } finally {
       setSaving(false);
     }
@@ -279,25 +293,42 @@ export function PdfImageCropper({
   const canvasH = canvasRef.current?.height || 1;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-5"
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.16, ease: T3_EASE }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-3 sm:p-5"
+      onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Lấy và gắn ảnh minh họa cho câu hỏi"
+      aria-label="Thêm ảnh"
     >
-      <div className="surface-card flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden shadow-2xl">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.97, y: 8 }}
+        transition={T3_CARD_SPRING}
+        onClick={(e) => e.stopPropagation()}
+        className="surface-popover flex max-h-[90dvh] w-full max-w-3xl flex-col overflow-hidden"
+      >
         {/* Header */}
         <div
           className="flex items-center justify-between gap-3 border-b px-5 py-3.5"
           style={{ borderColor: 'var(--border)' }}
         >
-          <div className="min-w-0">
-            <h2 className="truncate text-lg font-bold">Lấy ảnh từ đề cho {questionLabel}</h2>
-            <p className="m-0 text-xs" style={{ color: 'var(--text-secondary)' }}>
-              Mẹo nhanh: bạn có thể cắt trực tiếp từ file PDF đề thi hoặc bấm Win+Shift+S rồi nhấn Ctrl+V ngay tại đây.
-            </p>
-          </div>
-          <button type="button" onClick={onClose} className="btn-secondary p-1.5" aria-label="Đóng">
+          <h2 className="truncate text-base font-bold sm:text-lg">
+            Thêm ảnh · {questionLabel}
+          </h2>
+          <button
+            type="button"
+            onClick={() => {
+              sfx.click();
+              onClose();
+            }}
+            className="btn-secondary p-1.5"
+            aria-label="Đóng"
+          >
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -307,66 +338,64 @@ export function PdfImageCropper({
           className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-2.5"
           style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-subtle)' }}
         >
-          <div
-            className="flex rounded-lg border p-0.5 text-sm"
-            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-surface)' }}
-          >
-            <button
-              type="button"
-              onClick={() => setMode('pdf')}
-              className="flex items-center gap-1.5 rounded-md px-3 py-1 font-medium"
-              style={{
-                backgroundColor: mode === 'pdf' ? 'var(--accent-soft)' : 'transparent',
-                color: mode === 'pdf' ? 'var(--accent)' : 'var(--text-secondary)',
-              }}
-            >
-              <Crop className="h-4 w-4" />
-              Cắt ảnh từ file PDF
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('upload')}
-              className="flex items-center gap-1.5 rounded-md px-3 py-1 font-medium"
-              style={{
-                backgroundColor: mode === 'upload' ? 'var(--accent-soft)' : 'transparent',
-                color: mode === 'upload' ? 'var(--accent)' : 'var(--text-secondary)',
-              }}
-            >
-              <ClipboardPaste className="h-4 w-4" />
-              Tải ảnh / Dán Ctrl+V
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('url')}
-              className="flex items-center gap-1.5 rounded-md px-3 py-1 font-medium"
-              style={{
-                backgroundColor: mode === 'url' ? 'var(--accent-soft)' : 'transparent',
-                color: mode === 'url' ? 'var(--accent)' : 'var(--text-secondary)',
-              }}
-            >
-              <ImagePlus className="h-4 w-4" />
-              Đường dẫn URL
-            </button>
-          </div>
+          <SlidingSegmentedControl
+            value={mode}
+            size="xs"
+            onChange={(next) => {
+              sfx.select();
+              setMode(next);
+            }}
+            options={[
+              {
+                value: 'pdf',
+                label: (
+                  <>
+                    <Crop className="h-3.5 w-3.5" />
+                    Cắt từ PDF
+                  </>
+                ),
+              },
+              {
+                value: 'upload',
+                label: (
+                  <>
+                    <ClipboardPaste className="h-3.5 w-3.5" />
+                    Tải ảnh
+                  </>
+                ),
+              },
+              {
+                value: 'url',
+                label: (
+                  <>
+                    <ImagePlus className="h-3.5 w-3.5" />
+                    URL
+                  </>
+                ),
+              },
+            ]}
+          />
 
           {mode === 'pdf' && pdfDoc && (
-            <div className="flex items-center gap-2 text-sm tabular-nums">
+            <div className="flex items-center gap-1.5 text-xs tabular-nums sm:text-sm">
               <button
                 type="button"
                 disabled={pageNum <= 1 || rendering}
                 onClick={() => setPageNum((p) => Math.max(1, p - 1))}
                 className="btn-secondary p-1"
+                aria-label="Trang trước"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
-              <span>
-                Trang {pageNum} / {numPages}
+              <span className="px-1 font-medium">
+                {pageNum}/{numPages}
               </span>
               <button
                 type="button"
                 disabled={pageNum >= numPages || rendering}
                 onClick={() => setPageNum((p) => Math.min(numPages, p + 1))}
                 className="btn-secondary p-1"
+                aria-label="Trang sau"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -375,7 +404,7 @@ export function PdfImageCropper({
                 onClick={() => pdfInputRef.current?.click()}
                 className="btn-secondary px-2.5 py-1 text-xs"
               >
-                Đổi file PDF
+                Đổi file
               </button>
             </div>
           )}
@@ -383,14 +412,22 @@ export function PdfImageCropper({
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-5">
-          {error && (
-            <div
-              className="mb-4 rounded-lg border p-3 text-sm"
-              style={{ borderColor: 'var(--err)', backgroundColor: 'var(--err-soft)', color: 'var(--err)' }}
-            >
-              {error}
-            </div>
-          )}
+          <AnimatePresence initial={false}>
+            {error && (
+              <motion.div
+                key="cropper-error"
+                {...T3_REVEAL_MOTION}
+                className="mb-4 rounded-lg border px-3.5 py-2.5 text-sm"
+                style={{
+                  borderColor: 'var(--err)',
+                  backgroundColor: 'var(--err-soft)',
+                  color: 'var(--err)',
+                }}
+              >
+                {error}
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           <input
             ref={pdfInputRef}
@@ -407,147 +444,185 @@ export function PdfImageCropper({
             className="hidden"
           />
 
-          {mode === 'pdf' && (
-            <div className="space-y-4">
-              {!pdfDoc ? (
-                <div
-                  onClick={() => pdfInputRef.current?.click()}
-                  className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed py-12 text-center"
-                  style={{ borderColor: 'var(--border-strong)' }}
-                >
-                  <FileUp className="mb-2 h-8 w-8" style={{ color: 'var(--accent)' }} />
-                  <div className="text-base font-semibold">Chọn file PDF đề thi để khoanh cắt hình</div>
-                  <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                    Sau khi mở trang PDF, bạn chỉ cần kéo chuột khoanh vùng sơ đồ / biểu đồ là tự cắt thành ảnh sắc nét.
-                  </p>
-                </div>
-              ) : (
-                <div className="space-y-2">
-                  <div className="text-xs font-medium" style={{ color: 'var(--accent)' }}>
-                    Kéo chuột trực tiếp trên trang PDF bên dưới để khoanh cắt vùng hình ảnh cần lấy:
-                  </div>
-                  <div
-                    className="relative mx-auto inline-block max-w-full overflow-hidden rounded-lg border select-none"
-                    style={{ borderColor: 'var(--border)' }}
+          <AnimatePresence mode="wait" initial={false}>
+            {mode === 'pdf' && (
+              <motion.div
+                key="cropper-mode-pdf"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.16, ease: T3_EASE }}
+                className="space-y-3"
+              >
+                {!pdfDoc ? (
+                  <motion.button
+                    type="button"
+                    whileHover={{ scale: 1.005 }}
+                    whileTap={{ scale: 0.99 }}
+                    onClick={() => {
+                      sfx.click();
+                      pdfInputRef.current?.click();
+                    }}
+                    className="flex w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed bg-transparent px-5 py-12 text-center transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
+                    style={{ borderColor: 'var(--border-strong)' }}
                   >
-                    <canvas
-                      ref={canvasRef}
-                      onMouseDown={handleMouseDown}
-                      onMouseMove={handleMouseMove}
-                      onMouseUp={handleMouseUp}
-                      className="block max-w-full cursor-crosshair"
-                      style={{ maxHeight: '52vh', width: 'auto', height: 'auto' }}
-                    />
-                    {cropRect && cropRect.w > 4 && cropRect.h > 4 && (
-                      <div
-                        className="pointer-events-none absolute border-2"
-                        style={{
-                          borderColor: 'var(--accent)',
-                          backgroundColor: 'rgba(15, 106, 88, 0.16)',
-                          left: `${(cropRect.x / canvasW) * 100}%`,
-                          top: `${(cropRect.y / canvasH) * 100}%`,
-                          width: `${(cropRect.w / canvasW) * 100}%`,
-                          height: `${(cropRect.h / canvasH) * 100}%`,
-                        }}
+                    <FileUp className="mb-2.5 h-8 w-8" style={{ color: 'var(--accent)' }} />
+                    <span className="text-[15px] font-semibold" style={{ color: 'var(--text-primary)' }}>
+                      Chọn file PDF
+                    </span>
+                    <span className="mt-1 text-xs" style={{ color: 'var(--text-muted)' }}>
+                      Kéo chuột khoanh vùng ảnh cần cắt
+                    </span>
+                  </motion.button>
+                ) : (
+                  <div className="space-y-2">
+                    <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                      Kéo chuột để khoanh vùng ảnh
+                    </div>
+                    <div
+                      className="relative mx-auto inline-block max-w-full select-none overflow-hidden rounded-lg border"
+                      style={{ borderColor: 'var(--border)' }}
+                    >
+                      <canvas
+                        ref={canvasRef}
+                        onMouseDown={handleMouseDown}
+                        onMouseMove={handleMouseMove}
+                        onMouseUp={handleMouseUp}
+                        className="block max-w-full cursor-crosshair"
+                        style={{ maxHeight: '50vh', width: 'auto', height: 'auto' }}
                       />
-                    )}
-                    {rendering && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-black/25">
-                        <Loader2 className="h-7 w-7 animate-spin text-white" />
-                      </div>
-                    )}
+                      {cropRect && cropRect.w > 4 && cropRect.h > 4 && (
+                        <div
+                          className="pointer-events-none absolute border-2"
+                          style={{
+                            borderColor: 'var(--accent)',
+                            backgroundColor: 'var(--accent-ring)',
+                            left: `${(cropRect.x / canvasW) * 100}%`,
+                            top: `${(cropRect.y / canvasH) * 100}%`,
+                            width: `${(cropRect.w / canvasW) * 100}%`,
+                            height: `${(cropRect.h / canvasH) * 100}%`,
+                          }}
+                        />
+                      )}
+                      {rendering && (
+                        <div className="absolute inset-0 flex items-center justify-center bg-black/25">
+                          <Loader2 className="h-7 w-7 animate-spin text-white" />
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
-              )}
-            </div>
-          )}
+                )}
+              </motion.div>
+            )}
 
-          {mode === 'upload' && (
-            <div
-              onClick={() => imgInputRef.current?.click()}
-              className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed py-10 text-center"
-              style={{ borderColor: 'var(--border-strong)' }}
-            >
-              <ImagePlus className="mb-2 h-8 w-8" style={{ color: 'var(--accent)' }} />
-              <div className="text-base font-semibold">
-                Bấm chọn file ảnh (.png, .jpg, .webp) hoặc nhấn Ctrl+V để dán ảnh vừa chụp
-              </div>
-              <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                Ảnh sẽ được tự động nén gọn dung lượng (~30-60 KB) để lưu mượt lên Firebase Database.
-              </p>
-            </div>
-          )}
-
-          {mode === 'url' && (
-            <div className="space-y-3">
-              <label className="block text-sm font-semibold">
-                Link ảnh (URL https://... hoặc đường dẫn trong repo như ./images/hinh-1.png)
-              </label>
-              <input
-                type="text"
-                value={urlInput}
-                onChange={(e) => {
-                  setUrlInput(e.target.value);
-                  setPreviewUrl(e.target.value.trim());
+            {mode === 'upload' && (
+              <motion.button
+                key="cropper-mode-upload"
+                type="button"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.16, ease: T3_EASE }}
+                whileHover={{ scale: 1.005 }}
+                whileTap={{ scale: 0.99 }}
+                onClick={() => {
+                  sfx.click();
+                  imgInputRef.current?.click();
                 }}
-                placeholder="./images/so-do-tieu-hoa.png hoặc https://..."
-                className="input-field w-full px-3.5 py-2 text-sm"
-              />
-            </div>
-          )}
+                className="flex w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed bg-transparent px-5 py-12 text-center transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
+                style={{ borderColor: 'var(--border-strong)' }}
+              >
+                <ImagePlus className="mb-2.5 h-8 w-8" style={{ color: 'var(--accent)' }} />
+                <span className="text-[15px] font-semibold" style={{ color: 'var(--text-primary)' }}>
+                  Chọn hoặc dán ảnh
+                </span>
+                <span className="mt-1 text-xs" style={{ color: 'var(--text-muted)' }}>
+                  PNG, JPG, WebP
+                </span>
+              </motion.button>
+            )}
 
-          {/* Live Cropped / Selected Image Preview */}
-          {previewUrl && (
-            <div className="mt-5 rounded-xl border p-4" style={{ borderColor: 'var(--border)' }}>
-              <div className="mb-2 flex items-center justify-between">
-                <span className="text-sm font-semibold" style={{ color: 'var(--ok)' }}>
-                  Xem trước ảnh sẽ gắn vào câu hỏi
-                </span>
-                <span className="text-xs tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-                  {previewUrl.startsWith('data:')
-                    ? `Dung lượng: ~${Math.round((previewUrl.length * 0.75) / 1024)} KB`
-                    : 'Ảnh liên kết ngoài'}
-                </span>
-              </div>
-              <div className="flex justify-center rounded-lg bg-white p-2">
-                <img
-                  src={previewUrl}
-                  alt="Xem trước ảnh đã cắt"
-                  className="max-h-52 max-w-full object-contain"
+            {mode === 'url' && (
+              <motion.div
+                key="cropper-mode-url"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.16, ease: T3_EASE }}
+                className="space-y-2"
+              >
+                <label className="block text-sm font-medium">Đường dẫn ảnh</label>
+                <input
+                  type="text"
+                  value={urlInput}
+                  onChange={(e) => {
+                    setUrlInput(e.target.value);
+                    setPreviewUrl(e.target.value.trim());
+                  }}
+                  placeholder="./images/hinh.png hoặc https://..."
+                  className="input-field w-full px-3.5 py-2 text-sm"
                 />
-              </div>
-              <div className="mt-3">
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Preview */}
+          <AnimatePresence initial={false}>
+            {previewUrl && (
+              <motion.div
+                key="cropper-preview"
+                {...T3_REVEAL_MOTION}
+                className="mt-4 rounded-xl border p-3.5"
+                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-subtle)' }}
+              >
+                <div className="mb-2 flex items-center justify-between text-xs">
+                  <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                    Xem trước
+                  </span>
+                  <span className="tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                    {previewUrl.startsWith('data:')
+                      ? `~${Math.round((previewUrl.length * 0.75) / 1024)} KB`
+                      : 'URL ngoài'}
+                  </span>
+                </div>
+                <div className="flex justify-center rounded-lg bg-white p-2">
+                  <img
+                    src={previewUrl}
+                    alt="Xem trước ảnh"
+                    className="max-h-48 max-w-full object-contain"
+                  />
+                </div>
                 <input
                   type="text"
                   value={caption}
                   onChange={(e) => setCaption(e.target.value)}
-                  placeholder="Chú thích ảnh (tùy chọn, ví dụ: Sơ đồ hệ tiêu hóa người)"
-                  className="input-field w-full px-3 py-1.5 text-sm"
+                  placeholder="Chú thích (không bắt buộc)"
+                  className="input-field mt-2.5 w-full px-3 py-1.5 text-sm"
                 />
-              </div>
-            </div>
-          )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         {/* Footer */}
         <div
-          className="flex items-center justify-end gap-2 border-t px-5 py-3.5"
+          className="flex items-center justify-end gap-2 border-t px-5 py-3"
           style={{ borderColor: 'var(--border)' }}
         >
-          <button type="button" onClick={onClose} className="btn-secondary px-4 py-2 text-sm">
+          <button type="button" onClick={onClose} className="btn-secondary px-4 py-1.5 text-sm">
             Hủy
           </button>
           <button
             type="button"
             disabled={saving || !(mode === 'url' ? urlInput.trim() : previewUrl)}
             onClick={handleConfirmSave}
-            className="btn-primary flex items-center gap-1.5 px-5 py-2 text-sm"
+            className="btn-primary flex items-center gap-1.5 px-4 py-1.5 text-sm"
           >
             {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-            Gắn ảnh vào câu này
+            Lưu ảnh
           </button>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

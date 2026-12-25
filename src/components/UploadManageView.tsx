@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertTriangle,
@@ -775,9 +776,11 @@ export function UploadManageView({
       >
         <div>
           <h1 className="text-2xl font-bold">{isCloudMode ? 'Quản trị đề' : 'Quản lý đề'}</h1>
-          <p className="mt-0.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-            {isCloudMode ? 'Đồng bộ trực tiếp với thư viện chung.' : 'Lưu cục bộ trên trình duyệt.'}
-          </p>
+          {!isCloudMode && (
+            <p className="mt-0.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
+              Lưu trên trình duyệt.
+            </p>
+          )}
         </div>
 
         <div
@@ -1012,10 +1015,10 @@ export function UploadManageView({
                 ? 'Đang xử lý...'
                 : dragging
                 ? 'Thả file vào đây'
-                : 'Kéo thả hoặc chọn file đề cương'}
+                : 'Kéo thả hoặc chọn file'}
             </div>
-            <p className="mt-1.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-              PDF, Word (.docx), TXT, MD, JSON
+            <p className="mt-1 text-sm" style={{ color: 'var(--text-muted)' }}>
+              PDF, DOCX, TXT, MD, JSON
             </p>
           </div>
 
@@ -1122,7 +1125,7 @@ export function UploadManageView({
               style={{ borderColor: 'var(--border)' }}
             >
               <h2 className="text-xl font-bold">
-                {isCloudMode ? `Kho đề trên Database (${decks.length})` : `Thư viện bộ đề (${decks.length})`}
+                Kho đề ({decks.length})
               </h2>
               {isCloudMode && (
                 <button
@@ -1297,9 +1300,6 @@ export function UploadManageView({
           <section className="surface-card flex flex-col justify-between gap-3 p-5 sm:flex-row sm:items-center">
             <div>
               <h2 className="text-lg font-bold">Công cụ AI</h2>
-              <p className="mt-0.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                Chuẩn hóa định dạng và điền đáp án tự động.
-              </p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2">
               <motion.button
@@ -1415,7 +1415,7 @@ export function UploadManageView({
             {addKind === 'short_answer' && (
               <div>
                 <label className="mb-1 block text-sm font-medium">
-                  Đáp án chấp nhận (để trống nếu muốn AI tự giải sau; nhiều biến thể cách nhau bằng ;)
+                  Đáp án chấp nhận (cách nhau bằng ;)
                 </label>
                 <input
                   value={saAnswers}
@@ -1442,7 +1442,7 @@ export function UploadManageView({
                 </div>
                 <div>
                   <label className="mb-1 block text-sm font-medium">
-                    Đáp án chuẩn (để trống nếu muốn AI tự biên soạn; mỗi gạch đầu dòng là 1 ý chính)
+                    Đáp án chuẩn (mỗi gạch đầu dòng là 1 ý)
                   </label>
                   <textarea
                     rows={5}
@@ -1713,16 +1713,23 @@ export function UploadManageView({
       )}
       </AnimatePresence>
 
-      {imageTarget && (
-        <PdfImageCropper
-          questionLabel={imageTarget.label}
-          initialImageUrl={imageTarget.currentUrl}
-          onSaveImage={(url, cap) =>
-            handleSaveQuestionImage(imageTarget.kind, imageTarget.id, url, cap)
-          }
-          onClose={() => setImageTarget(null)}
-        />
-      )}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {imageTarget && (
+              <PdfImageCropper
+                key="pdf-image-cropper"
+                questionLabel={imageTarget.label}
+                initialImageUrl={imageTarget.currentUrl}
+                onSaveImage={(url, cap) =>
+                  handleSaveQuestionImage(imageTarget.kind, imageTarget.id, url, cap)
+                }
+                onClose={() => setImageTarget(null)}
+              />
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </div>
   );
 }

@@ -14,6 +14,7 @@ import { T3_EASE } from '../utils/motion';
 import { sfx } from '../utils/sfx';
 import { ACCENT_PALETTES } from '../utils/themePalettes';
 import { AppleEmoji } from './AppleEmoji';
+import { ColorPickerPopover } from './ColorPickerPopover';
 import { SlidingSegmentedControl } from './SlidingSegmentedControl';
 
 interface ThemePalettePickerProps {
@@ -72,10 +73,12 @@ export function ThemePalettePicker({
   useEffect(() => {
     if (!open) return;
     function handleOutside(e: MouseEvent) {
-      const target = e.target as Node;
+      const target = e.target as Element | null;
       if (
+        !target ||
         triggerRef.current?.contains(target) ||
-        panelRef.current?.contains(target)
+        panelRef.current?.contains(target) ||
+        target.closest?.('[data-color-picker-popover="true"]')
       ) {
         return;
       }
@@ -282,23 +285,16 @@ export function ThemePalettePicker({
                 <div className="flex items-center justify-between gap-3 pt-4">
                   <label
                     htmlFor="custom-accent-color"
-                    className="text-sm font-medium"
+                    className="cursor-pointer text-sm font-medium"
                   >
                     Tùy chỉnh
                   </label>
-                  <div className="flex items-center gap-2">
-                    <input
-                      id="custom-accent-color"
-                      type="color"
-                      value={customAccentHex}
-                      onChange={(e) => onChange('custom', e.target.value)}
-                      className="h-7 w-9 cursor-pointer rounded-md border bg-transparent p-0.5"
-                      style={{ borderColor: 'var(--border-strong)' }}
-                    />
-                    <span className="font-mono text-xs uppercase tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-                      {customAccentHex}
-                    </span>
-                  </div>
+                  <ColorPickerPopover
+                    id="custom-accent-color"
+                    value={customAccentHex}
+                    active={accentPreset === 'custom'}
+                    onChange={(hex) => onChange('custom', hex)}
+                  />
                 </div>
               </motion.div>
             ) : (
