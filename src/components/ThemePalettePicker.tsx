@@ -76,9 +76,9 @@ export function ThemePalettePicker({
           sfx.click();
           setOpen((o) => !o);
         }}
-        className="btn-secondary flex h-9 items-center gap-1.5 px-2.5 text-sm sm:gap-2 sm:px-3"
-        title="Giao diện Sáng/Tối, Màu chủ đạo & Hạt nền"
-        aria-label="Giao diện Sáng/Tối, Màu chủ đạo và Hạt nền"
+        className="btn-secondary flex h-9 w-full items-center gap-2 px-3 text-sm"
+        title="Sáng/Tối, màu chủ đạo, hạt nền"
+        aria-label="Sáng/Tối, màu chủ đạo, hạt nền"
         aria-expanded={open}
       >
         <span
@@ -88,7 +88,7 @@ export function ThemePalettePicker({
             borderColor: 'var(--border-strong)',
           }}
         />
-        <span>Màu & Nền</span>
+        <span>Giao diện</span>
         {backdropPreset !== 'none' && (
           <span className="text-xs leading-none" aria-hidden="true">
             {activeBackdrop.preview}
@@ -98,7 +98,7 @@ export function ThemePalettePicker({
 
       {open && (
         <div
-          className="surface-popover animate-popover-in fixed left-3 right-3 top-28 z-50 mx-auto max-h-[calc(100dvh-8.5rem)] max-w-sm overflow-y-auto p-4 sm:absolute sm:left-auto sm:right-0 sm:top-11 sm:mx-0 sm:w-[348px] sm:max-w-none"
+          className="surface-popover animate-popover-in fixed left-3 right-3 top-28 z-50 mx-auto max-h-[calc(100dvh-8.5rem)] max-w-sm overflow-y-auto p-4 sm:absolute sm:bottom-0 sm:left-full sm:right-auto sm:top-auto sm:ml-2 sm:mx-0 sm:w-[348px] sm:max-w-none"
           role="dialog"
           aria-label="Tùy chỉnh giao diện và hạt nền"
         >

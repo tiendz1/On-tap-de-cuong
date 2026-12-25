@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   CheckCircle2,
   Flag,
@@ -7,9 +8,11 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { DeckProgress, McqQuestion, OptionKey } from '../types';
+import { T3_QUESTION_MOTION, T3_REVEAL_MOTION } from '../utils/motion';
 import { sfx } from '../utils/sfx';
 import { shuffleMcqQuestions } from '../utils/shuffle';
 import { CelebrationBurst } from './CelebrationBurst';
+import { IconTooltipButton } from './IconTooltipButton';
 import { QuestionImage } from './QuestionImage';
 import { QuestionNavBar } from './QuestionNavBar';
 import { RichText } from './RichText';
@@ -177,7 +180,7 @@ export function McqPracticeView({
       <div className="surface-card p-8 text-center">
         <h2 className="text-xl font-bold">Chưa có câu hỏi trắc nghiệm</h2>
         <p className="mt-2 text-base" style={{ color: 'var(--text-secondary)' }}>
-          Hãy tải file đề cương (.pdf, .docx, .txt) hoặc thêm câu hỏi mới ở mục Tải file & Quản lý đề.
+          Hãy tải file đề cương (.pdf, .docx, .txt) hoặc thêm câu hỏi mới ở mục Quản lý đề.
         </p>
       </div>
     );
@@ -194,9 +197,10 @@ export function McqPracticeView({
     const isFlagged = Boolean(progress.attempts[q.id]?.flagged);
 
     return (
-      <div
+      <motion.div
         key={`${q.id}-${shuffleTick}`}
-        className={`surface-card p-5 sm:p-6 ${viewMode === 'single' ? 'animate-question-swap' : ''}`}
+        {...(viewMode === 'single' ? T3_QUESTION_MOTION : {})}
+        className="surface-card p-5 sm:p-6"
       >
         <div className="mb-3 flex items-start justify-between gap-3">
           <div className="text-sm font-semibold tabular-nums" style={{ color: 'var(--accent)' }}>
@@ -254,10 +258,11 @@ export function McqPracticeView({
               burstTarget?.key === opt.key;
 
             return (
-              <button
+              <motion.button
                 key={opt.key}
                 type="button"
                 disabled={Boolean(chosen)}
+                whileTap={chosen ? undefined : { scale: 0.99 }}
                 onClick={() => handleSelect(q, opt.key)}
                 className={`option-btn flex w-full items-start gap-3 rounded-xl border-[1.5px] px-4 py-3.5 text-left text-base ${
                   chosen && isChosen && isAnswer
@@ -293,100 +298,101 @@ export function McqPracticeView({
                 {chosen && isChosen && !isAnswer && (
                   <XCircle className="mt-0.5 h-5 w-5 shrink-0" style={{ color: 'var(--err)' }} />
                 )}
-              </button>
+              </motion.button>
             );
           })}
         </div>
 
-        {chosen && (
-          <div
-            className="animate-reveal-down mt-4 rounded-xl border p-4 text-sm"
-            style={{
-              borderColor: chosen === q.correctKey ? 'var(--ok)' : 'var(--err)',
-              backgroundColor: 'var(--bg-subtle)',
-            }}
-          >
-            <div className="font-semibold">
-              {chosen === q.correctKey
-                ? `Chính xác! Đáp án đúng là ${q.correctKey}.`
-                : `Chưa chính xác. Đáp án đúng là ${q.correctKey}.`}
-            </div>
-            {q.explanation && (
-              <p className="mt-1 text-base" style={{ color: 'var(--text-secondary)' }}>
-                <RichText text={q.explanation} />
-              </p>
-            )}
-          </div>
-        )}
-      </div>
+        <AnimatePresence initial={false}>
+          {chosen && (
+            <motion.div
+              {...T3_REVEAL_MOTION}
+              className="mt-4 rounded-xl border p-4 text-sm"
+              style={{
+                borderColor: chosen === q.correctKey ? 'var(--ok)' : 'var(--err)',
+                backgroundColor: 'var(--bg-subtle)',
+              }}
+            >
+              <div className="font-semibold">
+                {chosen === q.correctKey
+                  ? `Chính xác! Đáp án đúng là ${q.correctKey}.`
+                  : `Chưa chính xác. Đáp án đúng là ${q.correctKey}.`}
+              </div>
+              {q.explanation && (
+                <p className="mt-1 text-base" style={{ color: 'var(--text-secondary)' }}>
+                  <RichText text={q.explanation} />
+                </p>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
     );
   }
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col justify-between gap-3 border-b pb-4 xl:flex-row xl:items-center" style={{ borderColor: 'var(--border)' }}>
+      <div className="flex flex-col gap-3 border-b pb-4" style={{ borderColor: 'var(--border)' }}>
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold">Trắc nghiệm nhiều lựa chọn</h1>
+          <h1 className="text-2xl font-bold">Trắc nghiệm</h1>
           <p className="mt-0.5 text-sm tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-            Phiên này: đã làm {sessionDone}/{questions.length} câu, đúng {sessionCorrect} câu
-            {sessionDone > 0 ? ` (${Math.round((sessionCorrect / sessionDone) * 100)}%)` : ''}
-            {viewMode === 'single' ? ' · Phím tắt: 1-4 chọn đáp án, Enter qua câu tiếp' : ''}
+            {sessionDone}/{questions.length}
+            {sessionDone > 0
+              ? ` · Đúng ${sessionCorrect} (${Math.round((sessionCorrect / sessionDone) * 100)}%)`
+              : ''}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <SlidingSegmentedControl
-            value={viewMode}
-            onChange={(next) => {
-              sfx.select();
-              setViewMode(next);
-            }}
-            options={[
-              { value: 'single', label: 'Từng câu' },
-              { value: 'list', label: 'Danh sách' },
-            ]}
-          />
+        <div className="flex w-full flex-wrap items-center justify-between gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                sfx.select();
+                setFilterFlagged((f) => !f);
+                setIndex(0);
+              }}
+              className="btn-secondary flex h-[34px] items-center gap-1.5 px-3 text-sm"
+              style={
+                filterFlagged
+                  ? { borderColor: 'var(--warn)', color: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }
+                  : undefined
+              }
+            >
+              <Flag className="h-4 w-4" />
+              <span>Chỉ câu đánh dấu</span>
+            </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              sfx.select();
-              setFilterFlagged((f) => !f);
-              setIndex(0);
-            }}
-            className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
-            style={
-              filterFlagged
-                ? { borderColor: 'var(--warn)', color: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }
-                : undefined
-            }
-          >
-            <Flag className="h-4 w-4" />
-            Chỉ câu đánh dấu
-          </button>
+            <IconTooltipButton
+              tooltip="Trộn câu, đáp án"
+              active={isShuffled}
+              onClick={handleShuffle}
+            >
+              <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
+            </IconTooltipButton>
 
-          <button
-            type="button"
-            onClick={handleShuffle}
-            className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
-            style={
-              isShuffled
-                ? { borderColor: 'var(--accent)', color: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }
-                : undefined
-            }
-          >
-            <Shuffle key={shuffleTick} className={`h-4 w-4 ${shuffleTick > 0 ? 'animate-shuffle-spin' : ''}`} />
-            Trộn câu & đáp án
-          </button>
+            <IconTooltipButton
+              tooltip="Làm lại"
+              onClick={handleResetSession}
+            >
+              <RotateCcw className="h-4 w-4" />
+            </IconTooltipButton>
+          </div>
 
-          <button
-            type="button"
-            onClick={handleResetSession}
-            className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
-          >
-            <RotateCcw className="h-4 w-4" />
-            Làm lại
-          </button>
+          <div className="ml-auto shrink-0">
+            <SlidingSegmentedControl
+              value={viewMode}
+              size="sm"
+              onChange={(next) => {
+                sfx.select();
+                setViewMode(next);
+              }}
+              options={[
+                { value: 'single', label: 'Từng câu' },
+                { value: 'list', label: 'Danh sách' },
+              ]}
+            />
+          </div>
         </div>
       </div>
 
@@ -409,7 +415,9 @@ export function McqPracticeView({
             onSelectIndex={setIndex}
           />
 
-          {renderQuestionCard(currentQ, safeIndex)}
+          <AnimatePresence mode="wait" initial={false}>
+            {renderQuestionCard(currentQ, safeIndex)}
+          </AnimatePresence>
         </div>
       ) : (
         <div className="space-y-4">

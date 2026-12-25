@@ -9,7 +9,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'light',
   accentPreset: 'ocean',
   customAccentHex: '#2563eb',
-  backdropPreset: 'math',
+  backdropPreset: 'none',
   customBackdropIcons: '❄️ 🎄 ⭐ ✨',
   soundEnabled: true,
   soundVolume: 0.7,

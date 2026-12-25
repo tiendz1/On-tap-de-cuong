@@ -182,6 +182,7 @@ export type StudyTab =
   | 'dashboard'
   | 'library'
   | 'outline'
+  | 'practice_all'
   | 'mcq'
   | 'true_false'
   | 'short_answer'

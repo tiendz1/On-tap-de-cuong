@@ -38,7 +38,7 @@ interface SettingsModalProps {
 }
 
 const DEFAULT_MODEL_OPTIONS: GeminiModelInfo[] = [
-  { id: 'auto', displayName: 'Tự động chọn model & tự chuyển dự phòng khi quá tải (Khuyến nghị)' },
+  { id: 'auto', displayName: 'Tự động chọn model, dự phòng khi quá tải' },
   { id: 'gemini-2.5-flash', displayName: 'gemini-2.5-flash (Ổn định, nhanh)' },
   { id: 'gemini-2.5-flash-lite', displayName: 'gemini-2.5-flash-lite (Ít quá tải nhất)' },
   { id: 'gemini-3.8-flash', displayName: 'gemini-3.8-flash' },
@@ -150,7 +150,7 @@ export function SettingsModal({
           className="mb-5 flex items-center justify-between gap-2 border-b pb-3"
           style={{ borderColor: 'var(--border)' }}
         >
-          <h2 className="min-w-0 truncate text-lg font-bold sm:text-xl">Cài đặt, Xuất PDF & Ứng dụng</h2>
+          <h2 className="min-w-0 truncate text-lg font-bold sm:text-xl">Cài đặt</h2>
           <button
             type="button"
             onClick={onClose}
@@ -171,7 +171,7 @@ export function SettingsModal({
                 ) : (
                   <VolumeX className="h-4 w-4" style={{ color: 'var(--text-secondary)' }} />
                 )}
-                <span>Âm thanh hiệu ứng (SFX)</span>
+                <span>Âm thanh hiệu ứng</span>
               </div>
 
               <SlidingSegmentedControl
@@ -287,9 +287,9 @@ export function SettingsModal({
               <div className="flex items-start gap-2.5">
                 <Smartphone className="mt-0.5 h-4.5 w-4.5 shrink-0" style={{ color: 'var(--accent)' }} />
                 <div>
-                  <div className="text-sm font-semibold">Cài như ứng dụng trên điện thoại (PWA)</div>
+                  <div className="text-sm font-semibold">Cài ứng dụng</div>
                   <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                    Mở toàn màn hình và học mượt cả khi mất mạng trên iPhone, Android hoặc máy tính.
+                    Mở toàn màn hình và học offline.
                   </div>
                 </div>
               </div>
@@ -313,7 +313,7 @@ export function SettingsModal({
                     className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
                   >
                     <PlayCircle className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
-                    Xem hướng dẫn & Video cài đặt
+                    Hướng dẫn
                   </button>
                 )}
               </div>
@@ -323,7 +323,7 @@ export function SettingsModal({
           <div>
             <label className="mb-1.5 flex items-center gap-2 text-sm font-semibold">
               <KeyRound className="h-4 w-4" style={{ color: 'var(--accent)' }} />
-              Gemini API Key (Tùy chọn, lưu cục bộ trên trình duyệt)
+              Gemini API Key
             </label>
             <input
               type="password"
@@ -333,7 +333,7 @@ export function SettingsModal({
               className="input-field w-full px-3 py-2 text-sm"
             />
             <p className="mt-1.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
-              Dùng để tự động giải đáp án cho các câu bị thiếu khi Admin tải đề và chấm tự luận chuyên sâu bằng AI.
+              Tùy chọn, lưu trên trình duyệt để giải câu thiếu và chấm tự luận.
             </p>
           </div>
 

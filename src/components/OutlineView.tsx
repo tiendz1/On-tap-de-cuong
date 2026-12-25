@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Eye, EyeOff, FileCheck2, FileText, Search, StickyNote } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronDown, Eye, EyeOff, FileCheck2, FileText, Search, StickyNote } from 'lucide-react';
 import type { StudyDeck } from '../types';
+import { T3_CARD_SPRING, T3_VIEW_TRANSITION } from '../utils/motion';
 import { exportDeckToPdf } from '../utils/pdfExporter';
 import type { OutlineSection } from '../utils/router';
 import { sfx } from '../utils/sfx';
@@ -90,12 +92,32 @@ export function OutlineView({
   onUpdateUserNotes,
 }: OutlineViewProps) {
   const [hideAnswers, setHideAnswers] = useState(false);
+  const [pdfMenuOpen, setPdfMenuOpen] = useState(false);
+  const pdfMenuRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState('');
   const [activeSection, setActiveSection] = useState<OutlineSection>(initialSection);
 
   useEffect(() => {
     setActiveSection(initialSection);
   }, [initialSection]);
+
+  useEffect(() => {
+    if (!pdfMenuOpen) return;
+    function handleOutside(e: MouseEvent) {
+      if (pdfMenuRef.current && !pdfMenuRef.current.contains(e.target as Node)) {
+        setPdfMenuOpen(false);
+      }
+    }
+    function handleKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') setPdfMenuOpen(false);
+    }
+    document.addEventListener('mousedown', handleOutside);
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [pdfMenuOpen]);
 
   const qLower = query.trim().toLowerCase();
 
@@ -137,15 +159,15 @@ export function OutlineView({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col justify-between gap-3 border-b pb-4 sm:flex-row sm:items-center" style={{ borderColor: 'var(--border)' }}>
-        <div>
-          <h1 className="text-2xl font-bold">Tài liệu đề cương & Ghi chú</h1>
+      <div className="flex flex-col gap-3 border-b pb-4" style={{ borderColor: 'var(--border)' }}>
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold">Đề cương</h1>
           <p className="mt-0.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-            Đọc tổng hợp toàn bộ kiến thức, bật "Che đáp án" để tự nhẩm lại hoặc ghi chú điểm cần nhớ.
+            Câu hỏi, tóm tắt và ghi chú.
           </p>
         </div>
 
-        <div className="no-scrollbar max-w-full overflow-x-auto pb-0.5">
+        <div className="no-scrollbar w-fit max-w-full shrink-0 overflow-x-auto pb-0.5">
           <SlidingSegmentedControl
             value={activeSection}
             onChange={(next) => {
@@ -163,8 +185,16 @@ export function OutlineView({
         </div>
       </div>
 
+      <AnimatePresence mode="wait" initial={false}>
       {activeSection === 'questions' && (
-        <div className="space-y-5">
+        <motion.div
+          key="outline-questions"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={T3_VIEW_TRANSITION}
+          className="space-y-5"
+        >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative flex-1">
               <Search
@@ -175,53 +205,95 @@ export function OutlineView({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Tìm từ khóa, năm, khái niệm trong đề cương..."
+                placeholder="Tìm từ khóa, khái niệm..."
                 className="input-field w-full py-2 pl-9 pr-3 text-sm"
               />
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                sfx.click();
-                exportDeckToPdf(deck, 'exam');
-              }}
-              className="btn-secondary flex items-center justify-center gap-1.5 px-3 py-2 text-sm"
-              title="In hoặc lưu file PDF đề trắng không lộ đáp án"
-            >
-              <FileText className="h-4 w-4" />
-              Xuất PDF đề
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <div ref={pdfMenuRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfx.click();
+                    setPdfMenuOpen((o) => !o);
+                  }}
+                  aria-haspopup="menu"
+                  aria-expanded={pdfMenuOpen}
+                  className="btn-secondary flex items-center justify-center gap-1.5 px-3.5 py-2 text-sm"
+                  title="Xuất đề cương sang PDF"
+                >
+                  <FileText className="h-4 w-4" />
+                  <span>Xuất PDF</span>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                      pdfMenuOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                sfx.click();
-                exportDeckToPdf(deck, 'answer_key');
-              }}
-              className="btn-primary flex items-center justify-center gap-1.5 px-3.5 py-2 text-sm"
-              title="In hoặc lưu file PDF bảng đáp án & giải thích chi tiết"
-            >
-              <FileCheck2 className="h-4 w-4" />
-              Xuất PDF đáp án
-            </button>
+                <AnimatePresence>
+                  {pdfMenuOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 6, scale: 0.96 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 4, scale: 0.97 }}
+                      transition={T3_CARD_SPRING}
+                      style={{ transformOrigin: 'top right' }}
+                      className="surface-popover absolute left-0 top-[calc(100%+6px)] z-30 w-48 overflow-hidden p-1.5 sm:left-auto sm:right-0"
+                      role="menu"
+                      aria-label="Chọn kiểu xuất PDF"
+                    >
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          sfx.click();
+                          setPdfMenuOpen(false);
+                          exportDeckToPdf(deck, 'exam');
+                        }}
+                        className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border-0 bg-transparent px-3 py-2 text-left text-sm font-medium transition-colors hover:bg-[var(--bg-subtle)]"
+                        style={{ color: 'var(--text-primary)' }}
+                      >
+                        <FileText className="h-4 w-4 shrink-0" style={{ color: 'var(--text-secondary)' }} />
+                        <span>Không đáp án</span>
+                      </button>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          sfx.click();
+                          setPdfMenuOpen(false);
+                          exportDeckToPdf(deck, 'answer_key');
+                        }}
+                        className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border-0 bg-transparent px-3 py-2 text-left text-sm font-medium transition-colors hover:bg-[var(--bg-subtle)]"
+                        style={{ color: 'var(--text-primary)' }}
+                      >
+                        <FileCheck2 className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
+                        <span>Có đáp án</span>
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                sfx.toggle(!hideAnswers);
-                setHideAnswers((h) => !h);
-              }}
-              className="btn-secondary flex items-center justify-center gap-1.5 px-3.5 py-2 text-sm"
-              style={
-                hideAnswers
-                  ? { borderColor: 'var(--accent)', color: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }
-                  : undefined
-              }
-            >
-              {hideAnswers ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-              {hideAnswers ? 'Đang che đáp án' : 'Che đáp án'}
-            </button>
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.toggle(!hideAnswers);
+                  setHideAnswers((h) => !h);
+                }}
+                className="btn-secondary flex items-center justify-center gap-1.5 px-3.5 py-2 text-sm"
+                style={
+                  hideAnswers
+                    ? { borderColor: 'var(--accent)', color: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }
+                    : undefined
+                }
+              >
+                {hideAnswers ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                {hideAnswers ? 'Đang che đáp án' : 'Che đáp án'}
+              </button>
+            </div>
           </div>
 
           {filteredMcq.length > 0 && (
@@ -246,7 +318,7 @@ export function OutlineView({
                         ))}
                       </div>
                       <div
-                        className={`mt-2 text-sm font-semibold ${hideAnswers ? 'spoiler-hidden' : ''}`}
+                        className={`spoiler-answer mt-2 text-sm font-semibold ${hideAnswers ? 'spoiler-hidden' : ''}`}
                         style={{ color: 'var(--accent)' }}
                       >
                         Đáp án: {q.correctKey}. <RichText text={ans?.text} />
@@ -284,7 +356,7 @@ export function OutlineView({
                             <RichText text={s.text} />
                           </span>
                           <span
-                            className={`shrink-0 font-semibold ${hideAnswers ? 'spoiler-hidden' : ''}`}
+                            className={`spoiler-answer shrink-0 font-semibold ${hideAnswers ? 'spoiler-hidden' : ''}`}
                             style={{ color: s.isTrue ? 'var(--ok)' : 'var(--err)' }}
                           >
                             {s.isTrue ? 'Đúng' : 'Sai'}
@@ -310,7 +382,7 @@ export function OutlineView({
                     </div>
                     <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                     <div
-                      className={`mt-1 text-sm font-semibold ${hideAnswers ? 'spoiler-hidden' : ''}`}
+                      className={`spoiler-answer mt-1 text-sm font-semibold ${hideAnswers ? 'spoiler-hidden' : ''}`}
                       style={{ color: 'var(--accent)' }}
                     >
                       Đáp án: <RichText text={q.acceptedAnswers.join(' / ')} />
@@ -332,7 +404,7 @@ export function OutlineView({
                     </div>
                     <QuestionImage src={q.imageUrl} caption={q.imageCaption} />
                     <div
-                      className={`text-base leading-relaxed ${hideAnswers ? 'spoiler-hidden' : ''}`}
+                      className={`spoiler-answer text-base leading-relaxed ${hideAnswers ? 'spoiler-hidden' : ''}`}
                       style={{ color: 'var(--text-secondary)' }}
                     >
                       <RichText text={q.modelAnswer} preserveNewlines />
@@ -342,11 +414,18 @@ export function OutlineView({
               </div>
             </section>
           )}
-        </div>
+        </motion.div>
       )}
 
       {activeSection === 'summary' && (
-        <section className="surface-card p-6">
+        <motion.section
+          key="outline-summary"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={T3_VIEW_TRANSITION}
+          className="surface-card p-6"
+        >
           <h2 className="mb-3 text-xl font-bold">Hệ thống hóa kiến thức trọng tâm</h2>
           {deck.summaryNotes ? (
             <SummaryNotesRenderer notes={deck.summaryNotes} />
@@ -355,11 +434,18 @@ export function OutlineView({
               Bộ đề này chưa có trang tóm tắt riêng. Bạn có thể chuyển sang tab Ghi chú riêng để tự tổng hợp.
             </p>
           )}
-        </section>
+        </motion.section>
       )}
 
       {activeSection === 'notes' && (
-        <section className="surface-card p-6">
+        <motion.section
+          key="outline-notes"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={T3_VIEW_TRANSITION}
+          className="surface-card p-6"
+        >
           <div className="mb-3 flex items-center gap-2">
             <StickyNote className="h-5 w-5" style={{ color: 'var(--accent)' }} />
             <h2 className="text-xl font-bold">Ghi chú cá nhân (tự động lưu)</h2>
@@ -374,8 +460,9 @@ export function OutlineView({
             placeholder="Ví dụ: Phân biệt 1922 (thành lập Liên Xô) và 1924 (Hiến pháp đầu tiên)..."
             className="input-field w-full p-4 text-base leading-relaxed"
           />
-        </section>
+        </motion.section>
       )}
+      </AnimatePresence>
     </div>
   );
 }

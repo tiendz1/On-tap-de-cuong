@@ -24,7 +24,7 @@ function formatAuthError(err: unknown): string {
     return `Tên miền "${window.location.hostname}" chưa được cấp phép đăng nhập. Vào Firebase Console > Authentication > Settings > Authorized domains > bấm Add domain và thêm "${window.location.hostname}".`;
   }
   if (msg.includes('auth/popup-blocked')) {
-    return 'Trình duyệt đang chặn cửa sổ bật lên (popup) của Google. Hãy cho phép popup cho trang web này hoặc đăng nhập bằng Email & Mật khẩu.';
+    return 'Trình duyệt đang chặn popup của Google. Hãy cho phép popup cho trang web này hoặc đăng nhập bằng Email và mật khẩu.';
   }
   if (msg.includes('auth/popup-closed-by-user')) {
     return 'Bạn đã đóng cửa sổ đăng nhập Google trước khi hoàn tất.';
@@ -104,7 +104,7 @@ export function AdminAuthModal({
         >
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5" style={{ color: 'var(--accent)' }} />
-            <h2 className="text-xl font-bold">Cổng Quản trị viên (Admin)</h2>
+            <h2 className="text-xl font-bold">Quản trị</h2>
           </div>
           <button
             type="button"
@@ -123,17 +123,17 @@ export function AdminAuthModal({
               style={{ borderColor: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }}
             >
               <div className="font-semibold" style={{ color: 'var(--warn)' }}>
-                Chưa kết nối Firebase Database
+                Chưa kết nối Firebase
               </div>
               <p className="mt-1 mb-0" style={{ color: 'var(--text-secondary)' }}>
-                Ứng dụng đang chạy ở chế độ cục bộ (Local). Để bật thư viện đề chung trên Cloud và phân quyền Admin, hãy cấu hình biến môi trường <code>VITE_FIREBASE_*</code> trong file <code>.env</code> hoặc GitHub Repository Secrets theo hướng dẫn trong <code>README.md</code>.
+                Đang chạy cục bộ. Cấu hình <code>VITE_FIREBASE_*</code> để bật thư viện chung.
               </p>
             </div>
           </div>
         ) : currentUser ? (
           <div className="space-y-4">
             <div className="surface-subtle p-4 text-sm">
-              <div style={{ color: 'var(--text-secondary)' }}>Tài khoản đang đăng nhập</div>
+              <div style={{ color: 'var(--text-secondary)' }}>Đang đăng nhập</div>
               <div className="mt-0.5 text-base font-semibold">
                 {currentUser.email || currentUser.displayName || currentUser.uid}
               </div>
@@ -145,14 +145,14 @@ export function AdminAuthModal({
             {checkingAdmin ? (
               <div className="flex items-center gap-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Đang kiểm tra quyền Admin trong Firestore...
+                Đang kiểm tra quyền...
               </div>
             ) : isAdmin ? (
               <div
                 className="rounded-lg border p-3.5 text-sm font-medium"
                 style={{ borderColor: 'var(--ok)', backgroundColor: 'var(--ok-soft)', color: 'var(--ok)' }}
               >
-                Đã xác thực quyền Admin. Bạn có thể tải đề lên, dùng AI giải tự động, chỉnh sửa và xóa đề trong thư viện chung.
+                Đã xác thực quyền quản trị.
               </div>
             ) : (
               <div
@@ -160,10 +160,10 @@ export function AdminAuthModal({
                 style={{ borderColor: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }}
               >
                 <div className="font-semibold" style={{ color: 'var(--warn)' }}>
-                  Tài khoản này chưa được cấp quyền Admin
+                  Chưa có quyền quản trị
                 </div>
                 <p className="mt-1 mb-0" style={{ color: 'var(--text-secondary)' }}>
-                  Để cấp quyền Admin, vào Firebase Console &gt; Firestore Database &gt; tạo collection <code>admins</code> với Document ID là <code>{currentUser.uid}</code> (hoặc email <code>{currentUser.email}</code>). Học sinh không cần quyền Admin vẫn học và làm toàn bộ đề bình thường.
+                  Thêm <code>{currentUser.uid}</code> hoặc <code>{currentUser.email}</code> vào collection <code>admins</code> trên Firestore.
                 </p>
               </div>
             )}
@@ -185,7 +185,7 @@ export function AdminAuthModal({
         ) : (
           <div className="space-y-4">
             <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-              Chỉ tài khoản Admin mới được phép đăng tải, chỉnh sửa hoặc xóa đề cương trên Database chung. Học sinh chỉ cần mở trang web là có thể làm bài ngay mà không cần đăng nhập.
+              Đăng nhập để tải lên, sửa hoặc xóa đề cương.
             </p>
 
             {error && (
@@ -204,12 +204,12 @@ export function AdminAuthModal({
               className="btn-primary flex w-full items-center justify-center gap-2 px-4 py-2.5 text-sm"
             >
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <LogIn className="h-4 w-4" />}
-              Đăng nhập Admin bằng Google
+              Đăng nhập bằng Google
             </button>
 
             <div className="flex items-center gap-3 text-xs" style={{ color: 'var(--text-secondary)' }}>
               <div className="h-px flex-1" style={{ backgroundColor: 'var(--border)' }} />
-              <span>hoặc Email & Mật khẩu (tự tạo trên Firebase)</span>
+              <span>hoặc Email và mật khẩu</span>
               <div className="h-px flex-1" style={{ backgroundColor: 'var(--border)' }} />
             </div>
 

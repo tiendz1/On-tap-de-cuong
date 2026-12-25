@@ -48,10 +48,10 @@ const PLATFORM_GUIDES: Record<DevicePlatform, BrowserGuide[]> = {
       steps: [
         'Mở trang Ôn Đề Cương bằng trình duyệt Safari trên iPhone / iPad.',
         'Bấm biểu tượng Chia sẻ (ô vuông có mũi tên hướng lên ⬆️) ở thanh dưới cùng.',
-        'Cuộn xuống chọn "Thêm vào MH chính" (Add to Home Screen).',
+        'Cuộn xuống chọn "Thêm vào MH chính".',
         'Bấm "Thêm" ở góc phải trên → App sẽ xuất hiện ngoài màn hình chính như ứng dụng thật.',
       ],
-      videoLabel: 'Xem video cài trên iPhone (Safari)',
+      videoLabel: 'Xem video cài trên iPhone Safari',
       videoUrl: YT_SEARCH('hướng dẫn thêm trang web vào màn hình chính iPhone Safari'),
     },
     {
@@ -60,7 +60,7 @@ const PLATFORM_GUIDES: Record<DevicePlatform, BrowserGuide[]> = {
       steps: [
         'Mở trang web bằng Chrome hoặc Edge trên iPhone (iOS 16.4 trở lên).',
         'Bấm biểu tượng Chia sẻ (⬆️) ngay góc phải thanh địa chỉ phía trên.',
-        'Chọn "Thêm vào Màn hình chính" (Add to Home Screen).',
+        'Chọn "Thêm vào Màn hình chính".',
         'Bấm "Thêm" để hoàn tất. (Nếu không thấy mục này, hãy mở trang bằng Safari).',
       ],
       videoLabel: 'Xem video cài trên Chrome iPhone',
@@ -87,10 +87,10 @@ const PLATFORM_GUIDES: Record<DevicePlatform, BrowserGuide[]> = {
       steps: [
         'Mở trang Ôn Đề Cương bằng Google Chrome trên điện thoại Android.',
         'Bấm biểu tượng dấu 3 chấm dọc (⋮) ở góc trên bên phải màn hình.',
-        'Chọn "Cài đặt ứng dụng" (Install app) hoặc "Thêm vào màn hình chính".',
+        'Chọn "Cài đặt ứng dụng" hoặc "Thêm vào màn hình chính".',
         'Bấm "Cài đặt" ở hộp thoại xác nhận → Icon App xuất hiện ngay ngoài màn hình chính.',
       ],
-      videoLabel: 'Xem video cài trên Android (Chrome)',
+      videoLabel: 'Xem video cài trên Android Chrome',
       videoUrl: YT_SEARCH('hướng dẫn cài đặt ứng dụng web PWA thêm vào màn hình chính Chrome Android'),
     },
     {
@@ -99,7 +99,7 @@ const PLATFORM_GUIDES: Record<DevicePlatform, BrowserGuide[]> = {
       steps: [
         'Mở trang web bằng trình duyệt Samsung Internet.',
         'Bấm biểu tượng tải xuống (↓) trên thanh địa chỉ hoặc bấm nút Menu (☰) ở góc dưới phải.',
-        'Chọn "Thêm trang vào" (Add page to) → "Màn hình chờ" (Home screen).',
+        'Chọn "Thêm trang vào" → "Màn hình chờ".',
         'Bấm "Thêm" / "Cài đặt" để đưa Ôn Đề Cương ra màn hình chính.',
       ],
       videoLabel: 'Xem video cài trên Samsung Internet',
@@ -110,8 +110,8 @@ const PLATFORM_GUIDES: Record<DevicePlatform, BrowserGuide[]> = {
       label: 'Edge / Cốc Cốc / Firefox',
       steps: [
         'Mở menu trình duyệt (biểu tượng ☰ hoặc dấu 3 chấm ⋮ ở góc màn hình).',
-        'Với Edge / Firefox: chọn "Thêm vào điện thoại" hoặc "Cài đặt" (Install).',
-        'Với Cốc Cốc / Opera / Brave: chọn "Thêm vào màn hình chính" (Add to Home screen).',
+        'Với Edge / Firefox: chọn "Thêm vào điện thoại" hoặc "Cài đặt".',
+        'Với Cốc Cốc / Opera / Brave: chọn "Thêm vào màn hình chính".',
         'Xác nhận "Cài đặt" hoặc "Thêm" để hoàn tất.',
       ],
       videoLabel: 'Xem video cài trên Edge / Cốc Cốc / Firefox',
@@ -138,7 +138,7 @@ const PLATFORM_GUIDES: Record<DevicePlatform, BrowserGuide[]> = {
       steps: [
         'Nhìn vào góc phải của thanh địa chỉ URL phía trên cùng.',
         'Bấm biểu tượng Cài đặt (màn hình có mũi tên tải xuống) hoặc vào menu ⋮ → "Truyền, lưu và chia sẻ" → "Cài đặt trang dưới dạng ứng dụng".',
-        'Bấm "Cài đặt" (Install) → Mở Ôn Đề Cương thành cửa sổ App riêng ngay trên Desktop.',
+        'Bấm "Cài đặt" → Mở Ôn Đề Cương thành cửa sổ App riêng ngay trên Desktop.',
       ],
       videoLabel: 'Xem video cài trên Chrome máy tính',
       videoUrl: YT_SEARCH('hướng dẫn cài đặt trang web làm ứng dụng PWA trên Chrome máy tính Windows Mac'),
@@ -148,7 +148,7 @@ const PLATFORM_GUIDES: Record<DevicePlatform, BrowserGuide[]> = {
       label: 'Microsoft Edge',
       steps: [
         'Bấm biểu tượng "Ứng dụng khả dụng" (3 ô vuông có dấu +) ở góc phải thanh địa chỉ.',
-        'Hoặc bấm dấu 3 chấm (⋯) → "Ứng dụng" (Apps) → "Cài đặt trang web này dưới dạng ứng dụng".',
+        'Hoặc bấm dấu 3 chấm (⋯) → "Ứng dụng" → "Cài đặt trang web này dưới dạng ứng dụng".',
         'Bấm "Cài đặt" và ghim lên thanh Taskbar để mở học nhanh mỗi ngày.',
       ],
       videoLabel: 'Xem video cài trên Microsoft Edge',
@@ -156,10 +156,10 @@ const PLATFORM_GUIDES: Record<DevicePlatform, BrowserGuide[]> = {
     },
     {
       id: 'desktop-safari',
-      label: 'Safari (macOS)',
+      label: 'Safari macOS',
       steps: [
         'Trên máy Mac (macOS Sonoma trở lên), mở trang web bằng Safari.',
-        'Trên thanh menu trên cùng chọn Tệp (File) → "Thêm vào Dock..." (Add to Dock).',
+        'Trên thanh menu trên cùng chọn Tệp → "Thêm vào Dock...".',
         'Bấm "Thêm" để gắn icon Ôn Đề Cương ngay trên thanh Dock.',
       ],
       videoLabel: 'Xem video thêm web vào Dock macOS Safari',
@@ -357,7 +357,7 @@ export function PwaInstallGuideModal({
           {/* Platform Switcher: iPhone / Android / Desktop */}
           <div className="space-y-2.5">
             <div className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
-              Chọn dòng máy & trình duyệt của bạn:
+              Chọn thiết bị và trình duyệt:
             </div>
 
             <SlidingSegmentedControl
@@ -476,7 +476,7 @@ export function PwaInstallGuideModal({
               className="btn-secondary flex w-full items-center justify-center gap-2 px-3 py-2 text-center text-xs font-semibold leading-snug no-underline sm:text-sm"
             >
               <PlayCircle className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
-              <span>Video hướng dẫn cài PWA cho mọi dòng máy & trình duyệt</span>
+              <span>Video hướng dẫn cho mọi thiết bị và trình duyệt</span>
               <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-75" />
             </a>
           </div>
@@ -500,7 +500,7 @@ export function PwaInstallGuideModal({
               </button>
             ) : (
               <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                Mở lại bất kì lúc nào trong Cài đặt & PDF
+                Mở lại trong Cài đặt
               </span>
             )}
 
