@@ -22,27 +22,51 @@
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
       rel="stylesheet"
     />
-    <!-- Apply saved theme and card blur before first paint -->
+    <!-- Apply saved theme, system preference, accent snapshot, and card blur before first paint (zero FOUC) -->
     <script>
       (function () {
         try {
           var raw = localStorage.getItem('on_de_cuong_settings_v1');
           var s = raw ? JSON.parse(raw) : null;
-          var theme = s && s.theme === 'dark' ? 'dark' : 'light';
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var mode = s && s.themeMode ? s.themeMode : (s && s.theme === 'dark' ? 'dark' : 'light');
+          var theme = mode === 'system' ? (prefersDark ? 'dark' : 'light') : (mode === 'dark' ? 'dark' : 'light');
           var reduce = Boolean(s && s.reduceEffects);
           var blur = !reduce && (s && typeof s.cardBlur === 'boolean' ? s.cardBlur : true);
-          document.documentElement.setAttribute('data-theme', theme);
-          document.documentElement.setAttribute('data-card-blur', blur ? 'true' : 'false');
-          document.documentElement.setAttribute('data-reduce-effects', reduce ? 'true' : 'false');
+          var root = document.documentElement;
+          root.setAttribute('data-theme', theme);
+          root.style.colorScheme = theme;
+          root.setAttribute('data-card-blur', blur ? 'true' : 'false');
+          root.setAttribute('data-reduce-effects', reduce ? 'true' : 'false');
+
+          var snapRaw = localStorage.getItem('on_de_cuong_theme_snapshot_v1');
+          var snap = snapRaw ? JSON.parse(snapRaw) : null;
+          if (snap && snap.theme === theme && snap.vars) {
+            if (snap.surfaceTheme) root.setAttribute('data-surface-theme', snap.surfaceTheme);
+            var keys = Object.keys(snap.vars);
+            for (var i = 0; i < keys.length; i++) {
+              root.style.setProperty(keys[i], snap.vars[keys[i]]);
+            }
+          }
+
           var strength = s && typeof s.cardBlurStrength === 'number' ? Math.max(10, Math.min(100, Math.round(s.cardBlurStrength))) : 55;
           var t = (strength - 10) / 90;
-          document.documentElement.style.setProperty('--card-blur-px', (Math.round((2.5 + t * 9) * 10) / 10) + 'px');
-          document.documentElement.style.setProperty('--popover-blur-px', (Math.round((6 + t * 12) * 10) / 10) + 'px');
-          document.documentElement.style.setProperty('--card-glass-alpha', Math.round((theme === 'dark' ? 40 - t * 24 : 54 - t * 28)) + '%');
-          document.documentElement.style.setProperty('--sidebar-glass-alpha', Math.round((theme === 'dark' ? 78 - t * 22 : 84 - t * 20)) + '%');
-          document.documentElement.style.setProperty('--popover-glass-alpha', Math.round((theme === 'dark' ? 72 - t * 24 : 80 - t * 22)) + '%');
-          document.documentElement.style.setProperty('--card-glass-sat', Math.round(155 + t * 95) + '%');
-          document.documentElement.style.setProperty('--card-glass-bright', String(Math.round((theme === 'dark' ? 1.08 + t * 0.16 : 1.02 + t * 0.05) * 100) / 100));
+          root.style.setProperty('--card-blur-px', (Math.round((2.5 + t * 9) * 10) / 10) + 'px');
+          root.style.setProperty('--popover-blur-px', (Math.round((6 + t * 12) * 10) / 10) + 'px');
+          root.style.setProperty('--exam-blur-px', (Math.round((7 + t * 11) * 10) / 10) + 'px');
+          root.style.setProperty('--card-glass-alpha', Math.round((theme === 'dark' ? 40 - t * 24 : 54 - t * 28)) + '%');
+          root.style.setProperty('--sidebar-glass-alpha', Math.round((theme === 'dark' ? 78 - t * 22 : 84 - t * 20)) + '%');
+          root.style.setProperty('--popover-glass-alpha', Math.round((theme === 'dark' ? 72 - t * 24 : 80 - t * 22)) + '%');
+          root.style.setProperty('--card-glass-sat', Math.round(155 + t * 95) + '%');
+          root.style.setProperty('--card-glass-bright', String(Math.round((theme === 'dark' ? 1.08 + t * 0.16 : 1.02 + t * 0.05) * 100) / 100));
+
+          var pageBg = (snap && snap.theme === theme && snap.vars && snap.vars['--bg-page']) || (theme === 'dark' ? '#171a20' : '#ffffff');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', pageBg);
+          var appleMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+          if (appleMeta) appleMeta.setAttribute('content', theme === 'dark' ? 'black-translucent' : 'default');
         } catch (e) {
           document.documentElement.setAttribute('data-card-blur', 'true');
         }

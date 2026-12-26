@@ -42,7 +42,7 @@ import { LibraryView } from './components/LibraryView';
 import { LoadScreen } from './components/LoadScreen';
 import { PomodoroControl } from './components/PomodoroControl';
 import type { SettingsSection } from './components/SettingsModal';
-import { ThemePalettePicker } from './components/ThemePalettePicker';
+import { ThemeInspectorOverlay } from './components/ThemeInspectorOverlay';
 
 // Lazy-load secondary views & closed-by-default modals so initial boot JS stays lean
 const AdminAuthModal = lazy(() =>
@@ -105,6 +105,7 @@ import type {
   QuestionKind,
   StudyDeck,
   StudyTab,
+  ThemeMode,
 } from './types';
 import { configureSfx, sfx } from './utils/sfx';
 import {
@@ -129,7 +130,14 @@ import {
   shouldAutoShowPwaGuide,
 } from './utils/pwa';
 import { reviewSrsCard } from './utils/srs';
-import { applyCardBlurStyle, applyThemePalette } from './utils/themePalettes';
+import {
+  applyCardBlurStyle,
+  applyThemePalette,
+  resolveEditablePalette,
+  resolveThemeMode,
+  runThemeViewTransition,
+  type ThemeSlotKey,
+} from './utils/themePalettes';
 import { APP_VERSION_LABEL } from './version';
 import {
   createEmptyProgress,
@@ -233,8 +241,9 @@ export default function App() {
   const shareToastTimerRef = useRef<number | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [settingsInitialSection, setSettingsInitialSection] =
-    useState<SettingsSection>('general');
-  const openSettingsModal = useCallback((section: SettingsSection = 'general') => {
+    useState<SettingsSection>('appearance');
+  const [themeInspectSlot, setThemeInspectSlot] = useState<ThemeSlotKey | null>(null);
+  const openSettingsModal = useCallback((section: SettingsSection = 'appearance') => {
     setSettingsInitialSection(section);
     setSettingsOpen(true);
   }, []);
@@ -244,6 +253,11 @@ export default function App() {
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [quickSearchOpen, setQuickSearchOpen] = useState(false);
   const [utilitiesOpen, setUtilitiesOpen] = useState(false);
+  const [utilitiesBlurReady, setUtilitiesBlurReady] = useState(false);
+
+  useEffect(() => {
+    if (!utilitiesOpen) setUtilitiesBlurReady(false);
+  }, [utilitiesOpen]);
   const [lastPracticeTab, setLastPracticeTab] = useState<StudyTab>(() =>
     PRACTICE_TAB_IDS.includes(initialRoute.tab) ? initialRoute.tab : 'practice_all'
   );
@@ -434,7 +448,13 @@ export default function App() {
   useEffect(() => {
     const reduce = Boolean(settings.reduceEffects);
     MotionGlobalConfig.skipAnimations = reduce;
-    applyThemePalette(settings.theme, settings.accentPreset, settings.customAccentHex);
+    applyThemePalette(
+      settings.theme,
+      settings.accentPreset,
+      settings.customAccentHex,
+      settings.surfaceTheme ?? 'default',
+      settings.customTheme
+    );
     applyCardBlurStyle(
       !reduce && (settings.cardBlur ?? true),
       settings.cardBlurStrength ?? 55,
@@ -450,6 +470,41 @@ export default function App() {
     });
     saveSettings(settings);
   }, [settings]);
+
+  // Follow OS color scheme changes live when themeMode is 'system'
+  useEffect(() => {
+    const mode = settings.themeMode ?? settings.theme;
+    if (mode !== 'system' || typeof window === 'undefined' || !window.matchMedia) return;
+
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const sync = () => {
+      const nextTheme = mq.matches ? 'dark' : 'light';
+      setSettings((s) => (s.theme === nextTheme ? s : { ...s, theme: nextTheme }));
+    };
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, [settings.themeMode, settings.theme]);
+
+  const handleChangeThemeMode = useCallback(
+    (nextMode: ThemeMode, origin?: { clientX: number; clientY: number }) => {
+      const nextTheme = resolveThemeMode(nextMode, settings.theme);
+      const changed = nextTheme !== settings.theme;
+      const applyUpdate = () => {
+        setSettings((s) => ({
+          ...s,
+          themeMode: nextMode,
+          theme: nextTheme,
+        }));
+      };
+      if (changed) {
+        runThemeViewTransition(origin, applyUpdate, Boolean(settings.reduceEffects));
+      } else {
+        applyUpdate();
+      }
+    },
+    [settings.theme, settings.reduceEffects]
+  );
 
   useEffect(() => {
     if (!isFirebaseConfigured) {
@@ -1381,7 +1436,7 @@ export default function App() {
                   backgroundColor: 'var(--bg-subtle)',
                   color: 'var(--text-muted)',
                 }}
-                title={`Phiên bản ${APP_VERSION_LABEL} — Xem lịch sử cập nhật & Credits`}
+                title={`Phiên bản ${APP_VERSION_LABEL} — Xem cập nhật và đội ngũ`}
               >
                 {APP_VERSION_LABEL}
               </button>
@@ -1405,12 +1460,12 @@ export default function App() {
 
               <button
                 type="button"
-                onClick={() => {
+                onClick={(e) => {
                   sfx.click();
-                  setSettings((s) => ({
-                    ...s,
-                    theme: s.theme === 'light' ? 'dark' : 'light',
-                  }));
+                  handleChangeThemeMode(
+                    settings.theme === 'light' ? 'dark' : 'light',
+                    { clientX: e.clientX, clientY: e.clientY }
+                  );
                 }}
                 className="cursor-pointer rounded-md border-0 bg-transparent p-1.5 hover:opacity-80"
                 style={{ color: 'var(--text-secondary)' }}
@@ -1432,7 +1487,7 @@ export default function App() {
                 }}
                 className="cursor-pointer rounded-md border-0 bg-transparent p-1.5 hover:opacity-80"
                 style={{ color: utilitiesOpen ? 'var(--accent)' : 'var(--text-secondary)' }}
-                title="Màu sắc, chia sẻ, cài đặt"
+                title="Tiện ích và cài đặt"
                 aria-label="Tiện ích và cài đặt"
               >
                 <Settings className="h-4 w-4" />
@@ -1453,10 +1508,15 @@ export default function App() {
                   aria-hidden="true"
                 />
                 <motion.div
-                  initial={{ scale: 0.94, y: 8 }}
-                  animate={{ scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95, y: 6 }}
-                  transition={T3_CARD_SPRING}
+                  key="utilities-popover-card"
+                  data-blur-ready={utilitiesOpen && utilitiesBlurReady ? 'true' : 'false'}
+                  initial={{ opacity: 0, scale: 0.9, y: 14 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.94, y: 10 }}
+                  transition={{ duration: 0.2, ease: T3_EASE }}
+                  onAnimationComplete={() => {
+                    if (utilitiesOpen) setUtilitiesBlurReady(true);
+                  }}
                   style={{ transformOrigin: 'bottom left' }}
                   className="surface-popover absolute bottom-12 left-0 z-50 w-72 space-y-2 p-3"
                   role="dialog"
@@ -1478,45 +1538,6 @@ export default function App() {
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <ThemePalettePicker
-                    theme={settings.theme}
-                    accentPreset={settings.accentPreset}
-                    customAccentHex={settings.customAccentHex}
-                    backdropPreset={settings.backdropPreset ?? 'none'}
-                    customBackdropIcons={settings.customBackdropIcons ?? '❄️ 🎄 ⭐ ✨'}
-                    cardBlur={settings.cardBlur ?? true}
-                    cardBlurStrength={settings.cardBlurStrength ?? 55}
-                    onToggleTheme={() =>
-                      setSettings((s) => ({ ...s, theme: s.theme === 'light' ? 'dark' : 'light' }))
-                    }
-                    onChange={(preset, customHex) =>
-                      setSettings((s) => ({
-                        ...s,
-                        accentPreset: preset,
-                        customAccentHex: customHex ?? s.customAccentHex,
-                      }))
-                    }
-                    onChangeBackdrop={(preset, customIcons) =>
-                      setSettings((s) => ({
-                        ...s,
-                        backdropPreset: preset,
-                        customBackdropIcons:
-                          customIcons !== undefined ? customIcons : s.customBackdropIcons,
-                      }))
-                    }
-                    onToggleCardBlur={(enabled) =>
-                      setSettings((s) => ({ ...s, cardBlur: enabled }))
-                    }
-                    onChangeCardBlurStrength={(strength) =>
-                      setSettings((s) => ({
-                        ...s,
-                        cardBlur: true,
-                        cardBlurStrength: strength,
-                        reduceEffects: false,
-                      }))
-                    }
-                  />
-
                   <button
                     type="button"
                     onClick={() => {
@@ -1534,7 +1555,7 @@ export default function App() {
                     onClick={() => {
                       setUtilitiesOpen(false);
                       sfx.click();
-                      openSettingsModal('general');
+                      openSettingsModal('appearance');
                     }}
                     className="btn-secondary flex h-9 items-center gap-2 px-3 text-sm"
                   >
@@ -1553,11 +1574,11 @@ export default function App() {
                   >
                     <span className="flex items-center gap-2">
                       <Info className="h-4 w-4 shrink-0" style={{ color: 'var(--text-secondary)' }} />
-                      <span>Giới thiệu &amp; Credits</span>
+                      <span>Giới thiệu</span>
                     </span>
                     <span
                       className="font-mono text-[11px] font-semibold tabular-nums"
-                      style={{ color: 'var(--accent)' }}
+                      style={{ color: 'var(--accent-ink)' }}
                     >
                       {APP_VERSION_LABEL}
                     </span>
@@ -2034,7 +2055,7 @@ export default function App() {
                   className="btn-secondary flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium"
                 >
                   <Palette className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
-                  <span>Giao diện &amp; Nền</span>
+                  <span>Giao diện</span>
                 </button>
 
                 <button
@@ -2121,7 +2142,6 @@ export default function App() {
               >
                 <Info className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
                 <span className="font-mono font-semibold tabular-nums">{APP_VERSION_LABEL}</span>
-                <span>· Credits</span>
               </button>
             </div>
             </motion.div>
@@ -2315,19 +2335,68 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {settingsOpen && (
-          <SettingsModal
-            settings={settings}
-            activeDeck={activeDeck}
-            initialSection={settingsInitialSection}
-            onUpdateSettings={setSettings}
-            onResetSampleDeck={handleResetSampleDeck}
-            onOpenPwaGuide={() => {
-              setSettingsOpen(false);
-              setPwaGuideAuto(false);
-              setPwaGuideOpen(true);
+        <AnimatePresence>
+          {settingsOpen && (
+            <SettingsModal
+              key="settings-modal"
+              settings={settings}
+              activeDeck={activeDeck}
+              initialSection={settingsInitialSection}
+              onUpdateSettings={setSettings}
+              onChangeThemeMode={handleChangeThemeMode}
+              onStartThemeInspect={(slot) => {
+                setSettingsOpen(false);
+                setThemeInspectSlot(slot);
+              }}
+              onResetSampleDeck={handleResetSampleDeck}
+              onOpenPwaGuide={() => {
+                setSettingsOpen(false);
+                setPwaGuideAuto(false);
+                setPwaGuideOpen(true);
+              }}
+              onClose={() => setSettingsOpen(false)}
+            />
+          )}
+        </AnimatePresence>
+
+        {themeInspectSlot && (
+          <ThemeInspectorOverlay
+            palette={resolveEditablePalette(
+              settings.theme,
+              settings.accentPreset,
+              settings.customAccentHex,
+              settings.surfaceTheme ?? 'default',
+              settings.customTheme
+            )}
+            initialSlot={themeInspectSlot}
+            onChangeColor={(slot, hex) => {
+              setSettings((s) => {
+                const current = resolveEditablePalette(
+                  s.theme,
+                  s.accentPreset,
+                  s.customAccentHex,
+                  s.surfaceTheme ?? 'default',
+                  s.customTheme
+                );
+                return {
+                  ...s,
+                  surfaceTheme: 'custom',
+                  customTheme: {
+                    name: s.customTheme?.name || 'Theme tùy chỉnh',
+                    ...s.customTheme,
+                    [s.theme]: {
+                      ...current,
+                      ...(s.customTheme?.[s.theme] || {}),
+                      [slot]: hex,
+                    },
+                  },
+                };
+              });
             }}
-            onClose={() => setSettingsOpen(false)}
+            onDone={() => {
+              setThemeInspectSlot(null);
+              openSettingsModal('appearance');
+            }}
           />
         )}
 

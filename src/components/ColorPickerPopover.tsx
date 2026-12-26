@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Pipette } from 'lucide-react';
+import { Pipette, Plus } from 'lucide-react';
 import { T3_EASE } from '../utils/motion';
 import { sfx } from '../utils/sfx';
+import { pickContrastText } from '../utils/themePalettes';
 
 interface Hsv {
   h: number; // 0..360
@@ -92,6 +93,7 @@ interface ColorPickerPopoverProps {
   id?: string;
   value: string;
   active?: boolean;
+  variant?: 'default' | 'swatch';
   onChange: (hex: string) => void;
 }
 
@@ -99,6 +101,7 @@ export function ColorPickerPopover({
   id,
   value,
   active = false,
+  variant = 'default',
   onChange,
 }: ColorPickerPopoverProps) {
   const [open, setOpen] = useState(false);
@@ -107,6 +110,11 @@ export function ColorPickerPopover({
   const [pos, setPos] = useState<{ left: number; bottom: number } | null>(null);
   const [draggingSv, setDraggingSv] = useState(false);
   const [draggingHue, setDraggingHue] = useState(false);
+  const [blurReady, setBlurReady] = useState(false);
+
+  useEffect(() => {
+    if (!open) setBlurReady(false);
+  }, [open]);
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
@@ -233,10 +241,14 @@ export function ColorPickerPopover({
           ref={popoverRef}
           key="custom-color-popover"
           data-color-picker-popover="true"
-          initial={{ opacity: 0, scale: 0.95, y: 6 }}
+          data-blur-ready={open && blurReady ? 'true' : 'false'}
+          initial={{ opacity: 0, scale: 0.94, y: 6 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.96, y: 4 }}
-          transition={{ duration: 0.14, ease: T3_EASE }}
+          exit={{ opacity: 0, scale: 0.95, y: 4 }}
+          transition={{ duration: 0.16, ease: T3_EASE }}
+          onAnimationComplete={() => {
+            if (open) setBlurReady(true);
+          }}
           style={
             pos
               ? {
@@ -405,41 +417,82 @@ export function ColorPickerPopover({
     </AnimatePresence>
   );
 
+  const normalizedValue = normalizeHex(value) ?? '#2563eb';
+  const swatchInk = pickContrastText(normalizedValue);
+
   return (
     <>
-      <button
-        ref={triggerRef}
-        id={id}
-        type="button"
-        aria-expanded={open}
-        aria-haspopup="dialog"
-        onClick={() => {
-          sfx.click();
-          setOpen((o) => !o);
-        }}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 transition-colors hover:border-[var(--border-strong)]"
-        style={{
-          borderColor: active || open ? 'var(--accent)' : 'var(--border)',
-          backgroundColor: active || open ? 'var(--accent-soft)' : 'var(--bg-subtle)',
-        }}
-      >
-        <span
-          className="h-4 w-4 shrink-0 rounded-full border"
-          style={{
-            backgroundColor: normalizeHex(value) ?? '#2563eb',
-            borderColor: 'rgba(0,0,0,0.14)',
+      {variant === 'swatch' ? (
+        <button
+          ref={triggerRef}
+          id={id}
+          type="button"
+          aria-expanded={open}
+          aria-haspopup="dialog"
+          aria-label="Màu tùy chỉnh"
+          title={active ? `Tùy chỉnh (${normalizedValue.toUpperCase()})` : 'Màu tùy chỉnh'}
+          onClick={() => {
+            sfx.click();
+            setOpen((o) => !o);
           }}
-          aria-hidden="true"
-        />
-        <span
-          className="font-mono text-xs font-medium uppercase tabular-nums"
+          className="relative flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 p-0 transition-transform hover:scale-110 active:scale-95"
           style={{
-            color: active || open ? 'var(--accent)' : 'var(--text-secondary)',
+            background: active
+              ? normalizedValue
+              : 'conic-gradient(#f43f5e, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6, #f43f5e)',
+            boxShadow:
+              active || open
+                ? '0 0 0 2px var(--bg-surface-elevated), 0 0 0 4px var(--accent)'
+                : 'inset 0 0 0 1px rgba(0,0,0,0.12)',
           }}
         >
-          {(normalizeHex(value) ?? '#2563eb').toUpperCase()}
-        </span>
-      </button>
+          {active ? (
+            <Pipette className="h-3.5 w-3.5" style={{ color: swatchInk }} />
+          ) : (
+            <span
+              className="flex h-[18px] w-[18px] items-center justify-center rounded-full"
+              style={{ backgroundColor: 'var(--bg-surface-elevated)' }}
+              aria-hidden="true"
+            >
+              <Plus className="h-3 w-3" style={{ color: 'var(--text-secondary)' }} />
+            </span>
+          )}
+        </button>
+      ) : (
+        <button
+          ref={triggerRef}
+          id={id}
+          type="button"
+          aria-expanded={open}
+          aria-haspopup="dialog"
+          onClick={() => {
+            sfx.click();
+            setOpen((o) => !o);
+          }}
+          className="inline-flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 transition-colors hover:border-[var(--border-strong)]"
+          style={{
+            borderColor: active || open ? 'var(--accent)' : 'var(--border)',
+            backgroundColor: active || open ? 'var(--accent-soft)' : 'var(--bg-subtle)',
+          }}
+        >
+          <span
+            className="h-4 w-4 shrink-0 rounded-full border"
+            style={{
+              backgroundColor: normalizedValue,
+              borderColor: 'rgba(0,0,0,0.14)',
+            }}
+            aria-hidden="true"
+          />
+          <span
+            className="font-mono text-xs font-medium uppercase tabular-nums"
+            style={{
+              color: active || open ? 'var(--accent)' : 'var(--text-secondary)',
+            }}
+          >
+            {normalizedValue.toUpperCase()}
+          </span>
+        </button>
+      )}
 
       {typeof document !== 'undefined' && createPortal(popover, document.body)}
     </>

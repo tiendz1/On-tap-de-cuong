@@ -161,8 +161,39 @@ export type BackdropPresetId =
   | 'custom'
   | 'none';
 
+export type ThemeMode = 'system' | 'light' | 'dark';
+
+export type SurfaceThemeId =
+  | 'default'
+  | 'paper'
+  | 'ocean'
+  | 'forest'
+  | 'lavender'
+  | 'nord'
+  | 'custom';
+
+export interface CustomThemePalette {
+  bgPage: string;
+  bgSidebar: string;
+  bgSurface: string;
+  bgSubtle: string;
+  textPrimary: string;
+  textMuted: string;
+  border: string;
+  accent: string;
+}
+
+export interface CustomThemeConfig {
+  name?: string;
+  light?: Partial<CustomThemePalette>;
+  dark?: Partial<CustomThemePalette>;
+}
+
 export interface AppSettings {
   theme: 'light' | 'dark';
+  themeMode?: ThemeMode;
+  surfaceTheme?: SurfaceThemeId;
+  customTheme?: CustomThemeConfig;
   accentPreset: AccentPresetId;
   customAccentHex: string;
   backdropPreset: BackdropPresetId;

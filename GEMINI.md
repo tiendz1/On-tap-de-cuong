@@ -26,3 +26,13 @@ description: Quy chuẩn Versioning (SemVer/Changelog/Credits), giao diện Thin
 ## 4. Quy chuẩn chuyển hóa đề cương JSON & Shuffle
 - Khi chuyển hóa file đề (`.docx`, `.doc`, `.pdf`) sang JSON trong `de-cuong-san-sang/`: giữ **nguyên văn 100%** câu hỏi, đáp án, tư liệu, trích nguồn; bổ sung đáp án đã kiểm chứng + giải thích tiếng Việt; chuẩn hóa công thức sang KaTeX (`$...$`), hình vẽ nhúng SVG/base64 gọn nhẹ; kiểm tra `JSON.parse` và schema khớp `src/types.ts`.
 - Giữ hỗ trợ trộn (Shuffle) đầy đủ cho tất cả dạng bài (Trắc nghiệm cả câu + A/B/C/D, Đúng/Sai cả câu + a/b/c/d, Trả lời ngắn, Tự luận, Flashcards, Câu sai).
+
+## 5. Quy chuẩn văn bản UI và Changelog
+- **Giọng văn gọn, thực dụng:** viết ngắn, trực diện, kiểu sentence case (chỉ viết hoa chữ đầu và tên riêng/viết tắt). Tránh từ rào đón (`Vui lòng`, `Xin hãy`, `Hệ thống đã...`) và không lộ chi tiết kỹ thuật nội bộ (prompt, biến, API) lên nút hay màn chính.
+- **Giữ nguyên thuật ngữ kỹ thuật phổ biến:** không dịch thô các từ quen thuộc sang tiếng Việt (giữ `lazy loading`, `cache`, `debounce`, `offline`, `sidebar`, `modal`, `popup`, `card`, `blur`, `theme`, `fallback`, `PDF`, `DOCX`, `JSON` thay vì `tải lười`, `bộ đệm`, `hộp thoại`, `thanh bên`, `ngoại tuyến` khi đọc gượng).
+- **Ký tự và dấu câu:** không dùng `&` trong văn bản hiển thị (thay bằng `và`, `,`, hoặc `/`). Dùng `·` nối số liệu ngắn, `/` cho cặp lựa chọn (`Đúng / Sai`), `...` cho placeholder và trạng thái đang xử lý. Không đặt dấu chấm cuối cho nhãn, tiêu đề, nút.
+- **Nhãn nút và trạng thái:** giữ 1–3 từ (`Nhập`, `Xuất`, `Tùy chỉnh`, `Lưu`, `Hủy`, `Đóng`, `Xong`, `Giới thiệu`, `Đội ngũ`, `Cập nhật`). Thông báo trống hoặc lỗi tối đa 2 câu ngắn theo mẫu `[Chuyện gì xảy ra]. [Cách làm tiếp].`
+- **Chuẩn viết Changelog (`APP_CHANGELOG`):**
+  - **Tiêu đề bản cập nhật:** 3–7 từ, nêu rõ thay đổi chính, không nhồi nhiều ý hoặc dùng `&`, `!`, từ quảng cáo (`toàn diện`, `đỉnh cao`, `siêu mượt`).
+  - **Mỗi gạch đầu dòng:** đúng 1 câu ngắn dưới 14–16 từ, bắt đầu bằng động từ rõ nghĩa (`Thêm`, `Sửa`, `Giảm`, `Tối ưu`, `Cải thiện`, `Gộp`, `Đồng bộ`), nêu lợi ích người dùng thay vì tên hàm/biến code dài dòng.
+  - **Số lượng:** 2–4 gạch đầu dòng mỗi phiên bản. Giữ nguyên `APP_CREDITS` theo mục 1.

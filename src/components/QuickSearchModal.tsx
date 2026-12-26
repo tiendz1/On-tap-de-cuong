@@ -130,7 +130,7 @@ export function QuickSearchModal({
           : []),
         { id: 'settings', label: 'Cài đặt', hint: 'Âm thanh, AI, PDF', icon: Settings, run: onOpenSettings },
         ...(onOpenAbout
-          ? [{ id: 'about', label: 'Giới thiệu & Credits', hint: APP_VERSION_LABEL, icon: Info, run: onOpenAbout }]
+          ? [{ id: 'about', label: 'Giới thiệu', hint: APP_VERSION_LABEL, icon: Info, run: onOpenAbout }]
           : []),
       ].filter(
         (a) =>

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useIsPresent } from 'framer-motion';
 import {
-  Check,
   Database,
   Download,
   FileCheck2,
@@ -9,28 +8,27 @@ import {
   Info,
   KeyRound,
   Loader2,
-  Moon,
   Palette,
   PlayCircle,
   RefreshCw,
   RotateCcw,
   SlidersHorizontal,
   Smartphone,
-  Sparkles,
-  Sun,
   Timer,
   Users,
   Volume2,
   VolumeX,
   X,
 } from 'lucide-react';
-import type { AccentPresetId, AppSettings, BackdropPresetId, StudyDeck } from '../types';
-import { isEmojiToken } from '../utils/appleEmoji';
-import {
-  BACKDROP_THEMES,
-  QUICK_IPHONE_EMOJIS,
-  splitCustomBackdropTokens,
-} from '../utils/backdropThemes';
+import type {
+  AccentPresetId,
+  AppSettings,
+  BackdropPresetId,
+  CustomThemeConfig,
+  StudyDeck,
+  SurfaceThemeId,
+  ThemeMode,
+} from '../types';
 import {
   listAvailableGeminiModels,
   type GeminiModelInfo,
@@ -43,7 +41,11 @@ import {
   subscribePwaInstallChange,
 } from '../utils/pwa';
 import { configureSfx, sfx } from '../utils/sfx';
-import { ACCENT_PALETTES, clampCardBlurStrength } from '../utils/themePalettes';
+import {
+  clampCardBlurStrength,
+  getSurfaceTheme,
+  type ThemeSlotKey,
+} from '../utils/themePalettes';
 import {
   APP_BUILD_DATE,
   APP_CHANGELOG,
@@ -51,11 +53,10 @@ import {
   APP_CREDITS,
   APP_VERSION_LABEL,
 } from '../version';
-import { AppleEmoji } from './AppleEmoji';
 import { BrandMark } from './BrandMark';
-import { ColorPickerPopover } from './ColorPickerPopover';
 import { SlidingSegmentedControl } from './SlidingSegmentedControl';
 import { SmoothHeight } from './SmoothHeight';
+import { ThemeAppearancePanel } from './ThemeAppearancePanel';
 
 export type SettingsSection = 'general' | 'appearance' | 'study' | 'ai' | 'data' | 'about';
 
@@ -64,6 +65,11 @@ interface SettingsModalProps {
   activeDeck: StudyDeck;
   initialSection?: SettingsSection;
   onUpdateSettings: (next: AppSettings) => void;
+  onChangeThemeMode: (
+    mode: ThemeMode,
+    origin?: { clientX: number; clientY: number }
+  ) => void;
+  onStartThemeInspect?: (initialSlot: ThemeSlotKey) => void;
   onResetSampleDeck: () => void;
   onOpenPwaGuide?: () => void;
   onClose: () => void;
@@ -82,12 +88,6 @@ const SECTIONS: Array<{
   { id: 'about', label: 'Giới thiệu', icon: Info },
 ];
 
-const BLUR_PRESETS = [
-  { label: 'Nhẹ', value: 30 },
-  { label: 'Vừa', value: 55 },
-  { label: 'Mạnh', value: 85 },
-] as const;
-
 const DEFAULT_MODEL_OPTIONS: GeminiModelInfo[] = [
   { id: 'auto', displayName: 'Tự động' },
   { id: 'gemini-2.5-flash', displayName: 'gemini-2.5-flash' },
@@ -100,6 +100,8 @@ export function SettingsModal({
   activeDeck,
   initialSection = 'general',
   onUpdateSettings,
+  onChangeThemeMode,
+  onStartThemeInspect,
   onResetSampleDeck,
   onOpenPwaGuide,
   onClose,
@@ -118,6 +120,8 @@ export function SettingsModal({
   const [reduceEffects, setReduceEffects] = useState(Boolean(settings.reduceEffects));
   const [pwaAvailable, setPwaAvailable] = useState(() => canPromptPwaInstall());
   const [standalone] = useState(() => isRunningStandalone());
+  const isPresent = useIsPresent();
+  const [blurReady, setBlurReady] = useState(false);
 
   const [modelOptions, setModelOptions] = useState<GeminiModelInfo[]>(() => {
     const current = settings.geminiModel || 'auto';
@@ -131,43 +135,22 @@ export function SettingsModal({
   const [loadingModels, setLoadingModels] = useState(false);
   const [modelHint, setModelHint] = useState<string | null>(null);
   const [paneBounds, setPaneBounds] = useState(() => {
-    if (typeof window === 'undefined') return { min: 220, max: 520 };
+    if (typeof window === 'undefined') return { min: 260, max: 520 };
     const isDesktop = window.innerWidth >= 640;
-    return {
-      min: isDesktop ? 230 : 170,
-      max: Math.max(240, window.innerHeight - (isDesktop ? 150 : 210)),
-    };
+    const max = Math.max(260, Math.min(isDesktop ? 560 : 520, window.innerHeight - (isDesktop ? 168 : 220)));
+    return { min: isDesktop ? 260 : 0, max };
   });
 
   useEffect(() => {
-    function onResize() {
+    function updateBounds() {
       const isDesktop = window.innerWidth >= 640;
-      setPaneBounds({
-        min: isDesktop ? 230 : 170,
-        max: Math.max(240, window.innerHeight - (isDesktop ? 150 : 210)),
-      });
+      const max = Math.max(260, Math.min(isDesktop ? 560 : 520, window.innerHeight - (isDesktop ? 168 : 220)));
+      setPaneBounds({ min: isDesktop ? 260 : 0, max });
     }
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    updateBounds();
+    window.addEventListener('resize', updateBounds);
+    return () => window.removeEventListener('resize', updateBounds);
   }, []);
-
-  useEffect(() => {
-    setSection(initialSection);
-  }, [initialSection]);
-
-  useEffect(() => {
-    setCardBlur(settings.cardBlur ?? true);
-    setCardBlurStrength(clampCardBlurStrength(settings.cardBlurStrength));
-    setReduceEffects(Boolean(settings.reduceEffects));
-    setSoundEnabled(settings.soundEnabled ?? true);
-    setSoundVolume(settings.soundVolume ?? 0.7);
-  }, [
-    settings.cardBlur,
-    settings.cardBlurStrength,
-    settings.reduceEffects,
-    settings.soundEnabled,
-    settings.soundVolume,
-  ]);
 
   useEffect(() => {
     return subscribePwaInstallChange(() => setPwaAvailable(canPromptPwaInstall()));
@@ -234,35 +217,6 @@ export function SettingsModal({
     }
   }
 
-  function handleAccentChange(preset: AccentPresetId, customHex?: string) {
-    commitInstant({
-      accentPreset: preset,
-      customAccentHex: customHex ?? settings.customAccentHex,
-    });
-  }
-
-  function handleBackdropChange(preset: BackdropPresetId, customIcons?: string) {
-    commitInstant({
-      backdropPreset: preset,
-      customBackdropIcons:
-        customIcons !== undefined ? customIcons : settings.customBackdropIcons,
-    });
-  }
-
-  const currentBackdropPreset = settings.backdropPreset ?? 'none';
-  const currentCustomIcons = settings.customBackdropIcons ?? '❄️ 🎄 ⭐ ✨';
-  const currentCustomTokens = splitCustomBackdropTokens(currentCustomIcons);
-
-  function handleToggleQuickEmoji(emoji: string) {
-    sfx.select();
-    const exists = currentCustomTokens.includes(emoji);
-    const nextList = exists
-      ? currentCustomTokens.filter((t) => t !== emoji)
-      : [...currentCustomTokens, emoji].slice(0, 12);
-    const nextStr = nextList.length > 0 ? nextList.join(' ') : emoji;
-    handleBackdropChange('custom', nextStr);
-  }
-
   function handleSave() {
     sfx.click();
     onUpdateSettings({
@@ -300,68 +254,37 @@ export function SettingsModal({
     (Number(focusMin) || 0) !== settings.pomodoroFocusMin ||
     (Number(breakMin) || 0) !== settings.pomodoroBreakMin;
 
-  const showSaveFooter = hasUnsavedChanges;
-
-  const renderBlurStrengthControls = () => (
-    <div className="space-y-2 pt-3">
-      <div className="flex items-center gap-3">
-        <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-          Cường độ kính mờ
-        </span>
-        <input
-          type="range"
-          min={10}
-          max={100}
-          step={5}
-          value={cardBlurStrength}
-          onChange={(e) => handleBlurStrengthChange(Number(e.target.value))}
-          className="flex-1 cursor-pointer accent-[var(--accent)]"
-          aria-label="Cường độ kính mờ"
-        />
-        <span className="w-9 text-right text-xs font-semibold tabular-nums">
-          {cardBlurStrength}%
-        </span>
-      </div>
-      <div className="grid grid-cols-3 gap-1.5">
-        {BLUR_PRESETS.map((preset) => {
-          const active = Math.abs(cardBlurStrength - preset.value) <= 5;
-          return (
-            <button
-              key={preset.value}
-              type="button"
-              onClick={() => {
-                sfx.select();
-                handleBlurStrengthChange(preset.value);
-              }}
-              className="cursor-pointer rounded-lg border py-1.5 text-xs font-medium transition-colors"
-              style={{
-                borderColor: active ? 'var(--accent)' : 'var(--border)',
-                backgroundColor: active ? 'var(--accent-soft)' : 'transparent',
-                color: active ? 'var(--accent)' : 'var(--text-secondary)',
-              }}
-            >
-              {preset.label} ({preset.value}%)
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-
   return (
-    <div
+    <motion.div
+      key="settings-modal-root"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.18, ease: T3_EASE }}
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Cài đặt"
     >
-      <div
-        className="animate-backdrop-fade pointer-events-none absolute inset-0 bg-black/35"
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.18, ease: T3_EASE }}
+        className="pointer-events-none absolute inset-0 bg-black/35"
         aria-hidden="true"
       />
-      <div
-        className="surface-popover animate-modal-in relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-[680px] flex-col overflow-hidden sm:flex-row"
+      <motion.div
+        data-blur-ready={blurReady && isPresent ? 'true' : 'false'}
+        initial={{ opacity: 0, scale: 0.95, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: 10 }}
+        transition={{ duration: 0.2, ease: T3_EASE }}
+        onAnimationComplete={() => {
+          if (isPresent) setBlurReady(true);
+        }}
+        className="surface-popover relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-[680px] flex-col overflow-hidden sm:flex-row"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Left Navigation Sidebar (desktop) / Horizontal tabs (mobile) */}
@@ -389,7 +312,7 @@ export function SettingsModal({
                 }}
                 className="relative flex shrink-0 cursor-pointer items-center gap-2 rounded-lg border-0 bg-transparent px-2.5 py-2 text-left text-sm font-medium transition-colors sm:w-full"
                 style={{
-                  color: active ? 'var(--accent)' : 'var(--text-secondary)',
+                  color: active ? 'var(--accent-ink)' : 'var(--text-secondary)',
                 }}
               >
                 {active && (
@@ -449,13 +372,13 @@ export function SettingsModal({
             scrollOnChangeKey={section}
             innerClassName="px-4 py-4 sm:px-5 sm:py-5"
           >
-            <AnimatePresence mode="popLayout" initial={false}>
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={section}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.18, ease: T3_EASE }}
+                transition={{ duration: 0.16, ease: T3_EASE }}
               >
                 {section === 'general' && (
                   <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
@@ -477,52 +400,7 @@ export function SettingsModal({
                       />
                     </div>
 
-                    <div className="py-5">
-                      <div className="flex items-center justify-between gap-4">
-                        <span
-                          className="text-sm font-medium"
-                          style={reduceEffects ? { opacity: 0.45 } : undefined}
-                        >
-                          Kính mờ (Gaussian blur) cho card
-                        </span>
-                        <SlidingSegmentedControl
-                          value={!reduceEffects && cardBlur ? 'on' : 'off'}
-                          size="xs"
-                          onChange={(next) => {
-                            const enabled = next === 'on';
-                            setCardBlur(enabled);
-                            if (enabled && reduceEffects) {
-                              setReduceEffects(false);
-                              commitInstant({ cardBlur: true, reduceEffects: false });
-                            } else {
-                              commitInstant({ cardBlur: enabled });
-                            }
-                            sfx.toggle(enabled, true);
-                          }}
-                          options={[
-                            { value: 'on', label: 'Bật' },
-                            { value: 'off', label: 'Tắt' },
-                          ]}
-                        />
-                      </div>
-
-                      <AnimatePresence initial={false}>
-                        {!reduceEffects && cardBlur && (
-                          <motion.div
-                            key="general-blur-controls"
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.2, ease: T3_EASE }}
-                            className="overflow-hidden"
-                          >
-                            {renderBlurStrengthControls()}
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-
-                    <div className="pt-5" style={{ borderColor: 'var(--border)' }}>
+                    <div className="space-y-4 pt-5" style={{ borderColor: 'var(--border)' }}>
                       <div className="flex items-center justify-between gap-4">
                         <span className="flex items-center gap-2 text-sm font-medium">
                           {soundEnabled ? (
@@ -549,271 +427,90 @@ export function SettingsModal({
                         />
                       </div>
 
-                      <AnimatePresence initial={false}>
-                        {soundEnabled && (
-                          <motion.div
-                            key="general-sound-volume"
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.2, ease: T3_EASE }}
-                            className="overflow-hidden"
-                          >
-                            <div className="flex items-center gap-3 pt-4">
-                              <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                                Âm lượng
-                              </span>
-                              <input
-                                type="range"
-                                min={0.1}
-                                max={1}
-                                step={0.05}
-                                value={soundVolume}
-                                onChange={(e) => {
-                                  const v = Number(e.target.value);
-                                  setSoundVolume(v);
-                                  configureSfx({ enabled: true, volume: v });
-                                  commitInstant({ soundVolume: v });
-                                }}
-                                className="flex-1 cursor-pointer accent-[var(--accent)]"
-                                aria-label="Âm lượng"
-                              />
-                              <span className="w-9 text-right text-xs font-medium tabular-nums">
-                                {Math.round(soundVolume * 100)}%
-                              </span>
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                      {soundEnabled && (
+                        <div className="flex items-center gap-3">
+                          <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                            Âm lượng
+                          </span>
+                          <input
+                            type="range"
+                            min={0.1}
+                            max={1}
+                            step={0.05}
+                            value={soundVolume}
+                            onChange={(e) => {
+                              const v = Number(e.target.value);
+                              setSoundVolume(v);
+                              configureSfx({ enabled: true, volume: v });
+                              commitInstant({ soundVolume: v });
+                            }}
+                            className="flex-1 cursor-pointer accent-[var(--accent)]"
+                            aria-label="Âm lượng"
+                          />
+                          <span className="w-9 text-right text-xs font-medium tabular-nums">
+                            {Math.round(soundVolume * 100)}%
+                          </span>
+                        </div>
+                      )}
                     </div>
                   </div>
                 )}
 
                 {section === 'appearance' && (
-                  <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
-                    {/* Light / Dark Mode */}
-                    <div className="flex items-center justify-between gap-3 pb-4">
-                      <span className="text-sm font-medium">Chế độ hiển thị</span>
-                      <SlidingSegmentedControl
-                        value={settings.theme}
-                        size="xs"
-                        onChange={(next) => {
-                          if (next !== settings.theme) {
-                            sfx.select();
-                            commitInstant({ theme: next });
-                          }
-                        }}
-                        options={[
-                          {
-                            value: 'light',
-                            label: (
-                              <>
-                                <Sun className="h-3.5 w-3.5" />
-                                Sáng
-                              </>
-                            ),
-                          },
-                          {
-                            value: 'dark',
-                            label: (
-                              <>
-                                <Moon className="h-3.5 w-3.5" />
-                                Tối
-                              </>
-                            ),
-                          },
-                        ]}
-                      />
-                    </div>
-
-                    {/* Glass Blur + Intensity */}
-                    <div className="py-4">
-                      <div className="flex items-center justify-between gap-3">
-                        <span
-                          className="text-sm font-medium"
-                          style={reduceEffects ? { opacity: 0.45 } : undefined}
-                        >
-                          Hiệu ứng kính mờ (Gaussian blur)
-                        </span>
-                        <SlidingSegmentedControl
-                          value={!reduceEffects && cardBlur ? 'on' : 'off'}
-                          size="xs"
-                          onChange={(next) => {
-                            const enabled = next === 'on';
-                            setCardBlur(enabled);
-                            if (enabled && reduceEffects) {
-                              setReduceEffects(false);
-                              commitInstant({ cardBlur: true, reduceEffects: false });
-                            } else {
-                              commitInstant({ cardBlur: enabled });
-                            }
-                            sfx.toggle(enabled, true);
-                          }}
-                          options={[
-                            { value: 'on', label: 'Bật' },
-                            { value: 'off', label: 'Tắt' },
-                          ]}
-                        />
-                      </div>
-                      <AnimatePresence initial={false}>
-                        {!reduceEffects && cardBlur && (
-                          <motion.div
-                            key="appearance-blur-controls"
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.2, ease: T3_EASE }}
-                            className="overflow-hidden"
-                          >
-                            {renderBlurStrengthControls()}
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-
-                    {/* Accent Palettes + Custom HSV Color */}
-                    <div className="space-y-3 py-4">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-medium">Màu nhấn</span>
-                        <ColorPickerPopover
-                          id="settings-custom-accent-color"
-                          value={settings.customAccentHex}
-                          active={settings.accentPreset === 'custom'}
-                          onChange={(hex) => handleAccentChange('custom', hex)}
-                        />
-                      </div>
-                      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-                        {ACCENT_PALETTES.map((pal) => {
-                          const selected = settings.accentPreset === pal.id;
-                          const swatchColor =
-                            settings.theme === 'dark' ? pal.accentDark : pal.accentLight;
-                          return (
-                            <button
-                              key={pal.id}
-                              type="button"
-                              onClick={() => {
-                                sfx.select();
-                                handleAccentChange(pal.id);
-                              }}
-                              className="flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-2 text-left text-xs font-medium transition-colors"
-                              style={{
-                                borderColor: selected ? 'var(--accent)' : 'var(--border)',
-                                backgroundColor: selected ? 'var(--accent-soft)' : 'transparent',
-                                color: selected ? 'var(--accent)' : 'var(--text-primary)',
-                              }}
-                            >
-                              <span
-                                className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full"
-                                style={{ backgroundColor: swatchColor }}
-                              >
-                                {selected && (
-                                  <Check
-                                    className="h-2.5 w-2.5"
-                                    style={{
-                                      color: settings.theme === 'dark' ? '#0b0e14' : '#ffffff',
-                                    }}
-                                  />
-                                )}
-                              </span>
-                              <span className="truncate">{pal.name}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Ambient Backdrop & Custom iPhone Emoji */}
-                    <div className="space-y-3 pt-4">
-                      <div className="flex items-center gap-1.5 text-sm font-medium">
-                        <Sparkles className="h-4 w-4" style={{ color: 'var(--accent)' }} />
-                        <span>Hiệu ứng nền</span>
-                      </div>
-                      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-                        {BACKDROP_THEMES.map((item) => {
-                          const selected = currentBackdropPreset === item.id;
-                          const isNone = item.id === 'none';
-                          const isEmoji = isEmojiToken(item.preview);
-                          return (
-                            <button
-                              key={item.id}
-                              type="button"
-                              onClick={() => {
-                                sfx.select();
-                                handleBackdropChange(item.id);
-                              }}
-                              className={`flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-2 text-left text-xs font-medium transition-colors ${
-                                isNone ? 'col-span-2 justify-center sm:col-span-3' : ''
-                              }`}
-                              style={{
-                                borderColor: selected ? 'var(--accent)' : 'var(--border)',
-                                backgroundColor: selected ? 'var(--accent-soft)' : 'transparent',
-                                color: selected ? 'var(--accent)' : 'var(--text-primary)',
-                              }}
-                            >
-                              {isEmoji ? (
-                                <AppleEmoji emoji={item.preview} size={15} />
-                              ) : (
-                                <span className="min-w-[1.25rem] shrink-0 text-center font-mono text-[11px] font-bold leading-none">
-                                  {item.preview}
-                                </span>
-                              )}
-                              <span className="truncate">{item.name}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-
-                      <div className="space-y-2 pt-1">
-                        <label
-                          htmlFor="settings-custom-backdrop-icons"
-                          className="block text-xs font-medium"
-                          style={{
-                            color:
-                              currentBackdropPreset === 'custom'
-                                ? 'var(--accent)'
-                                : 'var(--text-muted)',
-                          }}
-                        >
-                          Tùy chỉnh icon nền (Emoji / ký hiệu)
-                        </label>
-                        <input
-                          id="settings-custom-backdrop-icons"
-                          type="text"
-                          value={currentCustomIcons}
-                          onFocus={() => {
-                            if (currentBackdropPreset !== 'custom') {
-                              handleBackdropChange('custom', currentCustomIcons);
-                            }
-                          }}
-                          onChange={(e) => handleBackdropChange('custom', e.target.value)}
-                          placeholder="Nhập emoji hoặc ký hiệu..."
-                          className="input-field w-full px-3 py-2 text-sm"
-                        />
-                        <div className="grid grid-cols-8 gap-1">
-                          {QUICK_IPHONE_EMOJIS.map((emoji) => {
-                            const active =
-                              currentBackdropPreset === 'custom' &&
-                              currentCustomTokens.includes(emoji);
-                            return (
-                              <button
-                                key={emoji}
-                                type="button"
-                                onClick={() => handleToggleQuickEmoji(emoji)}
-                                className="flex h-8 cursor-pointer items-center justify-center rounded-lg border transition-colors hover:bg-[var(--bg-subtle)]"
-                                style={{
-                                  borderColor: active ? 'var(--accent)' : 'var(--border)',
-                                  backgroundColor: active ? 'var(--accent-soft)' : 'transparent',
-                                }}
-                                title={emoji}
-                              >
-                                <AppleEmoji emoji={emoji} size={18} />
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  <ThemeAppearancePanel
+                    theme={settings.theme}
+                    themeMode={settings.themeMode ?? settings.theme}
+                    surfaceTheme={settings.surfaceTheme ?? 'default'}
+                    customTheme={settings.customTheme}
+                    accentPreset={settings.accentPreset}
+                    customAccentHex={settings.customAccentHex}
+                    backdropPreset={settings.backdropPreset ?? 'none'}
+                    customBackdropIcons={settings.customBackdropIcons ?? '❄️ 🎄 ⭐ ✨'}
+                    cardBlur={cardBlur}
+                    cardBlurStrength={cardBlurStrength}
+                    reduceEffects={reduceEffects}
+                    geminiApiKey={settings.geminiApiKey}
+                    geminiModel={settings.geminiModel}
+                    layout="modal"
+                    onChangeThemeMode={onChangeThemeMode}
+                    onChangeSurfaceTheme={(surfaceTheme: SurfaceThemeId) => {
+                      const nextAccent = getSurfaceTheme(surfaceTheme).defaultAccent;
+                      commitInstant({ surfaceTheme, accentPreset: nextAccent });
+                    }}
+                    onChangeCustomTheme={(
+                      customTheme: CustomThemeConfig | undefined,
+                      activate = true
+                    ) => {
+                      commitInstant({
+                        customTheme,
+                        ...(activate ? { surfaceTheme: 'custom' } : {}),
+                      });
+                    }}
+                    onChangeAccent={(preset: AccentPresetId, customHex?: string) => {
+                      commitInstant({
+                        accentPreset: preset,
+                        customAccentHex: customHex ?? settings.customAccentHex,
+                      });
+                    }}
+                    onChangeBackdrop={(preset: BackdropPresetId, customIcons?: string) => {
+                      commitInstant({
+                        backdropPreset: preset,
+                        customBackdropIcons:
+                          customIcons !== undefined ? customIcons : settings.customBackdropIcons,
+                      });
+                    }}
+                    onToggleCardBlur={(enabled) => {
+                      setCardBlur(enabled);
+                      if (enabled && reduceEffects) {
+                        setReduceEffects(false);
+                        commitInstant({ cardBlur: true, reduceEffects: false });
+                      } else {
+                        commitInstant({ cardBlur: enabled });
+                      }
+                    }}
+                    onChangeCardBlurStrength={handleBlurStrengthChange}
+                    onStartInspect={onStartThemeInspect}
+                  />
                 )}
 
                 {section === 'study' && (
@@ -867,7 +564,7 @@ export function SettingsModal({
                           disabled={loadingModels}
                           onClick={handleFetchModels}
                           className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-xs font-medium hover:underline"
-                          style={{ color: 'var(--accent)' }}
+                          style={{ color: 'var(--accent-ink)' }}
                         >
                           {loadingModels ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -890,7 +587,7 @@ export function SettingsModal({
                         ))}
                       </select>
                       {modelHint && (
-                        <p className="text-xs" style={{ color: 'var(--accent)' }}>
+                        <p className="text-xs" style={{ color: 'var(--accent-ink)' }}>
                           {modelHint}
                         </p>
                       )}
@@ -1001,7 +698,6 @@ export function SettingsModal({
 
                 {section === 'about' && (
                   <div className="space-y-5">
-                    {/* Version Header */}
                     <div
                       className="surface-subtle flex items-center gap-3.5 p-3.5"
                       style={{ borderColor: 'var(--border)' }}
@@ -1014,7 +710,7 @@ export function SettingsModal({
                             className="rounded-md px-2 py-0.5 font-mono text-xs font-semibold tabular-nums"
                             style={{
                               backgroundColor: 'var(--accent-soft)',
-                              color: 'var(--accent)',
+                              color: 'var(--accent-ink)',
                             }}
                           >
                             {APP_VERSION_LABEL}
@@ -1024,19 +720,18 @@ export function SettingsModal({
                           className="mt-0.5 text-xs tabular-nums"
                           style={{ color: 'var(--text-muted)' }}
                         >
-                          Build {APP_BUILD_DATE || 'hiện tại'} · #{APP_COMMIT_HASH}
+                          {APP_BUILD_DATE || 'Bản cục bộ'} · #{APP_COMMIT_HASH}
                         </div>
                       </div>
                     </div>
 
-                    {/* Credits */}
-                    <div className="space-y-2.5">
+                    <div className="space-y-2">
                       <div
                         className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide"
                         style={{ color: 'var(--text-muted)' }}
                       >
                         <Users className="h-3.5 w-3.5" />
-                        <span>Credits &amp; Đội ngũ thực hiện</span>
+                        <span>Đội ngũ</span>
                       </div>
                       <div
                         className="divide-y rounded-xl border"
@@ -1051,26 +746,25 @@ export function SettingsModal({
                             className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm"
                           >
                             <span
-                              className="shrink-0 text-xs font-semibold uppercase tracking-wide"
+                              className="shrink-0 text-xs font-medium"
                               style={{ color: 'var(--text-muted)' }}
                             >
                               {credit.role}
                             </span>
-                            <span className="text-right font-semibold">{credit.name}</span>
+                            <span className="text-right font-medium">{credit.name}</span>
                           </div>
                         ))}
                       </div>
                     </div>
 
-                    {/* Changelog */}
-                    <div className="space-y-2.5">
+                    <div className="space-y-2">
                       <div
                         className="text-xs font-semibold uppercase tracking-wide"
                         style={{ color: 'var(--text-muted)' }}
                       >
-                        Lịch sử phiên bản
+                        Cập nhật
                       </div>
-                      <div className="space-y-2.5">
+                      <div className="space-y-2">
                         {APP_CHANGELOG.map((entry, idx) => (
                           <div
                             key={entry.version}
@@ -1084,8 +778,8 @@ export function SettingsModal({
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <div className="flex items-center gap-2">
                                 <span
-                                  className="font-mono text-xs font-bold tabular-nums"
-                                  style={{ color: 'var(--accent)' }}
+                                  className="font-mono text-xs font-semibold tabular-nums"
+                                  style={{ color: 'var(--accent-ink)' }}
                                 >
                                   v{entry.version}
                                 </span>
@@ -1099,7 +793,7 @@ export function SettingsModal({
                               </span>
                             </div>
                             <ul
-                              className="mt-2 list-disc space-y-1 pl-4 text-xs"
+                              className="mt-1.5 list-disc space-y-1 pl-4 text-xs"
                               style={{ color: 'var(--text-secondary)' }}
                             >
                               {entry.highlights.map((item) => (
@@ -1117,7 +811,7 @@ export function SettingsModal({
           </SmoothHeight>
 
           <AnimatePresence initial={false}>
-            {showSaveFooter && (
+            {hasUnsavedChanges && (
               <motion.div
                 key="settings-save-footer"
                 initial={{ height: 0, opacity: 0 }}
@@ -1149,7 +843,7 @@ export function SettingsModal({
             )}
           </AnimatePresence>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }
