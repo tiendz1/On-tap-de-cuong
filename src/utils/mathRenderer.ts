@@ -1,5 +1,17 @@
 import katex from 'katex';
 
+const MAX_CACHE_ENTRIES = 600;
+const katexCache = new Map<string, string>();
+const richTextCache = new Map<string, string>();
+
+function cacheSet(map: Map<string, string>, key: string, value: string): void {
+  if (map.size >= MAX_CACHE_ENTRIES) {
+    const firstKey = map.keys().next().value;
+    if (firstKey !== undefined) map.delete(firstKey);
+  }
+  map.set(key, value);
+}
+
 function escapeHtml(str: string): string {
   return str
     .replace(/&/g, '&amp;')
@@ -9,24 +21,44 @@ function escapeHtml(str: string): string {
 }
 
 function renderKatexSafe(tex: string, displayMode: boolean): string {
+  const trimmed = tex.trim();
+  const cacheKey = `${displayMode ? 'D:' : 'I:'}${trimmed}`;
+  const cached = katexCache.get(cacheKey);
+  if (cached !== undefined) return cached;
+
+  let rendered: string;
   try {
-    return katex.renderToString(tex.trim(), {
+    rendered = katex.renderToString(trimmed, {
       displayMode,
       throwOnError: false,
       strict: 'ignore',
       trust: false,
     });
   } catch {
-    return escapeHtml(tex);
+    rendered = escapeHtml(tex);
   }
+  cacheSet(katexCache, cacheKey, rendered);
+  return rendered;
 }
 
 /**
  * Renders plain text with inline ($...$, \(...\)) and display ($$...$$, \[...\])
- * LaTeX math formulas via KaTeX into safe HTML.
+ * LaTeX math formulas via KaTeX into safe HTML with bounded memoization.
  */
 export function renderRichTextToHtml(input: string, preserveNewlines = false): string {
   if (!input) return '';
+
+  const cacheKey = `${preserveNewlines ? '1:' : '0:'}${input}`;
+  const cached = richTextCache.get(cacheKey);
+  if (cached !== undefined) return cached;
+
+  // Fast path when no math delimiters exist at all
+  if (!input.includes('$') && !input.includes('\\(') && !input.includes('\\[')) {
+    const escaped = escapeHtml(input);
+    const plain = preserveNewlines ? escaped.replace(/\n/g, '<br/>') : escaped;
+    cacheSet(richTextCache, cacheKey, plain);
+    return plain;
+  }
 
   // Regex matches:
   // 1) $$ ... $$ (display)
@@ -64,5 +96,6 @@ export function renderRichTextToHtml(input: string, preserveNewlines = false): s
     out += preserveNewlines ? tail.replace(/\n/g, '<br/>') : tail;
   }
 
+  cacheSet(richTextCache, cacheKey, out);
   return out;
 }

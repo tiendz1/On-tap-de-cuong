@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, Eye, EyeOff, FileCheck2, FileText, Search, StickyNote } from 'lucide-react';
 import type { StudyDeck } from '../types';
 import { T3_CARD_SPRING, T3_VIEW_TRANSITION } from '../utils/motion';
-import { exportDeckToPdf } from '../utils/pdfExporter';
 import type { OutlineSection } from '../utils/router';
 import { sfx } from '../utils/sfx';
 import { QuestionImage } from './QuestionImage';
@@ -250,7 +249,9 @@ export function OutlineView({
                         onClick={() => {
                           sfx.click();
                           setPdfMenuOpen(false);
-                          exportDeckToPdf(deck, 'exam');
+                          void import('../utils/pdfExporter').then((m) =>
+                            m.exportDeckToPdf(deck, 'exam')
+                          );
                         }}
                         className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border-0 bg-transparent px-3 py-2 text-left text-sm font-medium transition-colors hover:bg-[var(--bg-subtle)]"
                         style={{ color: 'var(--text-primary)' }}
@@ -264,7 +265,9 @@ export function OutlineView({
                         onClick={() => {
                           sfx.click();
                           setPdfMenuOpen(false);
-                          exportDeckToPdf(deck, 'answer_key');
+                          void import('../utils/pdfExporter').then((m) =>
+                            m.exportDeckToPdf(deck, 'answer_key')
+                          );
                         }}
                         className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border-0 bg-transparent px-3 py-2 text-left text-sm font-medium transition-colors hover:bg-[var(--bg-subtle)]"
                         style={{ color: 'var(--text-primary)' }}
@@ -297,7 +300,7 @@ export function OutlineView({
           </div>
 
           {filteredMcq.length > 0 && (
-            <section className="surface-card p-5">
+            <section className="surface-card list-card-virtual p-5">
               <h2 className="mb-4 text-xl font-bold">Phần I. Trắc nghiệm ({filteredMcq.length} câu)</h2>
               <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
                 {filteredMcq.map((q) => {
@@ -334,7 +337,7 @@ export function OutlineView({
           )}
 
           {filteredTf.length > 0 && (
-            <section className="surface-card p-5">
+            <section className="surface-card list-card-virtual p-5">
               <h2 className="mb-4 text-xl font-bold">Phần II. Đúng / Sai ({filteredTf.length} câu)</h2>
               <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
                 {filteredTf.map((q) => (
@@ -375,7 +378,7 @@ export function OutlineView({
           )}
 
           {filteredSa.length > 0 && (
-            <section className="surface-card p-5">
+            <section className="surface-card list-card-virtual p-5">
               <h2 className="mb-4 text-xl font-bold">Phần III. Trả lời ngắn ({filteredSa.length} câu)</h2>
               <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
                 {filteredSa.map((q) => (
@@ -401,7 +404,7 @@ export function OutlineView({
           )}
 
           {filteredEssay.length > 0 && (
-            <section className="surface-card p-5">
+            <section className="surface-card list-card-virtual p-5">
               <h2 className="mb-4 text-xl font-bold">Phần IV. Tự luận ({filteredEssay.length} câu)</h2>
               <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
                 {filteredEssay.map((q) => (

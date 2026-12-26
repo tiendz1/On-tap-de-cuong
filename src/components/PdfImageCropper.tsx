@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import * as pdfjsLib from 'pdfjs-dist';
-import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import type { PDFDocumentProxy } from 'pdfjs-dist';
 import {
   ChevronLeft,
   ChevronRight,
@@ -16,7 +15,20 @@ import { T3_CARD_SPRING, T3_EASE, T3_REVEAL_MOTION } from '../utils/motion';
 import { sfx } from '../utils/sfx';
 import { SlidingSegmentedControl } from './SlidingSegmentedControl';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
+let cropperPdfjsPromise: Promise<typeof import('pdfjs-dist')> | null = null;
+
+async function loadCropperPdfJs() {
+  if (!cropperPdfjsPromise) {
+    cropperPdfjsPromise = Promise.all([
+      import('pdfjs-dist'),
+      import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
+    ]).then(([pdfjs, workerMod]) => {
+      pdfjs.GlobalWorkerOptions.workerSrc = workerMod.default;
+      return pdfjs;
+    });
+  }
+  return cropperPdfjsPromise;
+}
 
 interface PdfImageCropperProps {
   questionLabel: string;
@@ -98,7 +110,7 @@ export function PdfImageCropper({
   onClose,
 }: PdfImageCropperProps) {
   const [mode, setMode] = useState<'pdf' | 'upload' | 'url'>('pdf');
-  const [pdfDoc, setPdfDoc] = useState<pdfjsLib.PDFDocumentProxy | null>(null);
+  const [pdfDoc, setPdfDoc] = useState<PDFDocumentProxy | null>(null);
   const [pageNum, setPageNum] = useState(1);
   const [numPages, setNumPages] = useState(0);
   const [rendering, setRendering] = useState(false);
@@ -188,7 +200,7 @@ export function PdfImageCropper({
     setError(null);
     setRendering(true);
     try {
-      const buffer = await file.arrayBuffer();
+      const [pdfjsLib, buffer] = await Promise.all([loadCropperPdfJs(), file.arrayBuffer()]);
       const doc = await pdfjsLib.getDocument({ data: buffer }).promise;
       setPdfDoc(doc);
       setNumPages(doc.numPages);

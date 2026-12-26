@@ -1,6 +1,3 @@
-import mammoth from 'mammoth';
-import * as pdfjsLib from 'pdfjs-dist';
-import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import type {
   EssayIdeaPoint,
   EssayQuestion,
@@ -17,7 +14,20 @@ import type {
 import { extractAutoKeywords } from './essayGrader';
 import { callGeminiJson } from './geminiClient';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
+let pdfjsPromise: Promise<typeof import('pdfjs-dist')> | null = null;
+
+async function loadPdfJs() {
+  if (!pdfjsPromise) {
+    pdfjsPromise = Promise.all([
+      import('pdfjs-dist'),
+      import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
+    ]).then(([pdfjs, workerMod]) => {
+      pdfjs.GlobalWorkerOptions.workerSrc = workerMod.default;
+      return pdfjs;
+    });
+  }
+  return pdfjsPromise;
+}
 
 export interface ParsedFileSummary {
   deck: StudyDeck;
@@ -68,7 +78,10 @@ function makeId(prefix: string, idx: number): string {
  * Extracts structured text with «B»...«/B» markers for bold spans from a DOCX file.
  */
 async function extractDocxWithBold(file: File): Promise<string> {
-  const buffer = await file.arrayBuffer();
+  const [{ default: mammoth }, buffer] = await Promise.all([
+    import('mammoth'),
+    file.arrayBuffer(),
+  ]);
   const result = await mammoth.convertToHtml({ arrayBuffer: buffer });
   const parser = new DOMParser();
   const doc = parser.parseFromString(result.value, 'text/html');
@@ -125,7 +138,7 @@ async function extractDocxWithBold(file: File): Promise<string> {
  * Extracts text line-by-line from a PDF file, preserving bold spans via fontName inspection.
  */
 async function extractPdfWithBold(file: File): Promise<string> {
-  const buffer = await file.arrayBuffer();
+  const [pdfjsLib, buffer] = await Promise.all([loadPdfJs(), file.arrayBuffer()]);
   const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
   const allLines: string[] = [];
 

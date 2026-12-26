@@ -11,7 +11,7 @@ export interface ChangelogEntry {
 }
 
 export const APP_VERSION: string =
-  typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '2.2.0';
+  typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '2.3.0';
 
 export const APP_VERSION_LABEL = `v${APP_VERSION}`;
 
@@ -29,6 +29,16 @@ export const APP_CREDITS: AppCreditItem[] = [
 ];
 
 export const APP_CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '2.3.0',
+    date: '2026-12-26',
+    title: 'Tối ưu hiệu năng toàn diện, giảm tải RAM/Pin & tăng tốc khởi động',
+    highlights: [
+      'Tách mã nguồn động (Code-splitting) cho các màn hình phụ, hộp thoại và tải lười mammoth/pdfjs-dist/pdfExporter khi cần dùng, giảm mạnh dung lượng JS tải lần đầu.',
+      'Tối ưu Canvas hiệu ứng nền & Tuyết rơi: điều tiết FPS theo delta-time (đều tốc độ trên 60/120/144Hz), giới hạn DPR 1.5x, tắt hẳn vòng lặp khi ẩn tab (0% CPU nền) và loại bỏ cấp phát chuỗi thừa mỗi khung hình.',
+      'Thêm bộ đệm KaTeX, gom lưu tiến độ cục bộ có debounce và bật content-visibility cho danh sách câu hỏi dài, giữ nguyên 100% tính năng và hiệu ứng.',
+    ],
+  },
   {
     version: '2.2.0',
     date: '2026-12-26',

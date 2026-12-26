@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { AnimatePresence, MotionConfig, MotionGlobalConfig, motion } from 'framer-motion';
 import { useSlidingIndicator } from './hooks/useSlidingIndicator';
@@ -34,28 +34,59 @@ import {
   X,
 } from 'lucide-react';
 import { SAMPLE_DECK_ID, SAMPLE_STUDY_DECK } from './data/sampleDeck';
-import { AdminAuthModal } from './components/AdminAuthModal';
-import { AllPracticeView } from './components/AllPracticeView';
 import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { BrandMark } from './components/BrandMark';
 import { DashboardView } from './components/DashboardView';
 import { DeckProgressPie } from './components/DeckProgressPie';
-import { EssayPracticeView } from './components/EssayPracticeView';
-import { ExamSimulatorView } from './components/ExamSimulatorView';
-import { FlashcardsView } from './components/FlashcardsView';
 import { LibraryView } from './components/LibraryView';
 import { LoadScreen } from './components/LoadScreen';
-import { McqPracticeView } from './components/McqPracticeView';
-import { MistakeBankView } from './components/MistakeBankView';
-import { OutlineView } from './components/OutlineView';
 import { PomodoroControl } from './components/PomodoroControl';
-import { PwaInstallGuideModal } from './components/PwaInstallGuideModal';
-import { QuickSearchModal } from './components/QuickSearchModal';
-import { SettingsModal, type SettingsSection } from './components/SettingsModal';
-import { ShortAnswerView } from './components/ShortAnswerView';
+import type { SettingsSection } from './components/SettingsModal';
 import { ThemePalettePicker } from './components/ThemePalettePicker';
-import { TrueFalsePracticeView } from './components/TrueFalsePracticeView';
-import { UploadManageView } from './components/UploadManageView';
+
+// Lazy-load secondary views & closed-by-default modals so initial boot JS stays lean
+const AdminAuthModal = lazy(() =>
+  import('./components/AdminAuthModal').then((m) => ({ default: m.AdminAuthModal }))
+);
+const AllPracticeView = lazy(() =>
+  import('./components/AllPracticeView').then((m) => ({ default: m.AllPracticeView }))
+);
+const EssayPracticeView = lazy(() =>
+  import('./components/EssayPracticeView').then((m) => ({ default: m.EssayPracticeView }))
+);
+const ExamSimulatorView = lazy(() =>
+  import('./components/ExamSimulatorView').then((m) => ({ default: m.ExamSimulatorView }))
+);
+const FlashcardsView = lazy(() =>
+  import('./components/FlashcardsView').then((m) => ({ default: m.FlashcardsView }))
+);
+const McqPracticeView = lazy(() =>
+  import('./components/McqPracticeView').then((m) => ({ default: m.McqPracticeView }))
+);
+const MistakeBankView = lazy(() =>
+  import('./components/MistakeBankView').then((m) => ({ default: m.MistakeBankView }))
+);
+const OutlineView = lazy(() =>
+  import('./components/OutlineView').then((m) => ({ default: m.OutlineView }))
+);
+const PwaInstallGuideModal = lazy(() =>
+  import('./components/PwaInstallGuideModal').then((m) => ({ default: m.PwaInstallGuideModal }))
+);
+const QuickSearchModal = lazy(() =>
+  import('./components/QuickSearchModal').then((m) => ({ default: m.QuickSearchModal }))
+);
+const SettingsModal = lazy(() =>
+  import('./components/SettingsModal').then((m) => ({ default: m.SettingsModal }))
+);
+const ShortAnswerView = lazy(() =>
+  import('./components/ShortAnswerView').then((m) => ({ default: m.ShortAnswerView }))
+);
+const TrueFalsePracticeView = lazy(() =>
+  import('./components/TrueFalsePracticeView').then((m) => ({ default: m.TrueFalsePracticeView }))
+);
+const UploadManageView = lazy(() =>
+  import('./components/UploadManageView').then((m) => ({ default: m.UploadManageView }))
+);
 import {
   deleteDeckFromCloud,
   fetchAllCloudDecks,
@@ -507,17 +538,46 @@ export default function App() {
     };
   }, []);
 
+  const latestProgressRef = useRef(allProgress);
+  latestProgressRef.current = allProgress;
+  const latestNotesRef = useRef(userNotesMap);
+  latestNotesRef.current = userNotesMap;
+
+  // Debounce localStorage serialization during rapid clicks/typing, with instant flush on tab exit
   useEffect(() => {
-    saveAllProgress(allProgress);
+    const t = window.setTimeout(() => {
+      saveAllProgress(allProgress);
+    }, 250);
+    return () => window.clearTimeout(t);
   }, [allProgress]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(USER_NOTES_KEY, JSON.stringify(userNotesMap));
-    } catch {
-      // Ignore storage quota errors
-    }
+    const t = window.setTimeout(() => {
+      try {
+        localStorage.setItem(USER_NOTES_KEY, JSON.stringify(userNotesMap));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }, 300);
+    return () => window.clearTimeout(t);
   }, [userNotesMap]);
+
+  useEffect(() => {
+    const flushNow = () => {
+      saveAllProgress(latestProgressRef.current);
+      try {
+        localStorage.setItem(USER_NOTES_KEY, JSON.stringify(latestNotesRef.current));
+      } catch {
+        // Ignore
+      }
+    };
+    window.addEventListener('pagehide', flushNow);
+    window.addEventListener('beforeunload', flushNow);
+    return () => {
+      window.removeEventListener('pagehide', flushNow);
+      window.removeEventListener('beforeunload', flushNow);
+    };
+  }, []);
 
   const updateDeckProgress = useCallback(
     (updater: (prev: DeckProgress) => DeckProgress) => {
@@ -1026,6 +1086,7 @@ export default function App() {
         accentKey={`${settings.accentPreset}-${settings.customAccentHex}`}
         backdropPreset={settings.reduceEffects ? 'none' : (settings.backdropPreset ?? 'none')}
         customBackdropIcons={settings.customBackdropIcons ?? '❄️ 🎄 ⭐ ✨'}
+        reduceEffects={Boolean(settings.reduceEffects)}
       />
 
       {/* Loadscreen */}
@@ -1693,6 +1754,16 @@ export default function App() {
                 style={{ transformOrigin: 'top center' }}
                 className="min-w-0"
               >
+              <Suspense
+                fallback={
+                  <div
+                    className="surface-card flex min-h-[220px] items-center justify-center p-8 text-sm"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    Đang tải…
+                  </div>
+                }
+              >
               {activeTab === 'dashboard' && (
                 <DashboardView
                   deck={activeDeck}
@@ -1854,6 +1925,7 @@ export default function App() {
                   onNavigate={selectTab}
                 />
               )}
+              </Suspense>
               </motion.div>
             </AnimatePresence>
           </div>
@@ -2225,61 +2297,63 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      <AnimatePresence>
-        {quickSearchOpen && (
-          <QuickSearchModal
-            decks={decks}
-            activeDeckId={activeDeck.id}
-            allProgress={allProgress}
-            canUpload={canUpload}
-            onSelectDeck={(id, target) => selectDeck(id, target ?? 'library')}
-            onNavigate={selectTab}
-            onOpenSettings={() => openSettingsModal('general')}
-            onOpenAppearance={() => openSettingsModal('appearance')}
-            onOpenAbout={() => openSettingsModal('about')}
-            onClose={() => setQuickSearchOpen(false)}
+      <Suspense fallback={null}>
+        <AnimatePresence>
+          {quickSearchOpen && (
+            <QuickSearchModal
+              decks={decks}
+              activeDeckId={activeDeck.id}
+              allProgress={allProgress}
+              canUpload={canUpload}
+              onSelectDeck={(id, target) => selectDeck(id, target ?? 'library')}
+              onNavigate={selectTab}
+              onOpenSettings={() => openSettingsModal('general')}
+              onOpenAppearance={() => openSettingsModal('appearance')}
+              onOpenAbout={() => openSettingsModal('about')}
+              onClose={() => setQuickSearchOpen(false)}
+            />
+          )}
+        </AnimatePresence>
+
+        {settingsOpen && (
+          <SettingsModal
+            settings={settings}
+            activeDeck={activeDeck}
+            initialSection={settingsInitialSection}
+            onUpdateSettings={setSettings}
+            onResetSampleDeck={handleResetSampleDeck}
+            onOpenPwaGuide={() => {
+              setSettingsOpen(false);
+              setPwaGuideAuto(false);
+              setPwaGuideOpen(true);
+            }}
+            onClose={() => setSettingsOpen(false)}
           />
         )}
-      </AnimatePresence>
 
-      {settingsOpen && (
-        <SettingsModal
-          settings={settings}
-          activeDeck={activeDeck}
-          initialSection={settingsInitialSection}
-          onUpdateSettings={setSettings}
-          onResetSampleDeck={handleResetSampleDeck}
-          onOpenPwaGuide={() => {
-            setSettingsOpen(false);
-            setPwaGuideAuto(false);
-            setPwaGuideOpen(true);
-          }}
-          onClose={() => setSettingsOpen(false)}
-        />
-      )}
+        {pwaGuideOpen && (
+          <PwaInstallGuideModal
+            isAutoPrompt={pwaGuideAuto}
+            onClose={() => {
+              if (pwaGuideAuto) markPwaGuideSnoozed();
+              setPwaGuideOpen(false);
+            }}
+            onDismissForever={() => {
+              markPwaGuideDismissedForever();
+              setPwaGuideOpen(false);
+            }}
+          />
+        )}
 
-      {pwaGuideOpen && (
-        <PwaInstallGuideModal
-          isAutoPrompt={pwaGuideAuto}
-          onClose={() => {
-            if (pwaGuideAuto) markPwaGuideSnoozed();
-            setPwaGuideOpen(false);
-          }}
-          onDismissForever={() => {
-            markPwaGuideDismissedForever();
-            setPwaGuideOpen(false);
-          }}
-        />
-      )}
-
-      {adminModalOpen && (
-        <AdminAuthModal
-          currentUser={currentUser}
-          isAdmin={isAdmin}
-          checkingAdmin={checkingAdmin}
-          onClose={() => setAdminModalOpen(false)}
-        />
-      )}
+        {adminModalOpen && (
+          <AdminAuthModal
+            currentUser={currentUser}
+            isAdmin={isAdmin}
+            checkingAdmin={checkingAdmin}
+            onClose={() => setAdminModalOpen(false)}
+          />
+        )}
+      </Suspense>
     </div>
     </MotionConfig>
   );

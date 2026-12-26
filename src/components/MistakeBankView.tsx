@@ -112,7 +112,7 @@ export function MistakeBankView({
       ) : (
         <div className="space-y-4">
           {wrongMcq.length > 0 && (
-            <section className="surface-card overflow-hidden">
+            <section className="surface-card list-card-virtual overflow-hidden">
               <div className="flex items-center justify-between border-b px-5 py-3.5" style={{ borderColor: 'var(--border)' }}>
                 <h2 className="text-lg font-bold">Trắc nghiệm ({wrongMcq.length} câu)</h2>
                 <button
@@ -158,7 +158,7 @@ export function MistakeBankView({
           )}
 
           {wrongTf.length > 0 && (
-            <section className="surface-card overflow-hidden">
+            <section className="surface-card list-card-virtual overflow-hidden">
               <div className="flex items-center justify-between border-b px-5 py-3.5" style={{ borderColor: 'var(--border)' }}>
                 <h2 className="text-lg font-bold">Đúng / Sai ({wrongTf.length} câu)</h2>
                 <button
@@ -201,7 +201,7 @@ export function MistakeBankView({
           )}
 
           {wrongSa.length > 0 && (
-            <section className="surface-card overflow-hidden">
+            <section className="surface-card list-card-virtual overflow-hidden">
               <div className="flex items-center justify-between border-b px-5 py-3.5" style={{ borderColor: 'var(--border)' }}>
                 <h2 className="text-lg font-bold">Trả lời ngắn ({wrongSa.length} câu)</h2>
                 <button
@@ -239,7 +239,7 @@ export function MistakeBankView({
           )}
 
           {wrongEssay.length > 0 && (
-            <section className="surface-card overflow-hidden">
+            <section className="surface-card list-card-virtual overflow-hidden">
               <div className="flex items-center justify-between border-b px-5 py-3.5" style={{ borderColor: 'var(--border)' }}>
                 <h2 className="text-lg font-bold">Tự luận dưới 70% ({wrongEssay.length} câu)</h2>
                 <button

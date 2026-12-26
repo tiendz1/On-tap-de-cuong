@@ -1,4 +1,4 @@
-const CACHE_NAME = 'on-de-cuong-pwa-v4';
+const CACHE_NAME = 'on-de-cuong-pwa-v5';
 
 function scopeUrl(relPath) {
   return new URL(relPath, self.registration.scope).href;

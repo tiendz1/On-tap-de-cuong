@@ -36,7 +36,6 @@ import {
   type GeminiModelInfo,
 } from '../utils/geminiClient';
 import { T3_EASE, T3_PILL_SPRING } from '../utils/motion';
-import { exportDeckToPdf } from '../utils/pdfExporter';
 import {
   canPromptPwaInstall,
   isRunningStandalone,
@@ -908,7 +907,9 @@ export function SettingsModal({
                           type="button"
                           onClick={() => {
                             sfx.click();
-                            exportDeckToPdf(activeDeck, 'exam');
+                            void import('../utils/pdfExporter').then((m) =>
+                              m.exportDeckToPdf(activeDeck, 'exam')
+                            );
                           }}
                           className="btn-secondary flex items-center gap-1.5 px-3 py-1.5 text-sm"
                         >
@@ -919,7 +920,9 @@ export function SettingsModal({
                           type="button"
                           onClick={() => {
                             sfx.click();
-                            exportDeckToPdf(activeDeck, 'answer_key');
+                            void import('../utils/pdfExporter').then((m) =>
+                              m.exportDeckToPdf(activeDeck, 'answer_key')
+                            );
                           }}
                           className="btn-primary flex items-center gap-1.5 px-3 py-1.5 text-sm"
                         >

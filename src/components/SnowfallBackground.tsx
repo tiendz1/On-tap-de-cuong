@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { memo, useEffect, useRef } from 'react';
 
 interface Snowflake {
   x: number;
@@ -22,6 +22,8 @@ interface SnowfallBackgroundProps {
   wind?: number;
 }
 
+const TARGET_FRAME_MS = 25; // ~40fps normalized to 60Hz baseline
+
 function naturalDistribution(): number {
   const r = Math.random();
   if (r < 0.3) return 0.1 + Math.random() * 0.3;
@@ -30,10 +32,10 @@ function naturalDistribution(): number {
 }
 
 /**
- * Adapted from @bundui/snowfall-animation (https://bundui.io/r/snowfall-animation.json)
- * to use the app's native theme prop without adding next-themes/shadcn wrapper bloat.
+ * Adapted from @bundui/snowfall-animation with zero-allocation fillStyle,
+ * delta-time frame pacing, debounced resize, and full RAF suspension on hidden tabs.
  */
-export function SnowfallBackground({
+export const SnowfallBackground = memo(function SnowfallBackground({
   theme,
   count = 100,
   minRadius = 1,
@@ -49,14 +51,15 @@ export function SnowfallBackground({
     if (!canvas) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
     let width = 0;
     let height = 0;
     let snowflakes: Snowflake[] = [];
     let rafId = 0;
-    let paused = document.hidden;
+    let lastTime = 0;
+    let stopped = false;
 
     const initSnowflakes = () => {
       const adjustedCount = Math.min(count, Math.floor((width * height) / 10000));
@@ -81,32 +84,41 @@ export function SnowfallBackground({
       initSnowflakes();
     };
 
-    const onVisibility = () => {
-      paused = document.hidden;
+    let resizeTimer: number | null = null;
+    const onResize = () => {
+      if (resizeTimer !== null) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(handleResize, 150);
     };
 
     handleResize();
-    window.addEventListener('resize', handleResize);
-    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('resize', onResize, { passive: true });
 
-    const snowRgb = theme === 'dark' ? 'rgba(255, 255, 255,' : 'rgba(148, 190, 238,';
+    const snowFill = theme === 'dark' ? '#ffffff' : '#94beee';
 
-    const animate = () => {
+    const animate = (now: number) => {
+      if (stopped) return;
       rafId = window.requestAnimationFrame(animate);
-      if (paused) return;
+
+      if (lastTime === 0) lastTime = now;
+      const elapsed = now - lastTime;
+      if (elapsed < TARGET_FRAME_MS) return;
+      lastTime = now;
+
+      const dtScale = Math.min(elapsed / 16.667, 2.5);
 
       ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = snowFill;
 
       for (let i = 0; i < snowflakes.length; i++) {
         const flake = snowflakes[i];
+        ctx.globalAlpha = flake.opacity;
         ctx.beginPath();
         ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `${snowRgb} ${flake.opacity})`;
         ctx.fill();
 
-        flake.y += flake.speed;
-        flake.angle += flake.frequency;
-        flake.x += flake.wind + Math.sin(flake.angle) * flake.amplitude;
+        flake.y += flake.speed * dtScale;
+        flake.angle += flake.frequency * dtScale;
+        flake.x += (flake.wind + Math.sin(flake.angle) * flake.amplitude) * dtScale;
 
         if (flake.y > height) {
           flake.y = -flake.radius;
@@ -121,13 +133,40 @@ export function SnowfallBackground({
           flake.x = width;
         }
       }
+      ctx.globalAlpha = 1;
     };
 
-    rafId = window.requestAnimationFrame(animate);
+    const startLoop = () => {
+      if (stopped || rafId !== 0) return;
+      lastTime = 0;
+      rafId = window.requestAnimationFrame(animate);
+    };
+
+    const stopLoop = () => {
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
+    };
+
+    document.addEventListener('visibilitychange', onVisibility);
+    if (!document.hidden) {
+      startLoop();
+    }
 
     return () => {
-      window.cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', handleResize);
+      stopped = true;
+      stopLoop();
+      if (resizeTimer !== null) window.clearTimeout(resizeTimer);
+      window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);
     };
   }, [theme, count, minRadius, maxRadius, minSpeed, maxSpeed, wind]);
@@ -139,4 +178,4 @@ export function SnowfallBackground({
       aria-hidden="true"
     />
   );
-}
+});
