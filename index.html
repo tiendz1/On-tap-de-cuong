@@ -34,6 +34,15 @@
           document.documentElement.setAttribute('data-theme', theme);
           document.documentElement.setAttribute('data-card-blur', blur ? 'true' : 'false');
           document.documentElement.setAttribute('data-reduce-effects', reduce ? 'true' : 'false');
+          var strength = s && typeof s.cardBlurStrength === 'number' ? Math.max(10, Math.min(100, Math.round(s.cardBlurStrength))) : 55;
+          var t = (strength - 10) / 90;
+          document.documentElement.style.setProperty('--card-blur-px', (Math.round((2.5 + t * 9) * 10) / 10) + 'px');
+          document.documentElement.style.setProperty('--popover-blur-px', (Math.round((6 + t * 12) * 10) / 10) + 'px');
+          document.documentElement.style.setProperty('--card-glass-alpha', Math.round((theme === 'dark' ? 40 - t * 24 : 54 - t * 28)) + '%');
+          document.documentElement.style.setProperty('--sidebar-glass-alpha', Math.round((theme === 'dark' ? 78 - t * 22 : 84 - t * 20)) + '%');
+          document.documentElement.style.setProperty('--popover-glass-alpha', Math.round((theme === 'dark' ? 72 - t * 24 : 80 - t * 22)) + '%');
+          document.documentElement.style.setProperty('--card-glass-sat', Math.round(155 + t * 95) + '%');
+          document.documentElement.style.setProperty('--card-glass-bright', String(Math.round((theme === 'dark' ? 1.08 + t * 0.16 : 1.02 + t * 0.05) * 100) / 100));
         } catch (e) {
           document.documentElement.setAttribute('data-card-blur', 'true');
         }

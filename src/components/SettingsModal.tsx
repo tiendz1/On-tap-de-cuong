@@ -56,6 +56,7 @@ import { AppleEmoji } from './AppleEmoji';
 import { BrandMark } from './BrandMark';
 import { ColorPickerPopover } from './ColorPickerPopover';
 import { SlidingSegmentedControl } from './SlidingSegmentedControl';
+import { SmoothHeight } from './SmoothHeight';
 
 export type SettingsSection = 'general' | 'appearance' | 'study' | 'ai' | 'data' | 'about';
 
@@ -130,6 +131,26 @@ export function SettingsModal({
   });
   const [loadingModels, setLoadingModels] = useState(false);
   const [modelHint, setModelHint] = useState<string | null>(null);
+  const [paneBounds, setPaneBounds] = useState(() => {
+    if (typeof window === 'undefined') return { min: 220, max: 520 };
+    const isDesktop = window.innerWidth >= 640;
+    return {
+      min: isDesktop ? 230 : 170,
+      max: Math.max(240, window.innerHeight - (isDesktop ? 150 : 210)),
+    };
+  });
+
+  useEffect(() => {
+    function onResize() {
+      const isDesktop = window.innerWidth >= 640;
+      setPaneBounds({
+        min: isDesktop ? 230 : 170,
+        max: Math.max(240, window.innerHeight - (isDesktop ? 150 : 210)),
+      });
+    }
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   useEffect(() => {
     setSection(initialSection);
@@ -341,7 +362,7 @@ export function SettingsModal({
         aria-hidden="true"
       />
       <div
-        className="surface-popover animate-modal-in relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-[680px] flex-col overflow-hidden sm:min-h-[430px] sm:flex-row"
+        className="surface-popover animate-modal-in relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-[680px] flex-col overflow-hidden sm:flex-row"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Left Navigation Sidebar (desktop) / Horizontal tabs (mobile) */}
@@ -423,13 +444,18 @@ export function SettingsModal({
             </button>
           </div>
 
-          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-5 sm:py-5">
-            <AnimatePresence mode="wait" initial={false}>
+          <SmoothHeight
+            minHeight={paneBounds.min}
+            maxHeight={paneBounds.max}
+            scrollOnChangeKey={section}
+            innerClassName="px-4 py-4 sm:px-5 sm:py-5"
+          >
+            <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
                 key={section}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
+                exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.18, ease: T3_EASE }}
               >
                 {section === 'general' && (
@@ -481,10 +507,23 @@ export function SettingsModal({
                         />
                       </div>
 
-                      {!reduceEffects && cardBlur && renderBlurStrengthControls()}
+                      <AnimatePresence initial={false}>
+                        {!reduceEffects && cardBlur && (
+                          <motion.div
+                            key="general-blur-controls"
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.2, ease: T3_EASE }}
+                            className="overflow-hidden"
+                          >
+                            {renderBlurStrengthControls()}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
 
-                    <div className="space-y-4 pt-5" style={{ borderColor: 'var(--border)' }}>
+                    <div className="pt-5" style={{ borderColor: 'var(--border)' }}>
                       <div className="flex items-center justify-between gap-4">
                         <span className="flex items-center gap-2 text-sm font-medium">
                           {soundEnabled ? (
@@ -511,31 +550,42 @@ export function SettingsModal({
                         />
                       </div>
 
-                      {soundEnabled && (
-                        <div className="flex items-center gap-3">
-                          <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                            Âm lượng
-                          </span>
-                          <input
-                            type="range"
-                            min={0.1}
-                            max={1}
-                            step={0.05}
-                            value={soundVolume}
-                            onChange={(e) => {
-                              const v = Number(e.target.value);
-                              setSoundVolume(v);
-                              configureSfx({ enabled: true, volume: v });
-                              commitInstant({ soundVolume: v });
-                            }}
-                            className="flex-1 cursor-pointer accent-[var(--accent)]"
-                            aria-label="Âm lượng"
-                          />
-                          <span className="w-9 text-right text-xs font-medium tabular-nums">
-                            {Math.round(soundVolume * 100)}%
-                          </span>
-                        </div>
-                      )}
+                      <AnimatePresence initial={false}>
+                        {soundEnabled && (
+                          <motion.div
+                            key="general-sound-volume"
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.2, ease: T3_EASE }}
+                            className="overflow-hidden"
+                          >
+                            <div className="flex items-center gap-3 pt-4">
+                              <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                                Âm lượng
+                              </span>
+                              <input
+                                type="range"
+                                min={0.1}
+                                max={1}
+                                step={0.05}
+                                value={soundVolume}
+                                onChange={(e) => {
+                                  const v = Number(e.target.value);
+                                  setSoundVolume(v);
+                                  configureSfx({ enabled: true, volume: v });
+                                  commitInstant({ soundVolume: v });
+                                }}
+                                className="flex-1 cursor-pointer accent-[var(--accent)]"
+                                aria-label="Âm lượng"
+                              />
+                              <span className="w-9 text-right text-xs font-medium tabular-nums">
+                                {Math.round(soundVolume * 100)}%
+                              </span>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
                   </div>
                 )}
@@ -606,7 +656,20 @@ export function SettingsModal({
                           ]}
                         />
                       </div>
-                      {!reduceEffects && cardBlur && renderBlurStrengthControls()}
+                      <AnimatePresence initial={false}>
+                        {!reduceEffects && cardBlur && (
+                          <motion.div
+                            key="appearance-blur-controls"
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.2, ease: T3_EASE }}
+                            className="overflow-hidden"
+                          >
+                            {renderBlurStrengthControls()}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
 
                     {/* Accent Palettes + Custom HSV Color */}
@@ -1048,7 +1111,7 @@ export function SettingsModal({
                 )}
               </motion.div>
             </AnimatePresence>
-          </div>
+          </SmoothHeight>
 
           <AnimatePresence initial={false}>
             {showSaveFooter && (

@@ -20,6 +20,7 @@ import { sfx } from '../utils/sfx';
 import { motion } from 'framer-motion';
 import { APP_VERSION_LABEL } from '../version';
 import { DeckProgressPie } from './DeckProgressPie';
+import { SmoothHeight } from './SmoothHeight';
 import { T3_CARD_SPRING, T3_EASE } from '../utils/motion';
 
 interface QuickSearchModalProps {
@@ -61,15 +62,39 @@ export function QuickSearchModal({
   onClose,
 }: QuickSearchModalProps) {
   const [query, setQuery] = useState('');
+  const [maxListHeight, setMaxListHeight] = useState(() =>
+    typeof window !== 'undefined' ? Math.min(Math.round(window.innerHeight * 0.56), 460) : 420
+  );
   const inputRef = useRef<HTMLInputElement>(null);
 
+  function closeCleanly() {
+    inputRef.current?.blur();
+    onClose();
+  }
+
   useEffect(() => {
-    inputRef.current?.focus();
+    // Only auto-focus on non-coarse pointers (desktop); on mobile let user tap deliberately or focus safely at >=16px
+    const isTouch =
+      typeof window !== 'undefined' &&
+      (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768);
+    if (!isTouch) {
+      inputRef.current?.focus();
+    }
     function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        inputRef.current?.blur();
+        onClose();
+      }
+    }
+    function onResize() {
+      setMaxListHeight(Math.min(Math.round(window.innerHeight * 0.56), 460));
     }
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
   }, [onClose]);
 
   const q = query.trim().toLowerCase();
@@ -119,7 +144,7 @@ export function QuickSearchModal({
   return (
     <div
       className="fixed inset-0 z-50 flex items-start justify-center px-3 pt-16 sm:pt-24"
-      onClick={onClose}
+      onClick={closeCleanly}
       role="dialog"
       aria-modal="true"
       aria-label="Tìm nhanh đề cương và chức năng"
@@ -147,16 +172,18 @@ export function QuickSearchModal({
           <Search className="h-4 w-4 shrink-0" style={{ color: 'var(--text-muted)' }} />
           <input
             ref={inputRef}
-            type="text"
+            type="search"
+            enterKeyHint="search"
+            autoComplete="off"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Tìm bộ đề, môn học hoặc chế độ ôn..."
-            className="w-full border-0 bg-transparent text-[15px] outline-none"
+            className="w-full border-0 bg-transparent text-base leading-normal outline-none"
             style={{ color: 'var(--text-primary)' }}
           />
           <button
             type="button"
-            onClick={onClose}
+            onClick={closeCleanly}
             className="rounded-md p-1 hover:opacity-80"
             style={{ color: 'var(--text-muted)' }}
             aria-label="Đóng"
@@ -165,7 +192,7 @@ export function QuickSearchModal({
           </button>
         </div>
 
-        <div className="max-h-[62vh] overflow-y-auto p-2">
+        <SmoothHeight maxHeight={maxListHeight} innerClassName="p-2">
           {matchingDecks.length > 0 && (
             <div className="mb-2">
               <div
@@ -189,7 +216,7 @@ export function QuickSearchModal({
                     onClick={() => {
                       sfx.select();
                       onSelectDeck(d.id, 'library');
-                      onClose();
+                      closeCleanly();
                     }}
                     className="t3-row w-full px-2.5 py-2"
                     style={isActive ? { backgroundColor: 'var(--accent-soft)' } : undefined}
@@ -234,7 +261,7 @@ export function QuickSearchModal({
                     onClick={() => {
                       sfx.click();
                       a.run();
-                      onClose();
+                      closeCleanly();
                     }}
                     className="t3-row w-full px-2.5 py-2"
                   >
@@ -256,7 +283,7 @@ export function QuickSearchModal({
               Không tìm thấy kết quả phù hợp với “{query}”.
             </div>
           )}
-        </div>
+        </SmoothHeight>
       </motion.div>
     </div>
   );

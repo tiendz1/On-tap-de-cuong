@@ -16,6 +16,7 @@ import { ACCENT_PALETTES } from '../utils/themePalettes';
 import { AppleEmoji } from './AppleEmoji';
 import { ColorPickerPopover } from './ColorPickerPopover';
 import { SlidingSegmentedControl } from './SlidingSegmentedControl';
+import { SmoothHeight } from './SmoothHeight';
 
 interface ThemePalettePickerProps {
   theme: 'light' | 'dark';
@@ -55,12 +56,16 @@ export function ThemePalettePicker({
   const [open, setOpen] = useState(false);
   const [panelTab, setPanelTab] = useState<'color' | 'backdrop'>('color');
   const [pos, setPos] = useState<{ left: number; bottom: number } | null>(null);
+  const [maxBodyHeight, setMaxBodyHeight] = useState(() =>
+    typeof window !== 'undefined' ? Math.max(240, window.innerHeight - 132) : 520
+  );
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     if (!open) return;
     function updatePosition() {
+      setMaxBodyHeight(Math.max(240, window.innerHeight - 132));
       const btn = triggerRef.current;
       if (!btn || window.innerWidth < 640) {
         setPos(null);
@@ -142,7 +147,7 @@ export function ThemePalettePicker({
                   transformOrigin: 'bottom center',
                 }
           }
-          className={`surface-popover z-[60] max-h-[calc(100dvh-2rem)] overflow-y-auto p-4 ${
+          className={`surface-popover z-[60] max-h-[calc(100dvh-2rem)] overflow-hidden p-4 ${
             pos ? '' : 'fixed inset-x-3 bottom-4 mx-auto max-w-sm'
           }`}
           role="dialog"
@@ -189,14 +194,15 @@ export function ThemePalettePicker({
             </button>
           </div>
 
-          <AnimatePresence mode="wait" initial={false}>
+          <SmoothHeight maxHeight={maxBodyHeight} scrollOnChangeKey={panelTab}>
+          <AnimatePresence mode="popLayout" initial={false}>
             {panelTab === 'color' ? (
               <motion.div
                 key="tab-color"
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.15, ease: T3_EASE }}
+                transition={{ duration: 0.16, ease: T3_EASE }}
                 className="divide-y"
                 style={{ borderColor: 'var(--border)' }}
               >
@@ -252,51 +258,62 @@ export function ThemePalettePicker({
                     />
                   </div>
 
-                  {cardBlur && (
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2.5">
-                        <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                          Cường độ
-                        </span>
-                        <input
-                          type="range"
-                          min={10}
-                          max={100}
-                          step={5}
-                          value={cardBlurStrength}
-                          onChange={(e) => onChangeCardBlurStrength(Number(e.target.value))}
-                          className="flex-1 cursor-pointer accent-[var(--accent)]"
-                          aria-label="Cường độ kính mờ"
-                        />
-                        <span className="w-9 text-right text-xs font-semibold tabular-nums">
-                          {cardBlurStrength}%
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-3 gap-1.5">
-                        {BLUR_PRESETS.map((preset) => {
-                          const active = Math.abs(cardBlurStrength - preset.value) <= 5;
-                          return (
-                            <button
-                              key={preset.value}
-                              type="button"
-                              onClick={() => {
-                                sfx.select();
-                                onChangeCardBlurStrength(preset.value);
-                              }}
-                              className="cursor-pointer rounded-md border py-1 text-[11.5px] font-medium transition-colors"
-                              style={{
-                                borderColor: active ? 'var(--accent)' : 'var(--border)',
-                                backgroundColor: active ? 'var(--accent-soft)' : 'transparent',
-                                color: active ? 'var(--accent)' : 'var(--text-secondary)',
-                              }}
-                            >
-                              {preset.label}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
+                  <AnimatePresence initial={false}>
+                    {cardBlur && (
+                      <motion.div
+                        key="popover-blur-slider"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2, ease: T3_EASE }}
+                        className="overflow-hidden"
+                      >
+                        <div className="space-y-2 pt-3">
+                          <div className="flex items-center gap-2.5">
+                            <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                              Cường độ
+                            </span>
+                            <input
+                              type="range"
+                              min={10}
+                              max={100}
+                              step={5}
+                              value={cardBlurStrength}
+                              onChange={(e) => onChangeCardBlurStrength(Number(e.target.value))}
+                              className="flex-1 cursor-pointer accent-[var(--accent)]"
+                              aria-label="Cường độ kính mờ"
+                            />
+                            <span className="w-9 text-right text-xs font-semibold tabular-nums">
+                              {cardBlurStrength}%
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-3 gap-1.5">
+                            {BLUR_PRESETS.map((preset) => {
+                              const active = Math.abs(cardBlurStrength - preset.value) <= 5;
+                              return (
+                                <button
+                                  key={preset.value}
+                                  type="button"
+                                  onClick={() => {
+                                    sfx.select();
+                                    onChangeCardBlurStrength(preset.value);
+                                  }}
+                                  className="cursor-pointer rounded-md border py-1 text-[11.5px] font-medium transition-colors"
+                                  style={{
+                                    borderColor: active ? 'var(--accent)' : 'var(--border)',
+                                    backgroundColor: active ? 'var(--accent-soft)' : 'transparent',
+                                    color: active ? 'var(--accent)' : 'var(--text-secondary)',
+                                  }}
+                                >
+                                  {preset.label}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
 
                 <div className="space-y-3 py-4">
@@ -450,6 +467,7 @@ export function ThemePalettePicker({
               </motion.div>
             )}
           </AnimatePresence>
+          </SmoothHeight>
         </motion.div>
       )}
     </AnimatePresence>

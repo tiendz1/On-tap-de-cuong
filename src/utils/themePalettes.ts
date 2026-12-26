@@ -164,28 +164,40 @@ export function applyCardBlurStyle(
   const s = clampCardBlurStrength(strength);
   const t = (s - 10) / 90; // 0..1
 
-  const cardBlurPx = Math.round((3 + t * 21) * 10) / 10; // 3px .. 24px
-  const popoverBlurPx = Math.round((4 + t * 24) * 10) / 10; // 4px .. 28px
-  const examBlurPx = Math.round((6 + t * 22) * 10) / 10; // 6px .. 28px
+  // Calibrated optical frosted glass:
+  // Keeps blur radius in the optical sweet spot (2.5px..11.5px) so fine Matrix glyphs,
+  // snowflakes, and emojis stay clearly visible as luminous frosted halos behind every card!
+  const cardBlurPx = Math.round((2.5 + t * 9) * 10) / 10; // 2.5px .. 11.5px (7px at 55%)
+  const popoverBlurPx = Math.round((6 + t * 12) * 10) / 10; // 6px .. 18px
+  const examBlurPx = Math.round((7 + t * 11) * 10) / 10; // 7px .. 18px
 
-  const cardSat = Math.round(115 + t * 70); // 115% .. 185%
-  const popoverSat = Math.round(120 + t * 70); // 120% .. 190%
+  const cardSat = Math.round(155 + t * 95); // 155% .. 250%
+  const popoverSat = Math.round(145 + t * 75); // 145% .. 220%
+  const cardBright =
+    theme === 'dark'
+      ? Math.round((1.08 + t * 0.16) * 100) / 100 // 1.08 .. 1.24
+      : Math.round((1.02 + t * 0.05) * 100) / 100; // 1.02 .. 1.07
 
+  // Crisp see-through glass translucency (higher strength = clearer frosted glass sheen + deeper blur)
   const cardAlpha =
-    theme === 'dark' ? Math.round(84 - t * 44) : Math.round(88 - t * 44); // light: 88%..44%, dark: 84%..40%
-  const cardHoverAlpha = Math.min(94, cardAlpha + 8);
+    theme === 'dark' ? Math.round(40 - t * 24) : Math.round(54 - t * 28); // dark: 40%..16% (28% at 55%), light: 54%..26% (40% at 55%)
+  const cardHoverAlpha = Math.min(72, cardAlpha + 10);
+  const sidebarAlpha =
+    theme === 'dark' ? Math.round(78 - t * 22) : Math.round(84 - t * 20); // dark: 78%..56%, light: 84%..64%
   const popoverAlpha =
-    theme === 'dark' ? Math.round(86 - t * 34) : Math.round(90 - t * 34); // keeps popovers crisp & legible
+    theme === 'dark' ? Math.round(72 - t * 24) : Math.round(80 - t * 22); // readable menus
   const examAlpha =
-    theme === 'dark' ? Math.round(92 - t * 14) : Math.round(94 - t * 14);
+    theme === 'dark' ? Math.round(82 - t * 18) : Math.round(86 - t * 18);
 
   root.style.setProperty('--card-blur-px', `${cardBlurPx}px`);
   root.style.setProperty('--popover-blur-px', `${popoverBlurPx}px`);
   root.style.setProperty('--exam-blur-px', `${examBlurPx}px`);
   root.style.setProperty('--card-glass-sat', `${cardSat}%`);
   root.style.setProperty('--popover-glass-sat', `${popoverSat}%`);
+  root.style.setProperty('--card-glass-bright', String(cardBright));
   root.style.setProperty('--card-glass-alpha', `${cardAlpha}%`);
   root.style.setProperty('--card-hover-alpha', `${cardHoverAlpha}%`);
+  root.style.setProperty('--sidebar-glass-alpha', `${sidebarAlpha}%`);
   root.style.setProperty('--popover-glass-alpha', `${popoverAlpha}%`);
   root.style.setProperty('--exam-glass-alpha', `${examAlpha}%`);
 }

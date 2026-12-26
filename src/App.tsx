@@ -91,7 +91,9 @@ import {
   saveCachedCloudDecks,
 } from './utils/offlineDeckCache';
 import {
+  checkShouldAutoShowPwaGuide,
   markPwaGuideDismissedForever,
+  markPwaGuideShownOnFirstVisit,
   markPwaGuideSnoozed,
   shouldAutoShowPwaGuide,
 } from './utils/pwa';
@@ -487,16 +489,22 @@ export default function App() {
     };
   }, []);
 
-  // Auto-open mobile PWA install guide popup right after initial LoadScreen finishes
+  // Auto-open mobile PWA install guide popup strictly on first visit when app is not yet installed
   useEffect(() => {
     if (!shouldAutoShowPwaGuide()) return;
+    let cancelled = false;
     const t = window.setTimeout(() => {
-      if (shouldAutoShowPwaGuide()) {
+      void checkShouldAutoShowPwaGuide().then((shouldShow) => {
+        if (cancelled || !shouldShow) return;
+        markPwaGuideShownOnFirstVisit();
         setPwaGuideAuto(true);
         setPwaGuideOpen(true);
-      }
+      });
     }, 1150);
-    return () => window.clearTimeout(t);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(t);
+    };
   }, []);
 
   useEffect(() => {
