@@ -143,3 +143,49 @@ export function applyThemePalette(
     themeMeta.setAttribute('content', theme === 'dark' ? '#171a20' : '#ffffff');
   }
 }
+
+export function clampCardBlurStrength(value?: number): number {
+  if (typeof value !== 'number' || Number.isNaN(value)) return 55;
+  return Math.max(10, Math.min(100, Math.round(value)));
+}
+
+/**
+ * Applies dynamic frosted-glass CSS tokens driven by the user's blur intensity (10..100).
+ * Higher intensity increases blur radius + saturation and makes card surfaces subtly more translucent.
+ */
+export function applyCardBlurStyle(
+  enabled: boolean,
+  strength: number,
+  theme: 'light' | 'dark'
+): void {
+  const root = document.documentElement;
+  root.setAttribute('data-card-blur', enabled ? 'true' : 'false');
+
+  const s = clampCardBlurStrength(strength);
+  const t = (s - 10) / 90; // 0..1
+
+  const cardBlurPx = Math.round((3 + t * 21) * 10) / 10; // 3px .. 24px
+  const popoverBlurPx = Math.round((4 + t * 24) * 10) / 10; // 4px .. 28px
+  const examBlurPx = Math.round((6 + t * 22) * 10) / 10; // 6px .. 28px
+
+  const cardSat = Math.round(115 + t * 70); // 115% .. 185%
+  const popoverSat = Math.round(120 + t * 70); // 120% .. 190%
+
+  const cardAlpha =
+    theme === 'dark' ? Math.round(84 - t * 44) : Math.round(88 - t * 44); // light: 88%..44%, dark: 84%..40%
+  const cardHoverAlpha = Math.min(94, cardAlpha + 8);
+  const popoverAlpha =
+    theme === 'dark' ? Math.round(86 - t * 34) : Math.round(90 - t * 34); // keeps popovers crisp & legible
+  const examAlpha =
+    theme === 'dark' ? Math.round(92 - t * 14) : Math.round(94 - t * 14);
+
+  root.style.setProperty('--card-blur-px', `${cardBlurPx}px`);
+  root.style.setProperty('--popover-blur-px', `${popoverBlurPx}px`);
+  root.style.setProperty('--exam-blur-px', `${examBlurPx}px`);
+  root.style.setProperty('--card-glass-sat', `${cardSat}%`);
+  root.style.setProperty('--popover-glass-sat', `${popoverSat}%`);
+  root.style.setProperty('--card-glass-alpha', `${cardAlpha}%`);
+  root.style.setProperty('--card-hover-alpha', `${cardHoverAlpha}%`);
+  root.style.setProperty('--popover-glass-alpha', `${popoverAlpha}%`);
+  root.style.setProperty('--exam-glass-alpha', `${examAlpha}%`);
+}

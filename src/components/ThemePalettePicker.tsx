@@ -24,11 +24,19 @@ interface ThemePalettePickerProps {
   backdropPreset: BackdropPresetId;
   customBackdropIcons: string;
   cardBlur: boolean;
+  cardBlurStrength: number;
   onToggleTheme: () => void;
   onChange: (preset: AccentPresetId, customHex?: string) => void;
   onChangeBackdrop: (preset: BackdropPresetId, customIcons?: string) => void;
   onToggleCardBlur: (enabled: boolean) => void;
+  onChangeCardBlurStrength: (strength: number) => void;
 }
+
+const BLUR_PRESETS = [
+  { label: 'Nhẹ', value: 30 },
+  { label: 'Vừa', value: 55 },
+  { label: 'Mạnh', value: 85 },
+] as const;
 
 export function ThemePalettePicker({
   theme,
@@ -37,10 +45,12 @@ export function ThemePalettePicker({
   backdropPreset,
   customBackdropIcons,
   cardBlur,
+  cardBlurStrength,
   onToggleTheme,
   onChange,
   onChangeBackdrop,
   onToggleCardBlur,
+  onChangeCardBlurStrength,
 }: ThemePalettePickerProps) {
   const [open, setOpen] = useState(false);
   const [panelTab, setPanelTab] = useState<'color' | 'backdrop'>('color');
@@ -224,21 +234,69 @@ export function ThemePalettePicker({
                   />
                 </div>
 
-                <div className="flex items-center justify-between gap-3 py-4">
-                  <span className="text-sm font-medium">Gaussian blur</span>
-                  <SlidingSegmentedControl
-                    value={cardBlur ? 'on' : 'off'}
-                    size="xs"
-                    onChange={(next) => {
-                      const enabled = next === 'on';
-                      sfx.toggle(enabled, true);
-                      onToggleCardBlur(enabled);
-                    }}
-                    options={[
-                      { value: 'on', label: 'Bật' },
-                      { value: 'off', label: 'Tắt' },
-                    ]}
-                  />
+                <div className="space-y-3 py-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-sm font-medium">Kính mờ (Blur)</span>
+                    <SlidingSegmentedControl
+                      value={cardBlur ? 'on' : 'off'}
+                      size="xs"
+                      onChange={(next) => {
+                        const enabled = next === 'on';
+                        sfx.toggle(enabled, true);
+                        onToggleCardBlur(enabled);
+                      }}
+                      options={[
+                        { value: 'on', label: 'Bật' },
+                        { value: 'off', label: 'Tắt' },
+                      ]}
+                    />
+                  </div>
+
+                  {cardBlur && (
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                          Cường độ
+                        </span>
+                        <input
+                          type="range"
+                          min={10}
+                          max={100}
+                          step={5}
+                          value={cardBlurStrength}
+                          onChange={(e) => onChangeCardBlurStrength(Number(e.target.value))}
+                          className="flex-1 cursor-pointer accent-[var(--accent)]"
+                          aria-label="Cường độ kính mờ"
+                        />
+                        <span className="w-9 text-right text-xs font-semibold tabular-nums">
+                          {cardBlurStrength}%
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-3 gap-1.5">
+                        {BLUR_PRESETS.map((preset) => {
+                          const active = Math.abs(cardBlurStrength - preset.value) <= 5;
+                          return (
+                            <button
+                              key={preset.value}
+                              type="button"
+                              onClick={() => {
+                                sfx.select();
+                                onChangeCardBlurStrength(preset.value);
+                              }}
+                              className="cursor-pointer rounded-md border py-1 text-[11.5px] font-medium transition-colors"
+                              style={{
+                                borderColor: active ? 'var(--accent)' : 'var(--border)',
+                                backgroundColor: active ? 'var(--accent-soft)' : 'transparent',
+                                color: active ? 'var(--accent)' : 'var(--text-secondary)',
+                              }}
+                            >
+                              {preset.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div className="space-y-3 py-4">

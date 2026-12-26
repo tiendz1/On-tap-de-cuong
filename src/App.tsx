@@ -12,12 +12,14 @@ import {
   FileUp,
   Grid2x2,
   Inbox,
+  Info,
   KeyRound,
   Layers,
   LayoutDashboard,
   Library,
   ListChecks,
   Moon,
+  Palette,
   PenLine,
   Search,
   Settings,
@@ -49,7 +51,7 @@ import { OutlineView } from './components/OutlineView';
 import { PomodoroControl } from './components/PomodoroControl';
 import { PwaInstallGuideModal } from './components/PwaInstallGuideModal';
 import { QuickSearchModal } from './components/QuickSearchModal';
-import { SettingsModal } from './components/SettingsModal';
+import { SettingsModal, type SettingsSection } from './components/SettingsModal';
 import { ShortAnswerView } from './components/ShortAnswerView';
 import { ThemePalettePicker } from './components/ThemePalettePicker';
 import { TrueFalsePracticeView } from './components/TrueFalsePracticeView';
@@ -94,7 +96,8 @@ import {
   shouldAutoShowPwaGuide,
 } from './utils/pwa';
 import { reviewSrsCard } from './utils/srs';
-import { applyThemePalette } from './utils/themePalettes';
+import { applyCardBlurStyle, applyThemePalette } from './utils/themePalettes';
+import { APP_VERSION_LABEL } from './version';
 import {
   createEmptyProgress,
   loadActiveDeckId,
@@ -196,6 +199,12 @@ export default function App() {
   const [shareToast, setShareToast] = useState<{ label: string; path: string } | null>(null);
   const shareToastTimerRef = useRef<number | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsInitialSection, setSettingsInitialSection] =
+    useState<SettingsSection>('general');
+  const openSettingsModal = useCallback((section: SettingsSection = 'general') => {
+    setSettingsInitialSection(section);
+    setSettingsOpen(true);
+  }, []);
   const [adminModalOpen, setAdminModalOpen] = useState(false);
   const [pwaGuideOpen, setPwaGuideOpen] = useState(false);
   const [pwaGuideAuto, setPwaGuideAuto] = useState(false);
@@ -393,9 +402,10 @@ export default function App() {
     const reduce = Boolean(settings.reduceEffects);
     MotionGlobalConfig.skipAnimations = reduce;
     applyThemePalette(settings.theme, settings.accentPreset, settings.customAccentHex);
-    document.documentElement.setAttribute(
-      'data-card-blur',
-      !reduce && (settings.cardBlur ?? true) ? 'true' : 'false'
+    applyCardBlurStyle(
+      !reduce && (settings.cardBlur ?? true),
+      settings.cardBlurStrength ?? 55,
+      settings.theme
     );
     document.documentElement.setAttribute(
       'data-reduce-effects',
@@ -1262,33 +1272,51 @@ export default function App() {
             style={{ borderColor: 'var(--border)' }}
           >
           <div className="flex items-center justify-between gap-1 px-1">
-            <span
-              className="flex min-w-0 items-center gap-1.5 truncate text-xs"
-              style={{ color: 'var(--text-muted)' }}
-              title={
-                !isFirebaseConfigured
-                  ? 'Dữ liệu đang lưu trên trình duyệt'
-                  : isOnline
-                  ? cloudDecks.length > 0
-                    ? 'Đã lưu bộ đề trên máy, học được khi mất mạng'
-                    : 'Đang kết nối Firebase'
-                  : 'Đang dùng bản lưu trên máy'
-              }
-            >
+            <div className="flex min-w-0 items-center gap-1.5">
               <span
-                className="h-2 w-2 shrink-0 rounded-full"
-                style={{ backgroundColor: isOnline ? 'var(--ok)' : 'var(--warn)' }}
-              />
-              <span className="truncate">
-                {!isFirebaseConfigured
-                  ? 'Lưu trên máy'
-                  : !isOnline
-                  ? 'Ngoại tuyến'
-                  : cloudDecks.length > 0
-                  ? 'Đã lưu trên máy'
-                  : 'Trực tuyến'}
+                className="flex min-w-0 items-center gap-1.5 truncate text-xs"
+                style={{ color: 'var(--text-muted)' }}
+                title={
+                  !isFirebaseConfigured
+                    ? 'Dữ liệu đang lưu trên trình duyệt'
+                    : isOnline
+                    ? cloudDecks.length > 0
+                      ? 'Đã lưu bộ đề trên máy, học được khi mất mạng'
+                      : 'Đang kết nối Firebase'
+                    : 'Đang dùng bản lưu trên máy'
+                }
+              >
+                <span
+                  className="h-2 w-2 shrink-0 rounded-full"
+                  style={{ backgroundColor: isOnline ? 'var(--ok)' : 'var(--warn)' }}
+                />
+                <span className="truncate">
+                  {!isFirebaseConfigured
+                    ? 'Lưu máy'
+                    : !isOnline
+                    ? 'Ngoại tuyến'
+                    : cloudDecks.length > 0
+                    ? 'Offline sẵn'
+                    : 'Trực tuyến'}
+                </span>
               </span>
-            </span>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.click();
+                  openSettingsModal('about');
+                }}
+                className="shrink-0 cursor-pointer rounded border-0 px-1.5 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums transition-opacity hover:opacity-80"
+                style={{
+                  backgroundColor: 'var(--bg-subtle)',
+                  color: 'var(--text-muted)',
+                }}
+                title={`Phiên bản ${APP_VERSION_LABEL} — Xem lịch sử cập nhật & Credits`}
+              >
+                {APP_VERSION_LABEL}
+              </button>
+            </div>
 
             <div className="flex shrink-0 items-center gap-0.5">
               <button
@@ -1388,6 +1416,7 @@ export default function App() {
                     backdropPreset={settings.backdropPreset ?? 'none'}
                     customBackdropIcons={settings.customBackdropIcons ?? '❄️ 🎄 ⭐ ✨'}
                     cardBlur={settings.cardBlur ?? true}
+                    cardBlurStrength={settings.cardBlurStrength ?? 55}
                     onToggleTheme={() =>
                       setSettings((s) => ({ ...s, theme: s.theme === 'light' ? 'dark' : 'light' }))
                     }
@@ -1409,6 +1438,14 @@ export default function App() {
                     onToggleCardBlur={(enabled) =>
                       setSettings((s) => ({ ...s, cardBlur: enabled }))
                     }
+                    onChangeCardBlurStrength={(strength) =>
+                      setSettings((s) => ({
+                        ...s,
+                        cardBlur: true,
+                        cardBlurStrength: strength,
+                        reduceEffects: false,
+                      }))
+                    }
                   />
 
                   <button
@@ -1428,12 +1465,33 @@ export default function App() {
                     onClick={() => {
                       setUtilitiesOpen(false);
                       sfx.click();
-                      setSettingsOpen(true);
+                      openSettingsModal('general');
                     }}
                     className="btn-secondary flex h-9 items-center gap-2 px-3 text-sm"
                   >
                     <Settings className="h-4 w-4 shrink-0" style={{ color: 'var(--text-secondary)' }} />
                     <span>Cài đặt</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setUtilitiesOpen(false);
+                      sfx.click();
+                      openSettingsModal('about');
+                    }}
+                    className="btn-secondary flex h-9 items-center justify-between gap-2 px-3 text-sm"
+                  >
+                    <span className="flex items-center gap-2">
+                      <Info className="h-4 w-4 shrink-0" style={{ color: 'var(--text-secondary)' }} />
+                      <span>Giới thiệu &amp; Credits</span>
+                    </span>
+                    <span
+                      className="font-mono text-[11px] font-semibold tabular-nums"
+                      style={{ color: 'var(--accent)' }}
+                    >
+                      {APP_VERSION_LABEL}
+                    </span>
                   </button>
                 </div>
                 </motion.div>
@@ -1498,7 +1556,30 @@ export default function App() {
                 type="button"
                 onClick={() => {
                   sfx.click();
-                  setSettingsOpen(true);
+                  setSettings((s) => ({
+                    ...s,
+                    theme: s.theme === 'light' ? 'dark' : 'light',
+                  }));
+                }}
+                className="btn-secondary flex h-8 w-8 items-center justify-center p-0"
+                title={
+                  settings.theme === 'light'
+                    ? 'Chuyển sang giao diện tối'
+                    : 'Chuyển sang giao diện sáng'
+                }
+                aria-label="Đổi giao diện Sáng Tối"
+              >
+                {settings.theme === 'light' ? (
+                  <Moon className="h-4 w-4" />
+                ) : (
+                  <Sun className="h-4 w-4" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.click();
+                  openSettingsModal('general');
                 }}
                 className="btn-secondary flex h-8 w-8 items-center justify-center p-0"
                 aria-label="Cài đặt"
@@ -1809,12 +1890,85 @@ export default function App() {
               </button>
             </div>
 
-            <div className="mb-3">
+            <div className="mb-3 space-y-2.5">
               <PomodoroControl
                 focusMinutes={settings.pomodoroFocusMin}
                 breakMinutes={settings.pomodoroBreakMin}
                 onMinuteCompleted={handlePomodoroMinute}
               />
+
+              {/* Quick Utilities on Mobile (full parity with desktop sidebar) */}
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfx.click();
+                    setSettings((s) => ({
+                      ...s,
+                      theme: s.theme === 'light' ? 'dark' : 'light',
+                    }));
+                  }}
+                  className="btn-secondary flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium"
+                >
+                  {settings.theme === 'light' ? (
+                    <>
+                      <Moon className="h-3.5 w-3.5 shrink-0" />
+                      <span>Chế độ Tối</span>
+                    </>
+                  ) : (
+                    <>
+                      <Sun className="h-3.5 w-3.5 shrink-0" />
+                      <span>Chế độ Sáng</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleToggleSound}
+                  className="btn-secondary flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium"
+                  style={{
+                    color: settings.soundEnabled ? 'var(--accent)' : 'var(--text-secondary)',
+                  }}
+                >
+                  {settings.soundEnabled ? (
+                    <>
+                      <Volume2 className="h-3.5 w-3.5 shrink-0" />
+                      <span>Âm thanh: Bật</span>
+                    </>
+                  ) : (
+                    <>
+                      <VolumeX className="h-3.5 w-3.5 shrink-0" />
+                      <span>Âm thanh: Tắt</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfx.click();
+                    setMobileSheetOpen(false);
+                    openSettingsModal('appearance');
+                  }}
+                  className="btn-secondary flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium"
+                >
+                  <Palette className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
+                  <span>Giao diện &amp; Nền</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileSheetOpen(false);
+                    handleShareCurrentPage();
+                  }}
+                  className="btn-secondary flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium"
+                >
+                  <Share2 className="h-3.5 w-3.5 shrink-0" />
+                  <span>Chia sẻ trang</span>
+                </button>
+              </div>
             </div>
 
             <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
@@ -1850,6 +2004,45 @@ export default function App() {
                     </motion.button>
                   );
                 })}
+            </div>
+
+            {/* Mobile Version, Offline Status & Credits Footer */}
+            <div
+              className="mt-3 flex items-center justify-between gap-2 border-t pt-3"
+              style={{ borderColor: 'var(--border)' }}
+            >
+              <span
+                className="flex min-w-0 items-center gap-1.5 truncate text-xs"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                <span
+                  className="h-2 w-2 shrink-0 rounded-full"
+                  style={{ backgroundColor: isOnline ? 'var(--ok)' : 'var(--warn)' }}
+                />
+                <span className="truncate">
+                  {!isFirebaseConfigured
+                    ? 'Lưu trên máy'
+                    : !isOnline
+                    ? 'Ngoại tuyến'
+                    : cloudDecks.length > 0
+                    ? 'Đã lưu offline'
+                    : 'Trực tuyến'}
+                </span>
+              </span>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.click();
+                  setMobileSheetOpen(false);
+                  openSettingsModal('about');
+                }}
+                className="btn-secondary flex shrink-0 items-center gap-1.5 px-2.5 py-1 text-xs font-medium"
+              >
+                <Info className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
+                <span className="font-mono font-semibold tabular-nums">{APP_VERSION_LABEL}</span>
+                <span>· Credits</span>
+              </button>
             </div>
             </motion.div>
           </div>
@@ -2033,7 +2226,9 @@ export default function App() {
             canUpload={canUpload}
             onSelectDeck={(id, target) => selectDeck(id, target ?? 'library')}
             onNavigate={selectTab}
-            onOpenSettings={() => setSettingsOpen(true)}
+            onOpenSettings={() => openSettingsModal('general')}
+            onOpenAppearance={() => openSettingsModal('appearance')}
+            onOpenAbout={() => openSettingsModal('about')}
             onClose={() => setQuickSearchOpen(false)}
           />
         )}
@@ -2043,6 +2238,7 @@ export default function App() {
         <SettingsModal
           settings={settings}
           activeDeck={activeDeck}
+          initialSection={settingsInitialSection}
           onUpdateSettings={setSettings}
           onResetSampleDeck={handleResetSampleDeck}
           onOpenPwaGuide={() => {

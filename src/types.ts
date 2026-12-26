@@ -168,6 +168,7 @@ export interface AppSettings {
   backdropPreset: BackdropPresetId;
   customBackdropIcons: string;
   cardBlur?: boolean;
+  cardBlurStrength?: number; // 10..100
   reduceEffects?: boolean;
   soundEnabled: boolean;
   soundVolume: number;

@@ -4,7 +4,9 @@ import {
   BookOpen,
   ClipboardCheck,
   FileUp,
+  Info,
   Layers,
+  Palette,
   PenLine,
   Search,
   Settings,
@@ -16,6 +18,7 @@ import {
 import type { DeckProgress, StudyDeck, StudyTab } from '../types';
 import { sfx } from '../utils/sfx';
 import { motion } from 'framer-motion';
+import { APP_VERSION_LABEL } from '../version';
 import { DeckProgressPie } from './DeckProgressPie';
 import { T3_CARD_SPRING, T3_EASE } from '../utils/motion';
 
@@ -27,6 +30,8 @@ interface QuickSearchModalProps {
   onSelectDeck: (deckId: string, targetTab?: StudyTab) => void;
   onNavigate: (tab: StudyTab) => void;
   onOpenSettings: () => void;
+  onOpenAppearance?: () => void;
+  onOpenAbout?: () => void;
   onClose: () => void;
 }
 
@@ -51,6 +56,8 @@ export function QuickSearchModal({
   onSelectDeck,
   onNavigate,
   onOpenSettings,
+  onOpenAppearance,
+  onOpenAbout,
   onClose,
 }: QuickSearchModalProps) {
   const [query, setQuery] = useState('');
@@ -93,14 +100,20 @@ export function QuickSearchModal({
         ...(canUpload
           ? [{ id: 'upload', label: 'Quản lý đề', hint: 'Admin', icon: FileUp, run: () => onNavigate('upload') }]
           : []),
-        { id: 'settings', label: 'Cài đặt', hint: 'Giao diện, PDF', icon: Settings, run: onOpenSettings },
+        ...(onOpenAppearance
+          ? [{ id: 'appearance', label: 'Giao diện & Chủ đề', hint: 'Sáng/Tối, màu, kính mờ, nền', icon: Palette, run: onOpenAppearance }]
+          : []),
+        { id: 'settings', label: 'Cài đặt', hint: 'Âm thanh, AI, PDF', icon: Settings, run: onOpenSettings },
+        ...(onOpenAbout
+          ? [{ id: 'about', label: 'Giới thiệu & Credits', hint: APP_VERSION_LABEL, icon: Info, run: onOpenAbout }]
+          : []),
       ].filter(
         (a) =>
           !q ||
           a.label.toLowerCase().includes(q) ||
           a.hint.toLowerCase().includes(q)
       ),
-    [q, canUpload, onNavigate, onOpenSettings]
+    [q, canUpload, onNavigate, onOpenSettings, onOpenAppearance, onOpenAbout]
   );
 
   return (

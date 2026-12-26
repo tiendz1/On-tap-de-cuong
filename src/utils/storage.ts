@@ -12,6 +12,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   backdropPreset: 'none',
   customBackdropIcons: '❄️ 🎄 ⭐ ✨',
   cardBlur: true,
+  cardBlurStrength: 55,
   reduceEffects: false,
   soundEnabled: true,
   soundVolume: 0.7,
