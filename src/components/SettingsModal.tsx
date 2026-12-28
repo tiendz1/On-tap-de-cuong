@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useIsPresent } from 'framer-motion';
+import { useBackdropDismiss } from '../hooks/useBackdropDismiss';
 import {
   Database,
   Download,
@@ -122,6 +123,7 @@ export function SettingsModal({
   const [standalone] = useState(() => isRunningStandalone());
   const isPresent = useIsPresent();
   const [blurReady, setBlurReady] = useState(false);
+  const backdropDismiss = useBackdropDismiss(onClose);
 
   const [modelOptions, setModelOptions] = useState<GeminiModelInfo[]>(() => {
     const current = settings.geminiModel || 'auto';
@@ -262,7 +264,7 @@ export function SettingsModal({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.18, ease: T3_EASE }}
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4"
-      onClick={onClose}
+      {...backdropDismiss}
       role="dialog"
       aria-modal="true"
       aria-label="Cài đặt"

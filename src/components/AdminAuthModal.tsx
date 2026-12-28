@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Loader2, Lock, LogIn, ShieldCheck, X } from 'lucide-react';
 import type { User } from 'firebase/auth';
+import { useBackdropDismiss } from '../hooks/useBackdropDismiss';
 import {
   isFirebaseConfigured,
   signInAdminWithEmail,
@@ -49,6 +50,7 @@ export function AdminAuthModal({
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const backdropDismiss = useBackdropDismiss(onClose);
 
   async function handleGoogleLogin() {
     setError(null);
@@ -89,7 +91,7 @@ export function AdminAuthModal({
   return (
     <div
       className="animate-backdrop-fade fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-4"
-      onClick={onClose}
+      {...backdropDismiss}
       role="dialog"
       aria-modal="true"
       aria-label="Đăng nhập quản trị viên"

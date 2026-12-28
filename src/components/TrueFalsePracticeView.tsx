@@ -111,7 +111,7 @@ export function TrueFalsePracticeView({
       <div className="surface-card p-8 text-center">
         <h2 className="text-xl font-bold">Chưa có câu hỏi Đúng / Sai</h2>
         <p className="mt-2 text-base" style={{ color: 'var(--text-secondary)' }}>
-          Tải file đề cương có phần Đúng/Sai hoặc thêm câu mới tại mục Quản lý đề.
+          Tải file đề cương có phần Đúng/Sai hoặc thêm câu mới tại mục Quản lý.
         </p>
       </div>
     );

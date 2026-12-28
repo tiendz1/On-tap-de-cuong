@@ -21,7 +21,7 @@ import {
   X,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
-import type { AppSettings, OptionKey, QuestionKind, StudyDeck } from '../types';
+import type { AppSettings, HomeworkItem, OptionKey, QuestionKind, StudyDeck } from '../types';
 import type { AdminSubTab } from '../utils/router';
 import {
   T3_CARD_SPRING,
@@ -29,7 +29,9 @@ import {
   T3_REVEAL_MOTION,
   T3_VIEW_TRANSITION,
 } from '../utils/motion';
+import { HomeworkManageTab } from './HomeworkManageTab';
 import { PdfImageCropper } from './PdfImageCropper';
+import { SlidingSegmentedControl } from './SlidingSegmentedControl';
 import {
   autoFillMissingAnswersWithGemini,
   detectMissingAnswers,
@@ -61,6 +63,7 @@ function isSupportedFile(file: File): boolean {
 interface UploadManageViewProps {
   decks: StudyDeck[];
   activeDeck: StudyDeck;
+  homeworks: HomeworkItem[];
   settings: AppSettings;
   isCloudMode: boolean;
   initialSubTab?: AdminSubTab;
@@ -72,6 +75,8 @@ interface UploadManageViewProps {
   onPublishNewDeck: (deck: StudyDeck) => Promise<void>;
   onSaveDeckChanges: (deck: StudyDeck) => Promise<void>;
   onDeleteDeck: (id: string) => Promise<void>;
+  onSaveHomework: (item: HomeworkItem, isUpdate: boolean) => Promise<void>;
+  onDeleteHomework: (id: string) => Promise<void>;
   onSeedSampleDeck: () => Promise<void>;
   onOpenSettings: () => void;
   onOpenAdminLogin: () => void;
@@ -81,6 +86,7 @@ interface UploadManageViewProps {
 export function UploadManageView({
   decks,
   activeDeck,
+  homeworks,
   settings,
   isCloudMode,
   initialSubTab = 'upload',
@@ -92,6 +98,8 @@ export function UploadManageView({
   onPublishNewDeck,
   onSaveDeckChanges,
   onDeleteDeck,
+  onSaveHomework,
+  onDeleteHomework,
   onSeedSampleDeck,
   onOpenSettings,
   onOpenAdminLogin,
@@ -111,13 +119,22 @@ export function UploadManageView({
   const [pasteTitle, setPasteTitle] = useState('');
   const [pasteText, setPasteText] = useState('');
   const [subTab, setSubTab] = useState<AdminSubTab>(initialSubTab);
+  const lastDeckSubTabRef = useRef<'upload' | 'paste' | 'edit'>(
+    initialSubTab === 'homework' ? 'upload' : initialSubTab
+  );
 
   useEffect(() => {
     setSubTab(initialSubTab);
+    if (initialSubTab !== 'homework') {
+      lastDeckSubTabRef.current = initialSubTab;
+    }
   }, [initialSubTab]);
 
   function handleChangeSubTab(next: AdminSubTab) {
     setSubTab(next);
+    if (next !== 'homework') {
+      lastDeckSubTabRef.current = next;
+    }
     onSubTabChange?.(next);
   }
 
@@ -768,6 +785,8 @@ export function UploadManageView({
     }
   }
 
+  const isHomeworkPage = subTab === 'homework';
+
   return (
     <div className="space-y-6">
       <div
@@ -775,7 +794,7 @@ export function UploadManageView({
         style={{ borderColor: 'var(--border)' }}
       >
         <div>
-          <h1 className="text-2xl font-bold">{isCloudMode ? 'Quản trị đề' : 'Quản lý đề'}</h1>
+          <h1 className="text-2xl font-bold">Quản lý</h1>
           {!isCloudMode && (
             <p className="mt-0.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
               Lưu trên trình duyệt.
@@ -783,8 +802,22 @@ export function UploadManageView({
           )}
         </div>
 
+        <SlidingSegmentedControl<'decks' | 'homework'>
+          size="sm"
+          value={isHomeworkPage ? 'homework' : 'decks'}
+          onChange={(section) =>
+            handleChangeSubTab(section === 'homework' ? 'homework' : lastDeckSubTabRef.current)
+          }
+          options={[
+            { value: 'decks', label: `Đề cương (${decks.length})` },
+            { value: 'homework', label: `Bài tập (${homeworks.length})` },
+          ]}
+        />
+      </div>
+
+      {!isHomeworkPage && (
         <div
-          className="flex max-w-full shrink-0 rounded-lg border p-0.5 text-sm"
+          className="inline-flex max-w-full rounded-lg border p-0.5 text-sm"
           style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-surface)' }}
           role="tablist"
           aria-label="Tác vụ quản lý đề"
@@ -824,11 +857,11 @@ export function UploadManageView({
             );
           })}
         </div>
-      </div>
+      )}
 
       {/* Auto-solve banner whenever active deck has missing answers */}
       <AnimatePresence initial={false}>
-        {canManage && missingInfo.totalMissing > 0 && (
+        {!isHomeworkPage && canManage && missingInfo.totalMissing > 0 && (
           <motion.div
             key="missing-banner"
             {...T3_REVEAL_MOTION}
@@ -929,6 +962,25 @@ export function UploadManageView({
       </AnimatePresence>
 
       <AnimatePresence mode="wait" initial={false}>
+      {isHomeworkPage && (
+        <motion.div
+          key="admin-homework"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={T3_VIEW_TRANSITION}
+        >
+          <HomeworkManageTab
+            homeworks={homeworks}
+            decks={decks}
+            isCloudMode={isCloudMode}
+            canManage={canManage}
+            onOpenAdminLogin={onOpenAdminLogin}
+            onSaveHomework={onSaveHomework}
+            onDeleteHomework={onDeleteHomework}
+          />
+        </motion.div>
+      )}
       {subTab === 'upload' && (
         <motion.div
           key="admin-upload"

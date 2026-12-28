@@ -9,6 +9,7 @@ import {
   Check,
   CheckCircle2,
   ClipboardCheck,
+  ClipboardList,
   FileUp,
   Grid2x2,
   Inbox,
@@ -60,6 +61,9 @@ const ExamSimulatorView = lazy(() =>
 const FlashcardsView = lazy(() =>
   import('./components/FlashcardsView').then((m) => ({ default: m.FlashcardsView }))
 );
+const HomeworkView = lazy(() =>
+  import('./components/HomeworkView').then((m) => ({ default: m.HomeworkView }))
+);
 const McqPracticeView = lazy(() =>
   import('./components/McqPracticeView').then((m) => ({ default: m.McqPracticeView }))
 );
@@ -94,6 +98,11 @@ import {
   subscribeCloudDecks,
 } from './services/deckRepository';
 import {
+  deleteHomeworkFromCloud,
+  saveHomeworkToCloud,
+  subscribeCloudHomeworks,
+} from './services/homeworkRepository';
+import {
   checkUserIsAdmin,
   isFirebaseConfigured,
   subscribeAuthState,
@@ -102,11 +111,23 @@ import type {
   AppSettings,
   DeckProgress,
   ExamRecord,
+  HomeworkItem,
+  HomeworkTodoState,
   QuestionKind,
   StudyDeck,
   StudyTab,
   ThemeMode,
 } from './types';
+import {
+  makeTaskKey,
+  syncHomeworkTodoSummary,
+} from './utils/homeworkFormat';
+import {
+  loadCachedHomeworks,
+  loadHomeworkTodoState,
+  saveCachedHomeworks,
+  saveHomeworkTodoState,
+} from './utils/offlineHomeworkCache';
 import { configureSfx, sfx } from './utils/sfx';
 import {
   buildPageTitle,
@@ -206,6 +227,12 @@ export default function App() {
   const [cloudDecks, setCloudDecks] = useState<StudyDeck[]>([]);
   const [cloudLoading, setCloudLoading] = useState<boolean>(isFirebaseConfigured);
   const [cloudError, setCloudError] = useState<string | null>(null);
+  const [homeworks, setHomeworks] = useState<HomeworkItem[]>(() => loadCachedHomeworks());
+  const [homeworksLoading, setHomeworksLoading] = useState<boolean>(isFirebaseConfigured);
+  const [homeworksError, setHomeworksError] = useState<string | null>(null);
+  const [homeworkTodoState, setHomeworkTodoState] = useState<HomeworkTodoState>(() =>
+    loadHomeworkTodoState()
+  );
   const [offlineHydrated, setOfflineHydrated] = useState<boolean>(!isFirebaseConfigured);
   const [syncingOffline, setSyncingOffline] = useState<boolean>(false);
   const [isOnline, setIsOnline] = useState<boolean>(() =>
@@ -597,6 +624,64 @@ export default function App() {
   latestProgressRef.current = allProgress;
   const latestNotesRef = useRef(userNotesMap);
   latestNotesRef.current = userNotesMap;
+  const latestHomeworkTodoRef = useRef(homeworkTodoState);
+  latestHomeworkTodoRef.current = homeworkTodoState;
+
+  // Persist local-only homework items when Firebase is not configured
+  useEffect(() => {
+    if (!isFirebaseConfigured) {
+      saveCachedHomeworks(homeworks);
+    }
+  }, [homeworks]);
+
+  // Subscribe realtime to Firestore `homeworks` collection (public read, local cache offline)
+  useEffect(() => {
+    if (!isFirebaseConfigured) {
+      setHomeworksLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setHomeworksLoading(true);
+    const unsub = subscribeCloudHomeworks(
+      (items, meta) => {
+        if (cancelled) return;
+        setHomeworks(items);
+        setHomeworksError(null);
+        setHomeworksLoading(false);
+        if (!meta.fromCache || items.length > 0) {
+          saveCachedHomeworks(items);
+        }
+      },
+      (err) => {
+        if (cancelled) return;
+        if (!navigator.onLine) {
+          setHomeworksError(null);
+        } else {
+          setHomeworksError(err.message);
+        }
+        setHomeworksLoading(false);
+      }
+    );
+
+    const guard = window.setTimeout(() => {
+      if (!cancelled) setHomeworksLoading(false);
+    }, 2500);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(guard);
+      unsub();
+    };
+  }, []);
+
+  // Debounce homework todo state persistence to localStorage
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      saveHomeworkTodoState(homeworkTodoState);
+    }, 200);
+    return () => window.clearTimeout(t);
+  }, [homeworkTodoState]);
 
   // Debounce localStorage serialization during rapid clicks/typing, with instant flush on tab exit
   useEffect(() => {
@@ -620,6 +705,7 @@ export default function App() {
   useEffect(() => {
     const flushNow = () => {
       saveAllProgress(latestProgressRef.current);
+      saveHomeworkTodoState(latestHomeworkTodoRef.current);
       try {
         localStorage.setItem(USER_NOTES_KEY, JSON.stringify(latestNotesRef.current));
       } catch {
@@ -846,6 +932,91 @@ export default function App() {
     }
   }
 
+  const handleToggleHomeworkTask = useCallback((homeworkId: string, taskId: string) => {
+    const key = makeTaskKey(homeworkId, taskId);
+    setHomeworkTodoState((prev) => {
+      const next = { ...prev.completedTaskKeys };
+      if (next[key]) {
+        delete next[key];
+      } else {
+        next[key] = new Date().toISOString();
+      }
+      return { ...prev, completedTaskKeys: next };
+    });
+  }, []);
+
+  const handleAddPersonalTodo = useCallback((text: string) => {
+    const clean = text.trim().slice(0, 200);
+    if (!clean) return;
+    setHomeworkTodoState((prev) => ({
+      ...prev,
+      personalTodos: [
+        ...prev.personalTodos,
+        {
+          id: `pt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          text: clean,
+          done: false,
+          createdAt: new Date().toISOString(),
+        },
+      ],
+    }));
+  }, []);
+
+  const handleTogglePersonalTodo = useCallback((id: string) => {
+    setHomeworkTodoState((prev) => ({
+      ...prev,
+      personalTodos: prev.personalTodos.map((t) =>
+        t.id === id ? { ...t, done: !t.done } : t
+      ),
+    }));
+  }, []);
+
+  const handleDeletePersonalTodo = useCallback((id: string) => {
+    setHomeworkTodoState((prev) => ({
+      ...prev,
+      personalTodos: prev.personalTodos.filter((t) => t.id !== id),
+    }));
+  }, []);
+
+  const handleClearDonePersonalTodos = useCallback(() => {
+    setHomeworkTodoState((prev) => ({
+      ...prev,
+      personalTodos: prev.personalTodos.filter((t) => !t.done),
+    }));
+  }, []);
+
+  async function handleSaveHomework(item: HomeworkItem, isUpdate: boolean) {
+    if (isFirebaseConfigured) {
+      if (!currentUser || !isAdmin) {
+        throw new Error('Chỉ Admin mới có quyền đăng hoặc sửa bài tập.');
+      }
+      await saveHomeworkToCloud(item, currentUser, isUpdate);
+    } else {
+      setHomeworks((prev) => {
+        const exists = prev.some((h) => h.id === item.id);
+        return exists
+          ? prev.map((h) => (h.id === item.id ? item : h))
+          : [item, ...prev];
+      });
+    }
+  }
+
+  async function handleDeleteHomework(id: string) {
+    if (isFirebaseConfigured) {
+      if (!currentUser || !isAdmin) {
+        throw new Error('Chỉ Admin mới có quyền xóa bài tập.');
+      }
+      await deleteHomeworkFromCloud(id);
+    } else {
+      setHomeworks((prev) => prev.filter((h) => h.id !== id));
+    }
+  }
+
+  const homeworkSummary = useMemo(
+    () => syncHomeworkTodoSummary(homeworks, homeworkTodoState),
+    [homeworks, homeworkTodoState]
+  );
+
   const canUpload = !isFirebaseConfigured || isAdmin;
 
   const totalDeckQuestions =
@@ -868,6 +1039,12 @@ export default function App() {
     icon: typeof LayoutDashboard;
   }> = [
     { id: 'dashboard', label: 'Tổng quan', icon: LayoutDashboard },
+    {
+      id: 'homework',
+      label: 'Bài tập về nhà',
+      count: homeworkSummary.unfinishedHomeworksCount > 0 ? homeworkSummary.unfinishedHomeworksCount : undefined,
+      icon: ClipboardList,
+    },
     { id: 'library', label: 'Thư viện đề chung', count: decks.length, icon: Library },
     { id: 'outline', label: 'Đề cương', icon: BookOpen },
     { id: 'practice_all', label: 'Làm cả đề', count: totalDeckQuestions, icon: ListChecks },
@@ -883,11 +1060,15 @@ export default function App() {
       count: activeProgress.mistakeIds.length,
       icon: AlertCircle,
     },
-    {
-      id: 'upload',
-      label: isFirebaseConfigured ? 'Quản trị đề' : 'Quản lý đề',
-      icon: FileUp,
-    },
+    ...(canUpload
+      ? [
+          {
+            id: 'upload' as StudyTab,
+            label: 'Quản lý',
+            icon: FileUp,
+          },
+        ]
+      : []),
   ];
 
   const practiceSubTabs: Array<{
@@ -903,11 +1084,15 @@ export default function App() {
     { id: 'essay', label: 'Tự luận', count: activeDeck.essay.length, icon: PenLine },
     { id: 'flashcards', label: 'Flashcards', count: activeDeck.flashcards.length, icon: Layers },
     { id: 'outline', label: 'Đề cương', icon: BookOpen },
-    {
-      id: 'upload',
-      label: isFirebaseConfigured ? 'Quản trị đề' : 'Quản lý đề',
-      icon: FileUp,
-    },
+    ...(canUpload
+      ? [
+          {
+            id: 'upload' as StudyTab,
+            label: 'Quản lý',
+            icon: FileUp,
+          },
+        ]
+      : []),
   ];
 
   const practiceTabIds = PRACTICE_TAB_IDS;
@@ -926,7 +1111,7 @@ export default function App() {
     ) => {
       const targetTab = next.tab ?? activeTab;
       const routeDeckId =
-        targetTab === 'library' || targetTab === 'upload'
+        targetTab === 'library' || targetTab === 'upload' || targetTab === 'homework'
           ? undefined
           : next.deckId ?? activeDeck.id;
       const targetQuestion =
@@ -983,7 +1168,10 @@ export default function App() {
     sfx.click();
     navigateTo({
       tab,
-      deckId: tab === 'library' || tab === 'upload' ? undefined : activeDeck.id,
+      deckId:
+        tab === 'library' || tab === 'upload' || tab === 'homework'
+          ? undefined
+          : activeDeck.id,
       questionNumber: undefined,
       outlineSection: tab === 'outline' ? 'questions' : undefined,
     });
@@ -991,7 +1179,10 @@ export default function App() {
 
   function selectDeck(deckId: string, targetTab?: StudyTab) {
     const nextTab =
-      targetTab ?? (activeTab === 'library' || activeTab === 'upload' ? 'dashboard' : activeTab);
+      targetTab ??
+      (activeTab === 'library' || activeTab === 'upload' || activeTab === 'homework'
+        ? 'dashboard'
+        : activeTab);
     navigateTo({
       tab: nextTab,
       deckId,
@@ -1063,7 +1254,10 @@ export default function App() {
     void shareRoute(
       {
         tab: activeTab,
-        deckId: activeTab === 'library' || activeTab === 'upload' ? undefined : activeDeck.id,
+        deckId:
+          activeTab === 'library' || activeTab === 'upload' || activeTab === 'homework'
+            ? undefined
+            : activeDeck.id,
         questionNumber: routeQuestionNumber,
         outlineSection: activeTab === 'outline' ? outlineSection : undefined,
         adminSubTab: activeTab === 'upload' ? adminSubTab : undefined,
@@ -1231,6 +1425,27 @@ export default function App() {
                   badgeColor: 'var(--text-muted)',
                 },
                 {
+                  id: 'homework',
+                  active: activeTab === 'homework',
+                  onClick: () => selectTab('homework'),
+                  label: 'Bài tập',
+                  icon: (
+                    <ClipboardList
+                      className="h-4 w-4 shrink-0"
+                      style={{ color: 'var(--accent)' }}
+                    />
+                  ),
+                  badge:
+                    homeworkSummary.unfinishedHomeworksCount > 0
+                      ? homeworkSummary.unfinishedHomeworksCount
+                      : undefined,
+                  badgeColor:
+                    homeworkSummary.overdueHomeworksCount > 0
+                      ? 'var(--err)'
+                      : 'var(--accent-ink)',
+                  badgeBold: homeworkSummary.overdueHomeworksCount > 0,
+                },
+                {
                   id: 'library',
                   active: activeTab === 'library',
                   onClick: () => selectTab('library'),
@@ -1279,7 +1494,7 @@ export default function App() {
                         id: 'upload',
                         active: activeTab === 'upload',
                         onClick: () => selectTab('upload'),
-                        label: isFirebaseConfigured ? 'Quản trị đề' : 'Quản lý đề',
+                        label: 'Quản lý',
                         icon: <FileUp className="h-4 w-4 shrink-0" style={{ color: 'var(--text-secondary)' }} />,
                       },
                     ]
@@ -1685,11 +1900,14 @@ export default function App() {
           <div
             className="mx-auto w-full min-w-0 motion-reduce:transition-none"
             style={{
-              maxWidth: isWideView
-                ? '980px'
-                : isPracticeTabActive && activeTab !== 'outline'
-                ? '920px'
-                : '800px',
+              maxWidth:
+                activeTab === 'homework'
+                  ? '1180px'
+                  : isWideView
+                  ? '980px'
+                  : isPracticeTabActive && activeTab !== 'outline'
+                  ? '920px'
+                  : '800px',
               transition:
                 !settings.reduceEffects && (hasUserNavigatedRef.current || hasExamStageChangedRef.current)
                   ? 'max-width 360ms cubic-bezier(0.22, 1, 0.36, 1) 120ms'
@@ -1793,11 +2011,32 @@ export default function App() {
                   allProgress={allProgress}
                   settings={settings}
                   canUpload={canUpload}
+                  homeworkSummary={homeworkSummary}
                   onNavigate={selectTab}
                   onSelectDeck={(id, target) => selectDeck(id, target ?? 'library')}
                   onOpenSearch={() => setQuickSearchOpen(true)}
                   onShareDeck={() => handleShareSpecificDeck(activeDeck)}
                   onQuickAnswerMcq={(id, ok) => recordAttempt('mcq', id, ok, ok ? 1 : 0)}
+                />
+              )}
+
+              {activeTab === 'homework' && (
+                <HomeworkView
+                  homeworks={homeworks}
+                  todoState={homeworkTodoState}
+                  decks={decks}
+                  isCloudMode={isFirebaseConfigured}
+                  isOnline={isOnline}
+                  loading={homeworksLoading}
+                  error={homeworksError}
+                  isAdmin={isAdmin}
+                  onOpenManageHomework={() => navigateTo({ tab: 'upload', adminSubTab: 'homework' })}
+                  onToggleTask={handleToggleHomeworkTask}
+                  onAddPersonalTodo={handleAddPersonalTodo}
+                  onTogglePersonalTodo={handleTogglePersonalTodo}
+                  onDeletePersonalTodo={handleDeletePersonalTodo}
+                  onClearDonePersonal={handleClearDonePersonalTodos}
+                  onOpenLinkedDeck={(id) => selectDeck(id, 'library')}
                 />
               )}
 
@@ -1824,6 +2063,7 @@ export default function App() {
                 <UploadManageView
                   decks={decks}
                   activeDeck={activeDeck}
+                  homeworks={homeworks}
                   settings={settings}
                   isCloudMode={isFirebaseConfigured}
                   initialSubTab={adminSubTab}
@@ -1835,6 +2075,8 @@ export default function App() {
                   onPublishNewDeck={handlePublishNewDeck}
                   onSaveDeckChanges={handleSaveDeckChanges}
                   onDeleteDeck={handleDeleteDeck}
+                  onSaveHomework={handleSaveHomework}
+                  onDeleteHomework={handleDeleteHomework}
                   onSeedSampleDeck={handleSeedSampleDeck}
                   onOpenSettings={() => setSettingsOpen(true)}
                   onOpenAdminLogin={() => setAdminModalOpen(true)}
@@ -2166,11 +2408,13 @@ export default function App() {
             const Icon = tab.icon;
             const isMore = tab.id === 'more';
             const isActive = isMore
-              ? mobileSheetOpen || ['exam', 'mistakes', 'upload'].includes(activeTab)
+              ? mobileSheetOpen || ['homework', 'exam', 'mistakes', 'upload'].includes(activeTab)
               : tab.id === 'practice_all'
               ? ['practice_all', 'mcq', 'true_false', 'short_answer', 'essay', 'flashcards'].includes(activeTab)
               : activeTab === tab.id;
-            const mistakeBadge = isMore ? activeProgress.mistakeIds.length : 0;
+            const mistakeBadge = isMore
+              ? activeProgress.mistakeIds.length + homeworkSummary.overdueHomeworksCount
+              : 0;
 
             return (
               <motion.button

@@ -3,6 +3,7 @@ import {
   AlertCircle,
   BookOpen,
   ClipboardCheck,
+  ClipboardList,
   FileUp,
   Info,
   Layers,
@@ -21,6 +22,7 @@ import { motion } from 'framer-motion';
 import { APP_VERSION_LABEL } from '../version';
 import { DeckProgressPie } from './DeckProgressPie';
 import { SmoothHeight } from './SmoothHeight';
+import { useBackdropDismiss } from '../hooks/useBackdropDismiss';
 import { T3_CARD_SPRING, T3_EASE } from '../utils/motion';
 
 interface QuickSearchModalProps {
@@ -71,6 +73,7 @@ export function QuickSearchModal({
     inputRef.current?.blur();
     onClose();
   }
+  const backdropDismiss = useBackdropDismiss(closeCleanly);
 
   useEffect(() => {
     // Only auto-focus on non-coarse pointers (desktop); on mobile let user tap deliberately or focus safely at >=16px
@@ -113,6 +116,7 @@ export function QuickSearchModal({
     () =>
       [
         { id: 'today', label: 'Hôm nay', hint: 'Trang chính', icon: Star, run: () => onNavigate('dashboard') },
+        { id: 'homework', label: 'Bài tập về nhà', hint: 'Deadline và Todo list', icon: ClipboardList, run: () => onNavigate('homework') },
         { id: 'practice_all', label: 'Làm cả đề (Tất cả dạng)', hint: 'Bộ đề đang học', icon: Target, run: () => onNavigate('practice_all') },
         { id: 'mcq', label: 'Luyện trắc nghiệm', hint: 'Bộ đề đang học', icon: Target, run: () => onNavigate('mcq') },
         { id: 'tf', label: 'Luyện Đúng / Sai', hint: 'Bộ đề đang học', icon: Target, run: () => onNavigate('true_false') },
@@ -123,7 +127,7 @@ export function QuickSearchModal({
         { id: 'exam', label: 'Thi thử bấm giờ', hint: 'Bộ đề đang học', icon: ClipboardCheck, run: () => onNavigate('exam') },
         { id: 'mistakes', label: 'Sổ tay câu sai', hint: 'Ôn lại điểm yếu', icon: AlertCircle, run: () => onNavigate('mistakes') },
         ...(canUpload
-          ? [{ id: 'upload', label: 'Quản lý đề', hint: 'Admin', icon: FileUp, run: () => onNavigate('upload') }]
+          ? [{ id: 'upload', label: 'Quản lý', hint: 'Đề cương và Bài tập', icon: FileUp, run: () => onNavigate('upload') }]
           : []),
         ...(onOpenAppearance
           ? [{ id: 'appearance', label: 'Giao diện & Chủ đề', hint: 'Sáng/Tối, màu, kính mờ, nền', icon: Palette, run: onOpenAppearance }]
@@ -144,7 +148,7 @@ export function QuickSearchModal({
   return (
     <div
       className="fixed inset-0 z-50 flex items-start justify-center px-3 pt-16 sm:pt-24"
-      onClick={closeCleanly}
+      {...backdropDismiss}
       role="dialog"
       aria-modal="true"
       aria-label="Tìm nhanh đề cương và chức năng"

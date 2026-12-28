@@ -252,6 +252,45 @@ html.is-scrolling::-webkit-scrollbar-thumb {
   overflow: hidden;
 }
 
+/* Smooth accordion expand/collapse for 3xN subject grid picker */
+.subject-picker-collapse {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: grid-template-rows 190ms cubic-bezier(0.4, 0, 0.2, 1),
+    margin-top 190ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 140ms ease-out;
+}
+
+.subject-picker-collapse.is-open {
+  grid-template-rows: 1fr;
+  margin-top: 0.5rem;
+  opacity: 1;
+  pointer-events: auto;
+  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1) 20ms;
+}
+
+.subject-picker-collapse-inner {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.subject-picker-card {
+  transform-origin: top center;
+  transform: translateY(-8px) scale(0.975);
+  transition: transform 190ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.subject-picker-collapse.is-open .subject-picker-card {
+  transform: translateY(0) scale(1);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Things 3 Sidebar Navigation Rows */
 .t3-sidebar {
   background-color: var(--bg-sidebar);
@@ -791,6 +830,159 @@ input[type='color']:disabled {
   box-shadow: 0 0 0 3px var(--accent-ring);
 }
 
+.input-field:hover:not(:focus):not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+/* Custom Dropdown Menu (<select className="input-field">) */
+select.input-field {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding-right: 2.25rem !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235f687a' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 14px 14px;
+}
+
+[data-theme='dark'] select.input-field {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238b96aa' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+select.input-field:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+select.input-field optgroup {
+  background-color: var(--bg-surface-solid);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+select.input-field option {
+  padding: 0.45rem 0.625rem;
+  font-weight: 400;
+}
+
+/* Progressive enhancement: themed floating menu in Chromium supporting base-select */
+@supports (appearance: base-select) {
+  select.input-field,
+  select.input-field::picker(select) {
+    appearance: base-select;
+  }
+
+  select.input-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    background-image: none;
+    padding-right: 0.75rem !important;
+  }
+
+  select.input-field::picker-icon {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    margin-inline-start: auto;
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 140ms ease-out;
+  }
+
+  select.input-field:open::picker-icon {
+    color: var(--accent);
+    transform: rotate(180deg);
+  }
+
+  select.input-field::picker(select) {
+    margin-top: 0.25rem;
+    padding: 0.375rem;
+    min-width: anchor-size(width);
+    max-height: min(18rem, 45dvh);
+    overflow-y: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-surface-solid);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-popover);
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+    transition: opacity 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      display 150ms allow-discrete,
+      overlay 150ms allow-discrete;
+  }
+
+  [data-card-blur='true'] select.input-field::picker(select) {
+    background-color: color-mix(
+      in srgb,
+      var(--bg-surface-solid) var(--popover-glass-alpha, 78%),
+      transparent
+    );
+    -webkit-backdrop-filter: blur(var(--popover-blur-px, 12px)) saturate(165%);
+    backdrop-filter: blur(var(--popover-blur-px, 12px)) saturate(165%);
+  }
+
+  select.input-field:open::picker(select) {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    select.input-field:open::picker(select) {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.985);
+    }
+  }
+
+  select.input-field option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    color: var(--text-primary);
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 120ms ease-out, color 120ms ease-out;
+  }
+
+  select.input-field option:hover,
+  select.input-field option:focus-visible {
+    background-color: var(--bg-subtle);
+    outline: none;
+  }
+
+  select.input-field option:checked {
+    background-color: var(--accent-soft);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  select.input-field option::checkmark {
+    color: var(--accent);
+    margin-inline-start: auto;
+    order: 2;
+  }
+}
+
+/* Fallback theme alignment for any native date/time inputs */
+input[type='date'].input-field,
+input[type='time'].input-field {
+  color-scheme: light;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme='dark'] input[type='date'].input-field,
+[data-theme='dark'] input[type='time'].input-field {
+  color-scheme: dark;
+}
+
 .spoiler-answer {
   color: var(--spoiler-color, inherit);
   border-radius: 6px;
@@ -1199,6 +1391,9 @@ input[type='color']:disabled {
   .progress-fill,
   .ring-progress,
   .utility-collapse,
+  .subject-picker-collapse,
+  .subject-picker-card,
+  .subject-picker-active-layer,
   .sliding-pill,
   .loadscreen-overlay {
     transition: none !important;

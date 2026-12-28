@@ -36,6 +36,25 @@ rules_version = '2';
 //            Provisioned exclusively via Firebase Console or Admin SDK.
 //    Fields: Any metadata (e.g. role: "admin", addedAt); existence of the document grants admin status.
 //
+// 3. Collection: homeworks
+//    Document ID: {homeworkId} (string)
+//    Access: Public read (unauthenticated & authenticated students);
+//            create, update, delete restricted to server-provisioned Admins only.
+//    Fields:
+//      - title: string (required, 1..160 chars, non-blank)
+//      - subject: string (required, 1..80 chars, non-blank)
+//      - dueAt: string (required, ISO 8601, 1..64 chars)
+//      - priority: string (required, 'high' | 'normal' | 'low')
+//      - tasks: list of maps (required, size <= 30)
+//      - createdAt: string (required, ISO 8601, IMMUTABLE)
+//      - updatedAt: string (required, ISO 8601)
+//      - id: string (optional, 0..128 chars)
+//      - description: string (optional, 0..4000 chars)
+//      - attachments: list of maps (optional, size <= 10)
+//      - linkedDeckId: string (optional, 0..128 chars)
+//      - createdByUid: string (optional, 1..128 chars, IMMUTABLE)
+//      - createdByEmail: string (optional, 0..254 chars)
+//
 // ===============================================================
 
 service cloud.firestore {
@@ -214,6 +233,50 @@ service cloud.firestore {
              isValidObjectList(data.flashcards, 400);
     }
 
+    function isValidHomework(data) {
+      return hasOnlyAllowedFields([
+               'id',
+               'title',
+               'subject',
+               'description',
+               'dueAt',
+               'priority',
+               'tasks',
+               'attachments',
+               'linkedDeckId',
+               'createdAt',
+               'updatedAt',
+               'createdByUid',
+               'createdByEmail'
+             ]) &&
+             hasRequiredFields([
+               'title',
+               'subject',
+               'dueAt',
+               'priority',
+               'tasks',
+               'createdAt',
+               'updatedAt'
+             ]) &&
+             validStringLength('title', 1, 160) &&
+             data.title.trim().size() >= 1 &&
+             validStringLength('subject', 1, 80) &&
+             data.subject.trim().size() >= 1 &&
+             isValidOptionalString('id', 0, 128) &&
+             isValidOptionalString('description', 0, 4000) &&
+             isValidOptionalString('linkedDeckId', 0, 128) &&
+             isValidDateString(data.dueAt) &&
+             data.priority in ['high', 'normal', 'low'] &&
+             isValidObjectList(data.tasks, 30) &&
+             (!('attachments' in data) || isValidObjectList(data.attachments, 10)) &&
+             isValidDateString(data.createdAt) &&
+             isValidDateString(data.updatedAt) &&
+             isValidOptionalString('createdByUid', 1, 128) &&
+             (!('createdByEmail' in data) ||
+              (data.createdByEmail is string &&
+               (data.createdByEmail == '' || isValidEmail(data.createdByEmail))));
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -236,6 +299,27 @@ service cloud.firestore {
         uidNotModified();
 
       // Only server-provisioned Admins may delete decks
+      allow delete: if isAdmin();
+    }
+
+    // Public shared homework announcements
+    match /homeworks/{homeworkId} {
+      // Explicit public read (get + list) so students receive assignments without signing in
+      allow read: if true;
+
+      // Only server-provisioned Admins may create valid homework items
+      allow create: if isAdmin() &&
+        isValidHomework(request.resource.data) &&
+        uidUnchanged() &&
+        createdByEmailMatchesAuth();
+
+      // Only server-provisioned Admins may update valid homework items while preserving immutable fields
+      allow update: if isAdmin() &&
+        isValidHomework(request.resource.data) &&
+        areImmutableFieldsUnchanged(['createdAt']) &&
+        uidNotModified();
+
+      // Only server-provisioned Admins may delete homework items
       allow delete: if isAdmin();
     }
 

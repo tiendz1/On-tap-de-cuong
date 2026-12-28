@@ -212,8 +212,51 @@ export interface AppSettings {
   totalStudyMinutes: number;
 }
 
+export type HomeworkPriority = 'high' | 'normal' | 'low';
+
+export interface HomeworkTaskItem {
+  id: string;
+  text: string;
+  required?: boolean;
+}
+
+export interface HomeworkAttachment {
+  label: string;
+  url: string;
+}
+
+export interface HomeworkItem {
+  id: string;
+  title: string;
+  subject: string;
+  description?: string;
+  dueAt: string; // ISO 8601 timestamp
+  priority: HomeworkPriority;
+  tasks: HomeworkTaskItem[];
+  attachments?: HomeworkAttachment[];
+  linkedDeckId?: string;
+  createdAt: string;
+  updatedAt: string;
+  createdByUid?: string;
+  createdByEmail?: string;
+}
+
+export interface PersonalTodoItem {
+  id: string;
+  text: string;
+  done: boolean;
+  createdAt: string;
+  dueAt?: string;
+}
+
+export interface HomeworkTodoState {
+  completedTaskKeys: Record<string, string>; // key: `${homeworkId}:${taskId}` -> ISO completedAt
+  personalTodos: PersonalTodoItem[];
+}
+
 export type StudyTab =
   | 'dashboard'
+  | 'homework'
   | 'library'
   | 'outline'
   | 'practice_all'

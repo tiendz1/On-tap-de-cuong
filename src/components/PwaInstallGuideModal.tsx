@@ -17,6 +17,7 @@ import {
   subscribePwaInstallChange,
   type DevicePlatform,
 } from '../utils/pwa';
+import { useBackdropDismiss } from '../hooks/useBackdropDismiss';
 import { T3_EASE } from '../utils/motion';
 import { sfx } from '../utils/sfx';
 import { BrandMark } from './BrandMark';
@@ -211,6 +212,7 @@ export function PwaInstallGuideModal({
   onDismissForever,
 }: PwaInstallGuideModalProps) {
   const env = useMemo(() => detectDeviceEnvironment(), []);
+  const backdropDismiss = useBackdropDismiss(onClose);
   const [platform, setPlatform] = useState<DevicePlatform>(env.platform);
   const [browserId, setBrowserId] = useState<string>(() =>
     pickInitialBrowserId(env.platform, env.browser, env.isInAppBrowser)
@@ -275,7 +277,7 @@ export function PwaInstallGuideModal({
   return (
     <div
       className="fixed inset-0 z-50 flex items-end justify-center p-2.5 sm:items-center sm:p-4"
-      onClick={onClose}
+      {...backdropDismiss}
       role="dialog"
       aria-modal="true"
       aria-label="Cài ứng dụng"

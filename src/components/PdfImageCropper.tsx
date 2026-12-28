@@ -11,6 +11,7 @@ import {
   Loader2,
   X,
 } from 'lucide-react';
+import { useBackdropDismiss } from '../hooks/useBackdropDismiss';
 import { T3_CARD_SPRING, T3_EASE, T3_REVEAL_MOTION } from '../utils/motion';
 import { sfx } from '../utils/sfx';
 import { SlidingSegmentedControl } from './SlidingSegmentedControl';
@@ -128,6 +129,7 @@ export function PdfImageCropper({
   const [caption, setCaption] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const backdropDismiss = useBackdropDismiss(onClose);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -311,7 +313,7 @@ export function PdfImageCropper({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.16, ease: T3_EASE }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-3 sm:p-5"
-      onClick={onClose}
+      {...backdropDismiss}
       role="dialog"
       aria-modal="true"
       aria-label="Thêm ảnh"

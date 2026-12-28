@@ -1,6 +1,6 @@
 import type { StudyTab } from '../types';
 
-export type AdminSubTab = 'upload' | 'paste' | 'edit';
+export type AdminSubTab = 'upload' | 'paste' | 'edit' | 'homework';
 export type OutlineSection = 'questions' | 'summary' | 'notes';
 
 export interface AppRoute {
@@ -48,6 +48,7 @@ const ADMIN_TAB_TO_SLUG: Record<AdminSubTab, string> = {
   upload: 'tai-len',
   paste: 'dan-van-ban',
   edit: 'chinh-sua',
+  homework: 'bai-tap',
 };
 
 const SLUG_TO_ADMIN_TAB: Record<string, AdminSubTab> = {
@@ -57,6 +58,8 @@ const SLUG_TO_ADMIN_TAB: Record<string, AdminSubTab> = {
   paste: 'paste',
   'chinh-sua': 'edit',
   edit: 'edit',
+  'bai-tap': 'homework',
+  homework: 'homework',
 };
 
 const OUTLINE_TO_SLUG: Record<OutlineSection, string> = {
@@ -155,6 +158,10 @@ export function parseCurrentRoute(
     return { tab: 'library' };
   }
 
+  if (first === 'bai-tap' || first === 'homework' || first === 'btvn') {
+    return { tab: 'homework' };
+  }
+
   if (first === 'quan-tri' || first === 'admin' || first === 'upload') {
     const subSlug = segments[1]?.toLowerCase();
     return {
@@ -211,6 +218,8 @@ export function buildRoutePath(route: AppRoute): string {
 
   if (route.tab === 'library') {
     subPath = '/thu-vien';
+  } else if (route.tab === 'homework') {
+    subPath = '/bai-tap';
   } else if (route.tab === 'upload') {
     const subSlug =
       route.adminSubTab && route.adminSubTab !== 'upload'
@@ -282,6 +291,7 @@ export function navigateRoute(
 
 const TAB_TITLES: Record<StudyTab, string> = {
   dashboard: 'Tổng quan',
+  homework: 'Bài tập về nhà',
   library: 'Thư viện đề cương',
   outline: 'Đề cương',
   practice_all: 'Làm cả đề',
@@ -292,13 +302,14 @@ const TAB_TITLES: Record<StudyTab, string> = {
   flashcards: 'Flashcards',
   exam: 'Thi thử',
   mistakes: 'Sổ tay câu sai',
-  upload: 'Quản trị đề',
+  upload: 'Quản lý',
 };
 
 export function buildPageTitle(route: AppRoute, deckTitle?: string): string {
   const appName = 'Ôn Đề Cương';
+  if (route.tab === 'homework') return `Bài tập về nhà | ${appName}`;
   if (route.tab === 'library') return `Thư viện đề cương | ${appName}`;
-  if (route.tab === 'upload') return `Quản trị đề | ${appName}`;
+  if (route.tab === 'upload') return `Quản lý | ${appName}`;
   const modeLabel = TAB_TITLES[route.tab] || 'Ôn tập';
   const qPart = route.questionNumber ? ` (Câu ${route.questionNumber})` : '';
   if (deckTitle) {

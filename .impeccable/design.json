@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T14:15:00Z",
+  "title": "Design System: Ôn Đề Cương",
+  "extensions": {
+    "colorMeta": {
+      "cobalt": {
+        "role": "primary",
+        "displayName": "Cobalt",
+        "canonical": "#2a6ee0",
+        "tonalRamp": [
+          "#0f2142",
+          "#16356b",
+          "#194aa0",
+          "#1f5ac2",
+          "#2a6ee0",
+          "#558feb",
+          "#9ec1f7",
+          "#eef4ff"
+        ]
+      },
+      "cobalt-dark": {
+        "role": "primary",
+        "displayName": "Cobalt Dark",
+        "canonical": "#6aa3fb",
+        "tonalRamp": [
+          "#132036",
+          "#1b2e4f",
+          "#27477a",
+          "#3d76d4",
+          "#558feb",
+          "#6aa3fb",
+          "#9dc2fc",
+          "#e6efff"
+        ]
+      },
+      "light-page": {
+        "role": "neutral",
+        "displayName": "Light Page",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#1a1f2b",
+          "#3a4252",
+          "#5f687a",
+          "#8891a2",
+          "#b5bcc8",
+          "#cfd5e0",
+          "#e6e9ef",
+          "#ffffff"
+        ]
+      },
+      "dark-page": {
+        "role": "neutral",
+        "displayName": "Soft Slate Dark Page",
+        "canonical": "#171a20",
+        "tonalRamp": [
+          "#101318",
+          "#171a20",
+          "#1d2129",
+          "#262c38",
+          "#3d4759",
+          "#6a758a",
+          "#a8b2c4",
+          "#eef1f6"
+        ]
+      },
+      "status-ok": {
+        "role": "semantic",
+        "displayName": "Status OK",
+        "canonical": "#15803d",
+        "tonalRamp": [
+          "#0b2a17",
+          "#124224",
+          "#166534",
+          "#15803d",
+          "#22c55e",
+          "#4ade80",
+          "#86efac",
+          "#f0fdf4"
+        ]
+      },
+      "status-warn": {
+        "role": "semantic",
+        "displayName": "Status Warn",
+        "canonical": "#b45309",
+        "tonalRamp": [
+          "#2d1906",
+          "#4f2a08",
+          "#78350f",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fbbf24",
+          "#fffbeb"
+        ]
+      },
+      "status-err": {
+        "role": "semantic",
+        "displayName": "Status Err",
+        "canonical": "#dc2626",
+        "tonalRamp": [
+          "#310e13",
+          "#58161e",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#ef4444",
+          "#fb7185",
+          "#fef2f2"
+        ]
+      },
+      "today-star": {
+        "role": "semantic",
+        "displayName": "Today Star",
+        "canonical": "#eab308",
+        "tonalRamp": [
+          "#2d2408",
+          "#574308",
+          "#856207",
+          "#ca8a04",
+          "#eab308",
+          "#facc15",
+          "#fde047",
+          "#fefce8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Main page titles (Hôm nay, active deck title)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Primary card headings and section headers."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Deck list titles, checklist rows, settings items."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Question prompts, options, passages, explanations."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Sidebar navigation items and tab labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Counts, inline metadata, status badges."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Uppercase sidebar group labels and keycap hints."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 2px rgba(15, 23, 42, 0.04)",
+        "purpose": "Subtle baseline elevation without blur."
+      },
+      {
+        "name": "shadow-card",
+        "value": "inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 24px -12px rgba(15, 23, 42, 0.12)",
+        "purpose": "Frosted card lift in Light mode."
+      },
+      {
+        "name": "shadow-card-dark",
+        "value": "inset 0 1px 0 rgba(255, 255, 255, 0.13), 0 10px 30px -14px rgba(0, 0, 0, 0.52)",
+        "purpose": "Frosted card lift in Dark mode."
+      },
+      {
+        "name": "shadow-lift",
+        "value": "0 6px 20px -10px rgba(15, 23, 42, 0.12)",
+        "purpose": "Transient hovered or lifted element."
+      },
+      {
+        "name": "shadow-popover",
+        "value": "0 12px 32px -8px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06)",
+        "purpose": "macOS-style lifted modals, popovers, and sheets."
+      }
+    ],
+    "motion": [
+      {
+        "name": "t3-ease",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Primary smooth deceleration curve."
+      },
+      {
+        "name": "t3-pill-spring",
+        "value": "spring(stiffness: 480, damping: 38, mass: 0.8)",
+        "purpose": "Active navigation pill glide."
+      },
+      {
+        "name": "t3-card-spring",
+        "value": "spring(stiffness: 400, damping: 34, mass: 0.88)",
+        "purpose": "Popover, sheet, and card entrance."
+      },
+      {
+        "name": "smooth-height",
+        "value": "height 260ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Modal/popover tab height interpolation."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary call-to-action button with Cobalt accent.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Luyện tiếp</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 16px; border-radius: 8px; border: 1px solid transparent; background: var(--accent, #2a6ee0); color: var(--accent-text, #ffffff); font-family: var(--font-sans, sans-serif); font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 130ms ease-out, transform 100ms ease-out; } .ds-btn-primary:hover { background: var(--accent-hover, #1f5ac2); } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring, rgba(42,110,224,0.2)); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet bordered button for secondary actions.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Chia sẻ</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border, #e6e9ef); background: var(--bg-surface, #ffffff); color: var(--text-primary, #1a1f2b); font-family: var(--font-sans, sans-serif); font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color 130ms ease-out, border-color 130ms ease-out, transform 100ms ease-out; } .ds-btn-secondary:hover { background: var(--bg-subtle, #f2f4f8); border-color: var(--border-strong, #cfd5e0); } .ds-btn-secondary:active { transform: scale(0.98); } .ds-btn-secondary:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring, rgba(42,110,224,0.2)); }"
+    },
+    {
+      "name": "Frosted Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Primary content card with optional Gaussian blur and top highlight.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-eyebrow\">Đang học dở</div><div class=\"ds-card-title\">Trọn bộ 30 Idioms Tiếng Anh 11</div></div>",
+      "css": ".ds-card { padding: 20px 24px; border-radius: 12px; border: 1px solid var(--border, #e6e9ef); background: color-mix(in srgb, var(--bg-surface, #ffffff) var(--card-glass-alpha, 40%), transparent); box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 8px 24px -12px rgba(15,23,42,0.12); backdrop-filter: blur(var(--card-blur-px, 7px)) saturate(var(--card-glass-sat, 200%)); color: var(--text-primary, #1a1f2b); font-family: var(--font-sans, sans-serif); } .ds-card-eyebrow { font-size: 12px; font-weight: 600; color: var(--accent, #2a6ee0); text-transform: uppercase; letter-spacing: 0.04em; } .ds-card-title { margin-top: 4px; font-size: 18px; font-weight: 700; line-height: 1.3; }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Crisp bordered input with focus ring.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Tìm đề cương...\" />",
+      "css": ".ds-input { width: 100%; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--border, #e6e9ef); background: var(--bg-surface, #ffffff); color: var(--text-primary, #1a1f2b); font-family: var(--font-sans, sans-serif); font-size: 14px; transition: border-color 150ms ease-out, box-shadow 150ms ease-out; } .ds-input:focus { outline: none; border-color: var(--accent, #2a6ee0); box-shadow: 0 0 0 3px var(--accent-ring, rgba(42,110,224,0.2)); }"
+    },
+    {
+      "name": "Sidebar Nav Item",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Things 3 sidebar row with active pill.",
+      "html": "<button type=\"button\" class=\"ds-nav-item ds-is-active\">Hôm nay</button>",
+      "css": ".ds-nav-item { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 7px 10px; border-radius: 7px; border: 0; background: transparent; color: var(--text-secondary, #4e5768); font-family: var(--font-sans, sans-serif); font-size: 13.5px; font-weight: 500; cursor: pointer; text-align: left; transition: background-color 120ms ease, color 120ms ease; } .ds-nav-item:hover { background: var(--bg-subtle, #f2f4f8); color: var(--text-primary, #1a1f2b); } .ds-nav-item.ds-is-active { background: var(--nav-pill-bg, #e4eaf4); color: var(--text-primary, #1a1f2b); font-weight: 600; }"
+    },
+    {
+      "name": "Checkbox",
+      "kind": "chip",
+      "refersTo": "checkbox",
+      "description": "Square tick box shared across checklists and exam setup.",
+      "html": "<label class=\"ds-check-wrap\"><input type=\"checkbox\" class=\"ds-checkbox\" checked /><span>Trộn câu</span></label>",
+      "css": ".ds-check-wrap { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-sans, sans-serif); font-size: 14px; color: var(--text-primary, #1a1f2b); cursor: pointer; } .ds-checkbox { appearance: none; display: inline-grid; place-content: center; width: 17px; height: 17px; margin: 0; border: 1.6px solid var(--border-strong, #cfd5e0); border-radius: 4.5px; background: var(--bg-surface, #ffffff); cursor: pointer; } .ds-checkbox::before { content: ''; width: 5px; height: 9px; border: solid var(--accent-text, #ffffff); border-width: 0 2px 2px 0; transform: translateY(-0.5px) rotate(45deg) scale(0); transition: transform 110ms cubic-bezier(0.22,1,0.36,1); } .ds-checkbox:checked { background: var(--accent, #2a6ee0); border-color: var(--accent, #2a6ee0); } .ds-checkbox:checked::before { transform: translateY(-0.5px) rotate(45deg) scale(1); }"
+    },
+    {
+      "name": "Spoiler Answer",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Tight-hitbox inline spoiler that reveals on hover or focus.",
+      "html": "<span class=\"ds-spoiler\" tabindex=\"0\"><span>Đáp án: A</span></span>",
+      "css": ".ds-spoiler { display: inline-block; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--text-muted, #5f687a) 20%, transparent); color: transparent; font-family: var(--font-sans, sans-serif); font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 180ms cubic-bezier(0.22,1,0.36,1), color 180ms cubic-bezier(0.22,1,0.36,1); } .ds-spoiler > span { opacity: 0; transition: opacity 180ms cubic-bezier(0.22,1,0.36,1); } .ds-spoiler:hover, .ds-spoiler:focus-visible { background: transparent; color: var(--accent, #2a6ee0); outline: none; } .ds-spoiler:hover > span, .ds-spoiler:focus-visible > span { opacity: 1; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Phòng học kính mờ (The Frosted Study Room)",
+    "overview": "Ôn Đề Cương là không gian ôn thi tập trung cho học sinh THPT, kết hợp cấu trúc danh sách tĩnh lặng kiểu Things 3 với lớp kính mờ quang học (frosted glass) nổi nhẹ kiểu macOS. Trọng tâm là độ dễ đọc của câu hỏi, công thức KaTeX và số liệu tiến độ trong thời gian học dài, đồng thời cho phép các hiệu ứng nền (Code rơi, Tuyết rơi Bundui, Emoji iOS) xuyên qua nhẹ nhàng mà không làm rối chữ.\n\nMọi bề mặt nổi — popover, modal, bottom sheet và card nội dung — đều có sự tách lớp rõ ràng so với nền trang. Người dùng có toàn quyền điều chỉnh chế độ Sáng / Tối / Theo hệ thống, bảng màu bề mặt (Default, Paper, Ocean, Forest, Lavender, Nord hoặc tự chọn JSON/ColorPicker HSV), bật/tắt Gaussian blur kèm thanh cường độ 10–100, và chế độ Tắt tất cả hiệu ứng cho máy yếu.\n\nHệ thống tránh hoàn toàn hiệu ứng bevel 3D nặng, họa tiết trang trí thừa, chữ rào đón dài dòng và chuyển động giật cục khi đổi tab.",
+    "keyCharacteristics": [
+      "Bố cục sidebar trái cố định 256px trên Desktop, header mỏng + thanh dock 5 mục + bottom sheet trên Mobile.",
+      "Một họ font Be Vietnam Pro đồng nhất cho tiêu đề, nội dung đọc và nhãn UI, luôn kèm tabular-nums cho điểm số và bộ đếm.",
+      "Lớp kính mờ quang học có thanh cường độ (2.5px–11.5px cho card, 6px–18px cho popover/modal) với tăng bão hòa (saturate) và viền sáng cạnh trên.",
+      "Chuyển động mượt, ít nảy (spring căng 400–480 và ease [0.22, 1, 0.36, 1]), chuyển kích thước modal/popover qua SmoothHeight.",
+      "Tương đương tính năng (parity) đầy đủ giữa Desktop và Mobile, chống auto-zoom iOS trên mọi ô nhập liệu."
+    ],
+    "rules": [
+      {
+        "name": "The One Primary Accent Rule",
+        "body": "Mỗi màn hình chỉ dùng một màu nhấn đang chọn (--accent) cho hành động chính và trạng thái active; không pha trộn nhiều màu rực cạnh nhau ngoài các màu trạng thái ngữ nghĩa (Đúng / Sai / Đánh dấu).",
+        "section": "colors"
+      },
+      {
+        "name": "The Contrast-Safe Ink Rule",
+        "body": "Chữ trên nút chính (--accent-text) và chữ nhấn trên nền trang (--accent-ink) luôn được tính tự động theo độ tương phản WCAG bằng computePaletteTokens() trong src/utils/themePalettes.ts để đảm bảo dễ đọc ở mọi màu tùy chỉnh.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "Mọi bộ đếm câu hỏi (30 / 60), phần trăm (47%), đồng hồ Pomodoro/thi thử (25:00), mã màu hex và số thứ tự đều dùng tabular-nums để không bị giật ngang khi giá trị thay đổi.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mobile No-Zoom Rule",
+        "body": "Trên màn hình cảm ứng (max-width: 1023px, pointer: coarse), mọi input nhập liệu/tìm kiếm, textarea và select luôn ép font-size: max(16px, 1rem) để chặn Safari iOS tự động zoom.",
+        "section": "typography"
+      },
+      {
+        "name": "The Direct-Blur Backdrop Rule",
+        "body": "Khi mở modal hoặc popover có kính mờ, lớp nền tối (bg-black/35) luôn là thẻ sibling độc lập (không bọc quanh .surface-popover và không thêm backdrop-blur lên nền ngoài), để modal/popover lấy mẫu trực tiếp từ trang phía sau mà không bị chặn bởi Backdrop Root.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Flashcard Solid Face Rule",
+        "body": "Các mặt lật 3D của Flashcard (.flashcard-face.surface-card) luôn giữ nền đặc và tắt backdrop-filter để không lỗi backface-visibility.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Staggered Defer-Blur Rule",
+        "body": "Khi modal/popover mới bật, hỗ trợ data-blur-ready=\"false\" để giữ nền đặc trong nhịp animation mở và bật blur sau khi ổn định nhằm giữ khung hình 60FPS.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do cập nhật DESIGN.md và .impeccable/design.json (kèm chạy impeccable design-sidecar stamp) trong cùng tác vụ mỗi khi thay đổi bất kỳ token, màu, font, bố cục, kính mờ, motion hoặc component UI nào.",
+      "Do giữ độ nổi và tách lớp kính mờ rõ ràng cho .surface-popover, modal và .surface-card theo thang cardBlurStrength (10–100, mặc định 55).",
+      "Do đặt lớp nền mờ tối của modal (bg-black/35) làm thẻ sibling độc lập thay vì bọc ngoài .surface-popover.",
+      "Do dùng Be Vietnam Pro kèm tabular-nums cho mọi con số động, điểm số, bộ đếm và đồng hồ.",
+      "Do bọc nội dung thay đổi chiều cao của modal/popover bằng SmoothHeight và dùng transition theo từng thuộc tính cụ thể.",
+      "Do giữ parity đầy đủ giữa Desktop và Mobile (< 1024px) và ép font-size: max(16px, 1rem) cho ô nhập liệu trên thiết bị cảm ứng.",
+      "Do dùng quy tắc divide-y > :not(:last-child) { border-color: var(--border); } để separator luôn đúng màu theme ở dark mode.",
+      "Do tôn trọng data-reduce-effects=\"true\" (MotionGlobalConfig.skipAnimations) và @media (prefers-reduced-motion: reduce).",
+      "Do tuân thủ .agents/rules/ui-text-and-changelog.md cho toàn bộ văn bản UI và APP_CHANGELOG."
+    ],
+    "donts": [
+      "Don't để lệch giữa code UI thực tế và DESIGN.md / .impeccable/design.json sau khi chỉnh giao diện.",
+      "Don't dùng transition: all hoặc animation JS đo height/width mỗi frame cho thanh dài hoặc danh sách lớn.",
+      "Don't đặt opacity: 0 ở trạng thái mở (initial) hoặc backdrop-blur trên container bọc ngoài .surface-popover vì sẽ tạo Backdrop Root chặn Gaussian blur thật.",
+      "Don't bật backdrop-filter trên mặt lật 3D .flashcard-face.surface-card.",
+      "Don't dùng bevel 3D nặng, họa tiết trang trí thừa hoặc màu trắng currentColor cho đường kẻ divide-y trong dark mode.",
+      "Don't tạo component hay popup mới chỉ cho Desktop mà bỏ quên truy cập trên Mobile (Header / Bottom Sheet / SettingsModal)."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "a7aadc356226a4787d161d3b0d042445e88f69e007fc86756a4e374c2e13bce5"
+  }
+}

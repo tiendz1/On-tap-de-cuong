@@ -142,7 +142,7 @@ export function EssayPracticeView({
       <div className="surface-card p-8 text-center">
         <h2 className="text-xl font-bold">Chưa có câu hỏi Tự luận</h2>
         <p className="mt-2 text-base" style={{ color: 'var(--text-secondary)' }}>
-          Tải file đề cương có phần Tự luận hoặc thêm đề tự luận kèm hướng dẫn chấm ở mục Quản lý đề.
+          Tải file đề cương có phần Tự luận hoặc thêm đề tự luận kèm hướng dẫn chấm ở mục Quản lý.
         </p>
       </div>
     );

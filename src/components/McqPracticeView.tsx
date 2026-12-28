@@ -191,7 +191,7 @@ export function McqPracticeView({
       <div className="surface-card p-8 text-center">
         <h2 className="text-xl font-bold">Chưa có câu hỏi trắc nghiệm</h2>
         <p className="mt-2 text-base" style={{ color: 'var(--text-secondary)' }}>
-          Hãy tải file đề cương (.pdf, .docx, .txt) hoặc thêm câu hỏi mới ở mục Quản lý đề.
+          Hãy tải file đề cương (.pdf, .docx, .txt) hoặc thêm câu hỏi mới ở mục Quản lý.
         </p>
       </div>
     );

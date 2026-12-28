@@ -123,7 +123,7 @@ export function ShortAnswerView({
       <div className="surface-card p-8 text-center">
         <h2 className="text-xl font-bold">Chưa có câu hỏi Trả lời ngắn</h2>
         <p className="mt-2 text-base" style={{ color: 'var(--text-secondary)' }}>
-          Bạn có thể tải file có phần Trả lời ngắn hoặc thêm câu hỏi nhanh tại mục Quản lý đề.
+          Bạn có thể tải file có phần Trả lời ngắn hoặc thêm câu hỏi nhanh tại mục Quản lý.
         </p>
       </div>
     );

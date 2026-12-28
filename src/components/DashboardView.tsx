@@ -4,6 +4,7 @@ import {
   Check,
   CheckCircle2,
   ClipboardCheck,
+  ClipboardList,
   Flag,
   Search,
   Star,
@@ -16,6 +17,7 @@ import type {
 } from '../types';
 import { sfx } from '../utils/sfx';
 import { isCardDue } from '../utils/srs';
+import type { HomeworkTodoSummary } from '../utils/homeworkFormat';
 import { motion } from 'framer-motion';
 import { DeckProgressPie } from './DeckProgressPie';
 import {
@@ -32,6 +34,7 @@ interface DashboardViewProps {
   allProgress?: Record<string, DeckProgress>;
   settings: AppSettings;
   canUpload: boolean;
+  homeworkSummary?: HomeworkTodoSummary;
   onNavigate: (tab: StudyTab) => void;
   onSelectDeck: (deckId: string, targetTab?: StudyTab) => void;
   onOpenSearch?: () => void;
@@ -105,6 +108,7 @@ export function DashboardView({
   progress,
   allProgress = {},
   settings,
+  homeworkSummary,
   onNavigate,
   onSelectDeck,
   onOpenSearch,
@@ -351,6 +355,62 @@ export function DashboardView({
       </motion.section>
 
       {/* Dynamic "Cần làm hôm nay" Things 3 Checklist */}
+      {homeworkSummary && homeworkSummary.unfinishedHomeworksCount > 0 && (
+        <section
+          className="surface-card flex flex-wrap items-center justify-between gap-3 px-5 py-4"
+          aria-label="Tóm tắt bài tập về nhà"
+        >
+          <div className="flex min-w-0 items-center gap-3">
+            <span
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
+              style={{
+                backgroundColor:
+                  homeworkSummary.overdueHomeworksCount > 0
+                    ? 'var(--err-soft)'
+                    : 'var(--accent-soft)',
+                color:
+                  homeworkSummary.overdueHomeworksCount > 0
+                    ? 'var(--err)'
+                    : 'var(--accent)',
+              }}
+            >
+              <ClipboardList className="h-4.5 w-4.5" />
+            </span>
+            <div className="min-w-0">
+              <div
+                className="truncate text-sm font-bold tabular-nums"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                {homeworkSummary.unfinishedHomeworksCount} bài tập chưa xong
+                {homeworkSummary.overdueHomeworksCount > 0
+                  ? ` · ${homeworkSummary.overdueHomeworksCount} quá hạn`
+                  : ''}
+              </div>
+              {homeworkSummary.nextDueItem && (
+                <div
+                  className="truncate text-xs tabular-nums"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  Gần nhất: {homeworkSummary.nextDueItem.homework.subject} ·{' '}
+                  {homeworkSummary.nextDueItem.deadlineInfo.label}
+                </div>
+              )}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              sfx.click();
+              onNavigate('homework');
+            }}
+            className="btn-secondary inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
+          >
+            <span>Mở bài tập</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </section>
+      )}
+
       <section aria-label="Cần làm hôm nay" className="surface-card p-5 sm:p-6">
         <div
           className="mb-1.5 flex items-center justify-between border-b pb-2"
