@@ -349,7 +349,7 @@ export function McqPracticeView({
           <p className="mt-0.5 text-sm tabular-nums" style={{ color: 'var(--text-secondary)' }}>
             {sessionDone}/{questions.length}
             {sessionDone > 0
-              ? ` · Đúng ${sessionCorrect} (${Math.round((sessionCorrect / sessionDone) * 100)}%)`
+              ? ` · Đúng ${sessionCorrect} · ${Math.round((sessionCorrect / sessionDone) * 100)}%`
               : ''}
           </p>
         </div>

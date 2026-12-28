@@ -142,11 +142,27 @@ export function HomeworkTodoPanel({
           options={[
             {
               value: 'pending',
-              label: `Cần làm${remainingTotal > 0 ? ` (${remainingTotal})` : ''}`,
+              label: (
+                <span className="inline-flex items-center gap-1.5">
+                  <span>Cần làm</span>
+                  {remainingTotal > 0 && (
+                    <span className="text-[11px] font-medium tabular-nums opacity-65">
+                      {remainingTotal}
+                    </span>
+                  )}
+                </span>
+              ),
             },
             {
               value: 'all',
-              label: `Tất cả (${summary.totalAllTasks})`,
+              label: (
+                <span className="inline-flex items-center gap-1.5">
+                  <span>Tất cả</span>
+                  <span className="text-[11px] font-medium tabular-nums opacity-65">
+                    {summary.totalAllTasks}
+                  </span>
+                </span>
+              ),
             },
           ]}
         />

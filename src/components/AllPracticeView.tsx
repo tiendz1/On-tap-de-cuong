@@ -934,7 +934,9 @@ export function AllPracticeView({
                         <span style={{ color: 'var(--accent)' }}>
                           {ev.estimatedPoints.toFixed(2)} / {ev.maxPoints}
                         </span>{' '}
-                        ({ev.overallScorePct}%)
+                        <span className="text-xs font-medium tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                          · {ev.overallScorePct}%
+                        </span>
                         {ev.completenessPct >= 80 && burstId === `essay-${q.id}` && (
                           <CelebrationBurst triggerKey={burstKey} label="Đạt chuẩn!" />
                         )}

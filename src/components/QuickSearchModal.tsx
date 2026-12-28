@@ -200,10 +200,11 @@ export function QuickSearchModal({
           {matchingDecks.length > 0 && (
             <div className="mb-2">
               <div
-                className="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wide"
+                className="flex items-center justify-between px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wide"
                 style={{ color: 'var(--text-muted)' }}
               >
-                Kho đề cương ({matchingDecks.length})
+                <span>Kho đề cương</span>
+                <span className="font-medium tabular-nums opacity-80">{matchingDecks.length}</span>
               </div>
               {matchingDecks.map((d) => {
                 const isActive = d.id === activeDeckId;

@@ -177,7 +177,7 @@ export function HomeworkManageTab({
           aria-label="Lọc theo môn học"
           className="input-field h-[38px] px-3 text-sm sm:w-44"
         >
-          <option value="ALL">Tất cả môn ({homeworks.length})</option>
+          <option value="ALL">Tất cả môn</option>
           {subjects.map((sub) => (
             <option key={sub} value={sub}>
               {sub}
@@ -212,7 +212,16 @@ export function HomeworkManageTab({
           </p>
         </div>
       ) : (
-        <div className="surface-card divide-y overflow-hidden" style={{ borderColor: 'var(--border)' }}>
+        <div className="space-y-2.5">
+          <div className="flex items-center justify-between px-1 text-xs tabular-nums" style={{ color: 'var(--text-muted)' }}>
+            <span className="font-semibold uppercase tracking-wide">Danh sách bài tập</span>
+            <span>
+              {filtered.length === homeworks.length
+                ? `${homeworks.length} bài tập`
+                : `${filtered.length} / ${homeworks.length} bài tập`}
+            </span>
+          </div>
+          <div className="surface-card divide-y overflow-hidden" style={{ borderColor: 'var(--border)' }}>
           {filtered.map((hw) => {
             const deadline = formatHomeworkDeadline(hw.dueAt);
             const prio = getPriorityMeta(hw.priority);
@@ -343,6 +352,7 @@ export function HomeworkManageTab({
               </div>
             );
           })}
+          </div>
         </div>
       )}
 

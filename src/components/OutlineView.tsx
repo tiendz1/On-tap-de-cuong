@@ -301,7 +301,12 @@ export function OutlineView({
 
           {filteredMcq.length > 0 && (
             <section className="surface-card list-card-virtual p-5">
-              <h2 className="mb-4 text-xl font-bold">Phần I. Trắc nghiệm ({filteredMcq.length} câu)</h2>
+              <h2 className="mb-4 flex items-baseline gap-2 text-xl font-bold">
+                <span>Phần I. Trắc nghiệm</span>
+                <span className="text-sm font-medium tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                  {filteredMcq.length} câu
+                </span>
+              </h2>
               <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
                 {filteredMcq.map((q) => {
                   const ans = q.options.find((o) => o.key === q.correctKey);
@@ -338,7 +343,12 @@ export function OutlineView({
 
           {filteredTf.length > 0 && (
             <section className="surface-card list-card-virtual p-5">
-              <h2 className="mb-4 text-xl font-bold">Phần II. Đúng / Sai ({filteredTf.length} câu)</h2>
+              <h2 className="mb-4 flex items-baseline gap-2 text-xl font-bold">
+                <span>Phần II. Đúng / Sai</span>
+                <span className="text-sm font-medium tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                  {filteredTf.length} câu
+                </span>
+              </h2>
               <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
                 {filteredTf.map((q) => (
                   <div key={q.id} className="py-4 first:pt-0 last:pb-0" style={{ borderColor: 'var(--border)' }}>
@@ -379,7 +389,12 @@ export function OutlineView({
 
           {filteredSa.length > 0 && (
             <section className="surface-card list-card-virtual p-5">
-              <h2 className="mb-4 text-xl font-bold">Phần III. Trả lời ngắn ({filteredSa.length} câu)</h2>
+              <h2 className="mb-4 flex items-baseline gap-2 text-xl font-bold">
+                <span>Phần III. Trả lời ngắn</span>
+                <span className="text-sm font-medium tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                  {filteredSa.length} câu
+                </span>
+              </h2>
               <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
                 {filteredSa.map((q) => (
                   <div key={q.id} className="py-3 first:pt-0 last:pb-0" style={{ borderColor: 'var(--border)' }}>
@@ -405,7 +420,12 @@ export function OutlineView({
 
           {filteredEssay.length > 0 && (
             <section className="surface-card list-card-virtual p-5">
-              <h2 className="mb-4 text-xl font-bold">Phần IV. Tự luận ({filteredEssay.length} câu)</h2>
+              <h2 className="mb-4 flex items-baseline gap-2 text-xl font-bold">
+                <span>Phần IV. Tự luận</span>
+                <span className="text-sm font-medium tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                  {filteredEssay.length} câu
+                </span>
+              </h2>
               <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
                 {filteredEssay.map((q) => (
                   <div key={q.id} className="py-4 first:pt-0 last:pb-0" style={{ borderColor: 'var(--border)' }}>

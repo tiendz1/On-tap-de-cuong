@@ -214,7 +214,12 @@ export function ExamSimulatorView({ deck, onSaveExamRecord, onStageChange }: Exa
                 disabled={deck.mcq.length === 0}
                 onChange={(e) => setIncludeMcq(e.target.checked)}
               />
-              Phần I. Trắc nghiệm ({deck.mcq.length} · {(deck.mcq.length * 0.25).toFixed(2)}đ)
+              <span className="flex items-baseline gap-2">
+                <span>Phần I. Trắc nghiệm</span>
+                <span className="text-xs font-medium tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                  {deck.mcq.length} câu · {(deck.mcq.length * 0.25).toFixed(2)}đ
+                </span>
+              </span>
             </label>
             <label className="flex items-center gap-2.5 text-base">
               <input
@@ -223,7 +228,12 @@ export function ExamSimulatorView({ deck, onSaveExamRecord, onStageChange }: Exa
                 disabled={deck.trueFalse.length === 0}
                 onChange={(e) => setIncludeTf(e.target.checked)}
               />
-              Phần II. Đúng / Sai ({deck.trueFalse.length} · {deck.trueFalse.length.toFixed(2)}đ)
+              <span className="flex items-baseline gap-2">
+                <span>Phần II. Đúng / Sai</span>
+                <span className="text-xs font-medium tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                  {deck.trueFalse.length} câu · {deck.trueFalse.length.toFixed(2)}đ
+                </span>
+              </span>
             </label>
             <label className="flex items-center gap-2.5 text-base">
               <input
@@ -232,7 +242,12 @@ export function ExamSimulatorView({ deck, onSaveExamRecord, onStageChange }: Exa
                 disabled={deck.shortAnswer.length === 0}
                 onChange={(e) => setIncludeSa(e.target.checked)}
               />
-              Phần III. Trả lời ngắn ({deck.shortAnswer.length} · {(deck.shortAnswer.length * 0.25).toFixed(2)}đ)
+              <span className="flex items-baseline gap-2">
+                <span>Phần III. Trả lời ngắn</span>
+                <span className="text-xs font-medium tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                  {deck.shortAnswer.length} câu · {(deck.shortAnswer.length * 0.25).toFixed(2)}đ
+                </span>
+              </span>
             </label>
             <label className="flex items-center gap-2.5 text-base">
               <input
@@ -241,8 +256,12 @@ export function ExamSimulatorView({ deck, onSaveExamRecord, onStageChange }: Exa
                 disabled={deck.essay.length === 0}
                 onChange={(e) => setIncludeEssay(e.target.checked)}
               />
-              Phần IV. Tự luận ({deck.essay.length} ·{' '}
-              {deck.essay.reduce((acc, q) => acc + q.maxPoints, 0).toFixed(2)}đ)
+              <span className="flex items-baseline gap-2">
+                <span>Phần IV. Tự luận</span>
+                <span className="text-xs font-medium tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                  {deck.essay.length} câu · {deck.essay.reduce((acc, q) => acc + q.maxPoints, 0).toFixed(2)}đ
+                </span>
+              </span>
             </label>
           </div>
 

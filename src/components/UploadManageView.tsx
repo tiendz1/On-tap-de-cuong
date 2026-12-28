@@ -795,11 +795,10 @@ export function UploadManageView({
       >
         <div>
           <h1 className="text-2xl font-bold">Quản lý</h1>
-          {!isCloudMode && (
-            <p className="mt-0.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
-              Lưu trên trình duyệt.
-            </p>
-          )}
+          <p className="mt-0.5 text-sm tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+            {isHomeworkPage ? `${homeworks.length} bài tập` : `${decks.length} đề cương`}
+            {!isCloudMode ? ' · Lưu trên trình duyệt' : ''}
+          </p>
         </div>
 
         <SlidingSegmentedControl<'decks' | 'homework'>
@@ -809,8 +808,8 @@ export function UploadManageView({
             handleChangeSubTab(section === 'homework' ? 'homework' : lastDeckSubTabRef.current)
           }
           options={[
-            { value: 'decks', label: `Đề cương (${decks.length})` },
-            { value: 'homework', label: `Bài tập (${homeworks.length})` },
+            { value: 'decks', label: 'Đề cương' },
+            { value: 'homework', label: 'Bài tập' },
           ]}
         />
       </div>
@@ -949,8 +948,9 @@ export function UploadManageView({
             className="rounded-xl border p-4 text-sm"
             style={{ borderColor: 'var(--warn)', backgroundColor: 'var(--warn-soft)' }}
           >
-            <div className="mb-1 font-semibold" style={{ color: 'var(--warn)' }}>
-              Lưu ý ({warnings.length})
+            <div className="mb-1 flex items-baseline gap-2 font-semibold" style={{ color: 'var(--warn)' }}>
+              <span>Lưu ý</span>
+              <span className="text-xs font-medium tabular-nums opacity-75">{warnings.length}</span>
             </div>
             <ul className="m-0 list-disc space-y-1 pl-5">
               {warnings.slice(0, 6).map((w, i) => (
@@ -1081,9 +1081,11 @@ export function UploadManageView({
                 style={{ borderColor: 'var(--border)' }}
               >
                 <div className="min-w-0">
-                  <div className="text-sm font-bold tabular-nums">
-                    Tiến trình ({batchQueue.filter((i) => i.status === 'done' || i.status === 'error').length}/
-                    {batchQueue.length})
+                  <div className="flex items-baseline gap-2 text-sm font-bold tabular-nums">
+                    <span>Tiến trình</span>
+                    <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                      {batchQueue.filter((i) => i.status === 'done' || i.status === 'error').length} / {batchQueue.length}
+                    </span>
                   </div>
                   <div
                     className="mt-1.5 h-1.5 w-48 max-w-full overflow-hidden rounded-full sm:w-64"
@@ -1176,8 +1178,11 @@ export function UploadManageView({
               className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-4"
               style={{ borderColor: 'var(--border)' }}
             >
-              <h2 className="text-xl font-bold">
-                Kho đề ({decks.length})
+              <h2 className="flex items-baseline gap-2 text-xl font-bold">
+                <span>Kho đề</span>
+                <span className="text-sm font-medium tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                  {decks.length}
+                </span>
               </h2>
               {isCloudMode && (
                 <button

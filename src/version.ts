@@ -11,7 +11,7 @@ export interface ChangelogEntry {
 }
 
 export const APP_VERSION: string =
-  typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '2.5.1';
+  typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '2.5.3';
 
 export const APP_VERSION_LABEL = `v${APP_VERSION}`;
 
@@ -29,6 +29,24 @@ export const APP_CREDITS: AppCreditItem[] = [
 ];
 
 export const APP_CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '2.5.3',
+    date: '2026-12-28',
+    title: 'Hiển thị số lượng bằng chữ mờ',
+    highlights: [
+      'Bỏ kiểu ngoặc đơn (...) cho số lượng trên thanh điều hướng, tab, dropdown và tiêu đề mục toàn web.',
+      'Chuyển sang chữ mờ tabular-nums giúp nhãn gọn và dễ quét hơn.',
+    ],
+  },
+  {
+    version: '2.5.2',
+    date: '2026-12-28',
+    title: 'Làm gọn nhãn thanh quản lý',
+    highlights: [
+      'Bỏ số đếm trong thanh chuyển Đề cương / Bài tập và ô lọc Tất cả môn.',
+      'Chuyển số lượng đề cương và bài tập xuống phần nội dung trang cho thoáng.',
+    ],
+  },
   {
     version: '2.5.1',
     date: '2026-12-28',

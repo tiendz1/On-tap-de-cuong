@@ -1546,7 +1546,10 @@ export default function App() {
               className="mb-1.5 flex items-center justify-between px-2.5 text-[11px] font-semibold uppercase tracking-wide"
               style={{ color: 'var(--text-muted)' }}
             >
-              <span>Kho đề cương ({decks.length})</span>
+              <span className="flex items-center gap-1.5">
+                <span>Kho đề cương</span>
+                <span className="tabular-nums opacity-65">{decks.length}</span>
+              </span>
               <span
                 className="tabular-nums"
                 title={`Đang học: ${deckMasteryPct}% (${masteredDeckCount}/${totalDeckQuestions})`}
@@ -1962,10 +1965,10 @@ export default function App() {
                           <span className="truncate xl:overflow-visible xl:text-clip">{item.label}</span>
                           {typeof item.count === 'number' && (
                             <span
-                              className="shrink-0 text-[10.5px] tabular-nums sm:text-[11.5px] xl:text-xs"
-                              style={{ opacity: isActive ? 0.9 : 0.72 }}
+                              className="shrink-0 text-[10.5px] font-medium tabular-nums sm:text-[11.5px] xl:text-xs"
+                              style={{ opacity: isActive ? 0.78 : 0.6 }}
                             >
-                              ({item.count})
+                              {item.count}
                             </span>
                           )}
                         </button>

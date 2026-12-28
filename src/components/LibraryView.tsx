@@ -672,7 +672,7 @@ export function LibraryView({
             aria-label="Lọc theo môn học"
             className="input-field h-[38px] px-3 text-sm sm:w-48"
           >
-            <option value="ALL">Tất cả môn ({decks.length})</option>
+            <option value="ALL">Tất cả môn</option>
             {subjects.map((sub) => (
               <option key={sub} value={sub}>
                 {sub}

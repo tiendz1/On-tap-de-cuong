@@ -161,8 +161,28 @@ export function FlashcardsView({
                 setFlipped(false);
               }}
               options={[
-                { value: 'all', label: `Tất cả (${cards.length})` },
-                { value: 'due', label: `Đến hạn (${dueCount})` },
+                {
+                  value: 'all',
+                  label: (
+                    <span className="inline-flex items-center gap-1.5">
+                      <span>Tất cả</span>
+                      <span className="text-[11.5px] font-medium tabular-nums opacity-65">
+                        {cards.length}
+                      </span>
+                    </span>
+                  ),
+                },
+                {
+                  value: 'due',
+                  label: (
+                    <span className="inline-flex items-center gap-1.5">
+                      <span>Đến hạn</span>
+                      <span className="text-[11.5px] font-medium tabular-nums opacity-65">
+                        {dueCount}
+                      </span>
+                    </span>
+                  ),
+                },
               ]}
             />
           </div>

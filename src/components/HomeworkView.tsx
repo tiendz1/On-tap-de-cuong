@@ -264,11 +264,25 @@ export function HomeworkView({
           options={[
             {
               value: 'assignments',
-              label: `Bài tập (${summary.unfinishedHomeworksCount})`,
+              label: (
+                <span className="inline-flex items-center gap-1.5">
+                  <span>Bài tập</span>
+                  <span className="text-[11.5px] font-medium tabular-nums opacity-65">
+                    {summary.unfinishedHomeworksCount}
+                  </span>
+                </span>
+              ),
             },
             {
               value: 'todo',
-              label: `Todo list (${remainingTotal})`,
+              label: (
+                <span className="inline-flex items-center gap-1.5">
+                  <span>Todo list</span>
+                  <span className="text-[11.5px] font-medium tabular-nums opacity-65">
+                    {remainingTotal}
+                  </span>
+                </span>
+              ),
             },
           ]}
         />
